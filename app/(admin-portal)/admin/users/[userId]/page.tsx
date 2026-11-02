@@ -71,7 +71,7 @@ function uName(u?: ApiUser | null): string {
   if (u.name || u.full_name) return (u.name ?? u.full_name)!
   const f = u.firstName ?? u.first_name ?? ''
   const l = u.lastName  ?? u.last_name  ?? ''
-  return `${f} ${l}`.trim() || u.email
+  return `${f} ${l}`.trim() || u.email || 'Unnamed user'
 }
 
 function initials(name: string): string {
