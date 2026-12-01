@@ -1,0 +1,164 @@
+/* Brixgate design system tokens (source: the design system artifact, tokens.css).
+   Every colour has a light and a dark value. Components use the Tailwind names
+   below (bg-surface, text-ink-secondary, border-border...) and never hard-code hex. */
+
+:root,
+[data-theme='light'] {
+  --canvas: #f4f6f9;
+  --surface: #ffffff;
+  --surface-subtle: #f8f9fb;
+  --sunken: #eef1f5;
+  --border: #e6e8ec;
+  --border-subtle: #eef0f3;
+  --border-strong: #d5dae1;
+  --ink: #021024;
+  --ink-secondary: #4a5568;
+  --ink-tertiary: #5a687e;
+  --ink-faint: #98a4b5;
+  --ink-inverse: #ffffff;
+  --brand: #ff294e;
+  --brand-strong: #e5173f;
+  --brand-hover: #c4173a;
+  --brand-tint: #fff0f3;
+  --brand-border: #ffd0d9;
+  --danger: var(--brand-strong);
+  --danger-text: #c4173a;
+  --success: #13743a;
+  --success-tint: #edf9f1;
+  --warning: #a34c08;
+  --warning-tint: #fff7ed;
+  --info: #1f58dc;
+  --info-tint: #eff4ff;
+  --focus-ring: #2563eb;
+  --focus-ring-inverse: #ffffff;
+  --selection: #dbe6fe;
+  --rail: #021024;
+  --rail-hover: #0d1c34;
+  --rail-border: #1a3050;
+  --rail-ink: #f1f4f8;
+  --rail-ink-muted: #9aa9be;
+  --chart-1: #1b3a5c;
+  --chart-2: #98a4b5;
+  --chart-3: var(--brand);
+  --chart-4: #5b8def;
+  --chart-grid: #eef0f3;
+  --shadow-card-token: 0 1px 2px rgba(2,16,36,0.04);
+  --shadow-raised-token: 0 1px 2px rgba(2,16,36,0.06), 0 1px 1px rgba(2,16,36,0.04);
+  --shadow-popover-token: 0 1px 2px rgba(2,16,36,0.04), 0 16px 40px -12px rgba(2,16,36,0.18);
+  --shadow-dialog-token: 0 2px 4px rgba(2,16,36,0.04), 0 32px 64px -24px rgba(2,16,36,0.28);
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --canvas: #020c1c;
+  --surface: #061428;
+  --surface-subtle: #0a1a31;
+  --sunken: #10233f;
+  --border: #1a3050;
+  --border-subtle: #142843;
+  --border-strong: #2a446d;
+  --ink: #f1f4f8;
+  --ink-secondary: #b4c0d0;
+  --ink-tertiary: #8796ad;
+  --ink-faint: #55657e;
+  --ink-inverse: #ffffff;
+  --brand-tint: #2a0f1d;
+  --brand-border: #5c1a32;
+  --danger: #ff6b84;
+  --danger-text: #ff6b84;
+  --success: #4ade80;
+  --success-tint: #0d2a1d;
+  --warning: #fbbf24;
+  --warning-tint: #2a2110;
+  --info: #7aa7ff;
+  --info-tint: #0f2446;
+  --focus-ring: #7aa7ff;
+  --selection: #1e3a6e;
+  --rail: #0b1d36;
+  --rail-hover: #10264a;
+  --rail-border: #1e3a62;
+  --chart-1: #8fb3e8;
+  --chart-2: #4a5d7a;
+  --chart-4: #5b8def;
+  --chart-grid: #142843;
+  --shadow-card-token: none;
+  --shadow-raised-token: 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-popover-token: 0 1px 2px rgba(0,0,0,0.3), 0 16px 40px -12px rgba(0,0,0,0.6);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-sunken: var(--sunken);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-tertiary: var(--ink-tertiary);
+  --color-ink-faint: var(--ink-faint);
+  --color-ink-inverse: var(--ink-inverse);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-tint: var(--brand-tint);
+  --color-brand-border: var(--brand-border);
+  --color-danger: var(--danger);
+  --color-danger-text: var(--danger-text);
+  --color-success: var(--success);
+  --color-success-tint: var(--success-tint);
+  --color-warning: var(--warning);
+  --color-warning-tint: var(--warning-tint);
+  --color-info: var(--info);
+  --color-info-tint: var(--info-tint);
+  --color-focus-ring: var(--focus-ring);
+  --color-focus-ring-inverse: var(--focus-ring-inverse);
+  --color-selection: var(--selection);
+  --color-rail: var(--rail);
+  --color-rail-hover: var(--rail-hover);
+  --color-rail-border: var(--rail-border);
+  --color-rail-ink: var(--rail-ink);
+  --color-rail-ink-muted: var(--rail-ink-muted);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-grid: var(--chart-grid);
+
+  --shadow-card: var(--shadow-card-token);
+  --shadow-raised: var(--shadow-raised-token);
+  --shadow-popover: var(--shadow-popover-token);
+  --shadow-dialog: var(--shadow-dialog-token);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --font-sans: var(--font-inter), 'Segoe UI', system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Type styles from the design system */
+@utility type-page-title {
+  font: 600 30px/38px var(--font-dm-sans), 'Segoe UI', sans-serif;
+  letter-spacing: -0.025em;
+}
+@utility type-auth-title {
+  font: 600 26px/32px var(--font-dm-sans), 'Segoe UI', sans-serif;
+  letter-spacing: -0.025em;
+}
+@utility type-section-title {
+  font: 600 15px/22px var(--font-dm-sans), 'Segoe UI', sans-serif;
+  letter-spacing: -0.01em;
+}
+@utility type-metric {
+  font: 600 26px/32px var(--font-dm-sans), 'Segoe UI', sans-serif;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}

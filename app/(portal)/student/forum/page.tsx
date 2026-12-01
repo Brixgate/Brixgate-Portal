@@ -99,16 +99,16 @@ function WritePostModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="bg-white rounded-[12px] shadow-xl w-full max-w-[560px] flex flex-col max-h-[90vh]">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#f3f4f6] flex-shrink-0">
-          <h2 className="text-[15px] font-bold text-[#111827] font-display">Write a Post</h2>
-          <button onClick={onClose} className="text-[#6b7280] hover:text-[#111827] transition-colors">
+      <div className="bg-white rounded-12 shadow-xl w-full max-w-[560px] flex flex-col max-h-[90vh]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#f3f4f6] shrink-0">
+          <h2 className="text-[15px] font-bold text-text-pri font-display">Write a Post</h2>
+          <button onClick={onClose} className="text-text-sec hover:text-text-pri transition-colors">
             <Cancel01Icon size={18} strokeWidth={1.5} />
           </button>
         </div>
         <div className="flex-1 overflow-y-auto px-6 py-5 flex flex-col gap-4">
           {error && (
-            <div className="flex items-center gap-2 px-3 py-2 rounded-[8px] bg-[#fef2f2] text-[#d51520] text-[13px]">
+            <div className="flex items-center gap-2 px-3 py-2 rounded-8 bg-[#fef2f2] text-[#d51520] text-[13px]">
               <AlertCircleIcon size={14} strokeWidth={1.5} />
               {error}
             </div>
@@ -119,10 +119,10 @@ function WritePostModal({
               <button
                 key={s}
                 onClick={() => setScope(s)}
-                className={`flex-1 h-9 rounded-[8px] text-[13px] font-semibold font-display border transition-colors ${
+                className={`flex-1 h-9 rounded-8 text-[13px] font-semibold font-display border transition-colors ${
                   scope === s
                     ? 'bg-[#d51520] text-white border-[#d51520]'
-                    : 'bg-white text-[#374151] border-[#e5e7eb] hover:bg-[#f9fafb]'
+                    : 'bg-white text-[#374151] border-border-def hover:bg-bg-hover'
                 }`}
               >
                 {s === 'GENERAL' ? 'General Feed' : 'Group Post'}
@@ -136,7 +136,7 @@ function WritePostModal({
               <select
                 value={groupId}
                 onChange={e => setGroupId(Number(e.target.value))}
-                className="w-full h-10 px-3 rounded-[6px] border border-[#e5e7eb] text-[13px] text-[#111827] font-body bg-white focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
+                className="w-full h-10 px-3 rounded-6 border border-border-def text-[13px] text-text-pri font-body bg-white focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
               >
                 {groups.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
               </select>
@@ -150,8 +150,8 @@ function WritePostModal({
                 onClick={() => setPostType(t)}
                 className={`px-4 h-8 rounded-full text-[12px] font-semibold font-display border transition-colors ${
                   postType === t
-                    ? 'bg-[#111827] text-white border-[#111827]'
-                    : 'bg-white text-[#6b7280] border-[#e5e7eb] hover:bg-[#f9fafb]'
+                    ? 'bg-text-pri text-white border-text-pri'
+                    : 'bg-white text-text-sec border-border-def hover:bg-bg-hover'
                 }`}
               >
                 {t}
@@ -165,7 +165,7 @@ function WritePostModal({
               value={title}
               onChange={e => setTitle(e.target.value)}
               placeholder="What's this about?"
-              className="w-full h-10 px-3 rounded-[6px] border border-[#e5e7eb] text-[14px] text-[#111827] font-body focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
+              className="w-full h-10 px-3 rounded-6 border border-border-def text-[14px] text-text-pri font-body focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
             />
           </div>
           {/* Body */}
@@ -176,18 +176,18 @@ function WritePostModal({
               onChange={e => setBody(e.target.value)}
               rows={6}
               placeholder="Share your thoughts, learnings, or questions…"
-              className="w-full px-3 py-2.5 rounded-[6px] border border-[#e5e7eb] text-[14px] text-[#111827] font-body focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] resize-none"
+              className="w-full px-3 py-2.5 rounded-6 border border-border-def text-[14px] text-text-pri font-body focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] resize-none"
             />
           </div>
         </div>
-        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[#f3f4f6] flex-shrink-0">
-          <button onClick={onClose} className="h-9 px-4 rounded-[8px] border border-[#e5e7eb] text-[13px] font-semibold text-[#374151] font-display hover:bg-[#f9fafb] transition-colors">
+        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[#f3f4f6] shrink-0">
+          <button onClick={onClose} className="h-9 px-4 rounded-8 border border-border-def text-[13px] font-semibold text-[#374151] font-display hover:bg-bg-hover transition-colors">
             Cancel
           </button>
           <button
             onClick={handlePost}
             disabled={saving}
-            className="flex items-center gap-2 h-9 px-4 rounded-[8px] bg-[#d51520] text-white text-[13px] font-semibold font-display hover:bg-[#b91219] transition-colors disabled:opacity-50"
+            className="flex items-center gap-2 h-9 px-4 rounded-8 bg-[#d51520] text-white text-[13px] font-semibold font-display hover:bg-[#b91219] transition-colors disabled:opacity-50"
           >
             {saving ? <Loading01Icon size={14} className="animate-spin" /> : <SentIcon size={14} strokeWidth={2} />}
             {saving ? 'Posting…' : 'Post'}
@@ -289,8 +289,8 @@ function PostPanel({
       <div className="flex-1 bg-black/40" onClick={onClose} />
       <div className="w-[520px] bg-white h-full flex flex-col shadow-xl">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#f3f4f6] flex-shrink-0">
-          <button onClick={onClose} className="flex items-center gap-2 text-[13px] text-[#6b7280] hover:text-[#111827] font-display transition-colors">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[#f3f4f6] shrink-0">
+          <button onClick={onClose} className="flex items-center gap-2 text-[13px] text-text-sec hover:text-text-pri font-display transition-colors">
             <ArrowLeft01Icon size={15} strokeWidth={1.5} />
             Back
           </button>
@@ -300,7 +300,7 @@ function PostPanel({
                 <>
                   <button
                     onClick={() => { setIsEditing(false); setEditTitle(localTitle); setEditBody(localBody) }}
-                    className="text-[12px] text-[#9ca3af] hover:text-[#374151] font-display transition-colors"
+                    className="text-[12px] text-text-mute hover:text-[#374151] font-display transition-colors"
                   >
                     Cancel
                   </button>
@@ -317,7 +317,7 @@ function PostPanel({
                 <>
                   <button
                     onClick={() => { setEditTitle(localTitle); setEditBody(localBody); setIsEditing(true) }}
-                    className="flex items-center gap-1 text-[12px] text-[#9ca3af] hover:text-[#374151] font-display transition-colors"
+                    className="flex items-center gap-1 text-[12px] text-text-mute hover:text-[#374151] font-display transition-colors"
                   >
                     <PencilEdit01Icon size={13} strokeWidth={1.5} />
                     Edit
@@ -325,7 +325,7 @@ function PostPanel({
                   <button
                     onClick={deletePost}
                     disabled={deletingPost}
-                    className="flex items-center gap-1 text-[12px] text-[#9ca3af] hover:text-[#d51520] font-display transition-colors"
+                    className="flex items-center gap-1 text-[12px] text-text-mute hover:text-[#d51520] font-display transition-colors"
                   >
                     {deletingPost ? <Loading01Icon size={13} className="animate-spin" /> : <Delete01Icon size={13} strokeWidth={1.5} />}
                     Delete
@@ -341,12 +341,12 @@ function PostPanel({
           <div className="px-5 py-5 border-b border-[#f3f4f6]">
             {/* Meta */}
             <div className="flex items-center gap-2 mb-3">
-              <div className="w-7 h-7 rounded-full bg-[#d51520] flex items-center justify-center flex-shrink-0">
+              <div className="w-7 h-7 rounded-full bg-[#d51520] flex items-center justify-center shrink-0">
                 <span className="text-[10px] font-bold text-white font-display">{initials(post.author_name)}</span>
               </div>
               <div>
-                <p className="text-[12px] font-semibold text-[#111827] font-display leading-none">{post.author_name}</p>
-                <p className="text-[11px] text-[#9ca3af] font-body mt-0.5">{timeAgo(post.created_at)}</p>
+                <p className="text-[12px] font-semibold text-text-pri font-display leading-none">{post.author_name}</p>
+                <p className="text-[11px] text-text-mute font-body mt-0.5">{timeAgo(post.created_at)}</p>
               </div>
               <div className="ml-auto flex items-center gap-1.5">
                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold font-display ${
@@ -355,7 +355,7 @@ function PostPanel({
                   {post.post_type}
                 </span>
                 {post.scope === 'GENERAL' && (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold font-display bg-[#f3f4f6] text-[#6b7280]">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold font-display bg-[#f3f4f6] text-text-sec">
                     GENERAL
                   </span>
                 )}
@@ -367,20 +367,20 @@ function PostPanel({
                 <input
                   value={editTitle}
                   onChange={e => setEditTitle(e.target.value)}
-                  className="w-full h-10 px-3 rounded-[6px] border border-[#e5e7eb] text-[15px] font-bold text-[#111827] font-display focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
+                  className="w-full h-10 px-3 rounded-6 border border-border-def text-[15px] font-bold text-text-pri font-display focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
                   placeholder="Title"
                 />
                 <textarea
                   value={editBody}
                   onChange={e => setEditBody(e.target.value)}
                   rows={8}
-                  className="w-full px-3 py-2.5 rounded-[6px] border border-[#e5e7eb] text-[14px] text-[#374151] font-body focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] resize-none"
+                  className="w-full px-3 py-2.5 rounded-6 border border-border-def text-[14px] text-[#374151] font-body focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] resize-none"
                   placeholder="Body"
                 />
               </div>
             ) : (
               <>
-                <h2 className="text-[17px] font-bold text-[#111827] font-display mb-2 leading-snug">{localTitle}</h2>
+                <h2 className="text-[17px] font-bold text-text-pri font-display mb-2 leading-snug">{localTitle}</h2>
                 <p className="text-[14px] text-[#374151] font-body leading-relaxed whitespace-pre-wrap">{localBody}</p>
               </>
             )}
@@ -388,7 +388,7 @@ function PostPanel({
 
           {/* Comments */}
           <div className="px-5 py-4">
-            <p className="text-[12px] font-bold uppercase tracking-wider text-[#9ca3af] font-display mb-3">
+            <p className="text-[12px] font-bold uppercase tracking-wider text-text-mute font-display mb-3">
               {commentCount} Comment{commentCount !== 1 ? 's' : ''}
             </p>
             {commentsLoading ? (
@@ -396,19 +396,19 @@ function PostPanel({
                 <Loading01Icon size={18} className="animate-spin text-[#d51520]" />
               </div>
             ) : comments.length === 0 ? (
-              <p className="text-[13px] text-[#9ca3af] font-body text-center py-6">No comments yet. Be the first!</p>
+              <p className="text-[13px] text-text-mute font-body text-center py-6">No comments yet. Be the first!</p>
             ) : (
               <div className="flex flex-col gap-4">
                 {comments.filter(c => (c.status ?? 'PUBLISHED') !== 'DELETED').map(c => (
                   <div key={c.id} className="flex gap-2.5">
-                    <div className="w-6 h-6 rounded-full bg-[#f3f4f6] flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <div className="w-6 h-6 rounded-full bg-[#f3f4f6] flex items-center justify-center shrink-0 mt-0.5">
                       <span className="text-[9px] font-bold text-[#374151] font-display">{initials(c.author_name)}</span>
                     </div>
-                    <div className="flex-1 min-w-0 bg-[#f9fafb] rounded-[8px] px-3 py-2.5">
+                    <div className="flex-1 min-w-0 bg-bg-hover rounded-8 px-3 py-2.5">
                       <div className="flex items-center justify-between gap-2 mb-1">
-                        <p className="text-[12px] font-semibold text-[#111827] font-display">{c.author_name}</p>
-                        <div className="flex items-center gap-1.5 flex-shrink-0">
-                          <p className="text-[11px] text-[#9ca3af] font-body">{timeAgo(c.created_at)}</p>
+                        <p className="text-[12px] font-semibold text-text-pri font-display">{c.author_name}</p>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <p className="text-[11px] text-text-mute font-body">{timeAgo(c.created_at)}</p>
                           {currentUserId !== null && c.author_user_id === currentUserId && (
                             <button
                               onClick={() => deleteComment(c.id)}
@@ -430,7 +430,7 @@ function PostPanel({
         </div>
 
         {/* Comment composer */}
-        <div className="border-t border-[#f3f4f6] px-5 py-4 flex-shrink-0">
+        <div className="border-t border-[#f3f4f6] px-5 py-4 shrink-0">
           {error && (
             <p className="text-[12px] text-[#d51520] font-body mb-2 flex items-center gap-1">
               <AlertCircleIcon size={12} strokeWidth={1.5} /> {error}
@@ -444,12 +444,12 @@ function PostPanel({
               onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { submitComment() } }}
               rows={2}
               placeholder="Write a comment… (Ctrl+Enter to post)"
-              className="flex-1 px-3 py-2 rounded-[8px] border border-[#e5e7eb] text-[13px] text-[#111827] font-body focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] resize-none"
+              className="flex-1 px-3 py-2 rounded-8 border border-border-def text-[13px] text-text-pri font-body focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] resize-none"
             />
             <button
               onClick={submitComment}
               disabled={submitting || !commentBody.trim()}
-              className="self-end h-9 w-9 flex items-center justify-center rounded-[8px] bg-[#d51520] text-white hover:bg-[#b91219] transition-colors disabled:opacity-40"
+              className="self-end h-9 w-9 flex items-center justify-center rounded-8 bg-[#d51520] text-white hover:bg-[#b91219] transition-colors disabled:opacity-40"
             >
               {submitting ? <Loading01Icon size={15} className="animate-spin" /> : <SentIcon size={15} strokeWidth={2} />}
             </button>
@@ -466,20 +466,20 @@ function PostCard({ post, groups, onClick }: { post: ForumPost; groups: ForumGro
   return (
     <button
       onClick={onClick}
-      className="w-full text-left bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,0.05)] p-5 hover:shadow-[0px_1px_3px_rgba(16,24,40,0.10)] transition-shadow"
+      className="w-full text-left bg-white rounded-10 border border-[#eaecf0] shadow-xs p-5 hover:shadow-[0px_1px_3px_rgba(16,24,40,0.10)] transition-shadow"
     >
       {/* Top row */}
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-7 h-7 rounded-full bg-[#d51520] flex items-center justify-center flex-shrink-0">
+          <div className="w-7 h-7 rounded-full bg-[#d51520] flex items-center justify-center shrink-0">
             <span className="text-[10px] font-bold text-white font-display">{initials(post.author_name)}</span>
           </div>
           <div className="min-w-0">
-            <p className="text-[12px] font-semibold text-[#111827] font-display truncate">{post.author_name}</p>
-            <p className="text-[11px] text-[#9ca3af] font-body">{timeAgo(post.created_at)}</p>
+            <p className="text-[12px] font-semibold text-text-pri font-display truncate">{post.author_name}</p>
+            <p className="text-[11px] text-text-mute font-body">{timeAgo(post.created_at)}</p>
           </div>
         </div>
-        <div className="flex items-center gap-1.5 flex-shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
           <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold font-display ${
             post.post_type === 'ARTICLE' ? 'bg-[#eff6ff] text-[#1d4ed8]' : 'bg-[#f0fdfa] text-[#0f766e]'
           }`}>
@@ -493,11 +493,11 @@ function PostCard({ post, groups, onClick }: { post: ForumPost; groups: ForumGro
         </div>
       </div>
       {/* Title */}
-      <h3 className="text-[14px] font-bold text-[#111827] font-display mb-1.5 leading-snug line-clamp-2">{post.title}</h3>
+      <h3 className="text-[14px] font-bold text-text-pri font-display mb-1.5 leading-snug line-clamp-2">{post.title}</h3>
       {/* Body preview */}
-      <p className="text-[13px] text-[#6b7280] font-body leading-relaxed line-clamp-2 mb-3">{post.body}</p>
+      <p className="text-[13px] text-text-sec font-body leading-relaxed line-clamp-2 mb-3">{post.body}</p>
       {/* Footer */}
-      <div className="flex items-center gap-1 text-[12px] text-[#9ca3af] font-body">
+      <div className="flex items-center gap-1 text-[12px] text-text-mute font-body">
         <BubbleChatIcon size={13} strokeWidth={1.5} />
         {post.comment_count} comment{post.comment_count !== 1 ? 's' : ''}
       </div>
@@ -568,12 +568,12 @@ export default function ForumPage() {
   if (!isAlumnus) {
     return (
       <div className="p-10 max-w-[640px]">
-        <div className="bg-white rounded-[12px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,0.05)] p-10 flex flex-col items-center text-center">
-          <div className="w-16 h-16 rounded-[16px] bg-[#f3f4f6] flex items-center justify-center mb-4">
+        <div className="bg-white rounded-12 border border-[#eaecf0] shadow-xs p-10 flex flex-col items-center text-center">
+          <div className="w-16 h-16 rounded-16 bg-[#f3f4f6] flex items-center justify-center mb-4">
             <Mortarboard01Icon size={28} color="#9ca3af" strokeWidth={1.5} />
           </div>
-          <h2 className="text-[18px] font-bold text-[#111827] font-display mb-2">Alumni Forum</h2>
-          <p className="text-[14px] text-[#6b7280] font-body max-w-[320px] leading-relaxed">
+          <h2 className="text-[18px] font-bold text-text-pri font-display mb-2">Alumni Forum</h2>
+          <p className="text-[14px] text-text-sec font-body max-w-[320px] leading-relaxed">
             The Alumni Forum unlocks after you graduate from a programme. Complete your cohort to join the community and start connecting with fellow Brixgate alumni.
           </p>
         </div>
@@ -593,12 +593,12 @@ export default function ForumPage() {
   return (
     <div className="flex h-full min-h-0 overflow-hidden">
       {/* Left panel — group navigation */}
-      <div className="w-[220px] flex-shrink-0 border-r border-[#f3f4f6] flex flex-col py-4 px-3 gap-1 bg-white overflow-y-auto">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-[#9ca3af] font-display px-3 mb-1">Feed</p>
+      <div className="w-[220px] shrink-0 border-r border-[#f3f4f6] flex flex-col py-4 px-3 gap-1 bg-white overflow-y-auto">
+        <p className="text-[10px] font-bold uppercase tracking-widest text-text-mute font-display px-3 mb-1">Feed</p>
         <button
           onClick={() => setActiveScope('GENERAL')}
-          className={`flex items-center gap-2.5 px-3 py-2.5 rounded-[8px] text-[13px] font-semibold font-display w-full text-left transition-colors ${
-            activeScope === 'GENERAL' ? 'bg-[#fef2f2] text-[#d51520]' : 'text-[#374151] hover:bg-[#f9fafb]'
+          className={`flex items-center gap-2.5 px-3 py-2.5 rounded-8 text-[13px] font-semibold font-display w-full text-left transition-colors ${
+            activeScope === 'GENERAL' ? 'bg-[#fef2f2] text-[#d51520]' : 'text-[#374151] hover:bg-bg-hover'
           }`}
         >
           <GlobeIcon size={15} strokeWidth={1.5} />
@@ -608,13 +608,13 @@ export default function ForumPage() {
         {groups.length > 0 && (
           <>
             <div className="h-px bg-[#f3f4f6] my-2" />
-            <p className="text-[10px] font-bold uppercase tracking-widest text-[#9ca3af] font-display px-3 mb-1">My Groups</p>
+            <p className="text-[10px] font-bold uppercase tracking-widest text-text-mute font-display px-3 mb-1">My Groups</p>
             {groups.map(g => (
               <button
                 key={g.id}
                 onClick={() => setActiveScope(g.id)}
-                className={`flex items-center gap-2.5 px-3 py-2.5 rounded-[8px] text-[13px] font-semibold font-display w-full text-left transition-colors ${
-                  activeScope === g.id ? 'bg-[#fef2f2] text-[#d51520]' : 'text-[#374151] hover:bg-[#f9fafb]'
+                className={`flex items-center gap-2.5 px-3 py-2.5 rounded-8 text-[13px] font-semibold font-display w-full text-left transition-colors ${
+                  activeScope === g.id ? 'bg-[#fef2f2] text-[#d51520]' : 'text-[#374151] hover:bg-bg-hover'
                 }`}
               >
                 <UserGroup02Icon size={15} strokeWidth={1.5} />
@@ -631,10 +631,10 @@ export default function ForumPage() {
           {/* Page header */}
           <div className="flex items-center justify-between mb-5">
             <div>
-              <h1 className="text-[18px] font-bold text-[#111827] font-display">
+              <h1 className="text-[18px] font-bold text-text-pri font-display">
                 {activeScope === 'GENERAL' ? 'General' : activeGroupName ?? 'Group'}
               </h1>
-              <p className="text-[12px] text-[#9ca3af] font-body mt-0.5">
+              <p className="text-[12px] text-text-mute font-body mt-0.5">
                 {activeScope === 'GENERAL'
                   ? 'All posts from your groups and the alumni community'
                   : `Posts within ${activeGroupName ?? 'this group'}`}
@@ -642,7 +642,7 @@ export default function ForumPage() {
             </div>
             <button
               onClick={() => setShowWrite(true)}
-              className="flex items-center gap-2 h-9 px-4 rounded-[8px] bg-[#d51520] text-white text-[13px] font-semibold font-display hover:bg-[#b91219] transition-colors"
+              className="flex items-center gap-2 h-9 px-4 rounded-8 bg-[#d51520] text-white text-[13px] font-semibold font-display hover:bg-[#b91219] transition-colors"
             >
               <BubbleChatAddIcon size={15} strokeWidth={2} />
               Write Post
@@ -656,16 +656,16 @@ export default function ForumPage() {
             </div>
           ) : posts.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16 text-center">
-              <div className="w-14 h-14 rounded-[12px] bg-[#f3f4f6] flex items-center justify-center mb-3">
+              <div className="w-14 h-14 rounded-12 bg-[#f3f4f6] flex items-center justify-center mb-3">
                 <BubbleChatAddIcon size={24} color="#9ca3af" strokeWidth={1.5} />
               </div>
-              <p className="text-[15px] font-bold text-[#111827] font-display mb-1">No posts yet</p>
-              <p className="text-[13px] text-[#6b7280] font-body max-w-[280px]">
+              <p className="text-[15px] font-bold text-text-pri font-display mb-1">No posts yet</p>
+              <p className="text-[13px] text-text-sec font-body max-w-[280px]">
                 Be the first to share something with the community.
               </p>
               <button
                 onClick={() => setShowWrite(true)}
-                className="mt-4 flex items-center gap-2 h-9 px-4 rounded-[8px] bg-[#d51520] text-white text-[13px] font-semibold font-display hover:bg-[#b91219] transition-colors"
+                className="mt-4 flex items-center gap-2 h-9 px-4 rounded-8 bg-[#d51520] text-white text-[13px] font-semibold font-display hover:bg-[#b91219] transition-colors"
               >
                 <PencilEdit01Icon size={14} strokeWidth={2} />
                 Write the first post

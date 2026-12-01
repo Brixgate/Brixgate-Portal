@@ -25,11 +25,11 @@ function StatCard({
   trendBg = '#ecfdf3',
 }: StatCardProps) {
   return (
-    <div className="bg-white rounded-[12px] border border-[#f0f0f2] shadow-[0px_1px_2px_rgba(16,24,40,0.05)] p-4 xl:p-5 flex flex-col gap-3 xl:gap-4 hover:shadow-[0px_4px_12px_rgba(16,24,40,0.08)] transition-shadow duration-200">
+    <div className="bg-white rounded-12 border border-[#f0f0f2] shadow-xs p-4 xl:p-5 flex flex-col gap-3 xl:gap-4 hover:shadow-[0px_4px_12px_rgba(16,24,40,0.08)] transition-shadow duration-200">
       {/* Icon + trend row */}
       <div className="flex items-start justify-between gap-2 flex-wrap">
         <div
-          className="w-11 h-11 rounded-[10px] flex items-center justify-center flex-shrink-0"
+          className="w-11 h-11 rounded-10 flex items-center justify-center shrink-0"
           style={{ background: iconBg }}
         >
           <Icon size={22} color={iconColor} strokeWidth={1.5} />
@@ -47,7 +47,7 @@ function StatCard({
 
       {/* Metric */}
       <div>
-        <p className="text-[32px] xl:text-[42px] font-bold text-[#111827] font-display leading-none tracking-tight">
+        <p className="text-[32px] xl:text-[42px] font-bold text-text-pri font-display leading-none tracking-tight">
           {value}
         </p>
       </div>

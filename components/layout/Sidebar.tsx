@@ -62,12 +62,12 @@ function NavItem({
       title={label}
       onClick={onNavigate}
       className={cn(
-        'flex items-center gap-[10px] px-3 py-[14px] rounded-[8px] w-full transition-colors duration-100',
+        'flex items-center gap-[10px] px-3 py-[14px] rounded-8 w-full transition-colors duration-100',
         // Centre when icon-only, left-align when full
         forceCollapsed
           ? 'justify-center'
           : 'justify-center lg:justify-start max-lg:justify-start',
-        isActive ? 'bg-[#fef2f2]' : 'hover:bg-[#f7f8fa]'
+        isActive ? 'bg-[#fef2f2]' : 'hover:bg-bg-canvas'
       )}
     >
       <Icon
@@ -141,16 +141,16 @@ export default function Sidebar() {
         className={cn(
           'bg-white flex flex-col h-screen transition-all duration-300',
           // Mobile/tablet: fixed overlay drawer
-          'max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:z-50 max-lg:w-[260px]',
+          'max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:z-50 max-lg:w-sidebar',
           mobileOpen ? 'max-lg:translate-x-0' : 'max-lg:-translate-x-full',
           // Desktop: sticky in-flow, always visible
-          'lg:sticky lg:top-0 lg:flex-shrink-0 lg:translate-x-0',
+          'lg:sticky lg:top-0 lg:shrink-0 lg:translate-x-0',
           // Desktop: collapse to icon-only on course detail pages
           forceCollapsed ? 'lg:w-16' : 'lg:w-[270px]',
         )}
       >
         {/* Logo — links to main website */}
-        <div className="h-[64px] flex items-center justify-center lg:justify-start lg:px-6 max-lg:justify-start max-lg:px-5 border-b border-[#f3f4f6]">
+        <div className="h-topbar flex items-center justify-center lg:justify-start lg:px-6 max-lg:justify-start max-lg:px-5 border-b border-[#f3f4f6]">
           <a
             href="https://brixgate.com"
             target="_blank"
@@ -162,7 +162,7 @@ export default function Sidebar() {
               alt="Brixgate"
               width={22}
               height={26}
-              className="flex-shrink-0"
+              className="shrink-0"
               onError={(e) => {
                 const target = e.currentTarget
                 target.style.display = 'none'
@@ -170,12 +170,12 @@ export default function Sidebar() {
                 fallback?.classList.remove('hidden')
               }}
             />
-            <div className="hidden w-[22px] h-[26px] rounded-[6px] bg-[#d51520] items-center justify-center flex-shrink-0">
+            <div className="hidden w-[22px] h-[26px] rounded-6 bg-[#d51520] items-center justify-center shrink-0">
               <span className="text-white font-bold text-[13px] font-display">B</span>
             </div>
             {/* Wordmark: desktop + mobile drawer, hidden when force-collapsed */}
             <span className={cn(
-              'text-[#111827] font-semibold text-[18px] font-display leading-[24px]',
+              'text-text-pri font-semibold text-[18px] font-display leading-[24px]',
               forceCollapsed ? 'hidden' : 'block'
             )}>
               Brixgate
@@ -216,7 +216,7 @@ export default function Sidebar() {
               onClick={closeMobile}
               title="Back to Website"
               className={cn(
-                'flex items-center gap-[10px] px-3 py-[14px] rounded-[8px] w-full transition-colors duration-100 hover:bg-[#f7f8fa]',
+                'flex items-center gap-[10px] px-3 py-[14px] rounded-8 w-full transition-colors duration-100 hover:bg-bg-canvas',
                 forceCollapsed ? 'justify-center' : 'justify-center lg:justify-start max-lg:justify-start'
               )}
             >
@@ -232,20 +232,20 @@ export default function Sidebar() {
         </nav>
 
         {/* User card */}
-        <div className="border-t border-[#e5e7eb]">
+        <div className="border-t border-border-def">
           {/* Full user card — shown in drawer (max-lg) and desktop (lg) unless force-collapsed */}
           <div className={cn(
             'flex items-center gap-3 px-5 py-5',
             forceCollapsed ? 'lg:justify-center lg:px-0' : ''
           )}>
-            <Avatar className="h-9 w-9 flex-shrink-0">
+            <Avatar className="h-9 w-9 shrink-0">
               <AvatarImage src={avatar ?? user?.profileImageUrl} alt={displayName} />
               <AvatarFallback className="bg-[#d51520] text-white text-[12px] font-bold font-display">{initials}</AvatarFallback>
             </Avatar>
             {!forceCollapsed && (
               <>
                 <div className="flex-1 min-w-0 overflow-hidden">
-                  <p className="text-[13px] font-semibold text-[#111827] font-display leading-[18px] truncate">
+                  <p className="text-[13px] font-semibold text-text-pri font-display leading-[18px] truncate">
                     {displayName}
                   </p>
                   <p className="text-[11px] text-[#4b5563] font-body leading-[14px] capitalize">
@@ -255,7 +255,7 @@ export default function Sidebar() {
                 <button
                   aria-label="Logout"
                   onClick={handleLogout}
-                  className="text-[#4b5563] hover:text-[#d51520] transition-colors flex-shrink-0"
+                  className="text-[#4b5563] hover:text-[#d51520] transition-colors shrink-0"
                 >
                   <Logout01Icon size={18} color="currentColor" strokeWidth={1.5} />
                 </button>

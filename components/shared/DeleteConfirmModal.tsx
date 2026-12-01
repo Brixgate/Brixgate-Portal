@@ -29,7 +29,7 @@ export default function DeleteConfirmModal({
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/50 px-4"
+      className="fixed inset-0 z-70 flex items-center justify-center bg-black/50 px-4"
       onClick={onCancel}
     >
       <div
@@ -40,20 +40,20 @@ export default function DeleteConfirmModal({
           <div className="w-12 h-12 rounded-full bg-[#fef2f2] flex items-center justify-center mx-auto mb-4">
             <Delete01Icon size={20} color="#d51520" strokeWidth={1.5} />
           </div>
-          <h3 className="text-[16px] font-bold text-[#111827] font-display mb-2">{title}</h3>
+          <h3 className="text-[16px] font-bold text-text-pri font-display mb-2">{title}</h3>
           <p className="text-[13px] text-[#475467] font-body leading-[1.6]">{body}</p>
         </div>
         <div className="flex gap-3 px-6 pb-6">
           <button
             onClick={onCancel}
-            className="flex-1 h-10 rounded-[8px] border border-[#e5e7eb] text-[13px] font-medium font-body text-[#374151] hover:bg-[#f9fafb] transition-colors"
+            className="flex-1 h-10 rounded-8 border border-border-def text-[13px] font-medium font-body text-[#374151] hover:bg-bg-hover transition-colors"
           >
             Cancel
           </button>
           <button
             onClick={onConfirm}
             disabled={deleting}
-            className="flex-1 h-10 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-60 flex items-center justify-center gap-2 transition-colors"
+            className="flex-1 h-10 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-60 flex items-center justify-center gap-2 transition-colors"
           >
             {deleting && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
             {confirmLabel}

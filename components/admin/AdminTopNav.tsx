@@ -86,12 +86,12 @@ export default function AdminTopNav() {
 
   return (
     <header className={cn(
-      'h-[64px] bg-white border-b border-[#f3f4f6] flex items-center gap-4 px-6 sticky top-0 z-30 flex-shrink-0 transition-all duration-200',
+      'h-topbar bg-white border-b border-[#f3f4f6] flex items-center gap-4 px-6 sticky top-0 z-30 shrink-0 transition-all duration-200',
     )}>
       {/* Breadcrumbs only — no page title (title lives in the page body) */}
       <div className="flex items-center gap-[6px] text-[13px] font-body text-[#4b5563] min-w-0">
         {crumbs.map((crumb, i) => (
-          <span key={i} className="flex items-center gap-[6px] flex-shrink-0">
+          <span key={i} className="flex items-center gap-[6px] shrink-0">
             <span className="text-[#4b5563]">{crumb}</span>
             <span className="text-[#d1d5db]">/</span>
           </span>
@@ -108,7 +108,7 @@ export default function AdminTopNav() {
         <div className="relative" ref={menuRef}>
           <button
             onClick={() => setShowMenu(v => !v)}
-            className="flex items-center gap-2 focus:outline-none"
+            className="flex items-center gap-2 focus:outline-hidden"
             aria-label="Admin menu"
           >
             <Avatar className="h-8 w-8 cursor-pointer ring-2 ring-transparent hover:ring-[#d51520]/30 transition-all">
@@ -120,9 +120,9 @@ export default function AdminTopNav() {
           </button>
 
           {showMenu && (
-            <div className="absolute top-[calc(100%+10px)] right-0 z-50 bg-white rounded-[12px] shadow-[0px_8px_30px_rgba(16,24,40,0.12)] border border-[#f3f4f6] w-[200px] py-2 overflow-hidden">
+            <div className="absolute top-[calc(100%+10px)] right-0 z-50 bg-white rounded-12 shadow-[0px_8px_30px_rgba(16,24,40,0.12)] border border-[#f3f4f6] w-[200px] py-2 overflow-hidden">
               <div className="px-4 py-3 border-b border-[#f3f4f6]">
-                <p className="text-[13px] font-semibold text-[#111827] font-display truncate">{displayName}</p>
+                <p className="text-[13px] font-semibold text-text-pri font-display truncate">{displayName}</p>
                 <p className="text-[11px] text-[#4b5563] font-body truncate mt-0.5">{user?.email ?? ''}</p>
               </div>
               <div className="py-1">
@@ -130,13 +130,13 @@ export default function AdminTopNav() {
                   external ? (
                     <a key={label} href={href} target="_blank" rel="noopener noreferrer"
                       onClick={() => setShowMenu(false)}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 text-[13px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] transition-colors">
+                      className="w-full flex items-center gap-3 px-4 py-2.5 text-[13px] font-medium text-[#374151] font-body hover:bg-bg-hover transition-colors">
                       <Icon size={14} color="#4b5563" strokeWidth={1.5} />
                       {label}
                     </a>
                   ) : (
                     <button key={label} onClick={() => { setShowMenu(false); router.push(href) }}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 text-[13px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] transition-colors text-left">
+                      className="w-full flex items-center gap-3 px-4 py-2.5 text-[13px] font-medium text-[#374151] font-body hover:bg-bg-hover transition-colors text-left">
                       <Icon size={14} color="#4b5563" strokeWidth={1.5} />
                       {label}
                     </button>

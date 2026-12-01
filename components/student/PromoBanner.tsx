@@ -60,7 +60,7 @@ const TOOLS = [
 export default function PromoBanner() {
   return (
     <div
-      className="rounded-[10px] p-6 flex items-center justify-between gap-6 overflow-hidden relative"
+      className="rounded-10 p-6 flex items-center justify-between gap-6 overflow-hidden relative"
       style={{
         background: 'linear-gradient(135deg, #542186 19%, rgba(73,9,135,0.9) 29%, #922bf7 100%)',
       }}
@@ -87,7 +87,7 @@ export default function PromoBanner() {
         </div>
         <Link
           href="/student/programs"
-          className="inline-flex items-center justify-center bg-white text-[#542186] text-[12px] font-semibold font-display px-4 py-2 rounded-[8px] hover:bg-white/90 transition-colors w-fit shadow-sm"
+          className="inline-flex items-center justify-center bg-white text-brix-purple-deep text-[12px] font-semibold font-display px-4 py-2 rounded-8 hover:bg-white/90 transition-colors w-fit shadow-sm"
         >
           View our Courses
         </Link>
@@ -98,13 +98,13 @@ export default function PromoBanner() {
         {TOOLS.map((tool, i) => (
           <div
             key={tool.name}
-            className={`rounded-[12px] p-4 flex flex-col gap-3 w-[170px] xl:w-[195px] 2xl:w-[215px] ${
+            className={`rounded-12 p-4 flex flex-col gap-3 w-[170px] xl:w-[195px] 2xl:w-[215px] ${
               i === 1 ? 'hidden xl:flex' : 'flex'
             }`}
             style={glassStyle}
           >
             <div
-              className="w-11 h-11 rounded-[10px] flex items-center justify-center overflow-hidden"
+              className="w-11 h-11 rounded-10 flex items-center justify-center overflow-hidden"
               style={{ background: tool.iconBg }}
             >
               {tool.renderIcon()}

@@ -45,10 +45,10 @@ const ROLE_LABELS: Record<string, string> = {
 const ROLE_STYLE: Record<string, string> = {
   ADMIN:      'bg-[#fef2f2] text-[#d51520]',
   INSTRUCTOR: 'bg-[#eff6ff] text-[#1d4ed8]',
-  STUDENT:    'bg-[#ecfdf3] text-[#027a48]',
-  PROSPECT:   'bg-[#fffbeb] text-[#b45309]',
-  APPLICANT:  'bg-[#f5f3ff] text-[#7c3aed]',
-  EMPLOYER:   'bg-[#f0f9ff] text-[#0369a1]',
+  STUDENT:    'bg-status-success-bg text-[#027a48]',
+  PROSPECT:   'bg-status-warning-bg text-[#b45309]',
+  APPLICANT:  'bg-[#f5f3ff] text-icon-purple',
+  EMPLOYER:   'bg-status-info-bg text-[#0369a1]',
 }
 
 function isActive(u: ApiUser): boolean {
@@ -143,7 +143,7 @@ function UserSidebar({
 
         {/* Header */}
         <div className="flex items-center justify-between px-5 pt-5 pb-4 border-b border-[#f3f4f6]">
-          <h2 className="text-[15px] font-bold text-[#111827] font-display">User Details</h2>
+          <h2 className="text-[15px] font-bold text-text-pri font-display">User Details</h2>
           <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#f3f4f6]">
             <Cancel01Icon size={15} color="#4b5563" strokeWidth={1.5} />
           </button>
@@ -165,7 +165,7 @@ function UserSidebar({
             <>
               {/* Profile hero */}
               <div className="px-5 py-5 flex items-start gap-4 border-b border-[#f3f4f6]">
-                <div className="w-14 h-14 rounded-full bg-[#f3f4f6] flex items-center justify-center flex-shrink-0 overflow-hidden">
+                <div className="w-14 h-14 rounded-full bg-[#f3f4f6] flex items-center justify-center shrink-0 overflow-hidden">
                   {avatarUrl
                     /* eslint-disable-next-line @next/next/no-img-element */
                     ? <img src={avatarUrl} alt={name} className="w-full h-full object-cover" />
@@ -175,52 +175,52 @@ function UserSidebar({
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="text-[15px] font-bold text-[#111827] font-display leading-tight">{name}</p>
+                      <p className="text-[15px] font-bold text-text-pri font-display leading-tight">{name}</p>
                       {user.title && <p className="text-[12px] text-[#4b5563] font-body mt-0.5">{user.title}</p>}
                     </div>
-                    <span className={`flex-shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold font-display ${
-                      active ? 'bg-[#ecfdf3] text-[#027a48]' : 'bg-[#fef2f2] text-[#d51520]'
+                    <span className={`shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold font-display ${
+                      active ? 'bg-status-success-bg text-[#027a48]' : 'bg-[#fef2f2] text-[#d51520]'
                     }`}>
                       {active ? 'Active' : 'Suspended'}
                     </span>
                   </div>
-                  {org && <p className="text-[12px] text-[#6b7280] font-body mt-1">{org}</p>}
-                  {location && <p className="text-[12px] text-[#6b7280] font-body mt-0.5">{location}</p>}
+                  {org && <p className="text-[12px] text-text-sec font-body mt-1">{org}</p>}
+                  {location && <p className="text-[12px] text-text-sec font-body mt-0.5">{location}</p>}
                   {bio && <p className="text-[12px] text-[#4b5563] font-body mt-2 leading-relaxed line-clamp-3">{bio}</p>}
                 </div>
               </div>
 
               {/* Contact */}
               <div className="px-5 py-4 border-b border-[#f3f4f6]">
-                <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#9ca3af] font-display mb-3">Contact</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-text-mute font-display mb-3">Contact</p>
                 <div className="flex flex-col gap-2.5">
                   <div className="flex items-center gap-2.5">
-                    <Mail01Icon size={14} color="#6b7280" strokeWidth={1.5} className="flex-shrink-0" />
+                    <Mail01Icon size={14} color="#6b7280" strokeWidth={1.5} className="shrink-0" />
                     <span className="text-[13px] text-[#374151] font-body truncate">{user.email}</span>
                   </div>
                   {userPhone(user) && (
                     <div className="flex items-center gap-2.5">
-                      <Call02Icon size={14} color="#6b7280" strokeWidth={1.5} className="flex-shrink-0" />
+                      <Call02Icon size={14} color="#6b7280" strokeWidth={1.5} className="shrink-0" />
                       <span className="text-[13px] text-[#374151] font-body">{userPhone(user)}</span>
                     </div>
                   )}
                   {linkedin && (
                     <div className="flex items-center gap-2.5">
-                      <Linkedin01Icon size={14} color="#0369a1" strokeWidth={1.5} className="flex-shrink-0" />
+                      <Linkedin01Icon size={14} color="#0369a1" strokeWidth={1.5} className="shrink-0" />
                       <a href={linkedin} target="_blank" rel="noreferrer"
                         className="text-[13px] text-[#0369a1] font-body hover:underline truncate">{urlLabel(linkedin)}</a>
                     </div>
                   )}
                   {twitter && (
                     <div className="flex items-center gap-2.5">
-                      <NewTwitterIcon size={14} color="#374151" strokeWidth={1.5} className="flex-shrink-0" />
+                      <NewTwitterIcon size={14} color="#374151" strokeWidth={1.5} className="shrink-0" />
                       <a href={twitter} target="_blank" rel="noreferrer"
                         className="text-[13px] text-[#374151] font-body hover:underline truncate">{urlLabel(twitter)}</a>
                     </div>
                   )}
                   {website && (
                     <div className="flex items-center gap-2.5">
-                      <GlobalIcon size={14} color="#6b7280" strokeWidth={1.5} className="flex-shrink-0" />
+                      <GlobalIcon size={14} color="#6b7280" strokeWidth={1.5} className="shrink-0" />
                       <a href={website} target="_blank" rel="noreferrer"
                         className="text-[13px] text-[#374151] font-body hover:underline truncate">{urlLabel(website)}</a>
                     </div>
@@ -230,21 +230,21 @@ function UserSidebar({
 
               {/* Account details */}
               <div className="px-5 py-4 border-b border-[#f3f4f6]">
-                <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#9ca3af] font-display mb-3">Account</p>
-                <div className="rounded-[8px] border border-[#f3f4f6] overflow-hidden">
+                <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-text-mute font-display mb-3">Account</p>
+                <div className="rounded-8 border border-[#f3f4f6] overflow-hidden">
                   {([
                     { label: 'Role',        value: user.role ? <RoleBadge role={user.role} /> : <span className="text-[#d1d5db]">—</span> },
                     { label: 'Expertise',   value: user.expertise ?? null },
                     { label: 'Experience',  value: (user.yearsOfExperience ?? user.years_of_experience) != null ? `${user.yearsOfExperience ?? user.years_of_experience} yrs` : null },
                     { label: 'Date Joined', value: formatDate(user.createdAt ?? user.created_at) },
                     { label: 'Last Login',  value: formatDate(user.lastLoginAt ?? user.last_login_at) },
-                    { label: 'User ID',     value: <span className="text-[12px] font-mono text-[#6b7280]">#{user.id}</span> },
+                    { label: 'User ID',     value: <span className="text-[12px] font-mono text-text-sec">#{user.id}</span> },
                   ] as { label: string; value: React.ReactNode }[])
                     .filter(row => row.value !== null && row.value !== undefined && row.value !== '—')
                     .map(({ label, value }, i, arr) => (
                       <div key={label} className={`flex items-center justify-between px-3 py-2.5 ${i < arr.length - 1 ? 'border-b border-[#f3f4f6]' : ''}`}>
-                        <span className="text-[12px] text-[#6b7280] font-body">{label}</span>
-                        <span className="text-[12px] font-medium text-[#111827] font-body text-right max-w-[200px] truncate">{value}</span>
+                        <span className="text-[12px] text-text-sec font-body">{label}</span>
+                        <span className="text-[12px] font-medium text-text-pri font-body text-right max-w-[200px] truncate">{value}</span>
                       </div>
                     ))
                   }
@@ -262,8 +262,8 @@ function UserSidebar({
               {/* Confirm step */}
               {confirm && (
                 <div className="px-5 py-4">
-                  <div className={`rounded-[10px] border p-4 flex flex-col gap-3 ${active ? 'border-[#fecdca] bg-[#fef2f2]' : 'border-[#bbf7d0] bg-[#ecfdf3]'}`}>
-                    <p className="text-[13px] font-semibold text-[#111827] font-display">
+                  <div className={`rounded-10 border p-4 flex flex-col gap-3 ${active ? 'border-[#fecdca] bg-[#fef2f2]' : 'border-[#bbf7d0] bg-status-success-bg'}`}>
+                    <p className="text-[13px] font-semibold text-text-pri font-display">
                       {active ? `Suspend ${name}?` : `Reactivate ${name}?`}
                     </p>
                     <p className="text-[12px] text-[#4b5563] font-body leading-relaxed">
@@ -273,12 +273,12 @@ function UserSidebar({
                     </p>
                     <div className="flex gap-2">
                       <button onClick={() => setConfirm(false)}
-                        className="flex-1 h-9 rounded-[8px] border border-[#e5e7eb] text-[12px] font-medium font-body hover:bg-white transition-colors">
+                        className="flex-1 h-9 rounded-8 border border-border-def text-[12px] font-medium font-body hover:bg-white transition-colors">
                         Cancel
                       </button>
                       <button onClick={toggleStatus} disabled={toggling}
-                        className={`flex-1 h-9 rounded-[8px] text-[12px] font-semibold text-white font-display disabled:opacity-60 flex items-center justify-center gap-1.5 transition-colors ${
-                          active ? 'bg-[#d51520] hover:bg-[#b81119]' : 'bg-[#027a48] hover:bg-[#065f46]'
+                        className={`flex-1 h-9 rounded-8 text-[12px] font-semibold text-white font-display disabled:opacity-60 flex items-center justify-center gap-1.5 transition-colors ${
+                          active ? 'bg-[#d51520] hover:bg-brix-red-hover' : 'bg-[#027a48] hover:bg-[#065f46]'
                         }`}>
                         {toggling && <Loading01Icon size={12} className="animate-spin" strokeWidth={2} />}
                         {active ? 'Yes, Suspend' : 'Yes, Reactivate'}
@@ -296,10 +296,10 @@ function UserSidebar({
           <div className="px-5 py-4 border-t border-[#f3f4f6]">
             <button
               onClick={() => setConfirm(true)}
-              className={`w-full h-10 rounded-[8px] text-[13px] font-semibold font-display flex items-center justify-center gap-2 transition-colors ${
+              className={`w-full h-10 rounded-8 text-[13px] font-semibold font-display flex items-center justify-center gap-2 transition-colors ${
                 active
                   ? 'border border-[#fecdca] bg-[#fef2f2] text-[#d51520] hover:bg-[#fee2e2]'
-                  : 'border border-[#bbf7d0] bg-[#ecfdf3] text-[#027a48] hover:bg-[#d1fae5]'
+                  : 'border border-[#bbf7d0] bg-status-success-bg text-[#027a48] hover:bg-icon-green-bg'
               }`}
             >
               {active
@@ -361,7 +361,7 @@ function CreateUserModal({ onClose, onCreated }: { onClose: () => void; onCreate
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4" onClick={onClose}>
       <div className="bg-white rounded-[14px] shadow-xl w-full max-w-[440px] overflow-hidden" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-[#f3f4f6]">
-          <h2 className="text-[15px] font-bold text-[#111827] font-display">Create User</h2>
+          <h2 className="text-[15px] font-bold text-text-pri font-display">Create User</h2>
           <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#f3f4f6]">
             <Cancel01Icon size={15} color="#4b5563" strokeWidth={1.5} />
           </button>
@@ -372,7 +372,7 @@ function CreateUserModal({ onClose, onCreated }: { onClose: () => void; onCreate
             <input
               value={form.name} onChange={e => setForm(p => ({ ...p, name: e.target.value }))}
               placeholder="Adunola Okafor"
-              className="w-full h-10 px-3 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body text-[#111827] placeholder:text-[#4b5563] outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10"
+              className="w-full h-10 px-3 border border-border-def rounded-6 text-[13px] font-body text-text-pri placeholder:text-[#4b5563] outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10"
             />
           </div>
           <div>
@@ -380,14 +380,14 @@ function CreateUserModal({ onClose, onCreated }: { onClose: () => void; onCreate
             <input
               type="email" value={form.email} onChange={e => setForm(p => ({ ...p, email: e.target.value }))}
               placeholder="adunola@example.com"
-              className="w-full h-10 px-3 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body text-[#111827] placeholder:text-[#4b5563] outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10"
+              className="w-full h-10 px-3 border border-border-def rounded-6 text-[13px] font-body text-text-pri placeholder:text-[#4b5563] outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10"
             />
           </div>
           <div>
             <label className="block text-[13px] font-medium text-[#374151] font-body mb-1.5">Role</label>
             <select
               value={form.role} onChange={e => setForm(p => ({ ...p, role: e.target.value }))}
-              className="w-full h-10 pl-3 pr-8 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body text-[#111827] outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 bg-white"
+              className="w-full h-10 pl-3 pr-8 border border-border-def rounded-6 text-[13px] font-body text-text-pri outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 bg-white"
             >
               {ROLES.filter(Boolean).map(r => <option key={r} value={r}>{ROLE_LABELS[r] ?? r}</option>)}
             </select>
@@ -402,11 +402,11 @@ function CreateUserModal({ onClose, onCreated }: { onClose: () => void; onCreate
           )}
           <div className="flex gap-2 pt-1">
             <button type="button" onClick={onClose}
-              className="flex-1 h-10 rounded-[8px] border border-[#e5e7eb] text-[13px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] transition-colors">
+              className="flex-1 h-10 rounded-8 border border-border-def text-[13px] font-medium text-[#374151] font-body hover:bg-bg-hover transition-colors">
               Cancel
             </button>
             <button type="submit" disabled={saving}
-              className="flex-1 h-10 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-60 transition-colors flex items-center justify-center gap-2">
+              className="flex-1 h-10 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-60 transition-colors flex items-center justify-center gap-2">
               {saving && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
               Create User
             </button>
@@ -492,7 +492,7 @@ export default function AdminUsersPage() {
       {/* Header */}
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-[22px] font-bold text-[#111827] font-display">Users</h1>
+          <h1 className="text-[22px] font-bold text-text-pri font-display">Users</h1>
           <p className="text-[13px] text-[#4b5563] font-body mt-0.5">Manage all users, roles and access</p>
         </div>
         <div className="flex items-center gap-2">
@@ -501,7 +501,7 @@ export default function AdminUsersPage() {
             <button
               onClick={() => setShowExport(v => !v)}
               disabled={exporting}
-              className="flex items-center gap-2 h-10 px-4 border border-[#e5e7eb] rounded-[8px] text-[13px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] transition-colors disabled:opacity-60"
+              className="flex items-center gap-2 h-10 px-4 border border-border-def rounded-8 text-[13px] font-medium text-[#374151] font-body hover:bg-bg-hover transition-colors disabled:opacity-60"
             >
               {exporting
                 ? <Loading01Icon size={14} className="animate-spin" strokeWidth={2} />
@@ -510,12 +510,12 @@ export default function AdminUsersPage() {
               Export
             </button>
             {showExport && (
-              <div className="absolute right-0 top-full mt-1.5 w-[230px] bg-white rounded-[10px] border border-[#e5e7eb] shadow-lg z-20 overflow-hidden py-1">
+              <div className="absolute right-0 top-full mt-1.5 w-[230px] bg-white rounded-10 border border-border-def shadow-lg z-20 overflow-hidden py-1">
                 <button
                   onClick={() => handleExport(false)}
-                  className="w-full px-4 py-3 text-left hover:bg-[#f9fafb] transition-colors"
+                  className="w-full px-4 py-3 text-left hover:bg-bg-hover transition-colors"
                 >
-                  <p className="text-[13px] font-semibold text-[#111827] font-display">
+                  <p className="text-[13px] font-semibold text-text-pri font-display">
                     {roleFilter ? `Export ${ROLE_LABELS[roleFilter] ?? roleFilter}s` : 'Export current view'}
                   </p>
                   <p className="text-[11px] text-[#4b5563] font-body mt-0.5">
@@ -525,9 +525,9 @@ export default function AdminUsersPage() {
                 <div className="h-px bg-[#f3f4f6] mx-2" />
                 <button
                   onClick={() => handleExport(true)}
-                  className="w-full px-4 py-3 text-left hover:bg-[#f9fafb] transition-colors"
+                  className="w-full px-4 py-3 text-left hover:bg-bg-hover transition-colors"
                 >
-                  <p className="text-[13px] font-semibold text-[#111827] font-display">Export all users</p>
+                  <p className="text-[13px] font-semibold text-text-pri font-display">Export all users</p>
                   <p className="text-[11px] text-[#4b5563] font-body mt-0.5">Every role, no filters applied</p>
                 </button>
               </div>
@@ -536,7 +536,7 @@ export default function AdminUsersPage() {
 
           {/* Create User */}
           <button onClick={() => setShowCreate(true)}
-            className="flex items-center gap-2 h-10 px-4 bg-[#d51520] text-white rounded-[8px] text-[13px] font-semibold font-display hover:bg-[#b81119] transition-colors">
+            className="flex items-center gap-2 h-10 px-4 bg-[#d51520] text-white rounded-8 text-[13px] font-semibold font-display hover:bg-brix-red-hover transition-colors">
             <Add01Icon size={15} strokeWidth={2} /> Create User
           </button>
         </div>
@@ -544,10 +544,10 @@ export default function AdminUsersPage() {
 
       {/* Export error */}
       {exportError && (
-        <div className="mb-6 flex items-center gap-2 text-[13px] text-[#d51520] font-body bg-[#fef2f2] border border-[#fecdca] rounded-[8px] px-4 py-3">
+        <div className="mb-6 flex items-center gap-2 text-[13px] text-[#d51520] font-body bg-[#fef2f2] border border-[#fecdca] rounded-8 px-4 py-3">
           <AlertCircleIcon size={14} color="#d51520" strokeWidth={1.5} />
           {exportError}
-          <button onClick={() => setExportError('')} className="ml-auto text-[#d51520] hover:text-[#b81119]">
+          <button onClick={() => setExportError('')} className="ml-auto text-[#d51520] hover:text-brix-red-hover">
             <Cancel01Icon size={13} strokeWidth={1.5} />
           </button>
         </div>
@@ -560,27 +560,27 @@ export default function AdminUsersPage() {
           <input
             value={search} onChange={e => setSearch(e.target.value)}
             placeholder="Search name or email…"
-            className="w-full h-9 pl-8 pr-3 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body text-[#111827] placeholder:text-[#4b5563] outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10"
+            className="w-full h-9 pl-8 pr-3 border border-border-def rounded-8 text-[13px] font-body text-text-pri placeholder:text-[#4b5563] outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10"
           />
         </div>
         <select
           value={roleFilter} onChange={e => { setRoleFilter(e.target.value); setPage(1) }}
-          className="h-9 pl-3 pr-8 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body text-[#374151] outline-none focus:border-[#d51520] bg-white"
+          className="h-9 pl-3 pr-8 border border-border-def rounded-8 text-[13px] font-body text-[#374151] outline-hidden focus:border-[#d51520] bg-white"
         >
           {ROLES.map(r => <option key={r} value={r}>{r ? ROLE_LABELS[r] : 'All Roles'}</option>)}
         </select>
         <button onClick={fetchUsers}
-          className="h-9 w-9 flex items-center justify-center border border-[#e5e7eb] rounded-[8px] hover:bg-[#f9fafb] transition-colors">
+          className="h-9 w-9 flex items-center justify-center border border-border-def rounded-8 hover:bg-bg-hover transition-colors">
           <RefreshIcon size={14} color="#4b5563" strokeWidth={1.5} />
         </button>
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] overflow-hidden">
+      <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-[#f9fafb] border-b border-[#f3f4f6]">
+              <tr className="bg-bg-hover border-b border-[#f3f4f6]">
                 {['Name', 'Email', 'Phone', 'Role', 'Status', 'Joined'].map(h => (
                   <th key={h} className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4b5563] font-display">
                     {h}
@@ -603,7 +603,7 @@ export default function AdminUsersPage() {
                 <tr>
                   <td colSpan={6} className="px-4 py-16 text-center">
                     <UserGroup02Icon size={32} color="#d1d5db" strokeWidth={1.5} className="mx-auto mb-3" />
-                    <p className="text-[14px] font-semibold text-[#111827] font-display">No users found</p>
+                    <p className="text-[14px] font-semibold text-text-pri font-display">No users found</p>
                     <p className="text-[13px] text-[#4b5563] font-body mt-1">Try adjusting your filters</p>
                   </td>
                 </tr>
@@ -617,7 +617,7 @@ export default function AdminUsersPage() {
                       className="border-b border-[#f3f4f6] hover:bg-[#fafafa] transition-colors cursor-pointer"
                     >
                       <td className="px-4 py-3.5">
-                        <p className="text-[13px] font-medium text-[#111827] font-body">{userName(u)}</p>
+                        <p className="text-[13px] font-medium text-text-pri font-body">{userName(u)}</p>
                       </td>
                       <td className="px-4 py-3.5">
                         <p className="text-[13px] text-[#4b5563] font-body">{u.email}</p>
@@ -632,7 +632,7 @@ export default function AdminUsersPage() {
                       </td>
                       <td className="px-4 py-3.5">
                         <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold font-display ${
-                          active ? 'bg-[#ecfdf3] text-[#027a48]' : 'bg-[#fef2f2] text-[#d51520]'
+                          active ? 'bg-status-success-bg text-[#027a48]' : 'bg-[#fef2f2] text-[#d51520]'
                         }`}>
                           {active ? 'Active' : 'Suspended'}
                         </span>
@@ -661,14 +661,14 @@ export default function AdminUsersPage() {
             </p>
             <div className="flex items-center gap-1">
               <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page <= 1}
-                className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body text-[#374151] disabled:opacity-40 hover:bg-[#f9fafb] transition-colors">
+                className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body text-[#374151] disabled:opacity-40 hover:bg-bg-hover transition-colors">
                 Prev
               </button>
               <span className="h-7 px-3 flex items-center text-[12px] font-body text-[#374151]">
                 {page} / {pagination.totalPages ?? pagination.total_pages ?? 1}
               </span>
               <button onClick={() => setPage(p => p + 1)} disabled={!(pagination.hasNext ?? pagination.has_next ?? false)}
-                className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body text-[#374151] disabled:opacity-40 hover:bg-[#f9fafb] transition-colors">
+                className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body text-[#374151] disabled:opacity-40 hover:bg-bg-hover transition-colors">
                 Next
               </button>
             </div>

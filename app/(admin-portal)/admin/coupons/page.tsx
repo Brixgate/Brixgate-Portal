@@ -20,7 +20,7 @@ interface Pagination { totalElements?: number; total_elements?: number; total?: 
 interface Programme { id: number; title: string }
 interface Cohort    { id: number; name: string }
 
-const inputCls = 'w-full h-10 px-3 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10'
+const inputCls = 'w-full h-10 px-3 border border-border-def rounded-6 text-[13px] font-body outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10'
 
 function CouponModal({
   coupon, onClose, onSaved,
@@ -120,7 +120,7 @@ function CouponModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4" onClick={onClose}>
       <div className="bg-white rounded-[14px] shadow-xl w-full max-w-[480px] overflow-hidden" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-[#f3f4f6]">
-          <h2 className="text-[15px] font-bold text-[#111827] font-display">{coupon ? 'Edit Coupon' : 'New Coupon'}</h2>
+          <h2 className="text-[15px] font-bold text-text-pri font-display">{coupon ? 'Edit Coupon' : 'New Coupon'}</h2>
           <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#f3f4f6]">
             <Cancel01Icon size={15} color="#4b5563" strokeWidth={1.5} />
           </button>
@@ -194,10 +194,10 @@ function CouponModal({
                 <button
                   key={s} type="button"
                   onClick={() => { setScope(s); if (s === 'general') { setSelectedProgramId(''); setSelectedCohortId('') } }}
-                  className={`flex-1 h-9 rounded-[8px] border text-[13px] font-medium font-body transition-colors ${
+                  className={`flex-1 h-9 rounded-8 border text-[13px] font-medium font-body transition-colors ${
                     scope === s
                       ? 'bg-[#d51520] border-[#d51520] text-white'
-                      : 'bg-white border-[#e5e7eb] text-[#374151] hover:bg-[#f9fafb]'
+                      : 'bg-white border-border-def text-[#374151] hover:bg-bg-hover'
                   }`}
                 >
                   {s === 'general' ? 'General (all)' : 'Specific Programme'}
@@ -215,7 +215,7 @@ function CouponModal({
                   value={selectedProgramId}
                   onChange={e => { setSelectedProgramId(e.target.value); setSelectedCohortId('') }}
                   disabled={loadingProgs}
-                  className={`${inputCls} bg-white disabled:bg-[#f9fafb] disabled:text-[#4b5563]`}
+                  className={`${inputCls} bg-white disabled:bg-bg-hover disabled:text-[#4b5563]`}
                 >
                   <option value="">{loadingProgs ? 'Loading…' : 'Select a programme'}</option>
                   {programmes.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
@@ -229,7 +229,7 @@ function CouponModal({
                     value={selectedCohortId}
                     onChange={e => setSelectedCohortId(e.target.value)}
                     disabled={loadingCohorts}
-                    className={`${inputCls} bg-white disabled:bg-[#f9fafb] disabled:text-[#4b5563]`}
+                    className={`${inputCls} bg-white disabled:bg-bg-hover disabled:text-[#4b5563]`}
                   >
                     {loadingCohorts
                       ? <option value="">Loading…</option>
@@ -255,8 +255,8 @@ function CouponModal({
 
           {error && <p className="flex items-center gap-1.5 text-[12px] text-[#d51520] font-body"><AlertCircleIcon size={13} color="#d51520" strokeWidth={1.5} /> {error}</p>}
           <div className="flex gap-2 pt-1">
-            <button type="button" onClick={onClose} className="flex-1 h-10 rounded-[8px] border border-[#e5e7eb] text-[13px] font-body hover:bg-[#f9fafb]">Cancel</button>
-            <button type="submit" disabled={saving} className="flex-1 h-10 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-60 flex items-center justify-center gap-2">
+            <button type="button" onClick={onClose} className="flex-1 h-10 rounded-8 border border-border-def text-[13px] font-body hover:bg-bg-hover">Cancel</button>
+            <button type="submit" disabled={saving} className="flex-1 h-10 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-60 flex items-center justify-center gap-2">
               {saving && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />} {coupon ? 'Save Changes' : 'Create Coupon'}
             </button>
           </div>
@@ -297,34 +297,34 @@ export default function AdminCouponsPage() {
     <div className="p-8">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-[22px] font-bold text-[#111827] font-display">Coupons</h1>
+          <h1 className="text-[22px] font-bold text-text-pri font-display">Coupons</h1>
           <p className="text-[13px] text-[#4b5563] font-body mt-0.5">Manage discount codes and offers</p>
         </div>
         <div className="flex items-center gap-2">
           <button onClick={() => fetch()}
-            className="flex items-center gap-1.5 h-10 px-3 border border-[#e5e7eb] text-[#374151] rounded-[8px] text-[13px] font-body hover:bg-[#f9fafb]"
+            className="flex items-center gap-1.5 h-10 px-3 border border-border-def text-[#374151] rounded-8 text-[13px] font-body hover:bg-bg-hover"
             title="Refresh usage counts">
             <Refresh01Icon size={14} strokeWidth={1.5} /> Refresh
           </button>
           <button onClick={() => setModal({ open: true })}
-            className="flex items-center gap-2 h-10 px-4 bg-[#d51520] text-white rounded-[8px] text-[13px] font-semibold font-display hover:bg-[#b81119]">
+            className="flex items-center gap-2 h-10 px-4 bg-[#d51520] text-white rounded-8 text-[13px] font-semibold font-display hover:bg-brix-red-hover">
             <Add01Icon size={15} strokeWidth={2} /> New Coupon
           </button>
         </div>
       </div>
       <div className="flex items-center gap-3 mb-6">
         <select value={status} onChange={e => { setStatus(e.target.value); setPage(1) }}
-          className="h-9 px-3 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body outline-none focus:border-[#d51520] bg-white">
+          className="h-9 px-3 border border-border-def rounded-8 text-[13px] font-body outline-hidden focus:border-[#d51520] bg-white">
           <option value="">All Statuses</option>
           <option value="ACTIVE">Active</option>
           <option value="EXPIRED">Expired</option>
         </select>
       </div>
-      <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] overflow-hidden">
+      <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-[#f9fafb] border-b border-[#f3f4f6]">
+              <tr className="bg-bg-hover border-b border-[#f3f4f6]">
                 {['Code', 'Type', 'Value', 'Usage', 'Valid From', 'Valid To', 'Status', ''].map(h => (
                   <th key={h} className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4b5563] font-display">{h}</th>
                 ))}
@@ -340,17 +340,17 @@ export default function AdminCouponsPage() {
               )) : coupons.length === 0 ? (
                 <tr><td colSpan={8} className="px-4 py-16 text-center">
                   <DiscountTag01Icon size={32} color="#d1d5db" strokeWidth={1.5} className="mx-auto mb-3" />
-                  <p className="text-[14px] font-semibold text-[#111827] font-display">No coupons yet</p>
+                  <p className="text-[14px] font-semibold text-text-pri font-display">No coupons yet</p>
                 </td></tr>
               ) : coupons.map(c => {
                 const usageLimit = c.usageLimit ?? c.usage_limit
                 const usageCount = c.times_used ?? c.usageCount ?? c.usage_count ?? 0
                 return (
                   <tr key={c.id} className="border-b border-[#f3f4f6] hover:bg-[#fafafa]">
-                    <td className="px-4 py-3.5"><span className="font-mono text-[13px] font-bold text-[#111827]">{c.code}</span></td>
+                    <td className="px-4 py-3.5"><span className="font-mono text-[13px] font-bold text-text-pri">{c.code}</span></td>
                     <td className="px-4 py-3.5"><span className="text-[12px] text-[#4b5563] font-body">{c.type}</span></td>
                     <td className="px-4 py-3.5">
-                      <span className="text-[13px] font-semibold text-[#111827] font-display">
+                      <span className="text-[13px] font-semibold text-text-pri font-display">
                         {c.type === 'PERCENT' ? `${c.value}%` : `₦${c.value?.toLocaleString()}`}
                       </span>
                     </td>
@@ -362,13 +362,13 @@ export default function AdminCouponsPage() {
                     <td className="px-4 py-3.5"><span className="text-[12px] text-[#4b5563] font-body">{formatDate(c.validFrom ?? c.valid_from)}</span></td>
                     <td className="px-4 py-3.5"><span className="text-[12px] text-[#4b5563] font-body">{formatDate(c.validTo ?? c.valid_to)}</span></td>
                     <td className="px-4 py-3.5">
-                      <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold font-display ${c.status === 'ACTIVE' ? 'bg-[#ecfdf3] text-[#027a48]' : 'bg-[#f3f4f6] text-[#4b5563]'}`}>
+                      <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold font-display ${c.status === 'ACTIVE' ? 'bg-status-success-bg text-[#027a48]' : 'bg-[#f3f4f6] text-[#4b5563]'}`}>
                         {c.status}
                       </span>
                     </td>
                     <td className="px-4 py-3.5">
                       <button onClick={() => setModal({ open: true, coupon: c })}
-                        className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6]">
+                        className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6]">
                         <PencilEdit01Icon size={13} color="#4b5563" strokeWidth={1.5} />
                       </button>
                     </td>
@@ -382,8 +382,8 @@ export default function AdminCouponsPage() {
           <div className="px-4 py-3 flex items-center justify-between border-t border-[#f3f4f6]">
             <p className="text-[12px] text-[#4b5563] font-body">Page {page} of {pagination.totalPages ?? pagination.total_pages ?? 1}</p>
             <div className="flex gap-1">
-              <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page <= 1} className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body disabled:opacity-40 hover:bg-[#f9fafb]">Prev</button>
-              <button onClick={() => setPage(p => p + 1)} disabled={!(pagination.hasNext ?? pagination.has_next)} className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body disabled:opacity-40 hover:bg-[#f9fafb]">Next</button>
+              <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page <= 1} className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body disabled:opacity-40 hover:bg-bg-hover">Prev</button>
+              <button onClick={() => setPage(p => p + 1)} disabled={!(pagination.hasNext ?? pagination.has_next)} className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body disabled:opacity-40 hover:bg-bg-hover">Next</button>
             </div>
           </div>
         )}

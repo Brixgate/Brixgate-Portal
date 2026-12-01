@@ -116,7 +116,7 @@ export default function InstructorDashboardPage() {
     <div className="p-8">
       {/* Greeting */}
       <div className="mb-8">
-        <h1 className="text-[28px] font-bold text-[#111827] font-display leading-[36px]">
+        <h1 className="text-[28px] font-bold text-text-pri font-display leading-[36px]">
           Welcome back, {firstName} 👋
         </h1>
         <p className="mt-1 text-[14px] text-[#4b5563] font-body">
@@ -128,7 +128,7 @@ export default function InstructorDashboardPage() {
       {loading ? (
         <div className="grid grid-cols-4 gap-6 mb-8">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] p-6 animate-pulse">
+            <div key={i} className="bg-white rounded-10 border border-[#eaecf0] shadow-xs p-6 animate-pulse">
               <div className="h-4 bg-[#f3f4f6] rounded w-2/3 mb-4" />
               <div className="h-8 bg-[#f3f4f6] rounded w-1/2 mb-2" />
               <div className="h-3 bg-[#f3f4f6] rounded w-3/4" />
@@ -138,10 +138,10 @@ export default function InstructorDashboardPage() {
       ) : (
         <div className="grid grid-cols-4 gap-6 mb-8">
           {STATS.map(({ label, value, sub, icon: Icon, accent, tint }) => (
-            <div key={label} className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] p-6">
+            <div key={label} className="bg-white rounded-10 border border-[#eaecf0] shadow-xs p-6">
               <div className="flex items-start justify-between">
                 <p className="text-[11px] font-semibold uppercase tracking-widest text-[#98a2b3]">{label}</p>
-                <div className="w-9 h-9 rounded-[8px] flex items-center justify-center flex-shrink-0" style={{ background: tint }}>
+                <div className="w-9 h-9 rounded-8 flex items-center justify-center shrink-0" style={{ background: tint }}>
                   <Icon size={18} color={accent} strokeWidth={1.5} />
                 </div>
               </div>
@@ -153,7 +153,7 @@ export default function InstructorDashboardPage() {
       )}
 
       {/* Recent payouts */}
-      <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)]">
+      <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs">
         <div className="px-6 pt-6 pb-4 flex items-center justify-between">
           <h3 className="text-[16px] font-semibold text-[#101828] font-display">Recent Payouts</h3>
           <a href="/instructor/earnings" className="text-[13px] text-[#d51520] hover:underline font-body">
@@ -165,12 +165,12 @@ export default function InstructorDashboardPage() {
         {loading ? (
           <div className="p-6 space-y-3">
             {[...Array(3)].map((_, i) => (
-              <div key={i} className="h-12 bg-[#f9fafb] rounded-[8px] animate-pulse" />
+              <div key={i} className="h-12 bg-bg-hover rounded-8 animate-pulse" />
             ))}
           </div>
         ) : recentPayouts.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 px-6 text-center">
-            <div className="w-16 h-16 rounded-[12px] bg-[#f3f4f6] flex items-center justify-center mb-4">
+            <div className="w-16 h-16 rounded-12 bg-[#f3f4f6] flex items-center justify-center mb-4">
               <Invoice01Icon size={28} color="#98a2b3" strokeWidth={1.5} />
             </div>
             <h4 className="text-[16px] font-semibold text-[#101828] font-display mb-2">No payouts yet</h4>
@@ -180,17 +180,17 @@ export default function InstructorDashboardPage() {
           </div>
         ) : (
           <div>
-            <div className="grid grid-cols-[1fr_120px_140px_120px] px-4 py-2 bg-[#f9fafb] border-b border-[#eaecf0]">
+            <div className="grid grid-cols-[1fr_120px_140px_120px] px-4 py-2 bg-bg-hover border-b border-[#eaecf0]">
               {['Cohort', 'Base Amount', 'Total Amount', 'Status'].map(h => (
                 <span key={h} className="text-[11px] font-semibold uppercase tracking-widest text-[#98a2b3] font-display">{h}</span>
               ))}
             </div>
             {recentPayouts.map((p, i) => (
               <div key={p.id}
-                className={`grid grid-cols-[1fr_120px_140px_120px] px-4 py-3 items-center border-b border-[#eaecf0] last:border-0 hover:bg-[#f9fafb] transition-colors ${i % 2 === 0 ? '' : ''}`}>
-                <span className="text-[13px] font-medium text-[#111827] font-display">Cohort #{p.cohort_id}</span>
+                className={`grid grid-cols-[1fr_120px_140px_120px] px-4 py-3 items-center border-b border-[#eaecf0] last:border-0 hover:bg-bg-hover transition-colors ${i % 2 === 0 ? '' : ''}`}>
+                <span className="text-[13px] font-medium text-text-pri font-display">Cohort #{p.cohort_id}</span>
                 <span className="text-[13px] text-[#374151] font-body">{fmt(p.base_amount ?? 0)}</span>
-                <span className="text-[13px] font-semibold text-[#111827] font-display">{fmt(p.total_amount ?? 0)}</span>
+                <span className="text-[13px] font-semibold text-text-pri font-display">{fmt(p.total_amount ?? 0)}</span>
                 <StatusBadge status={p.status} />
               </div>
             ))}

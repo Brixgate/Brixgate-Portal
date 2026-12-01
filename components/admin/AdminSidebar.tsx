@@ -80,9 +80,9 @@ function NavItem({
       href={href}
       title={label}
       className={cn(
-        'flex items-center rounded-[8px] w-full transition-colors duration-100',
+        'flex items-center rounded-8 w-full transition-colors duration-100',
         collapsed ? 'justify-center px-2 py-[11px]' : 'gap-[10px] px-3 py-[11px]',
-        isActive ? 'bg-[#fef2f2]' : 'hover:bg-[#f7f8fa]'
+        isActive ? 'bg-[#fef2f2]' : 'hover:bg-bg-canvas'
       )}
     >
       <Icon size={18} color={isActive ? '#d51520' : '#374151'} strokeWidth={isActive ? 2 : 1.5} />
@@ -117,12 +117,12 @@ export default function AdminSidebar() {
 
   return (
     <aside className={cn(
-      'bg-white flex flex-col h-screen sticky top-0 flex-shrink-0 border-r border-[#f3f4f6] transition-all duration-200 overflow-hidden',
-      collapsed ? 'w-[64px]' : 'w-[260px]'
+      'bg-white flex flex-col h-screen sticky top-0 shrink-0 border-r border-[#f3f4f6] transition-all duration-200 overflow-hidden',
+      collapsed ? 'w-[64px]' : 'w-sidebar'
     )}>
       {/* Logo */}
       <div className={cn(
-        'h-[64px] flex items-center border-b border-[#f3f4f6] flex-shrink-0',
+        'h-topbar flex items-center border-b border-[#f3f4f6] shrink-0',
         collapsed ? 'justify-center px-2' : 'px-5'
       )}>
         {collapsed ? (
@@ -149,14 +149,14 @@ export default function AdminSidebar() {
                 fb?.classList.remove('hidden')
               }}
             />
-            <div className="hidden w-[22px] h-[26px] rounded-[6px] bg-[#d51520] items-center justify-center flex-shrink-0">
+            <div className="hidden w-[22px] h-[26px] rounded-6 bg-[#d51520] items-center justify-center shrink-0">
               <span className="text-white font-bold text-[13px] font-display">B</span>
             </div>
             <div>
-              <span className="text-[#111827] font-semibold text-[17px] font-display leading-[22px]">
+              <span className="text-text-pri font-semibold text-[17px] font-display leading-[22px]">
                 Brixgate
               </span>
-              <span className="ml-2 text-[9px] font-bold uppercase tracking-widest text-[#d51520] font-display bg-[#fef2f2] px-1.5 py-0.5 rounded-[4px]">
+              <span className="ml-2 text-[9px] font-bold uppercase tracking-widest text-[#d51520] font-display bg-[#fef2f2] px-1.5 py-0.5 rounded-4">
                 Admin
               </span>
             </div>
@@ -190,12 +190,12 @@ export default function AdminSidebar() {
       </nav>
 
       {/* Collapse toggle */}
-      <div className="px-2 py-2 border-t border-[#f3f4f6] flex-shrink-0">
+      <div className="px-2 py-2 border-t border-[#f3f4f6] shrink-0">
         <button
           onClick={toggleCollapsed}
           title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           className={cn(
-            'flex items-center rounded-[8px] px-3 py-2 w-full text-[#4b5563] hover:text-[#374151] hover:bg-[#f7f8fa] transition-colors',
+            'flex items-center rounded-8 px-3 py-2 w-full text-[#4b5563] hover:text-[#374151] hover:bg-bg-canvas transition-colors',
             collapsed ? 'justify-center' : 'gap-2'
           )}
         >
@@ -213,10 +213,10 @@ export default function AdminSidebar() {
 
       {/* User card */}
       <div className={cn(
-        'border-t border-[#e5e7eb] py-3 flex items-center flex-shrink-0',
+        'border-t border-border-def py-3 flex items-center shrink-0',
         collapsed ? 'justify-center px-2' : 'px-4 gap-3'
       )}>
-        <Avatar className="h-8 w-8 flex-shrink-0">
+        <Avatar className="h-8 w-8 shrink-0">
           <AvatarImage src={avatar ?? user?.profileImageUrl} alt={displayName} />
           <AvatarFallback className="bg-[#d51520] text-white text-[11px] font-bold font-display">
             {initials}
@@ -225,12 +225,12 @@ export default function AdminSidebar() {
         {!collapsed && (
           <>
             <div className="flex-1 min-w-0">
-              <p className="text-[13px] font-semibold text-[#111827] font-display truncate">{displayName}</p>
+              <p className="text-[13px] font-semibold text-text-pri font-display truncate">{displayName}</p>
               <p className="text-[11px] text-[#4b5563] font-body">Administrator</p>
             </div>
             <button
               aria-label="Logout" onClick={handleLogout}
-              className="text-[#4b5563] hover:text-[#d51520] transition-colors flex-shrink-0"
+              className="text-[#4b5563] hover:text-[#d51520] transition-colors shrink-0"
             >
               <Logout01Icon size={16} color="currentColor" strokeWidth={1.5} />
             </button>

@@ -166,11 +166,11 @@ export default function AdminWaitlistPage() {
   if (!endpointReady) {
     return (
       <div className="p-10 flex flex-col items-center justify-center min-h-[60vh]">
-        <div className="w-14 h-14 rounded-[12px] bg-[#f3f4f6] flex items-center justify-center mb-4">
+        <div className="w-14 h-14 rounded-12 bg-[#f3f4f6] flex items-center justify-center mb-4">
           <Queue01Icon size={26} color="#9ca3af" strokeWidth={1.5} />
         </div>
-        <h2 className="text-[18px] font-bold text-[#111827] font-display mb-2">Waitlist endpoint coming soon</h2>
-        <p className="text-[14px] text-[#6b7280] font-body text-center max-w-[360px]">
+        <h2 className="text-[18px] font-bold text-text-pri font-display mb-2">Waitlist endpoint coming soon</h2>
+        <p className="text-[14px] text-text-sec font-body text-center max-w-[360px]">
           The backend GET&nbsp;/waitlist endpoint is not yet available. Once the dev team deploys it, this page will automatically show all waitlist entries.
         </p>
       </div>
@@ -181,14 +181,14 @@ export default function AdminWaitlistPage() {
     <div className="p-10">
       <div className="flex items-start justify-between mb-8">
         <div>
-          <h1 className="text-[22px] font-bold text-[#111827] font-display">Waitlist</h1>
+          <h1 className="text-[22px] font-bold text-text-pri font-display">Waitlist</h1>
           <p className="text-[13px] text-[#4b5563] font-body mt-0.5">Manage programme waitlist entries</p>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={() => load(page)}
             disabled={loading}
-            className="h-9 px-3 rounded-[8px] border border-[#e5e7eb] text-[13px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] transition-colors flex items-center gap-1.5 disabled:opacity-50"
+            className="h-9 px-3 rounded-8 border border-border-def text-[13px] font-medium text-[#374151] font-body hover:bg-bg-hover transition-colors flex items-center gap-1.5 disabled:opacity-50"
           >
             <RefreshIcon size={13} strokeWidth={1.5} className={loading ? 'animate-spin' : ''} />
             Refresh
@@ -196,7 +196,7 @@ export default function AdminWaitlistPage() {
           <button
             onClick={handleExport}
             disabled={exporting || entries.length === 0}
-            className="h-9 px-4 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-50 transition-colors flex items-center gap-2"
+            className="h-9 px-4 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-50 transition-colors flex items-center gap-2"
           >
             {exporting
               ? <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />
@@ -215,27 +215,27 @@ export default function AdminWaitlistPage() {
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Search by name or email…"
-            className="w-full h-9 pl-9 pr-4 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body text-[#111827] placeholder:text-[#9ca3af] outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 bg-white"
+            className="w-full h-9 pl-9 pr-4 border border-border-def rounded-8 text-[13px] font-body text-text-pri placeholder:text-text-mute outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 bg-white"
           />
         </div>
       </form>
 
       {/* Error */}
       {error && (
-        <div className="mb-6 flex items-center gap-2 text-[13px] text-[#d51520] font-body bg-[#fef2f2] border border-[#fecdca] rounded-[8px] px-4 py-3">
+        <div className="mb-6 flex items-center gap-2 text-[13px] text-[#d51520] font-body bg-[#fef2f2] border border-[#fecdca] rounded-8 px-4 py-3">
           <AlertCircleIcon size={15} color="#d51520" strokeWidth={1.5} />
           {error}
         </div>
       )}
 
       {/* Table card */}
-      <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)]">
+      <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs">
         {/* Header */}
         <div className="px-6 pt-5 pb-4 flex items-center justify-between border-b border-[#f3f4f6]">
-          <h3 className="text-[15px] font-semibold text-[#111827] font-display">
+          <h3 className="text-[15px] font-semibold text-text-pri font-display">
             Waitlist entries
             {!loading && total > 0 && (
-              <span className="ml-2 text-[12px] font-medium text-[#6b7280]">({total.toLocaleString()})</span>
+              <span className="ml-2 text-[12px] font-medium text-text-sec">({total.toLocaleString()})</span>
             )}
           </h3>
         </div>
@@ -244,9 +244,9 @@ export default function AdminWaitlistPage() {
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-[#f9fafb]">
+              <tr className="bg-bg-hover">
                 {['Name', 'Email', 'Programme', 'Source', 'Status', 'Date Joined'].map(h => (
-                  <th key={h} className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-[0.06em] text-[#6b7280] font-display whitespace-nowrap">
+                  <th key={h} className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-[0.06em] text-text-sec font-display whitespace-nowrap">
                     {h}
                   </th>
                 ))}
@@ -267,11 +267,11 @@ export default function AdminWaitlistPage() {
                 <tr>
                   <td colSpan={6} className="py-16 px-6">
                     <div className="flex flex-col items-center text-center">
-                      <div className="w-14 h-14 rounded-[12px] bg-[#f3f4f6] flex items-center justify-center mb-4">
+                      <div className="w-14 h-14 rounded-12 bg-[#f3f4f6] flex items-center justify-center mb-4">
                         <UserGroup02Icon size={24} color="#9ca3af" strokeWidth={1.5} />
                       </div>
-                      <p className="text-[15px] font-semibold text-[#111827] font-display mb-1">No waitlist entries</p>
-                      <p className="text-[13px] text-[#6b7280] font-body max-w-[280px]">
+                      <p className="text-[15px] font-semibold text-text-pri font-display mb-1">No waitlist entries</p>
+                      <p className="text-[13px] text-text-sec font-body max-w-[280px]">
                         {search ? 'No results match your search. Try a different name or email.' : 'No one has joined the waitlist yet.'}
                       </p>
                     </div>
@@ -281,13 +281,13 @@ export default function AdminWaitlistPage() {
                 entries.map(e => {
                   const name = entryName(e)
                   return (
-                    <tr key={e.id} className="border-t border-[#f3f4f6] hover:bg-[#f9fafb] transition-colors">
+                    <tr key={e.id} className="border-t border-[#f3f4f6] hover:bg-bg-hover transition-colors">
                       <td className="px-4 py-3.5">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-7 h-7 rounded-full bg-[#fef2f2] flex items-center justify-center flex-shrink-0">
+                          <div className="w-7 h-7 rounded-full bg-[#fef2f2] flex items-center justify-center shrink-0">
                             <span className="text-[10px] font-bold text-[#d51520] font-display">{getInitials(name)}</span>
                           </div>
-                          <span className="text-[13px] font-medium text-[#111827] font-body whitespace-nowrap">{name}</span>
+                          <span className="text-[13px] font-medium text-text-pri font-body whitespace-nowrap">{name}</span>
                         </div>
                       </td>
                       <td className="px-4 py-3.5">
@@ -297,13 +297,13 @@ export default function AdminWaitlistPage() {
                         <span className="text-[13px] text-[#374151] font-body">{e.programme ?? e.program ?? e.user?.primary_field ?? e.user?.primaryField ?? '—'}</span>
                       </td>
                       <td className="px-4 py-3.5">
-                        <span className="text-[12px] text-[#6b7280] font-body capitalize">{e.source ?? '—'}</span>
+                        <span className="text-[12px] text-text-sec font-body capitalize">{e.source ?? '—'}</span>
                       </td>
                       <td className="px-4 py-3.5">
                         <StatusBadge status={e.status} />
                       </td>
                       <td className="px-4 py-3.5">
-                        <span className="text-[13px] text-[#6b7280] font-body whitespace-nowrap">
+                        <span className="text-[13px] text-text-sec font-body whitespace-nowrap">
                           {formatDate(e.createdAt ?? e.created_at)}
                         </span>
                       </td>
@@ -318,14 +318,14 @@ export default function AdminWaitlistPage() {
         {/* Pagination */}
         {!loading && totalPages > 1 && (
           <div className="px-6 py-4 border-t border-[#f3f4f6] flex items-center justify-between">
-            <p className="text-[13px] text-[#6b7280] font-body">
+            <p className="text-[13px] text-text-sec font-body">
               Showing {((page - 1) * 20) + 1}–{Math.min(page * 20, total)} of {total.toLocaleString()} entries
             </p>
             <div className="flex items-center gap-1">
               <button
                 onClick={() => load(page - 1)}
                 disabled={page <= 1}
-                className="h-8 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="h-8 px-3 rounded-6 border border-border-def text-[12px] font-medium text-[#374151] font-body hover:bg-bg-hover disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 Previous
               </button>
@@ -335,7 +335,7 @@ export default function AdminWaitlistPage() {
               <button
                 onClick={() => load(page + 1)}
                 disabled={page >= totalPages}
-                className="h-8 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="h-8 px-3 rounded-6 border border-border-def text-[12px] font-medium text-[#374151] font-body hover:bg-bg-hover disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 Next
               </button>

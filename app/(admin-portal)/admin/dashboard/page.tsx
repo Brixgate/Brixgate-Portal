@@ -135,18 +135,18 @@ function StatCard({
   icon: React.ElementType; accentColor: string; accentBg: string; loading: boolean
 }) {
   return (
-    <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] p-6">
+    <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs p-6">
       <div className="flex items-start justify-between">
         <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#98a2b3] font-display">
           {label}
         </p>
-        <div className="w-9 h-9 rounded-[8px] flex items-center justify-center flex-shrink-0"
+        <div className="w-9 h-9 rounded-8 flex items-center justify-center shrink-0"
           style={{ background: accentBg }}>
           <Icon size={18} style={{ color: accentColor }} strokeWidth={1.5} />
         </div>
       </div>
       {loading ? (
-        <div className="mt-3 h-8 w-16 bg-[#f3f4f6] rounded-[6px] animate-pulse" />
+        <div className="mt-3 h-8 w-16 bg-[#f3f4f6] rounded-6 animate-pulse" />
       ) : (
         <p className="mt-3 text-[30px] font-bold leading-none text-[#101828] font-display">
           {typeof value === 'number' ? value.toLocaleString() : value}
@@ -320,7 +320,7 @@ export default function AdminDashboardPage() {
     <div className="p-8 pb-12">
       {/* Page header */}
       <div className="mb-8">
-        <h1 className="text-[22px] font-bold text-[#111827] font-display">Dashboard</h1>
+        <h1 className="text-[22px] font-bold text-text-pri font-display">Dashboard</h1>
         <p className="text-[13px] text-[#4b5563] font-body mt-0.5">Overview of your platform activity</p>
       </div>
       {/* Stat cards */}
@@ -335,11 +335,11 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-[3fr_2fr] gap-6 mb-8">
 
         {/* Enrollment Trend — real data grouped by month */}
-        <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] flex flex-col">
-          <div className="px-6 pt-5 pb-4 border-b border-[#f3f4f6] flex-shrink-0 flex items-center justify-between gap-4">
+        <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs flex flex-col">
+          <div className="px-6 pt-5 pb-4 border-b border-[#f3f4f6] shrink-0 flex items-center justify-between gap-4">
             {/* Title */}
-            <div className="flex-shrink-0">
-              <h3 className="text-[15px] font-semibold text-[#111827] font-display">Enrollment Trend</h3>
+            <div className="shrink-0">
+              <h3 className="text-[15px] font-semibold text-text-pri font-display">Enrollment Trend</h3>
               <p className="text-[12px] text-[#4b5563] font-body mt-0.5">
                 {trendView === 'year'
                   ? `Jan – Dec ${new Date().getFullYear()}`
@@ -353,7 +353,7 @@ export default function AdminDashboardPage() {
               <select
                 value={trendProgramId}
                 onChange={e => setTrendProgramId(e.target.value)}
-                className="h-8 px-2.5 border border-[#e5e7eb] rounded-[6px] text-[12px] font-body text-[#374151] bg-white outline-none focus:border-[#d51520]"
+                className="h-8 px-2.5 border border-border-def rounded-6 text-[12px] font-body text-[#374151] bg-white outline-hidden focus:border-[#d51520]"
               >
                 <option value="">All Programmes</option>
                 {trendPrograms.map(p => <option key={p.id} value={String(p.id)}>{p.title}</option>)}
@@ -364,7 +364,7 @@ export default function AdminDashboardPage() {
                 <select
                   value={trendCohortId}
                   onChange={e => setTrendCohortId(e.target.value)}
-                  className="h-8 px-2.5 border border-[#e5e7eb] rounded-[6px] text-[12px] font-body text-[#374151] bg-white outline-none focus:border-[#d51520]"
+                  className="h-8 px-2.5 border border-border-def rounded-6 text-[12px] font-body text-[#374151] bg-white outline-hidden focus:border-[#d51520]"
                 >
                   <option value="">All Cohorts</option>
                   {trendCohorts.map(c => <option key={c.id} value={String(c.id)}>{c.title}</option>)}
@@ -376,21 +376,21 @@ export default function AdminDashboardPage() {
                 <select
                   value={trendMonth}
                   onChange={e => setTrendMonth(Number(e.target.value))}
-                  className="h-8 px-2.5 border border-[#e5e7eb] rounded-[6px] text-[12px] font-body text-[#374151] bg-white outline-none focus:border-[#d51520]"
+                  className="h-8 px-2.5 border border-border-def rounded-6 text-[12px] font-body text-[#374151] bg-white outline-hidden focus:border-[#d51520]"
                 >
                   {MONTH_NAMES.map((m, i) => <option key={i} value={i}>{m}</option>)}
                 </select>
               )}
 
               {/* Year / Month toggle pill */}
-              <div className="flex items-center bg-[#f3f4f6] rounded-[8px] p-0.5 gap-0.5">
+              <div className="flex items-center bg-[#f3f4f6] rounded-8 p-0.5 gap-0.5">
                 {(['year', 'month'] as TrendView[]).map(v => (
                   <button
                     key={v}
                     onClick={() => setTrendView(v)}
-                    className={`h-7 px-3 rounded-[6px] text-[12px] font-semibold font-display transition-colors ${
+                    className={`h-7 px-3 rounded-6 text-[12px] font-semibold font-display transition-colors ${
                       trendView === v
-                        ? 'bg-white text-[#111827] shadow-[0px_1px_2px_rgba(16,24,40,.08)]'
+                        ? 'bg-white text-text-pri shadow-[0px_1px_2px_rgba(16,24,40,.08)]'
                         : 'text-[#4b5563] hover:text-[#374151]'
                     }`}
                   >
@@ -402,7 +402,7 @@ export default function AdminDashboardPage() {
           </div>
           <div className="flex-1 min-h-0 px-6 pt-4 pb-4">
             {trendLoading ? (
-              <div className="h-full min-h-[240px] bg-[#f9fafb] rounded-[8px] animate-pulse" />
+              <div className="h-full min-h-[240px] bg-bg-hover rounded-8 animate-pulse" />
             ) : trendEmpty ? (
               <div className="h-full min-h-[240px] flex flex-col items-center justify-center text-center">
                 <File01Icon size={28} color="#d1d5db" strokeWidth={1.5} />
@@ -433,9 +433,9 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Recent Payments — replaces fake revenue chart */}
-        <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] flex flex-col">
+        <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs flex flex-col">
           <div className="px-6 pt-5 pb-4 border-b border-[#f3f4f6]">
-            <h3 className="text-[15px] font-semibold text-[#111827] font-display">Recent Payments</h3>
+            <h3 className="text-[15px] font-semibold text-text-pri font-display">Recent Payments</h3>
             <p className="text-[12px] text-[#4b5563] font-body mt-0.5">Latest 4 transactions</p>
           </div>
 
@@ -465,15 +465,15 @@ export default function AdminDashboardPage() {
                   return (
                     <div key={p.id} className="flex items-center justify-between py-2.5">
                       <div className="min-w-0 flex-1 pr-3">
-                        <p className="text-[13px] font-medium text-[#111827] font-body truncate">
+                        <p className="text-[13px] font-medium text-text-pri font-body truncate">
                           {paymentDisplayName(p)}
                         </p>
                         <p className="text-[11px] text-[#4b5563] font-body mt-0.5">
                           {formatDate(p.createdAt ?? p.created_at)}
                         </p>
                       </div>
-                      <div className="flex flex-col items-end gap-1 flex-shrink-0">
-                        <span className="text-[13px] font-semibold text-[#111827] font-display">
+                      <div className="flex flex-col items-end gap-1 shrink-0">
+                        <span className="text-[13px] font-semibold text-text-pri font-display">
                           {formatAmount(p)}
                         </span>
                         <span
@@ -502,9 +502,9 @@ export default function AdminDashboardPage() {
       {/* Bottom row */}
       <div className="grid grid-cols-2 gap-6">
         {/* Pipeline */}
-        <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)]">
+        <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs">
           <div className="px-6 pt-5 pb-4 border-b border-[#f3f4f6]">
-            <h3 className="text-[15px] font-semibold text-[#111827] font-display">Pipeline — Pending Review</h3>
+            <h3 className="text-[15px] font-semibold text-text-pri font-display">Pipeline — Pending Review</h3>
             <p className="text-[12px] text-[#4b5563] font-body mt-0.5">Items awaiting action</p>
           </div>
           <div className="px-6 py-4">
@@ -524,9 +524,9 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Quick Actions */}
-        <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)]">
+        <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs">
           <div className="px-6 pt-5 pb-4 border-b border-[#f3f4f6]">
-            <h3 className="text-[15px] font-semibold text-[#111827] font-display">Quick Actions</h3>
+            <h3 className="text-[15px] font-semibold text-text-pri font-display">Quick Actions</h3>
             <p className="text-[12px] text-[#4b5563] font-body mt-0.5">Common admin tasks</p>
           </div>
           <div className="px-6 py-4 grid grid-cols-2 gap-3">
@@ -537,7 +537,7 @@ export default function AdminDashboardPage() {
               { label: 'New Coupon',    href: '/admin/coupons?create=1'  },
             ].map((a) => (
               <a key={a.href} href={a.href}
-                className="flex items-center justify-center h-10 rounded-[8px] border border-[#e5e7eb] text-[12px] font-medium font-display text-[#374151] hover:bg-[#f9fafb] transition-colors">
+                className="flex items-center justify-center h-10 rounded-8 border border-border-def text-[12px] font-medium font-display text-[#374151] hover:bg-bg-hover transition-colors">
                 {a.label}
               </a>
             ))}
@@ -546,7 +546,7 @@ export default function AdminDashboardPage() {
       </div>
 
       {loading && (
-        <div className="fixed bottom-6 right-6 flex items-center gap-2 bg-white border border-[#e5e7eb] rounded-full px-4 py-2 shadow-md text-[12px] text-[#4b5563] font-body">
+        <div className="fixed bottom-6 right-6 flex items-center gap-2 bg-white border border-border-def rounded-full px-4 py-2 shadow-md text-[12px] text-[#4b5563] font-body">
           <Loading01Icon size={13} className="animate-spin text-[#d51520]" strokeWidth={2} />
           Loading metrics…
         </div>

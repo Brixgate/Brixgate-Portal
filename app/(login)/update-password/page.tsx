@@ -41,7 +41,7 @@ function PasswordInput({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className={`w-full h-[42px] pl-3.5 pr-10 border rounded-[6px] text-[13px] font-body text-[#111827] placeholder:text-[#9CA3AF] outline-none transition-all bg-white ${
+          className={`w-full h-[42px] pl-3.5 pr-10 border rounded-6 text-[13px] font-body text-text-pri placeholder:text-[#9CA3AF] outline-hidden transition-all bg-white ${
             error
               ? 'border-[#D51520] focus:ring-2 focus:ring-[#D51520]/10'
               : 'border-[#E5E7EB] focus:border-[#D51520] focus:ring-2 focus:ring-[#D51520]/10'
@@ -122,7 +122,7 @@ function UpdatePasswordContent() {
 
   const RuleItem = ({ met, label }: { met: boolean; label: string }) => (
     <div className="flex items-center gap-2">
-      <div className={`w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 ${met ? 'bg-[#16A34A]' : 'bg-[#E5E7EB]'}`}>
+      <div className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 ${met ? 'bg-[#16A34A]' : 'bg-[#E5E7EB]'}`}>
         {met && (
           <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
             <path d="M1.5 4L3 5.5L6.5 2" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -150,7 +150,7 @@ function UpdatePasswordContent() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h1 className="text-[28px] font-semibold text-[#111827] font-display text-center mb-2">
+            <h1 className="text-[28px] font-semibold text-text-pri font-display text-center mb-2">
               Password updated
             </h1>
             <p className="text-[14px] text-[#6B7280] font-body text-center leading-[1.6] mb-8 max-w-[340px] mx-auto">
@@ -158,14 +158,14 @@ function UpdatePasswordContent() {
             </p>
             <button
               onClick={() => router.push('/student/dashboard')}
-              className="inline-flex items-center justify-center w-full h-[48px] bg-[#D51520] hover:bg-[#B81119] text-white text-[15px] font-semibold font-display rounded-[8px] transition-colors"
+              className="inline-flex items-center justify-center w-full h-[48px] bg-[#D51520] hover:bg-[#B81119] text-white text-[15px] font-semibold font-display rounded-8 transition-colors"
             >
               Back to Dashboard
             </button>
           </div>
         ) : (
           <>
-            <h1 className="text-[28px] font-semibold text-[#111827] font-display text-center mb-1">
+            <h1 className="text-[28px] font-semibold text-text-pri font-display text-center mb-1">
               Change password
             </h1>
             <p className="text-[14px] text-[#6B7280] font-body text-center leading-[1.6] mb-8 max-w-[340px] mx-auto">
@@ -215,7 +215,7 @@ function UpdatePasswordContent() {
 
               {/* Form-level error */}
               {errors.form && (
-                <div className="flex items-center gap-2 bg-[#fef2f2] border border-[#fecdca] rounded-[6px] px-3 py-2.5">
+                <div className="flex items-center gap-2 bg-[#fef2f2] border border-[#fecdca] rounded-6 px-3 py-2.5">
                   <AlertCircleIcon size={14} color="#D51520" strokeWidth={1.5} />
                   <p className="text-[12px] text-[#D51520] font-body">{errors.form}</p>
                 </div>
@@ -224,7 +224,7 @@ function UpdatePasswordContent() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-[48px] bg-[#D51520] hover:bg-[#B81119] disabled:opacity-70 disabled:cursor-not-allowed text-white text-[15px] font-semibold font-display rounded-[8px] transition-colors flex items-center justify-center gap-2 mt-1"
+                className="w-full h-[48px] bg-[#D51520] hover:bg-[#B81119] disabled:opacity-70 disabled:cursor-not-allowed text-white text-[15px] font-semibold font-display rounded-8 transition-colors flex items-center justify-center gap-2 mt-1"
               >
                 {loading ? (
                   <>

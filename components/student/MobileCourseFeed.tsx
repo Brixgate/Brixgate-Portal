@@ -14,10 +14,10 @@ export default function MobileCourseFeed() {
   if (enrollments.length === 0) {
     return (
       <div className="flex flex-col items-center py-12 text-center">
-        <div className="w-14 h-14 rounded-[12px] bg-[#fef2f2] flex items-center justify-center mb-4">
+        <div className="w-14 h-14 rounded-12 bg-[#fef2f2] flex items-center justify-center mb-4">
           <BookOpen01Icon size={26} color="#d51520" strokeWidth={1.5} />
         </div>
-        <p className="text-[16px] font-bold text-[#111827] font-display mb-1">
+        <p className="text-[16px] font-bold text-text-pri font-display mb-1">
           No programmes yet
         </p>
         <p className="text-[13px] text-[#4b5563] font-body max-w-[260px] leading-relaxed mb-5">
@@ -25,7 +25,7 @@ export default function MobileCourseFeed() {
         </p>
         <Link
           href="/student/programs"
-          className="inline-flex items-center gap-2 bg-[#d51520] text-white text-[13px] font-medium font-display px-5 py-2.5 rounded-[8px] hover:bg-[#b81119] transition-colors"
+          className="inline-flex items-center gap-2 bg-[#d51520] text-white text-[13px] font-medium font-display px-5 py-2.5 rounded-8 hover:bg-brix-red-hover transition-colors"
         >
           Browse Programmes
           <ArrowRight01Icon size={14} color="white" strokeWidth={2} />
@@ -50,7 +50,7 @@ export default function MobileCourseFeed() {
           return (
             <div
               key={enrollment.id}
-              className="bg-white rounded-[12px] border border-[#f0f0f2] overflow-hidden shadow-[0px_1px_3px_rgba(16,24,40,0.06)] flex-shrink-0 w-[240px] snap-start"
+              className="bg-white rounded-12 border border-[#f0f0f2] overflow-hidden shadow-card shrink-0 w-[240px] snap-start"
             >
               {/* Thumbnail */}
               <div
@@ -82,7 +82,7 @@ export default function MobileCourseFeed() {
 
               {/* Body */}
               <div className="p-3">
-                <p className="text-[13px] font-semibold text-[#111827] font-display leading-snug mb-0.5 line-clamp-2">
+                <p className="text-[13px] font-semibold text-text-pri font-display leading-snug mb-0.5 line-clamp-2">
                   {program.title}
                 </p>
                 <p className="text-[11px] text-[#4b5563] font-body mb-2.5 truncate">
@@ -114,7 +114,7 @@ export default function MobileCourseFeed() {
 
                 <Link
                   href={`/student/courses/${enrollment.cohortId}`}
-                  className="flex items-center justify-center gap-1.5 bg-[#d51520] text-white text-[12px] font-medium font-display py-2 rounded-[7px] hover:bg-[#b81119] transition-colors"
+                  className="flex items-center justify-center gap-1.5 bg-[#d51520] text-white text-[12px] font-medium font-display py-2 rounded-[7px] hover:bg-brix-red-hover transition-colors"
                 >
                   Continue
                   <ArrowRight01Icon size={12} color="white" strokeWidth={2} />
@@ -129,17 +129,17 @@ export default function MobileCourseFeed() {
       <div className="grid grid-cols-2 gap-3 mt-1">
         <Link
           href="/student/resources"
-          className="bg-white border border-[#f0f0f2] rounded-[10px] p-4 flex flex-col gap-1.5 shadow-[0px_1px_3px_rgba(16,24,40,0.06)]"
+          className="bg-white border border-[#f0f0f2] rounded-10 p-4 flex flex-col gap-1.5 shadow-card"
         >
           <span className="text-[10px] font-semibold uppercase tracking-widest text-[#4b5563] font-display">Resources</span>
-          <span className="text-[13px] font-semibold text-[#111827] font-display">Session Materials</span>
+          <span className="text-[13px] font-semibold text-text-pri font-display">Session Materials</span>
         </Link>
         <Link
           href="/student/notifications"
-          className="bg-white border border-[#f0f0f2] rounded-[10px] p-4 flex flex-col gap-1.5 shadow-[0px_1px_3px_rgba(16,24,40,0.06)]"
+          className="bg-white border border-[#f0f0f2] rounded-10 p-4 flex flex-col gap-1.5 shadow-card"
         >
           <span className="text-[10px] font-semibold uppercase tracking-widest text-[#4b5563] font-display">Notifications</span>
-          <span className="text-[13px] font-semibold text-[#111827] font-display">Updates & Alerts</span>
+          <span className="text-[13px] font-semibold text-text-pri font-display">Updates & Alerts</span>
         </Link>
       </div>
     </div>

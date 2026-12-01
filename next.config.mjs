@@ -6,6 +6,10 @@ const nextConfig = {
   // Run with: node .next/standalone/server.js
   output: 'standalone',
 
+  experimental: {
+    optimizePackageImports: ['@phosphor-icons/react'],
+  },
+
   images: {
     remotePatterns: [
       {

@@ -119,15 +119,15 @@ function ResourceRow({ resource }: { resource: ApiResource }) {
     : ''
 
   return (
-    <div className="flex items-center gap-3 py-2.5 hover:bg-[#f9fafb] rounded-[6px] px-2 transition-colors group">
+    <div className="flex items-center gap-3 py-2.5 hover:bg-bg-hover rounded-6 px-2 transition-colors group">
       <div
-        className="w-8 h-8 rounded-[7px] flex items-center justify-center flex-shrink-0"
+        className="w-8 h-8 rounded-[7px] flex items-center justify-center shrink-0"
         style={{ background: colours.bg }}
       >
         <FileIcon size={14} color={colours.text} strokeWidth={1.5} />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-[13px] font-medium text-[#111827] font-body truncate leading-snug">
+        <p className="text-[13px] font-medium text-text-pri font-body truncate leading-snug">
           {resource.title ?? 'Resource'}
         </p>
         <p className="text-[11px] text-[#4b5563] font-body mt-0.5">
@@ -139,7 +139,7 @@ function ResourceRow({ resource }: { resource: ApiResource }) {
           href={resource.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 text-[#4b5563] hover:text-[#374151]"
+          className="opacity-0 group-hover:opacity-100 transition-opacity shrink-0 text-[#4b5563] hover:text-[#374151]"
           aria-label="Download"
         >
           <Download01Icon size={14} strokeWidth={1.5} />
@@ -188,10 +188,10 @@ function CourseCard({ program }: { program: ApiProgram }) {
   const isTeam       = enrollment?.enrollmentType === 'TEAM'
 
   return (
-    <div className="bg-white rounded-[10px] shadow-[0px_1px_3px_rgba(16,24,40,0.06)] overflow-hidden flex flex-col hover:shadow-[0px_4px_12px_rgba(16,24,40,0.10)] transition-shadow">
+    <div className="bg-white rounded-10 shadow-card overflow-hidden flex flex-col hover:shadow-card-hover transition-shadow">
       {/* Thumbnail */}
       <div
-        className="h-[148px] bg-[#1a1d2e] bg-cover bg-center relative flex-shrink-0"
+        className="h-[148px] bg-[#1a1d2e] bg-cover bg-center relative shrink-0"
         style={{ backgroundImage: `url(${getProgramImage(title)})` }}
       >
         <div className="absolute inset-0 bg-black/40" />
@@ -200,7 +200,7 @@ function CourseCard({ program }: { program: ApiProgram }) {
             {levelLabel(program.level ?? 'INTERMEDIATE')}
           </span>
           {formatDisplay(program.format ?? '') && (
-            <span className="bg-white/20 backdrop-blur-sm text-white text-[9px] font-semibold px-2 py-0.5 rounded-full font-display">
+            <span className="bg-white/20 backdrop-blur-xs text-white text-[9px] font-semibold px-2 py-0.5 rounded-full font-display">
               {formatDisplay(program.format ?? '')}
             </span>
           )}
@@ -211,11 +211,11 @@ function CourseCard({ program }: { program: ApiProgram }) {
       <div className="flex flex-col flex-1 p-5">
         {/* Title + enrollment status */}
         <div className="flex items-start justify-between gap-2 mb-1">
-          <p className="text-[15px] font-semibold text-[#111827] font-display leading-snug flex-1">
+          <p className="text-[15px] font-semibold text-text-pri font-display leading-snug flex-1">
             {title}
           </p>
           {membership && (
-            <span className={`text-[10px] font-semibold font-display px-2 py-0.5 rounded-full flex-shrink-0 mt-0.5 ${statusStyle(membership)}`}>
+            <span className={`text-[10px] font-semibold font-display px-2 py-0.5 rounded-full shrink-0 mt-0.5 ${statusStyle(membership)}`}>
               {statusLabel(membership)}
             </span>
           )}
@@ -223,7 +223,7 @@ function CourseCard({ program }: { program: ApiProgram }) {
 
         {/* Subtitle */}
         {subtitle && (
-          <p className="text-[12px] text-[#4b5563] font-body leading-[1.5] mb-2 line-clamp-2">
+          <p className="text-[12px] text-[#4b5563] font-body leading-normal mb-2 line-clamp-2">
             {subtitle}
           </p>
         )}
@@ -234,12 +234,12 @@ function CourseCard({ program }: { program: ApiProgram }) {
             {cohortLabel || cohortName || '—'}
           </p>
           {roleLabel(role) && (
-            <span className="text-[10px] font-semibold font-display text-[#1a1d2e] bg-[#eaebf0] px-2 py-0.5 rounded-full flex-shrink-0">
+            <span className="text-[10px] font-semibold font-display text-[#1a1d2e] bg-[#eaebf0] px-2 py-0.5 rounded-full shrink-0">
               {roleLabel(role)}
             </span>
           )}
           {isTeam && enrollment && (
-            <span className="inline-flex items-center gap-1 text-[10px] font-semibold font-display text-[#b45309] bg-[#fffbeb] border border-[#fde68a] px-2 py-0.5 rounded-full flex-shrink-0">
+            <span className="inline-flex items-center gap-1 text-[10px] font-semibold font-display text-[#b45309] bg-status-warning-bg border border-[#fde68a] px-2 py-0.5 rounded-full shrink-0">
               <UserGroup02Icon size={10} color="#b45309" strokeWidth={2} />
               Team {enrollment.seatsUsed}/{enrollment.seatsPurchased}
             </span>
@@ -271,14 +271,14 @@ function CourseCard({ program }: { program: ApiProgram }) {
         <div className="flex gap-2 mt-auto">
           <Link
             href={`/student/courses/${cohortId}`}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#d51520] text-white text-[12px] font-medium font-display px-4 py-2.5 rounded-[8px] hover:bg-[#b81119] transition-colors"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#d51520] text-white text-[12px] font-medium font-display px-4 py-2.5 rounded-8 hover:bg-brix-red-hover transition-colors"
           >
             View Course
             <ArrowRight01Icon size={13} color="white" strokeWidth={2} />
           </Link>
           <Link
             href={`/student/resources?cohort=${cohortId}`}
-            className="flex-1 inline-flex items-center justify-center border border-[#e5e7eb] text-[#374151] text-[12px] font-medium font-display px-4 py-2.5 rounded-[8px] hover:bg-[#f9fafb] transition-colors"
+            className="flex-1 inline-flex items-center justify-center border border-border-def text-[#374151] text-[12px] font-medium font-display px-4 py-2.5 rounded-8 hover:bg-bg-hover transition-colors"
           >
             Resources
           </Link>
@@ -340,14 +340,14 @@ export default function MyLearning() {
 
 
   return (
-    <div className="bg-white rounded-[10px] overflow-hidden shadow-[0px_1px_3px_rgba(16,24,40,0.06)]">
+    <div className="bg-white rounded-10 overflow-hidden shadow-card">
       {/* Header */}
       <div className="px-6 pt-5 pb-0">
-        <p className="text-[17px] font-semibold text-[#111827] font-display leading-none">My Learning</p>
+        <p className="text-[17px] font-semibold text-text-pri font-display leading-none">My Learning</p>
       </div>
 
       {/* Tabs */}
-      <div className="mt-3 flex border-b border-[#e5e7eb] px-6">
+      <div className="mt-3 flex border-b border-border-def px-6">
         {TABS.map((tab) => (
           <button key={tab} onClick={() => setActiveTab(tab)} className="flex flex-col items-center pb-0 mr-6 last:mr-0">
             <span className={cn('pb-2.5 text-[14px] font-display transition-colors', activeTab === tab ? 'font-semibold text-[#d51715]' : 'font-normal text-[#4b5563] hover:text-[#374151]')}>

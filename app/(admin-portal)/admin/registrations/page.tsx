@@ -124,7 +124,7 @@ function ActionCell({
         <button
           onClick={requery}
           disabled={loading}
-          className="inline-flex items-center gap-1.5 h-7 px-3 border border-[#e5e7eb] rounded-[6px] text-[11px] font-semibold font-display text-[#374151] hover:bg-[#fef2f2] hover:border-[#d51520] hover:text-[#d51520] disabled:opacity-50 transition-colors"
+          className="inline-flex items-center gap-1.5 h-7 px-3 border border-border-def rounded-6 text-[11px] font-semibold font-display text-[#374151] hover:bg-[#fef2f2] hover:border-[#d51520] hover:text-[#d51520] disabled:opacity-50 transition-colors"
         >
           {loading
             ? <Loading01Icon size={12} strokeWidth={2} className="animate-spin" />
@@ -149,7 +149,7 @@ function ActionCell({
     return (
       <button
         onClick={copy}
-        className="inline-flex items-center gap-1.5 h-7 px-3 border border-[#e5e7eb] rounded-[6px] text-[11px] font-semibold font-display text-[#374151] hover:bg-[#f9fafb] hover:border-[#d51520] hover:text-[#d51520] transition-colors"
+        className="inline-flex items-center gap-1.5 h-7 px-3 border border-border-def rounded-6 text-[11px] font-semibold font-display text-[#374151] hover:bg-bg-hover hover:border-[#d51520] hover:text-[#d51520] transition-colors"
       >
         {copied
           ? <CheckmarkCircle01Icon size={12} strokeWidth={1.5} className="text-[#16a34a]" />
@@ -282,7 +282,7 @@ export default function AdminRegistrationsPage() {
       {/* Page header */}
       <div className="flex items-start justify-between mb-6">
         <div>
-          <h1 className="text-[22px] font-bold text-[#111827] font-display">Registrations</h1>
+          <h1 className="text-[22px] font-bold text-text-pri font-display">Registrations</h1>
           <p className="text-[13px] text-[#4b5563] font-body mt-0.5">
             Prospects who paid the access fee to join a programme
           </p>
@@ -291,7 +291,7 @@ export default function AdminRegistrationsPage() {
           <button
             onClick={() => load(page)}
             disabled={loading}
-            className="h-9 px-3 rounded-[8px] border border-[#e5e7eb] text-[13px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] transition-colors flex items-center gap-1.5 disabled:opacity-50"
+            className="h-9 px-3 rounded-8 border border-border-def text-[13px] font-medium text-[#374151] font-body hover:bg-bg-hover transition-colors flex items-center gap-1.5 disabled:opacity-50"
           >
             <RefreshIcon size={13} strokeWidth={1.5} className={loading ? 'animate-spin' : ''} />
             Refresh
@@ -299,7 +299,7 @@ export default function AdminRegistrationsPage() {
           <button
             onClick={handleExport}
             disabled={exporting || entries.length === 0}
-            className="h-9 px-4 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-50 transition-colors flex items-center gap-2"
+            className="h-9 px-4 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-50 transition-colors flex items-center gap-2"
           >
             {exporting
               ? <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />
@@ -318,7 +318,7 @@ export default function AdminRegistrationsPage() {
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Search by name or email…"
-              className="w-full h-9 pl-9 pr-4 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body text-[#111827] placeholder:text-[#9ca3af] outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 bg-white"
+              className="w-full h-9 pl-9 pr-4 border border-border-def rounded-8 text-[13px] font-body text-text-pri placeholder:text-text-mute outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 bg-white"
             />
           </div>
         </form>
@@ -332,7 +332,7 @@ export default function AdminRegistrationsPage() {
               className={`h-8 px-4 rounded-full text-[12px] font-medium font-display transition-colors ${
                 statusFilter === f.value
                   ? 'bg-[#d51520] text-white'
-                  : 'bg-white border border-[#e5e7eb] text-[#4b5563] hover:bg-[#f9fafb]'
+                  : 'bg-white border border-border-def text-[#4b5563] hover:bg-bg-hover'
               }`}
             >
               {f.label}
@@ -343,22 +343,22 @@ export default function AdminRegistrationsPage() {
 
       {/* Error */}
       {error && (
-        <div className="mb-6 flex items-center gap-2 text-[13px] text-[#d51520] font-body bg-[#fef2f2] border border-[#fecdca] rounded-[8px] px-4 py-3">
+        <div className="mb-6 flex items-center gap-2 text-[13px] text-[#d51520] font-body bg-[#fef2f2] border border-[#fecdca] rounded-8 px-4 py-3">
           <AlertCircleIcon size={15} color="#d51520" strokeWidth={1.5} />
           {error}
         </div>
       )}
 
       {/* Table card */}
-      <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)]">
+      <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs">
         {/* Card header */}
         <div className="px-6 pt-5 pb-4 flex items-center justify-between border-b border-[#f3f4f6]">
           <div className="flex items-center gap-2">
             <Payment01Icon size={16} strokeWidth={1.5} color="#9ca3af" />
-            <h3 className="text-[15px] font-semibold text-[#111827] font-display">
+            <h3 className="text-[15px] font-semibold text-text-pri font-display">
               Access fee registrations
               {!loading && total > 0 && (
-                <span className="ml-2 text-[12px] font-medium text-[#6b7280]">({total.toLocaleString()})</span>
+                <span className="ml-2 text-[12px] font-medium text-text-sec">({total.toLocaleString()})</span>
               )}
             </h3>
           </div>
@@ -368,9 +368,9 @@ export default function AdminRegistrationsPage() {
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-[#f9fafb]">
+              <tr className="bg-bg-hover">
                 {['Name', 'Email', 'Programme', 'Payment Status', 'Amount', 'Date', 'Action'].map(h => (
-                  <th key={h} className={`px-4 py-3 text-[11px] font-bold uppercase tracking-[0.06em] text-[#6b7280] font-display whitespace-nowrap ${h === 'Amount' || h === 'Action' ? 'text-right' : 'text-left'}`}>
+                  <th key={h} className={`px-4 py-3 text-[11px] font-bold uppercase tracking-[0.06em] text-text-sec font-display whitespace-nowrap ${h === 'Amount' || h === 'Action' ? 'text-right' : 'text-left'}`}>
                     {h}
                   </th>
                 ))}
@@ -391,11 +391,11 @@ export default function AdminRegistrationsPage() {
                 <tr>
                   <td colSpan={7} className="py-16 px-6">
                     <div className="flex flex-col items-center text-center">
-                      <div className="w-14 h-14 rounded-[12px] bg-[#f3f4f6] flex items-center justify-center mb-4">
+                      <div className="w-14 h-14 rounded-12 bg-[#f3f4f6] flex items-center justify-center mb-4">
                         <UserGroup02Icon size={24} color="#9ca3af" strokeWidth={1.5} />
                       </div>
-                      <p className="text-[15px] font-semibold text-[#111827] font-display mb-1">No registrations yet</p>
-                      <p className="text-[13px] text-[#6b7280] font-body max-w-[300px]">
+                      <p className="text-[15px] font-semibold text-text-pri font-display mb-1">No registrations yet</p>
+                      <p className="text-[13px] text-text-sec font-body max-w-[300px]">
                         {search
                           ? 'No results match your search. Try a different name or email.'
                           : statusFilter
@@ -414,16 +414,16 @@ export default function AdminRegistrationsPage() {
                   const isSucceeded = status === 'SUCCESS'
 
                   return (
-                    <tr key={r.id} className={`border-t border-[#f3f4f6] transition-colors ${isSucceeded ? 'bg-[#f0fdf4] hover:bg-[#ecfdf3]' : 'hover:bg-[#f9fafb]'}`}>
+                    <tr key={r.id} className={`border-t border-[#f3f4f6] transition-colors ${isSucceeded ? 'bg-[#f0fdf4] hover:bg-status-success-bg' : 'hover:bg-bg-hover'}`}>
                       {/* Name */}
                       <td className="px-4 py-3.5">
                         <div className="flex items-center gap-2.5">
-                          <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 ${isSucceeded ? 'bg-[#dcfce7]' : 'bg-[#fef2f2]'}`}>
+                          <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${isSucceeded ? 'bg-[#dcfce7]' : 'bg-[#fef2f2]'}`}>
                             <span className={`text-[10px] font-bold font-display ${isSucceeded ? 'text-[#16a34a]' : 'text-[#d51520]'}`}>
                               {getInitials(name)}
                             </span>
                           </div>
-                          <span className="text-[13px] font-medium text-[#111827] font-body whitespace-nowrap">{name}</span>
+                          <span className="text-[13px] font-medium text-text-pri font-body whitespace-nowrap">{name}</span>
                         </div>
                       </td>
                       {/* Email */}
@@ -446,7 +446,7 @@ export default function AdminRegistrationsPage() {
                       </td>
                       {/* Date */}
                       <td className="px-4 py-3.5">
-                        <span className="text-[13px] text-[#6b7280] font-body whitespace-nowrap">
+                        <span className="text-[13px] text-text-sec font-body whitespace-nowrap">
                           {formatDate(r.createdAt ?? r.created_at)}
                         </span>
                       </td>
@@ -470,14 +470,14 @@ export default function AdminRegistrationsPage() {
         {/* Pagination */}
         {!loading && totalPages > 1 && (
           <div className="px-6 py-4 border-t border-[#f3f4f6] flex items-center justify-between">
-            <p className="text-[13px] text-[#6b7280] font-body">
+            <p className="text-[13px] text-text-sec font-body">
               Showing {((page - 1) * 20) + 1}–{Math.min(page * 20, total)} of {total.toLocaleString()} entries
             </p>
             <div className="flex items-center gap-1">
               <button
                 onClick={() => load(page - 1)}
                 disabled={page <= 1}
-                className="h-8 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="h-8 px-3 rounded-6 border border-border-def text-[12px] font-medium text-[#374151] font-body hover:bg-bg-hover disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 Previous
               </button>
@@ -487,7 +487,7 @@ export default function AdminRegistrationsPage() {
               <button
                 onClick={() => load(page + 1)}
                 disabled={page >= totalPages}
-                className="h-8 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="h-8 px-3 rounded-6 border border-border-def text-[12px] font-medium text-[#374151] font-body hover:bg-bg-hover disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 Next
               </button>

@@ -1,37 +1,30 @@
 import * as React from 'react'
 import { Slot } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
+import { CircleNotch } from '@phosphor-icons/react/dist/ssr'
 import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[8px] text-[14px] font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D51520]/20',
+  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-transparent font-sans text-sm leading-5 font-medium whitespace-nowrap transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
   {
     variants: {
       variant: {
-        default:
-          'bg-[#D51520] text-white hover:bg-[#B81119]',
-        secondary:
-          'bg-white border border-[#D1D5DB] text-[#111827] hover:bg-[#F3F4F6]',
-        ghost:
-          'bg-transparent text-[#6B7280] hover:bg-[#F3F4F6]',
-        destructive:
-          'bg-white border border-[#FECACA] text-[#D51520] hover:bg-[#FEF2F2]',
-        link:
-          'text-[#D51520] underline-offset-4 hover:underline bg-transparent',
-        outline:
-          'border border-[#E5E7EB] bg-white text-[#111827] hover:bg-[#F9FAFB]',
+        // One primary per screen.
+        primary:
+          'bg-brand-strong text-ink-inverse shadow-[inset_0_1px_0_rgba(255,255,255,.14),0_1px_2px_rgba(196,23,58,.3)] hover:bg-brand-hover',
+        secondary: 'border-border bg-surface text-ink shadow-raised hover:border-border-strong hover:bg-surface-subtle',
+        ghost: 'bg-transparent text-ink-secondary hover:bg-sunken hover:text-ink',
+        dark: 'bg-ink text-surface hover:bg-ink/90',
+        destructive: 'border-brand-border bg-surface text-danger-text hover:bg-brand-tint',
       },
       size: {
-        sm: 'h-8 px-3 text-[13px]',
-        default: 'h-10 px-4',
-        lg: 'h-11 px-5 text-[15px]',
-        icon: 'h-9 w-9',
+        sm: 'h-8 px-2.5 text-[13px]',
+        default: 'h-9 px-3.5',
+        lg: 'h-10 px-[18px]',
+        icon: 'size-8 p-0',
       },
     },
-    defaultVariants: {
-      variant: 'default',
-      size: 'default',
-    },
+    defaultVariants: { variant: 'secondary', size: 'default' },
   }
 )
 
@@ -39,17 +32,25 @@ export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean
+  /** Shows a spinner and blocks repeat clicks; keep the label ("Saving…"). */
+  loading?: boolean
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : 'button'
+  ({ className, variant, size, asChild = false, loading = false, disabled, children, ...props }, ref) => {
+    const classes = cn(buttonVariants({ variant, size }), className)
+    if (asChild) {
+      return (
+        <Slot className={classes} ref={ref} {...props}>
+          {children}
+        </Slot>
+      )
+    }
     return (
-      <Comp
-        className={cn(buttonVariants({ variant, size, className }))}
-        ref={ref}
-        {...props}
-      />
+      <button className={classes} ref={ref} disabled={disabled || loading} aria-busy={loading || undefined} {...props}>
+        {loading && <CircleNotch size={18} className="animate-spin motion-reduce:animate-none" aria-hidden />}
+        {children}
+      </button>
     )
   }
 )

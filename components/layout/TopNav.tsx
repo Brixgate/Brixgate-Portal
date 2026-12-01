@@ -46,10 +46,10 @@ export default function TopNav({ title, breadcrumbs = [] }: TopNavProps) {
   }, [showProfileMenu])
 
   return (
-    <header className="h-[64px] bg-white border-b border-[#f3f4f6] flex items-center gap-4 px-4 lg:px-6 sticky top-0 z-30">
+    <header className="h-topbar bg-white border-b border-[#f3f4f6] flex items-center gap-4 px-4 lg:px-6 sticky top-0 z-30">
       {/* Hamburger — visible below lg (1024px) */}
       <button
-        className="lg:hidden flex items-center justify-center w-9 h-9 rounded-[8px] hover:bg-[#f3f4f6] transition-colors flex-shrink-0"
+        className="lg:hidden flex items-center justify-center w-9 h-9 rounded-8 hover:bg-[#f3f4f6] transition-colors shrink-0"
         onClick={openMobile}
         aria-label="Open menu"
       >
@@ -70,7 +70,7 @@ export default function TopNav({ title, breadcrumbs = [] }: TopNavProps) {
       </div>
 
       {/* Page title on mobile */}
-      <p className="lg:hidden block text-[15px] font-semibold text-[#111827] font-display flex-1 truncate">
+      <p className="lg:hidden block text-[15px] font-semibold text-text-pri font-display flex-1 truncate">
         {title}
       </p>
 
@@ -87,7 +87,7 @@ export default function TopNav({ title, breadcrumbs = [] }: TopNavProps) {
         <input
           type="text"
           placeholder="Search..."
-          className="w-full h-[44px] pl-[44px] pr-4 bg-[#f9fafb] border border-[#e5e7eb] rounded-[8px] text-[14px] text-[#111827] placeholder:text-[#4b5563] font-body focus:outline-none focus:border-[#d51520]/30 focus:ring-2 focus:ring-[#d51520]/10 transition-all"
+          className="w-full h-[44px] pl-[44px] pr-4 bg-bg-hover border border-border-def rounded-8 text-[14px] text-text-pri placeholder:text-[#4b5563] font-body focus:outline-hidden focus:border-[#d51520]/30 focus:ring-2 focus:ring-[#d51520]/10 transition-all"
         />
       </div>
 
@@ -97,7 +97,7 @@ export default function TopNav({ title, breadcrumbs = [] }: TopNavProps) {
       <div className="relative shrink-0" ref={profileRef}>
         <button
           onClick={() => setShowProfileMenu((v) => !v)}
-          className="flex items-center focus:outline-none"
+          className="flex items-center focus:outline-hidden"
           aria-label="Open profile menu"
         >
           <Avatar className="h-9 w-9 cursor-pointer ring-2 ring-transparent hover:ring-[#d51520]/30 transition-all rounded-full">
@@ -110,10 +110,10 @@ export default function TopNav({ title, breadcrumbs = [] }: TopNavProps) {
 
         {/* Dropdown */}
         {showProfileMenu && (
-          <div className="absolute top-[calc(100%+10px)] right-0 z-50 bg-white rounded-[12px] shadow-[0px_8px_30px_rgba(16,24,40,0.12)] border border-[#f3f4f6] w-[220px] py-2 overflow-hidden">
+          <div className="absolute top-[calc(100%+10px)] right-0 z-50 bg-white rounded-12 shadow-[0px_8px_30px_rgba(16,24,40,0.12)] border border-[#f3f4f6] w-[220px] py-2 overflow-hidden">
             {/* User info header */}
             <div className="px-4 py-3 border-b border-[#f3f4f6]">
-              <p className="text-[13px] font-semibold text-[#111827] font-display">
+              <p className="text-[13px] font-semibold text-text-pri font-display">
                 {displayName}
               </p>
               <p className="text-[11px] text-[#4b5563] font-body truncate mt-0.5">
@@ -129,7 +129,7 @@ export default function TopNav({ title, breadcrumbs = [] }: TopNavProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setShowProfileMenu(false)}
-                className="w-full flex items-center gap-3 px-4 py-2.5 text-[13px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] transition-colors text-left"
+                className="w-full flex items-center gap-3 px-4 py-2.5 text-[13px] font-medium text-[#374151] font-body hover:bg-bg-hover transition-colors text-left"
               >
                 <Home01Icon size={15} color="#4b5563" strokeWidth={1.5} />
                 Back to Website
@@ -142,7 +142,7 @@ export default function TopNav({ title, breadcrumbs = [] }: TopNavProps) {
                     setShowProfileMenu(false)
                     router.push(href)
                   }}
-                  className="w-full flex items-center gap-3 px-4 py-2.5 text-[13px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] transition-colors text-left"
+                  className="w-full flex items-center gap-3 px-4 py-2.5 text-[13px] font-medium text-[#374151] font-body hover:bg-bg-hover transition-colors text-left"
                 >
                   <Icon size={15} color="#4b5563" strokeWidth={1.5} />
                   {label}

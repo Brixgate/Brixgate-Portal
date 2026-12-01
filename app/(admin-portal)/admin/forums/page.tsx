@@ -112,7 +112,7 @@ function postBody(p: ForumPost): string  { return p.body ?? p.content ?? '' }
 function commentBody(c: ForumComment): string { return c.body ?? c.content ?? '' }
 
 const STATUS_STYLE: Record<string, string> = {
-  ACTIVE:   'bg-[#ecfdf3] text-[#027a48]',
+  ACTIVE:   'bg-status-success-bg text-[#027a48]',
   ARCHIVED: 'bg-[#f3f4f6] text-[#4b5563]',
 }
 const VISIBILITY_STYLE: Record<string, string> = {
@@ -221,10 +221,10 @@ function AdminPostsFeed({ groups }: { groups: ForumGroup[] }) {
     <>
     <div className="flex gap-6 min-h-0">
       {/* Left: scope selector */}
-      <div className="w-[220px] flex-shrink-0">
-        <div className="bg-white rounded-[10px] border border-[#eaecf0] overflow-hidden">
+      <div className="w-[220px] shrink-0">
+        <div className="bg-white rounded-10 border border-[#eaecf0] overflow-hidden">
           <div className="px-4 py-3 border-b border-[#f3f4f6]">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#9ca3af] font-display">View</p>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-text-mute font-display">View</p>
           </div>
           <div className="py-1">
             <button
@@ -232,7 +232,7 @@ function AdminPostsFeed({ groups }: { groups: ForumGroup[] }) {
               className={`w-full text-left px-4 py-2.5 text-[13px] font-display transition-colors flex items-center gap-2 ${
                 scope === 'GENERAL'
                   ? 'bg-[#fef2f2] text-[#d51520] font-semibold'
-                  : 'text-[#374151] hover:bg-[#f9fafb] font-medium'
+                  : 'text-[#374151] hover:bg-bg-hover font-medium'
               }`}
             >
               <BubbleChatIcon size={14} strokeWidth={1.5} />
@@ -248,7 +248,7 @@ function AdminPostsFeed({ groups }: { groups: ForumGroup[] }) {
                 className={`w-full text-left px-4 py-2.5 text-[13px] font-display transition-colors flex items-center gap-2 ${
                   scope === g.id
                     ? 'bg-[#fef2f2] text-[#d51520] font-semibold'
-                    : 'text-[#374151] hover:bg-[#f9fafb] font-medium'
+                    : 'text-[#374151] hover:bg-bg-hover font-medium'
                 }`}
               >
                 <UserGroup02Icon size={14} strokeWidth={1.5} />
@@ -264,34 +264,34 @@ function AdminPostsFeed({ groups }: { groups: ForumGroup[] }) {
         {/* Header */}
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h2 className="text-[16px] font-bold text-[#111827] font-display">
+            <h2 className="text-[16px] font-bold text-text-pri font-display">
               {scope === 'GENERAL' ? 'General Posts' : (activeGroup?.name ?? 'Group Posts')}
             </h2>
-            <p className="text-[12px] text-[#6b7280] font-body mt-0.5">
+            <p className="text-[12px] text-text-sec font-body mt-0.5">
               {scope === 'GENERAL' ? 'All posts across every group and the alumni community' : `Posts within this group`}
             </p>
           </div>
           <button
             onClick={loadPosts}
-            className="h-8 px-3 rounded-[8px] border border-[#e5e7eb] text-[12px] font-semibold text-[#374151] font-display hover:bg-[#f9fafb] transition-colors"
+            className="h-8 px-3 rounded-8 border border-border-def text-[12px] font-semibold text-[#374151] font-display hover:bg-bg-hover transition-colors"
           >
             Refresh
           </button>
         </div>
 
         {/* Posts */}
-        <div className="bg-white rounded-[10px] border border-[#eaecf0] overflow-hidden">
+        <div className="bg-white rounded-10 border border-[#eaecf0] overflow-hidden">
           {loading ? (
             <div className="flex items-center justify-center py-16">
               <Loading01Icon size={22} className="animate-spin text-[#d51520]" />
             </div>
           ) : posts.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16 text-center">
-              <div className="w-12 h-12 rounded-[10px] bg-[#f3f4f6] flex items-center justify-center mb-3">
+              <div className="w-12 h-12 rounded-10 bg-[#f3f4f6] flex items-center justify-center mb-3">
                 <BubbleChatIcon size={22} color="#9ca3af" strokeWidth={1.5} />
               </div>
-              <p className="text-[14px] font-semibold text-[#111827] font-display mb-1">No posts yet</p>
-              <p className="text-[12px] text-[#6b7280] font-body">No posts have been made in this section.</p>
+              <p className="text-[14px] font-semibold text-text-pri font-display mb-1">No posts yet</p>
+              <p className="text-[12px] text-text-sec font-body">No posts have been made in this section.</p>
             </div>
           ) : (
             posts.map(post => {
@@ -304,17 +304,17 @@ function AdminPostsFeed({ groups }: { groups: ForumGroup[] }) {
                 <div key={post.id} className="border-b border-[#f3f4f6] last:border-b-0">
                   {/* Post row */}
                   <div
-                    className="px-5 py-4 hover:bg-[#f9fafb] cursor-pointer"
+                    className="px-5 py-4 hover:bg-bg-hover cursor-pointer"
                     onClick={() => togglePost(post.id)}
                   >
                     <div className="flex items-start gap-3">
-                      <div className="w-8 h-8 rounded-full bg-[#d51520] flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div className="w-8 h-8 rounded-full bg-[#d51520] flex items-center justify-center shrink-0 mt-0.5">
                         <span className="text-[10px] font-bold text-white font-display">{postInitials(author)}</span>
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-0.5">
-                          <p className="text-[13px] font-semibold text-[#111827] font-display">{author}</p>
-                          <span className="text-[11px] text-[#9ca3af] font-body">{formatTimeAgo(post.created_at)}</span>
+                          <p className="text-[13px] font-semibold text-text-pri font-display">{author}</p>
+                          <span className="text-[11px] text-text-mute font-body">{formatTimeAgo(post.created_at)}</span>
                           {post.post_type && (
                             <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold font-display ${
                               post.post_type === 'ARTICLE' ? 'bg-[#eff6ff] text-[#1d4ed8]' : 'bg-[#f0fdfa] text-[#0f766e]'
@@ -322,19 +322,19 @@ function AdminPostsFeed({ groups }: { groups: ForumGroup[] }) {
                           )}
                           {scope === 'GENERAL' && groupBadge(post)}
                         </div>
-                        {title && <p className="text-[14px] font-bold text-[#111827] font-display mb-1 leading-snug">{title}</p>}
+                        {title && <p className="text-[14px] font-bold text-text-pri font-display mb-1 leading-snug">{title}</p>}
                         <p className="text-[13px] text-[#4b5563] font-body leading-relaxed line-clamp-2">{body}</p>
-                        <div className="flex items-center gap-1 mt-2 text-[12px] text-[#9ca3af] font-body">
+                        <div className="flex items-center gap-1 mt-2 text-[12px] text-text-mute font-body">
                           <BubbleChatIcon size={12} strokeWidth={1.5} />
                           {count} comment{count !== 1 ? 's' : ''}
                         </div>
                       </div>
-                      <div className="flex items-center gap-1 flex-shrink-0">
+                      <div className="flex items-center gap-1 shrink-0">
                         <button
                           onClick={e => { e.stopPropagation(); setConfirmDeletePost(post.id) }}
                           disabled={deletingPostId === post.id}
                           title="Delete post"
-                          className="w-7 h-7 flex items-center justify-center rounded-[6px] text-[#9ca3af] hover:text-[#d51520] hover:bg-[#fef2f2] transition-colors"
+                          className="w-7 h-7 flex items-center justify-center rounded-6 text-text-mute hover:text-[#d51520] hover:bg-[#fef2f2] transition-colors"
                         >
                           {deletingPostId === post.id
                             ? <Loading01Icon size={13} className="animate-spin" />
@@ -353,23 +353,23 @@ function AdminPostsFeed({ groups }: { groups: ForumGroup[] }) {
                           <Loading01Icon size={18} className="animate-spin text-[#d51520]" />
                         </div>
                       ) : (commentMap[post.id] ?? []).length === 0 ? (
-                        <p className="text-[12px] text-[#9ca3af] font-body pb-3">No comments yet.</p>
+                        <p className="text-[12px] text-text-mute font-body pb-3">No comments yet.</p>
                       ) : (
                         <div className="space-y-2 mb-3">
                           {(commentMap[post.id] ?? []).map(c => (
                             <div key={c.id} className="flex items-start gap-2">
-                              <div className="w-6 h-6 rounded-full bg-[#e5e7eb] flex items-center justify-center flex-shrink-0 mt-0.5">
+                              <div className="w-6 h-6 rounded-full bg-border-def flex items-center justify-center shrink-0 mt-0.5">
                                 <span className="text-[9px] font-bold text-[#374151] font-display">
                                   {postInitials(c.author_name ?? c.authorName ?? '?')}
                                 </span>
                               </div>
-                              <div className="flex-1 min-w-0 bg-white rounded-[8px] px-3 py-2.5 border border-[#f3f4f6]">
+                              <div className="flex-1 min-w-0 bg-white rounded-8 px-3 py-2.5 border border-[#f3f4f6]">
                                 <div className="flex items-center justify-between mb-1">
                                   <div className="flex items-center gap-1.5">
-                                    <p className="text-[12px] font-semibold text-[#111827] font-display">
+                                    <p className="text-[12px] font-semibold text-text-pri font-display">
                                       {c.author_name ?? c.authorName ?? 'Unknown'}
                                     </p>
-                                    <span className="text-[11px] text-[#9ca3af] font-body">{formatTimeAgo(c.created_at)}</span>
+                                    <span className="text-[11px] text-text-mute font-body">{formatTimeAgo(c.created_at)}</span>
                                   </div>
                                   <button
                                     onClick={() => setConfirmDeleteComment({ postId: post.id, commentId: c.id })}
@@ -394,12 +394,12 @@ function AdminPostsFeed({ groups }: { groups: ForumGroup[] }) {
                           onChange={e => setCommentInput(prev => ({ ...prev, [post.id]: e.target.value }))}
                           onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submitComment(post.id) } }}
                           placeholder="Add a comment…"
-                          className="flex-1 h-8 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
+                          className="flex-1 h-8 px-3 rounded-6 border border-border-def text-[12px] font-body focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
                         />
                         <button
                           onClick={() => submitComment(post.id)}
                           disabled={submittingCid === post.id || !(commentInput[post.id] ?? '').trim()}
-                          className="h-8 px-3 rounded-[6px] bg-[#d51520] text-white text-[12px] font-semibold font-display hover:bg-[#b91219] transition-colors disabled:opacity-50 flex items-center gap-1.5"
+                          className="h-8 px-3 rounded-6 bg-[#d51520] text-white text-[12px] font-semibold font-display hover:bg-[#b91219] transition-colors disabled:opacity-50 flex items-center gap-1.5"
                         >
                           {submittingCid === post.id && <Loading01Icon size={11} className="animate-spin" />}
                           Send
@@ -473,18 +473,18 @@ function GroupModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-      <div className="bg-white rounded-[12px] shadow-lg w-[480px] max-w-[95vw]">
+      <div className="bg-white rounded-12 shadow-lg w-[480px] max-w-[95vw]">
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#f3f4f6]">
-          <h2 className="text-[15px] font-bold text-[#111827] font-display">
+          <h2 className="text-[15px] font-bold text-text-pri font-display">
             {isEdit ? 'Edit Forum Group' : 'Create Forum Group'}
           </h2>
-          <button onClick={onClose} className="text-[#4b5563] hover:text-[#111827] transition-colors">
+          <button onClick={onClose} className="text-[#4b5563] hover:text-text-pri transition-colors">
             <Cancel01Icon size={18} strokeWidth={1.5} />
           </button>
         </div>
         <div className="px-6 py-5 flex flex-col gap-4">
           {error && (
-            <div className="flex items-center gap-2 px-3 py-2 rounded-[8px] bg-[#fef2f2] text-[#d51520] text-[13px]">
+            <div className="flex items-center gap-2 px-3 py-2 rounded-8 bg-[#fef2f2] text-[#d51520] text-[13px]">
               <AlertCircleIcon size={14} strokeWidth={1.5} />
               {error}
             </div>
@@ -495,7 +495,7 @@ function GroupModal({
               value={name}
               onChange={e => setName(e.target.value)}
               placeholder="e.g. Software Engineering Alumni"
-              className="w-full h-10 px-3 rounded-[6px] border border-[#e5e7eb] text-[14px] text-[#111827] font-body focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
+              className="w-full h-10 px-3 rounded-6 border border-border-def text-[14px] text-text-pri font-body focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
             />
           </div>
           <div>
@@ -505,7 +505,7 @@ function GroupModal({
               onChange={e => setDesc(e.target.value)}
               rows={3}
               placeholder="Describe the forum group…"
-              className="w-full px-3 py-2 rounded-[6px] border border-[#e5e7eb] text-[14px] text-[#111827] font-body focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] resize-none"
+              className="w-full px-3 py-2 rounded-6 border border-border-def text-[14px] text-text-pri font-body focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] resize-none"
             />
           </div>
           <div>
@@ -513,7 +513,7 @@ function GroupModal({
             <select
               value={visibility}
               onChange={e => setVisibility(e.target.value)}
-              className="w-full h-10 px-3 rounded-[6px] border border-[#e5e7eb] text-[14px] text-[#111827] font-body focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] bg-white"
+              className="w-full h-10 px-3 rounded-6 border border-border-def text-[14px] text-text-pri font-body focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] bg-white"
             >
               <option value="PRIVATE">Private</option>
               <option value="PUBLIC">Public</option>
@@ -521,13 +521,13 @@ function GroupModal({
           </div>
         </div>
         <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[#f3f4f6]">
-          <button onClick={onClose} className="h-9 px-4 rounded-[8px] border border-[#e5e7eb] text-[13px] font-semibold text-[#374151] font-display hover:bg-[#f9fafb] transition-colors">
+          <button onClick={onClose} className="h-9 px-4 rounded-8 border border-border-def text-[13px] font-semibold text-[#374151] font-display hover:bg-bg-hover transition-colors">
             Cancel
           </button>
           <button
             onClick={handleSave}
             disabled={saving}
-            className="h-9 px-4 rounded-[8px] bg-[#d51520] text-white text-[13px] font-semibold font-display hover:bg-[#b91219] transition-colors disabled:opacity-50 flex items-center gap-2"
+            className="h-9 px-4 rounded-8 bg-[#d51520] text-white text-[13px] font-semibold font-display hover:bg-[#b91219] transition-colors disabled:opacity-50 flex items-center gap-2"
           >
             {saving && <Loading01Icon size={14} className="animate-spin" />}
             {isEdit ? 'Save Changes' : 'Create Group'}
@@ -615,9 +615,9 @@ function MembersContent({ group }: { group: ForumGroup }) {
   return (
     <>
       {/* Add member search */}
-      <div className="px-5 py-4 border-b border-[#f3f4f6] flex-shrink-0">
+      <div className="px-5 py-4 border-b border-[#f3f4f6] shrink-0">
         <p className="text-[12px] font-semibold text-[#374151] font-display mb-2">
-          Add Member <span className="font-normal text-[#9ca3af]">· {activeMembers.length} current</span>
+          Add Member <span className="font-normal text-text-mute">· {activeMembers.length} current</span>
         </p>
         <div className="relative">
           <Search01Icon size={14} color="#9ca3af" strokeWidth={1.5} className="absolute left-3 top-1/2 -translate-y-1/2" />
@@ -625,11 +625,11 @@ function MembersContent({ group }: { group: ForumGroup }) {
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Search by name or email…"
-            className="w-full h-9 pl-8 pr-3 rounded-[6px] border border-[#e5e7eb] text-[13px] text-[#111827] font-body focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
+            className="w-full h-9 pl-8 pr-3 rounded-6 border border-border-def text-[13px] text-text-pri font-body focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
           />
         </div>
         {(searchRes.length > 0 || searching) && (
-          <div className="mt-1 border border-[#e5e7eb] rounded-[8px] bg-white shadow-sm overflow-hidden">
+          <div className="mt-1 border border-border-def rounded-8 bg-white shadow-sm overflow-hidden">
             {searching && (
               <div className="flex items-center justify-center py-3">
                 <Loading01Icon size={16} className="animate-spin text-[#d51520]" />
@@ -638,18 +638,18 @@ function MembersContent({ group }: { group: ForumGroup }) {
             {searchRes.map(u => {
               const alreadyMember = activeMembers.some(m => (m.user_id ?? m.userId ?? m.user?.id) === u.id)
               return (
-                <div key={u.id} className="flex items-center justify-between px-3 py-2.5 hover:bg-[#f9fafb] border-b border-[#f3f4f6] last:border-b-0">
+                <div key={u.id} className="flex items-center justify-between px-3 py-2.5 hover:bg-bg-hover border-b border-[#f3f4f6] last:border-b-0">
                   <div>
-                    <p className="text-[13px] font-semibold text-[#111827] font-display">{userName(u)}</p>
-                    <p className="text-[11px] text-[#6b7280] font-body">{u.email}</p>
+                    <p className="text-[13px] font-semibold text-text-pri font-display">{userName(u)}</p>
+                    <p className="text-[11px] text-text-sec font-body">{u.email}</p>
                   </div>
                   {alreadyMember ? (
-                    <span className="text-[11px] text-[#6b7280] font-body">Already member</span>
+                    <span className="text-[11px] text-text-sec font-body">Already member</span>
                   ) : (
                     <button
                       onClick={() => addMember(u)}
                       disabled={addingId === u.id}
-                      className="flex items-center gap-1 h-7 px-3 rounded-[6px] bg-[#d51520] text-white text-[12px] font-semibold font-display hover:bg-[#b91219] transition-colors disabled:opacity-50"
+                      className="flex items-center gap-1 h-7 px-3 rounded-6 bg-[#d51520] text-white text-[12px] font-semibold font-display hover:bg-[#b91219] transition-colors disabled:opacity-50"
                     >
                       {addingId === u.id ? <Loading01Icon size={12} className="animate-spin" /> : <UserAdd01Icon size={12} strokeWidth={2} />}
                       Add
@@ -675,11 +675,11 @@ function MembersContent({ group }: { group: ForumGroup }) {
           </div>
         ) : activeMembers.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 px-6 text-center">
-            <div className="w-12 h-12 rounded-[10px] bg-[#f3f4f6] flex items-center justify-center mb-3">
+            <div className="w-12 h-12 rounded-10 bg-[#f3f4f6] flex items-center justify-center mb-3">
               <UserGroup02Icon size={20} color="#9ca3af" strokeWidth={1.5} />
             </div>
-            <p className="text-[14px] font-semibold text-[#111827] font-display mb-1">No members yet</p>
-            <p className="text-[13px] text-[#6b7280] font-body">Add members using the search above.</p>
+            <p className="text-[14px] font-semibold text-text-pri font-display mb-1">No members yet</p>
+            <p className="text-[13px] text-text-sec font-body">Add members using the search above.</p>
           </div>
         ) : (
           <div>
@@ -689,20 +689,20 @@ function MembersContent({ group }: { group: ForumGroup }) {
               const email = memberEmail(m)
               const role  = roleMap[uid] ?? m.role ?? 'MEMBER'
               return (
-                <div key={uid} className="flex items-center gap-3 px-5 py-3 border-b border-[#f3f4f6] last:border-b-0 hover:bg-[#f9fafb]">
-                  <div className="w-8 h-8 rounded-full bg-[#d51520] flex items-center justify-center flex-shrink-0">
+                <div key={uid} className="flex items-center gap-3 px-5 py-3 border-b border-[#f3f4f6] last:border-b-0 hover:bg-bg-hover">
+                  <div className="w-8 h-8 rounded-full bg-[#d51520] flex items-center justify-center shrink-0">
                     <span className="text-[11px] font-bold text-white font-display">
                       {name.split(' ').map(p => p[0]).join('').slice(0, 2).toUpperCase()}
                     </span>
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-[13px] font-semibold text-[#111827] font-display truncate">{name}</p>
-                    <p className="text-[11px] text-[#6b7280] font-body truncate">{email}</p>
+                    <p className="text-[13px] font-semibold text-text-pri font-display truncate">{name}</p>
+                    <p className="text-[11px] text-text-sec font-body truncate">{email}</p>
                   </div>
                   <select
                     value={role}
                     onChange={e => updateRole(m, e.target.value)}
-                    className="h-7 px-2 rounded-[6px] border border-[#e5e7eb] text-[12px] text-[#374151] font-body bg-white"
+                    className="h-7 px-2 rounded-6 border border-border-def text-[12px] text-[#374151] font-body bg-white"
                   >
                     <option value="MEMBER">Member</option>
                     <option value="MODERATOR">Moderator</option>
@@ -711,7 +711,7 @@ function MembersContent({ group }: { group: ForumGroup }) {
                   <button
                     onClick={() => removeMember(m)}
                     disabled={removingId === uid}
-                    className="text-[#9ca3af] hover:text-[#d51520] transition-colors flex-shrink-0"
+                    className="text-text-mute hover:text-[#d51520] transition-colors shrink-0"
                   >
                     {removingId === uid
                       ? <Loading01Icon size={15} className="animate-spin" />
@@ -740,12 +740,12 @@ function GroupDetailPanel({
       <div className="flex-1 bg-black/40" onClick={onClose} />
       <div className="w-[520px] bg-white h-full flex flex-col shadow-xl">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#f3f4f6] flex-shrink-0">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[#f3f4f6] shrink-0">
           <div>
-            <h2 className="text-[15px] font-bold text-[#111827] font-display">{group.name}</h2>
-            <p className="text-[11px] text-[#9ca3af] font-body mt-0.5">Group members</p>
+            <h2 className="text-[15px] font-bold text-text-pri font-display">{group.name}</h2>
+            <p className="text-[11px] text-text-mute font-body mt-0.5">Group members</p>
           </div>
-          <button onClick={onClose} className="text-[#4b5563] hover:text-[#111827] transition-colors">
+          <button onClick={onClose} className="text-[#4b5563] hover:text-text-pri transition-colors">
             <Cancel01Icon size={18} strokeWidth={1.5} />
           </button>
         </div>
@@ -805,13 +805,13 @@ export default function ForumGroupsPage() {
       {/* Page header */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-[22px] font-bold text-[#111827] font-display">Forum</h1>
+          <h1 className="text-[22px] font-bold text-text-pri font-display">Forum</h1>
           <p className="text-[13px] text-[#4b5563] font-body mt-0.5">Manage groups and browse all posts</p>
         </div>
         {pageTab === 'groups' && (
           <button
             onClick={() => { setEditTarget(null); setShowModal(true) }}
-            className="flex items-center gap-2 h-9 px-4 rounded-[8px] bg-[#d51520] text-white text-[13px] font-semibold font-display hover:bg-[#b91219] transition-colors"
+            className="flex items-center gap-2 h-9 px-4 rounded-8 bg-[#d51520] text-white text-[13px] font-semibold font-display hover:bg-[#b91219] transition-colors"
           >
             <Add01Icon size={15} strokeWidth={2} />
             Create Group
@@ -828,7 +828,7 @@ export default function ForumGroupsPage() {
             className={`flex items-center gap-2 px-4 py-2.5 text-[13px] font-semibold font-display transition-colors border-b-2 -mb-px ${
               pageTab === tab
                 ? 'text-[#d51520] border-[#d51520]'
-                : 'text-[#6b7280] border-transparent hover:text-[#374151]'
+                : 'text-text-sec border-transparent hover:text-[#374151]'
             }`}
           >
             {tab === 'groups' ? <UserGroup02Icon size={14} strokeWidth={1.5} /> : <BubbleChatIcon size={14} strokeWidth={1.5} />}
@@ -844,7 +844,7 @@ export default function ForumGroupsPage() {
 
       {pageTab === 'groups' && <>
       {error && (
-        <div className="flex items-center gap-2 px-4 py-3 rounded-[8px] bg-[#fef2f2] text-[#d51520] text-[13px] mb-4">
+        <div className="flex items-center gap-2 px-4 py-3 rounded-8 bg-[#fef2f2] text-[#d51520] text-[13px] mb-4">
           <AlertCircleIcon size={14} strokeWidth={1.5} />
           {error}
         </div>
@@ -857,15 +857,15 @@ export default function ForumGroupsPage() {
           value={search}
           onChange={e => setSearch(e.target.value)}
           placeholder="Search groups…"
-          className="w-full h-9 pl-8 pr-3 rounded-[8px] border border-[#e5e7eb] text-[13px] text-[#111827] font-body focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
+          className="w-full h-9 pl-8 pr-3 rounded-8 border border-border-def text-[13px] text-text-pri font-body focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
         />
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-[10px] border border-[#eaecf0] overflow-hidden">
-        <div className="grid grid-cols-[1fr_160px_120px_100px_100px_80px] items-center px-4 py-2.5 bg-[#f9fafb] border-b border-[#eaecf0]">
+      <div className="bg-white rounded-10 border border-[#eaecf0] overflow-hidden">
+        <div className="grid grid-cols-[1fr_160px_120px_100px_100px_80px] items-center px-4 py-2.5 bg-bg-hover border-b border-[#eaecf0]">
           {['Name', 'Slug', 'Visibility', 'Status', 'Members', ''].map(h => (
-            <span key={h} className="text-[11px] font-bold uppercase tracking-wider text-[#6b7280] font-display">{h}</span>
+            <span key={h} className="text-[11px] font-bold uppercase tracking-wider text-text-sec font-display">{h}</span>
           ))}
         </div>
 
@@ -875,13 +875,13 @@ export default function ForumGroupsPage() {
           </div>
         ) : filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-center">
-            <div className="w-12 h-12 rounded-[10px] bg-[#f3f4f6] flex items-center justify-center mb-3">
+            <div className="w-12 h-12 rounded-10 bg-[#f3f4f6] flex items-center justify-center mb-3">
               <BubbleChatAddIcon size={22} color="#9ca3af" strokeWidth={1.5} />
             </div>
-            <p className="text-[14px] font-semibold text-[#111827] font-display mb-1">
+            <p className="text-[14px] font-semibold text-text-pri font-display mb-1">
               {search ? 'No groups match your search' : 'No forum groups yet'}
             </p>
-            <p className="text-[13px] text-[#6b7280] font-body max-w-[280px]">
+            <p className="text-[13px] text-text-sec font-body max-w-[280px]">
               {search ? 'Try a different keyword.' : 'Create your first alumni community group to get started.'}
             </p>
           </div>
@@ -889,15 +889,15 @@ export default function ForumGroupsPage() {
           filtered.map(g => (
             <div
               key={g.id}
-              className="grid grid-cols-[1fr_160px_120px_100px_100px_80px] items-center px-4 py-3.5 border-b border-[#f3f4f6] last:border-b-0 hover:bg-[#f9fafb] group"
+              className="grid grid-cols-[1fr_160px_120px_100px_100px_80px] items-center px-4 py-3.5 border-b border-[#f3f4f6] last:border-b-0 hover:bg-bg-hover group"
             >
               <div className="min-w-0">
-                <p className="text-[13px] font-semibold text-[#111827] font-display truncate">{g.name}</p>
+                <p className="text-[13px] font-semibold text-text-pri font-display truncate">{g.name}</p>
                 {g.description && (
-                  <p className="text-[11px] text-[#6b7280] font-body truncate mt-0.5">{g.description}</p>
+                  <p className="text-[11px] text-text-sec font-body truncate mt-0.5">{g.description}</p>
                 )}
               </div>
-              <p className="text-[12px] text-[#6b7280] font-body truncate">{g.slug ?? '—'}</p>
+              <p className="text-[12px] text-text-sec font-body truncate">{g.slug ?? '—'}</p>
               <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold font-display w-fit ${VISIBILITY_STYLE[g.visibility ?? ''] ?? 'bg-[#f3f4f6] text-[#374151]'}`}>
                 {g.visibility ?? '—'}
               </span>
@@ -909,14 +909,14 @@ export default function ForumGroupsPage() {
                 <button
                   onClick={() => setPanelGroup(g)}
                   title="View members & posts"
-                  className="w-7 h-7 flex items-center justify-center rounded-[6px] text-[#6b7280] hover:text-[#111827] hover:bg-[#f3f4f6] transition-colors"
+                  className="w-7 h-7 flex items-center justify-center rounded-6 text-text-sec hover:text-text-pri hover:bg-[#f3f4f6] transition-colors"
                 >
                   <ArrowRight01Icon size={14} strokeWidth={1.5} />
                 </button>
                 <button
                   onClick={() => { setEditTarget(g); setShowModal(true) }}
                   title="Edit group"
-                  className="w-7 h-7 flex items-center justify-center rounded-[6px] text-[#6b7280] hover:text-[#111827] hover:bg-[#f3f4f6] transition-colors"
+                  className="w-7 h-7 flex items-center justify-center rounded-6 text-text-sec hover:text-text-pri hover:bg-[#f3f4f6] transition-colors"
                 >
                   <PencilEdit01Icon size={14} strokeWidth={1.5} />
                 </button>
@@ -925,7 +925,7 @@ export default function ForumGroupsPage() {
                     onClick={() => setArchiveTarget(g)}
                     disabled={archivingId === g.id}
                     title="Archive group"
-                    className="w-7 h-7 flex items-center justify-center rounded-[6px] text-[#6b7280] hover:text-[#d51520] hover:bg-[#fef2f2] transition-colors"
+                    className="w-7 h-7 flex items-center justify-center rounded-6 text-text-sec hover:text-[#d51520] hover:bg-[#fef2f2] transition-colors"
                   >
                     {archivingId === g.id ? <Loading01Icon size={14} className="animate-spin" /> : <Delete01Icon size={14} strokeWidth={1.5} />}
                   </button>
@@ -954,14 +954,14 @@ export default function ForumGroupsPage() {
       {/* Archive confirmation */}
       {archiveTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-          <div className="bg-white rounded-[12px] shadow-xl w-[440px] max-w-[95vw]">
+          <div className="bg-white rounded-12 shadow-xl w-[440px] max-w-[95vw]">
             <div className="px-6 pt-6 pb-4">
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-[#fef2f2] flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 rounded-full bg-[#fef2f2] flex items-center justify-center shrink-0">
                   <AlertCircleIcon size={20} color="#d51520" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <h3 className="text-[15px] font-bold text-[#111827] font-display mb-1">Archive &quot;{archiveTarget.name}&quot;?</h3>
+                  <h3 className="text-[15px] font-bold text-text-pri font-display mb-1">Archive &quot;{archiveTarget.name}&quot;?</h3>
                   <p className="text-[13px] text-[#4b5563] font-body leading-relaxed">
                     The group will be archived and no longer visible to students. Members will retain their records and graduation history.
                   </p>
@@ -971,13 +971,13 @@ export default function ForumGroupsPage() {
             <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[#f3f4f6]">
               <button
                 onClick={() => setArchiveTarget(null)}
-                className="h-9 px-4 rounded-[8px] border border-[#e5e7eb] text-[13px] font-semibold text-[#374151] font-display hover:bg-[#f9fafb] transition-colors"
+                className="h-9 px-4 rounded-8 border border-border-def text-[13px] font-semibold text-[#374151] font-display hover:bg-bg-hover transition-colors"
               >
                 Cancel
               </button>
               <button
                 onClick={confirmArchiveGroup}
-                className="h-9 px-4 rounded-[8px] bg-[#d51520] text-white text-[13px] font-semibold font-display hover:bg-[#b91219] transition-colors"
+                className="h-9 px-4 rounded-8 bg-[#d51520] text-white text-[13px] font-semibold font-display hover:bg-[#b91219] transition-colors"
               >
                 Archive Group
               </button>

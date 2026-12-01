@@ -170,26 +170,26 @@ function AddToCalendarButton({ ev }: { ev: CalEvent }) {
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen(o => !o)}
-        className="inline-flex items-center justify-center gap-1 text-[11px] font-medium font-body text-[#374151] bg-white border border-[#e5e7eb] hover:bg-[#f3f4f6] px-2.5 py-1.5 rounded-[6px] transition-colors"
+        className="inline-flex items-center justify-center gap-1 text-[11px] font-medium font-body text-[#374151] bg-white border border-border-def hover:bg-[#f3f4f6] px-2.5 py-1.5 rounded-6 transition-colors"
       >
         <Calendar01Icon size={10} color="#374151" strokeWidth={2} />
         Add to Calendar
         <ArrowDown01Icon size={9} color="#6b7280" strokeWidth={2} className={open ? 'rotate-180' : ''} />
       </button>
       {open && (
-        <div className="absolute bottom-full mb-1.5 left-0 bg-white border border-[#e5e7eb] rounded-[8px] shadow-lg z-20 min-w-[168px] overflow-hidden py-1">
+        <div className="absolute bottom-full mb-1.5 left-0 bg-white border border-border-def rounded-8 shadow-lg z-20 min-w-[168px] overflow-hidden py-1">
           <a
             href={googleCalUrl(ev)}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-2 px-3 py-2 text-[12px] text-[#374151] hover:bg-[#f9fafb] transition-colors font-body"
+            className="flex items-center gap-2 px-3 py-2 text-[12px] text-[#374151] hover:bg-bg-hover transition-colors font-body"
           >
             Google Calendar
           </a>
           <button
             onClick={() => { downloadIcs(ev); setOpen(false) }}
-            className="w-full flex items-center gap-2 px-3 py-2 text-[12px] text-[#374151] hover:bg-[#f9fafb] transition-colors font-body text-left"
+            className="w-full flex items-center gap-2 px-3 py-2 text-[12px] text-[#374151] hover:bg-bg-hover transition-colors font-body text-left"
           >
             Apple / Outlook (.ics)
           </button>
@@ -232,10 +232,10 @@ function AttendanceCheckIn({ scheduleId, onCheckedIn }: { scheduleId: number; on
           onChange={e => setCode(e.target.value.toUpperCase())}
           placeholder="e.g. A3X7"
           maxLength={10}
-          className="flex-1 h-8 px-2.5 text-[13px] font-body border border-[#bbf7d0] rounded-[6px] bg-white focus:outline-none focus:ring-2 focus:ring-[#15803d]/20 focus:border-[#15803d] uppercase tracking-widest"
+          className="flex-1 h-8 px-2.5 text-[13px] font-body border border-[#bbf7d0] rounded-6 bg-white focus:outline-hidden focus:ring-2 focus:ring-[#15803d]/20 focus:border-[#15803d] uppercase tracking-widest"
         />
         <button type="submit" disabled={loading || !code.trim()}
-          className="h-8 px-3 bg-[#15803d] hover:bg-[#166534] text-white text-[12px] font-semibold font-display rounded-[6px] disabled:opacity-50 transition-colors flex items-center gap-1">
+          className="h-8 px-3 bg-[#15803d] hover:bg-[#166534] text-white text-[12px] font-semibold font-display rounded-6 disabled:opacity-50 transition-colors flex items-center gap-1">
           {loading ? <Loading01Icon size={11} className="animate-spin" strokeWidth={2} /> : 'Mark Present'}
         </button>
       </div>
@@ -256,18 +256,18 @@ function DayPanel({
   const [checkedIn, setCheckedIn] = useState<Record<number, string>>({})
 
   return (
-    <div className="w-[300px] flex-shrink-0 border-l border-[#f3f4f6] flex flex-col bg-white">
+    <div className="w-[300px] shrink-0 border-l border-[#f3f4f6] flex flex-col bg-white">
       {/* Header */}
       <div className="px-4 py-3 border-b border-[#f3f4f6] flex items-center justify-between">
         <div>
-          <p className="text-[14px] font-bold text-[#111827] font-display">
+          <p className="text-[14px] font-bold text-text-pri font-display">
             {weekday}, {day} {MONTHS[month]} {year}
           </p>
-          <p className="text-[11px] text-[#9ca3af] font-body mt-0.5">
+          <p className="text-[11px] text-text-mute font-body mt-0.5">
             {sorted.length} session{sorted.length !== 1 ? 's' : ''}
           </p>
         </div>
-        <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6] transition-colors">
+        <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6] transition-colors">
           <Cancel01Icon size={14} color="#6b7280" strokeWidth={2} />
         </button>
       </div>
@@ -276,10 +276,10 @@ function DayPanel({
       <div className="flex-1 overflow-y-auto p-3 flex flex-col gap-2.5">
         {sorted.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-10 gap-2">
-            <div className="w-10 h-10 rounded-[8px] bg-[#f9fafb] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-8 bg-bg-hover flex items-center justify-center">
               <Calendar01Icon size={18} color="#d1d5db" strokeWidth={1.5} />
             </div>
-            <p className="text-[12px] text-[#9ca3af] font-body text-center">No sessions this day</p>
+            <p className="text-[12px] text-text-mute font-body text-center">No sessions this day</p>
           </div>
         ) : (
           sorted.map(ev => {
@@ -288,10 +288,10 @@ function DayPanel({
             const alreadyIn = myStatus && myStatus !== 'NOT_MARKED' && myStatus !== 'ABSENT'
 
             return (
-              <div key={ev.id} className={`rounded-[8px] p-3 flex flex-col gap-1.5 border ${
+              <div key={ev.id} className={`rounded-8 p-3 flex flex-col gap-1.5 border ${
                 isLive
                   ? 'bg-[#f0fdf4] border-[#bbf7d0]'
-                  : 'bg-[#fef2f2] border-[#fecaca]'
+                  : 'bg-[#fef2f2] border-brix-red-border'
               }`}>
                 {/* Live badge */}
                 {isLive && (
@@ -310,10 +310,10 @@ function DayPanel({
                   </span>
                 </div>
 
-                <p className="text-[11px] text-[#6b7280] font-body">{ev.cohortTitle}</p>
+                <p className="text-[11px] text-text-sec font-body">{ev.cohortTitle}</p>
 
                 {ev.description && (
-                  <p className={`text-[11px] text-[#4b5563] font-body leading-[1.5] border-t pt-1.5 mt-0.5 ${isLive ? 'border-[#bbf7d0]' : 'border-[#fecaca]'}`}>
+                  <p className={`text-[11px] text-[#4b5563] font-body leading-normal border-t pt-1.5 mt-0.5 ${isLive ? 'border-[#bbf7d0]' : 'border-brix-red-border'}`}>
                     {ev.description}
                   </p>
                 )}
@@ -321,19 +321,19 @@ function DayPanel({
                 <div className={`flex items-center gap-1.5 mt-0.5 flex-wrap ${isLive ? 'border-t border-[#bbf7d0] pt-1.5' : ''}`}>
                   {ev.meetingLink ? (
                     <a href={ev.meetingLink} target="_blank" rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 text-[11px] font-semibold font-display text-white bg-[#d51520] hover:bg-[#b81119] px-3 py-1.5 rounded-[6px] transition-colors">
+                      className="inline-flex items-center justify-center gap-1.5 text-[11px] font-semibold font-display text-white bg-[#d51520] hover:bg-brix-red-hover px-3 py-1.5 rounded-6 transition-colors">
                       <LinkSquare01Icon size={11} color="white" strokeWidth={2} />
                       Join Session
                     </a>
                   ) : (
-                    <p className="text-[10px] text-[#9ca3af] font-body">Link not available yet</p>
+                    <p className="text-[10px] text-text-mute font-body">Link not available yet</p>
                   )}
                   {ev.startISO && <AddToCalendarButton ev={ev} />}
                 </div>
 
                 {/* Attendance section */}
                 {ev.attendanceEnabled && (
-                  <div className={`border-t pt-2 mt-0.5 ${isLive ? 'border-[#bbf7d0]' : 'border-[#fecaca]'}`}>
+                  <div className={`border-t pt-2 mt-0.5 ${isLive ? 'border-[#bbf7d0]' : 'border-brix-red-border'}`}>
                     {alreadyIn ? (
                       <div className="flex items-center gap-1.5">
                         <CheckmarkCircle01Icon size={14} color="#15803d" strokeWidth={1.5} />
@@ -347,7 +347,7 @@ function DayPanel({
                         onCheckedIn={(status) => setCheckedIn(prev => ({ ...prev, [ev.id]: status }))}
                       />
                     ) : (
-                      <p className="text-[11px] text-[#9ca3af] font-body">Attendance tracking enabled</p>
+                      <p className="text-[11px] text-text-mute font-body">Attendance tracking enabled</p>
                     )}
                   </div>
                 )}
@@ -368,8 +368,8 @@ function EventChip({ event, onClick }: { event: CalEvent; onClick: () => void })
       onClick={e => { e.stopPropagation(); onClick() }}
       className={`w-full text-left px-1 py-0.5 rounded-[3px] text-[10px] font-semibold font-display truncate transition-colors ${
         isLive
-          ? 'bg-[#ecfdf3] border border-[#bbf7d0] text-[#15803d] hover:bg-[#d1fae5]'
-          : 'bg-[#fef2f2] border border-[#fecaca] text-[#d51520] hover:bg-[#fee2e2]'
+          ? 'bg-status-success-bg border border-[#bbf7d0] text-[#15803d] hover:bg-icon-green-bg'
+          : 'bg-[#fef2f2] border border-brix-red-border text-[#d51520] hover:bg-[#fee2e2]'
       }`}
       title={event.title}
     >
@@ -525,7 +525,7 @@ function CalendarInner() {
         {/* Page header */}
         <div className="pt-7 pb-6 flex items-start justify-between">
           <div>
-            <h1 className="text-[24px] font-bold text-[#111827] font-display leading-tight">My Calendar</h1>
+            <h1 className="text-[24px] font-bold text-text-pri font-display leading-tight">My Calendar</h1>
             <p className="text-[14px] text-[#4b5563] font-body mt-1">
               All your scheduled sessions across enrolled programmes.
             </p>
@@ -538,7 +538,7 @@ function CalendarInner() {
             <span className="text-[13px] font-body">Loading your schedule…</span>
           </div>
         ) : (
-          <div className={`bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_3px_rgba(16,24,40,0.06)] overflow-hidden flex ${panelDay ? 'flex-row' : 'flex-col'}`}>
+          <div className={`bg-white rounded-10 border border-[#eaecf0] shadow-card overflow-hidden flex ${panelDay ? 'flex-row' : 'flex-col'}`}>
 
             {/* Calendar side */}
             <div className="flex-1 flex flex-col min-w-0">
@@ -546,16 +546,16 @@ function CalendarInner() {
               <div className="flex items-center justify-between px-6 py-4 border-b border-[#f3f4f6]">
                 <button
                   onClick={prev}
-                  className="w-8 h-8 flex items-center justify-center rounded-[6px] border border-[#e5e7eb] hover:bg-[#f9fafb] transition-colors"
+                  className="w-8 h-8 flex items-center justify-center rounded-6 border border-border-def hover:bg-bg-hover transition-colors"
                 >
                   <ArrowLeft01Icon size={14} color="#374151" strokeWidth={2} />
                 </button>
-                <h2 className="text-[16px] font-bold text-[#111827] font-display">
+                <h2 className="text-[16px] font-bold text-text-pri font-display">
                   {MONTHS[month]} {year}
                 </h2>
                 <button
                   onClick={next}
-                  className="w-8 h-8 flex items-center justify-center rounded-[6px] border border-[#e5e7eb] hover:bg-[#f9fafb] transition-colors"
+                  className="w-8 h-8 flex items-center justify-center rounded-6 border border-border-def hover:bg-bg-hover transition-colors"
                 >
                   <ArrowRight01Icon size={14} color="#374151" strokeWidth={2} />
                 </button>
@@ -564,7 +564,7 @@ function CalendarInner() {
               {/* Weekday headers */}
               <div className="grid grid-cols-7 border-b border-[#f3f4f6]">
                 {WEEKDAYS.map(day => (
-                  <div key={day} className="py-2.5 text-center text-[11px] font-semibold text-[#9ca3af] font-display uppercase tracking-wide">
+                  <div key={day} className="py-2.5 text-center text-[11px] font-semibold text-text-mute font-display uppercase tracking-wide">
                     {day}
                   </div>
                 ))}
@@ -596,7 +596,7 @@ function CalendarInner() {
                       {day && (
                         <>
                           <span className={[
-                            'text-[12px] font-semibold font-display w-6 h-6 flex items-center justify-center rounded-full flex-shrink-0',
+                            'text-[12px] font-semibold font-display w-6 h-6 flex items-center justify-center rounded-full shrink-0',
                             isToday || isSelected ? 'bg-[#d51520] text-white' : 'text-[#374151]',
                           ].join(' ')}>
                             {day}
@@ -624,11 +624,11 @@ function CalendarInner() {
               {/* Empty state */}
               {events.length === 0 && (
                 <div className="flex flex-col items-center justify-center py-12 gap-3 border-t border-[#f3f4f6]">
-                  <div className="w-12 h-12 rounded-[10px] bg-[#f9fafb] flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-10 bg-bg-hover flex items-center justify-center">
                     <Calendar01Icon size={22} color="#d1d5db" strokeWidth={1.5} />
                   </div>
                   <p className="text-[14px] font-semibold text-[#374151] font-display">No sessions scheduled</p>
-                  <p className="text-[13px] text-[#9ca3af] font-body max-w-[280px] text-center">
+                  <p className="text-[13px] text-text-mute font-body max-w-[280px] text-center">
                     Sessions added by your instructors will appear here.
                   </p>
                 </div>

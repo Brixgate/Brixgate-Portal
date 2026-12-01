@@ -1,8 +1,224 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@import './styles/tokens.css';
+@import './styles/motion.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+  @media (width >= --theme(--breakpoint-sm)) {
+    max-width: none;
+  }
+  @media (width >= 1400px) {
+    max-width: 1400px;
+  }
+}
+
+@theme {
+  --color-bg-canvas: #f7f8fa;
+  --color-bg-surface: #ffffff;
+  --color-bg-sunken: #f3f4f6;
+  --color-bg-hover: #f9fafb;
+
+  --color-brix-red: #d51520;
+  --color-brix-red-hover: #b81119;
+  --color-brix-red-subtle: #fef2f2;
+  --color-brix-red-border: #fecaca;
+  --color-brix-red-light: #fff1f0;
+
+  --color-brix-orange: #ff5748;
+  --color-brix-orange-subtle: #fff1f0;
+
+  --color-brix-purple: #922bf7;
+  --color-brix-purple-deep: #542186;
+  --color-brix-purple-subtle: #ecd9ff;
+  --color-brix-purple-soft: #f5f0ff;
+  --color-brix-purple-gradient: linear-gradient(
+    135deg,
+    #542186 19%,
+    rgba(73, 9, 135, 0.9) 29%,
+    #922bf7 100%
+  );
+
+  --color-text-pri: #111827;
+  --color-text-sec: #6b7280;
+  --color-text-mute: #9ca3af;
+  --color-text-dis: #d1d5db;
+  --color-border-def: #e5e7eb;
+  --color-border-faint: #f3f4f6;
+  --color-status-success: #12b76a;
+  --color-status-success-bg: #ecfdf3;
+  --color-status-warning: #f59e0b;
+  --color-status-warning-bg: #fffbeb;
+  --color-status-error: #d51520;
+  --color-status-error-bg: #fef2f2;
+  --color-status-info: #0ea5e9;
+  --color-status-info-bg: #f0f9ff;
+  --color-icon-purple-bg: #ecd9ff;
+  --color-icon-purple: #7c3aed;
+  --color-icon-gold-bg: #fff6de;
+  --color-icon-gold: #d97706;
+  --color-icon-teal-bg: #ccfbf1;
+  --color-icon-teal: #0d9488;
+  --color-icon-blue-bg: #dbeafe;
+  --color-icon-blue: #2563eb;
+  --color-icon-rose-bg: #ffe4e6;
+  --color-icon-rose: #e11d48;
+  --color-icon-green-bg: #d1fae5;
+  --color-icon-green: #059669;
+
+  --font-display: var(--font-dm-sans), DM Sans, sans-serif;
+  --font-body:
+    'Segoe UI', var(--font-inter), Inter, -apple-system, BlinkMacSystemFont,
+    sans-serif;
+
+  --radius-2: 2px;
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-10: 10px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+
+  --shadow-xs: 0px 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-sm:
+    0px 1px 3px rgba(16, 24, 40, 0.1), 0px 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md:
+    0px 4px 8px -2px rgba(16, 24, 40, 0.1),
+    0px 2px 4px -2px rgba(16, 24, 40, 0.06);
+  --shadow-lg:
+    0px 12px 16px -4px rgba(16, 24, 40, 0.08),
+    0px 4px 6px -2px rgba(16, 24, 40, 0.03);
+  --shadow-card-hover: 0px 4px 12px rgba(16, 24, 40, 0.1);
+
+  --width-sidebar: 260px;
+
+  --height-topbar: 64px;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-shimmer: shimmer 1.5s infinite linear;
+  --animate-fade-in: fade-in 0.15s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
 
 /*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+/*
+  v4 makes form fields transparent; v3 left them on the browser's white field
+  background. Keep the v3 look until each screen is rebuilt.
+*/
+@layer base {
+  input:where(:not([type='button'], [type='reset'], [type='submit'], [type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file'])),
+  textarea,
+  select {
+    background-color: Field;
+  }
+}
+
+/* v3 defaults that v4 changed: grey placeholders and a pointer cursor on buttons. */
+@layer base {
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400, #9ca3af);
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* ─── Portal Layout Utilities ────────────────────────────────────────────────── */
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility scrollbar-thin {
+  /* Scrollbar — very subtle */
+  &::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #e5e7eb;
+    border-radius: 9999px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: #d1d5db;
+  }
+}
+
+@utility animate-shimmer {
+  /* Shimmer skeleton animation */
+  background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+@utility nav-item-active {
+  /* Nav item active state */
+  background-color: #fef2f2;
+  color: #d51520;
+  border-radius: 8px;
+}
+
+@layer utilities {
+  /*
   NOTE: Fonts are loaded via next/font/google in app/layout.tsx.
   next/font injects CSS variables --font-dm-sans and --font-inter onto <html>.
   DO NOT import Google Fonts here — it creates a conflict where the raw font name
@@ -10,37 +226,16 @@
   to appear unloaded until the Google CDN responds.
 */
 
-/* ─── CSS Custom Properties ─────────────────────────────────────────────────── */
-:root {
-  /* shadcn/ui compatibility variables */
-  --background: 0 0% 100%;
-  --foreground: 220 9% 10%;
-  --card: 0 0% 100%;
-  --card-foreground: 220 9% 10%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 220 9% 10%;
-  --primary: 354 82% 44%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 220 14% 96%;
-  --secondary-foreground: 220 9% 10%;
-  --muted: 220 14% 96%;
-  --muted-foreground: 220 9% 46%;
-  --accent: 220 14% 96%;
-  --accent-foreground: 220 9% 10%;
-  --destructive: 354 82% 44%;
-  --destructive-foreground: 0 0% 100%;
-  --border: 220 13% 91%;
-  --input: 220 13% 91%;
-  --ring: 354 82% 44%;
-  --radius: 8px;
+  /* ─── CSS Custom Properties ─────────────────────────────────────────────────── */
+  :root {
+    /* Brixgate layout */
+    --sidebar-width: 260px;
+    --topbar-height: 64px;
+    --content-padding: 32px;
+  }
 
-  /* Brixgate layout */
-  --sidebar-width: 260px;
-  --topbar-height: 64px;
-  --content-padding: 32px;
+  /* ─── Base Styles ────────────────────────────────────────────────────────────── */
 }
-
-/* ─── Base Styles ────────────────────────────────────────────────────────────── */
 @layer base {
   * {
     @apply border-[#E5E7EB];
@@ -72,7 +267,7 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-dm-sans), ui-sans-serif, sans-serif;
     font-weight: 600;
-    color: #111827;
+    color: #111827; /* legacy; rebuilt screens set text-ink */
     letter-spacing: -0.015em;
     line-height: 1.3;
   }
@@ -82,51 +277,20 @@
     min-height: 0;
   }
 
-  /* Remove default outline — handled per-element */
-  *:focus {
-    outline: none;
-  }
-
-  *:focus-visible {
-    outline: 2px solid #D51520;
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
-}
 
-/* ─── Portal Layout Utilities ────────────────────────────────────────────────── */
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  ::selection {
+    background: var(--selection);
+    color: var(--ink);
   }
 
-  /* Scrollbar — very subtle */
-  .scrollbar-thin::-webkit-scrollbar {
-    width: 4px;
-    height: 4px;
-  }
-  .scrollbar-thin::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  .scrollbar-thin::-webkit-scrollbar-thumb {
-    background: #E5E7EB;
-    border-radius: 9999px;
-  }
-  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-    background: #D1D5DB;
-  }
-
-  /* Shimmer skeleton animation */
-  .animate-shimmer {
-    background: linear-gradient(90deg, #F3F4F6 25%, #E5E7EB 50%, #F3F4F6 75%);
-    background-size: 200% 100%;
-    animation: shimmer 1.5s infinite linear;
-  }
-
-  /* Nav item active state */
-  .nav-item-active {
-    background-color: #FEF2F2;
-    color: #D51520;
-    border-radius: 8px;
+  /* Dark mode is only switched on for rebuilt screens (see ThemeProvider). */
+  [data-theme='dark'] body {
+    background-color: var(--canvas);
+    color: var(--ink);
   }
 }
 
@@ -152,17 +316,20 @@
 }
 
 /* ─── Select inputs — consistent cross-browser padding + custom chevron ───────── */
-select {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  padding-left: 0.75rem;   /* 12px */
-  padding-right: 2.5rem;   /* 40px — clear gap before the chevron */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23374151' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.7rem center;
-  background-size: 14px 14px;
-  cursor: pointer;
+/* In @layer base so utility classes (px-*, pr-*, bg-*) still override it, as in v3. */
+@layer base {
+  select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    padding-left: 0.75rem;   /* 12px */
+    padding-right: 2.5rem;   /* 40px — clear gap before the chevron */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23374151' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+    background-size: 14px 14px;
+    cursor: pointer;
+  }
 }
 
 /* ── Rich-text content rendered from admin HTML editor ─────────────────────── */

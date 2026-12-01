@@ -18,9 +18,9 @@ interface Pagination { totalElements?: number; total_elements?: number; total?: 
 
 const STATUSES = ['', 'SUBMITTED', 'CONTACTED', 'IN_DISCUSSION', 'PROPOSAL_SENT', 'NEGOTIATING', 'APPROVED', 'REJECTED', 'ONBOARDED', 'CLOSED']
 const STATUS_STYLE: Record<string, string> = {
-  SUBMITTED:     'bg-[#fffbeb] text-[#b45309]', CONTACTED:     'bg-[#eff6ff] text-[#1d4ed8]',
-  IN_DISCUSSION: 'bg-[#f0f9ff] text-[#0369a1]', PROPOSAL_SENT: 'bg-[#f5f3ff] text-[#7c3aed]',
-  NEGOTIATING:   'bg-[#fff7ed] text-[#c2410c]', APPROVED:      'bg-[#ecfdf3] text-[#027a48]',
+  SUBMITTED:     'bg-status-warning-bg text-[#b45309]', CONTACTED:     'bg-[#eff6ff] text-[#1d4ed8]',
+  IN_DISCUSSION: 'bg-status-info-bg text-[#0369a1]', PROPOSAL_SENT: 'bg-[#f5f3ff] text-icon-purple',
+  NEGOTIATING:   'bg-[#fff7ed] text-[#c2410c]', APPROVED:      'bg-status-success-bg text-[#027a48]',
   REJECTED:      'bg-[#fef2f2] text-[#d51520]', ONBOARDED:     'bg-[#f0fdf4] text-[#15803d]',
   CLOSED:        'bg-[#f3f4f6] text-[#4b5563]',
 }
@@ -57,7 +57,7 @@ export default function AdminOrgRequestsPage() {
     <div className="p-8">
       {/* Page header */}
       <div className="mb-6">
-        <h1 className="text-[22px] font-bold text-[#111827] font-display">Organisation Requests</h1>
+        <h1 className="text-[22px] font-bold text-text-pri font-display">Organisation Requests</h1>
         <p className="text-[13px] text-[#4b5563] font-body mt-0.5">Review partnership and organisation requests</p>
       </div>
 
@@ -65,18 +65,18 @@ export default function AdminOrgRequestsPage() {
         {[{ v: '', l: 'All' }, ...STATUSES.filter(Boolean).map(s => ({ v: s, l: s.replace('_', ' ') }))].map(({ v, l }) => (
           <button key={v} onClick={() => { setStatus(v); setPage(1) }}
             className={`px-3 h-7 rounded-full text-[11px] font-semibold font-display transition-all ${
-              status === v ? 'bg-[#d51520] text-white' : 'bg-white border border-[#e5e7eb] text-[#4b5563] hover:text-[#374151]'
+              status === v ? 'bg-[#d51520] text-white' : 'bg-white border border-border-def text-[#4b5563] hover:text-[#374151]'
             }`}>
             {l}
           </button>
         ))}
       </div>
 
-      <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] overflow-hidden">
+      <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-[#f9fafb] border-b border-[#f3f4f6]">
+              <tr className="bg-bg-hover border-b border-[#f3f4f6]">
                 {['Organisation', 'Contact', 'Email', 'Programme Interest', 'Status', 'Date', ''].map(h => (
                   <th key={h} className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4b5563] font-display">{h}</th>
                 ))}
@@ -92,12 +92,12 @@ export default function AdminOrgRequestsPage() {
               )) : requests.length === 0 ? (
                 <tr><td colSpan={7} className="px-4 py-16 text-center">
                   <Building01Icon size={32} color="#d1d5db" strokeWidth={1.5} className="mx-auto mb-3" />
-                  <p className="text-[14px] font-semibold text-[#111827] font-display">No requests found</p>
+                  <p className="text-[14px] font-semibold text-text-pri font-display">No requests found</p>
                 </td></tr>
               ) : requests.map(r => (
                 <tr key={r.id} onClick={() => router.push(`/admin/organization-requests/${r.id}`)}
                   className="border-b border-[#f3f4f6] hover:bg-[#fafafa] cursor-pointer">
-                  <td className="px-4 py-3.5"><p className="text-[13px] font-semibold text-[#111827] font-display">{r.organizationName ?? r.organization_name ?? '—'}</p></td>
+                  <td className="px-4 py-3.5"><p className="text-[13px] font-semibold text-text-pri font-display">{r.organizationName ?? r.organization_name ?? '—'}</p></td>
                   <td className="px-4 py-3.5"><p className="text-[13px] text-[#374151] font-body">{r.contactName ?? r.contact_name ?? '—'}</p></td>
                   <td className="px-4 py-3.5"><p className="text-[12px] text-[#4b5563] font-body">{r.contactEmail ?? r.contact_email ?? '—'}</p></td>
                   <td className="px-4 py-3.5"><p className="text-[12px] text-[#4b5563] font-body truncate max-w-[140px]">{r.programInterest ?? r.program_interest ?? '—'}</p></td>
@@ -119,8 +119,8 @@ export default function AdminOrgRequestsPage() {
           <div className="px-4 py-3 flex items-center justify-between border-t border-[#f3f4f6]">
             <p className="text-[12px] text-[#4b5563] font-body">Page {page} of {pagination.totalPages ?? pagination.total_pages ?? 1}</p>
             <div className="flex gap-1">
-              <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page <= 1} className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body disabled:opacity-40 hover:bg-[#f9fafb]">Prev</button>
-              <button onClick={() => setPage(p => p + 1)} disabled={!(pagination.hasNext ?? pagination.has_next)} className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body disabled:opacity-40 hover:bg-[#f9fafb]">Next</button>
+              <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page <= 1} className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body disabled:opacity-40 hover:bg-bg-hover">Prev</button>
+              <button onClick={() => setPage(p => p + 1)} disabled={!(pagination.hasNext ?? pagination.has_next)} className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body disabled:opacity-40 hover:bg-bg-hover">Next</button>
             </div>
           </div>
         )}

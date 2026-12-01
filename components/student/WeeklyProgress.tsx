@@ -36,9 +36,9 @@ export default function WeeklyProgress() {
   const loggedDaysCount = week.filter((d) => d.isLoggedIn).length
 
   return (
-    <div className="bg-white rounded-[10px] px-5 py-5 shadow-[0px_1px_3px_rgba(16,24,40,0.06)]">
+    <div className="bg-white rounded-10 px-5 py-5 shadow-card">
       <div className="flex items-center justify-between mb-4">
-        <p className="text-[15px] font-semibold text-[#111827] font-display leading-none">
+        <p className="text-[15px] font-semibold text-text-pri font-display leading-none">
           Weekly Progress
         </p>
         <span className="text-[12px] font-medium text-[#4b5563] font-body">
@@ -87,7 +87,7 @@ export default function WeeklyProgress() {
           return (
             <div
               key={day}
-              className="flex flex-col items-center justify-center gap-1 rounded-[6px] transition-all"
+              className="flex flex-col items-center justify-center gap-1 rounded-6 transition-all"
               style={{ backgroundColor: bg, border, height: '52px' }}
             >
               <p

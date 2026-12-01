@@ -110,7 +110,7 @@ function ResourceTypeChip({ type }: { type: string }) {
     IMAGE: '#0d9488', PRESENTATION: '#d97706', LECTURE: '#374151',
   }
   return (
-    <span className="inline-flex items-center px-1.5 py-0.5 rounded-[4px] text-[9px] font-bold font-display uppercase"
+    <span className="inline-flex items-center px-1.5 py-0.5 rounded-4 text-[9px] font-bold font-display uppercase"
       style={{ background: (colors[type] ?? '#374151') + '18', color: colors[type] ?? '#374151' }}>
       {type}
     </span>
@@ -407,9 +407,9 @@ function CurriculumTab({ cohortId, programId, parentLoading, onProgramIdResolved
     const assignedModules = allModules.filter(m => cohortModuleIds.has(m.id))
     return (
       <div className="flex flex-col h-full overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#f3f4f6] flex items-center justify-between flex-shrink-0 bg-white">
+        <div className="px-6 py-4 border-b border-[#f3f4f6] flex items-center justify-between shrink-0 bg-white">
           <div>
-            <p className="text-[13px] font-semibold text-[#111827] font-display">
+            <p className="text-[13px] font-semibold text-text-pri font-display">
               {(loading || parentLoading) ? '…' : `${cohortModuleIds.size} module${cohortModuleIds.size !== 1 ? 's' : ''} assigned to this cohort`}
             </p>
             <p className="text-[12px] text-[#4b5563] font-body mt-0.5">Click &ldquo;Edit Curriculum&rdquo; to change assignments</p>
@@ -421,7 +421,7 @@ function CurriculumTab({ cohortId, programId, parentLoading, onProgramIdResolved
               </p>
             )}
             <button onClick={enterEditMode} disabled={entering || loading}
-              className="flex items-center gap-2 h-9 px-4 border border-[#e5e7eb] rounded-[8px] text-[12px] font-medium text-[#374151] font-display hover:bg-[#f9fafb] transition-colors disabled:opacity-50">
+              className="flex items-center gap-2 h-9 px-4 border border-border-def rounded-8 text-[12px] font-medium text-[#374151] font-display hover:bg-bg-hover transition-colors disabled:opacity-50">
               {entering
                 ? <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />
                 : <PencilEdit01Icon size={13} color="#374151" strokeWidth={1.5} />}
@@ -433,21 +433,21 @@ function CurriculumTab({ cohortId, programId, parentLoading, onProgramIdResolved
           {(loading || parentLoading) ? (
             Array.from({ length: 4 }).map((_, i) => (
               <div key={i} className="flex items-center gap-3 px-6 py-4 border-b border-[#f3f4f6]">
-                <div className="w-5 h-5 rounded bg-[#e5e7eb] animate-pulse flex-shrink-0" />
-                <div className="h-4 bg-[#e5e7eb] rounded animate-pulse flex-1" />
+                <div className="w-5 h-5 rounded bg-border-def animate-pulse shrink-0" />
+                <div className="h-4 bg-border-def rounded animate-pulse flex-1" />
               </div>
             ))
           ) : assignedModules.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 text-center px-6">
-              <div className="w-14 h-14 rounded-[12px] bg-[#f3f4f6] flex items-center justify-center mb-4">
+              <div className="w-14 h-14 rounded-12 bg-[#f3f4f6] flex items-center justify-center mb-4">
                 <BookOpen01Icon size={28} color="#d1d5db" strokeWidth={1.5} />
               </div>
-              <p className="text-[14px] font-semibold text-[#111827] font-display mb-1">No modules assigned</p>
+              <p className="text-[14px] font-semibold text-text-pri font-display mb-1">No modules assigned</p>
               <p className="text-[13px] text-[#4b5563] font-body max-w-[280px]">
                 Click &ldquo;Edit Curriculum&rdquo; to assign modules from the programme pool
               </p>
               <button onClick={enterEditMode} disabled={entering}
-                className="mt-5 flex items-center gap-2 h-9 px-4 bg-[#d51520] text-white rounded-[8px] text-[12px] font-semibold font-display hover:bg-[#b81119] transition-colors disabled:opacity-50">
+                className="mt-5 flex items-center gap-2 h-9 px-4 bg-[#d51520] text-white rounded-8 text-[12px] font-semibold font-display hover:bg-brix-red-hover transition-colors disabled:opacity-50">
                 {entering
                   ? <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />
                   : <PencilEdit01Icon size={13} color="white" strokeWidth={1.5} />}
@@ -465,21 +465,21 @@ function CurriculumTab({ cohortId, programId, parentLoading, onProgramIdResolved
                     if (readExpandedId === m.id) { setReadExpandedId(null); return }
                     setReadExpandedId(m.id)
                     await fetchLessons(m)
-                  }} className="w-full flex items-center gap-3 px-6 py-4 hover:bg-[#f9fafb] transition-colors text-left">
+                  }} className="w-full flex items-center gap-3 px-6 py-4 hover:bg-bg-hover transition-colors text-left">
                     {isOpen
-                      ? <ArrowDown01Icon  size={14} color="#4b5563" strokeWidth={2} className="flex-shrink-0" />
-                      : <ArrowRight01Icon size={14} color="#4b5563" strokeWidth={2} className="flex-shrink-0" />}
-                    <div className="w-6 h-6 rounded-full bg-[#fef2f2] flex items-center justify-center flex-shrink-0">
+                      ? <ArrowDown01Icon  size={14} color="#4b5563" strokeWidth={2} className="shrink-0" />
+                      : <ArrowRight01Icon size={14} color="#4b5563" strokeWidth={2} className="shrink-0" />}
+                    <div className="w-6 h-6 rounded-full bg-[#fef2f2] flex items-center justify-center shrink-0">
                       <span className="text-[10px] font-bold text-[#d51520] font-display">{idx + 1}</span>
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-[13px] font-semibold text-[#111827] font-display truncate">{m.title}</p>
+                      <p className="text-[13px] font-semibold text-text-pri font-display truncate">{m.title}</p>
                       {m.description && <p className="text-[11px] text-[#4b5563] font-body mt-0.5 truncate">{m.description.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()}</p>}
                     </div>
-                    <div className="flex items-center gap-3 flex-shrink-0">
+                    <div className="flex items-center gap-3 shrink-0">
                       {m.status && (
                         <span className={`text-[9px] font-bold font-display px-1.5 py-0.5 rounded-[3px] uppercase tracking-wide ${
-                          m.status === 'PUBLISHED' ? 'bg-[#ecfdf3] text-[#027a48]' : 'bg-[#fffbeb] text-[#b45309]'
+                          m.status === 'PUBLISHED' ? 'bg-status-success-bg text-[#027a48]' : 'bg-status-warning-bg text-[#b45309]'
                         }`}>{m.status}</span>
                       )}
                       <span className="text-[11px] text-[#4b5563] font-body">
@@ -491,7 +491,7 @@ function CurriculumTab({ cohortId, programId, parentLoading, onProgramIdResolved
                     <div className="px-6 pb-4 pt-1 bg-[#fafafa] border-t border-[#f3f4f6]">
                       {loadingModuleId === m.id ? (
                         <div className="pl-9 py-3">
-                          <div className="h-3 bg-[#e5e7eb] rounded animate-pulse w-1/3" />
+                          <div className="h-3 bg-border-def rounded animate-pulse w-1/3" />
                         </div>
                       ) : (
                         <>
@@ -501,9 +501,9 @@ function CurriculumTab({ cohortId, programId, parentLoading, onProgramIdResolved
                               <div className="flex flex-col gap-0.5 pl-9">
                                 {lessons.map(l => (
                                   <div key={l.id} className="flex items-center gap-2 py-1.5">
-                                    <VideoReplayIcon size={12} color="#4b5563" strokeWidth={1.5} className="flex-shrink-0" />
+                                    <VideoReplayIcon size={12} color="#4b5563" strokeWidth={1.5} className="shrink-0" />
                                     <span className="text-[12px] font-medium text-[#374151] font-body flex-1 truncate">{l.title}</span>
-                                    <span className="text-[10px] text-[#4b5563] font-body flex-shrink-0">{l.content_type}{l.duration ? ` · ${l.duration}min` : ''}</span>
+                                    <span className="text-[10px] text-[#4b5563] font-body shrink-0">{l.content_type}{l.duration ? ` · ${l.duration}min` : ''}</span>
                                   </div>
                                 ))}
                               </div>
@@ -515,7 +515,7 @@ function CurriculumTab({ cohortId, programId, parentLoading, onProgramIdResolved
                               <div className="flex flex-col gap-0.5 pl-9">
                                 {resources.map(r => (
                                   <div key={r.id} className="flex items-center gap-2 py-1.5">
-                                    <File01Icon size={12} color="#4b5563" strokeWidth={1.5} className="flex-shrink-0" />
+                                    <File01Icon size={12} color="#4b5563" strokeWidth={1.5} className="shrink-0" />
                                     <span className="text-[12px] font-medium text-[#374151] font-body flex-1 truncate">{r.title}</span>
                                     <ResourceTypeChip type={r.type} />
                                   </div>
@@ -543,8 +543,8 @@ function CurriculumTab({ cohortId, programId, parentLoading, onProgramIdResolved
   return (
     <div className="flex h-full overflow-hidden">
       {/* Left panel: programme pool */}
-      <div className="w-[320px] flex-shrink-0 border-r border-[#f3f4f6] flex flex-col">
-        <div className="px-5 py-4 border-b border-[#f3f4f6] bg-white flex-shrink-0">
+      <div className="w-[320px] shrink-0 border-r border-[#f3f4f6] flex flex-col">
+        <div className="px-5 py-4 border-b border-[#f3f4f6] bg-white shrink-0">
           <div className="flex items-center gap-2">
             <DatabaseIcon size={14} color="#4b5563" strokeWidth={1.5} />
             <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#4b5563] font-display">Programme Pool</p>
@@ -559,10 +559,10 @@ function CurriculumTab({ cohortId, programId, parentLoading, onProgramIdResolved
           {(loading || parentLoading) ? (
             Array.from({ length: 5 }).map((_, i) => (
               <div key={i} className="flex items-start gap-3 px-5 py-3.5 border-b border-[#f3f4f6] bg-white">
-                <div className="w-5 h-5 rounded bg-[#e5e7eb] animate-pulse flex-shrink-0 mt-0.5" />
+                <div className="w-5 h-5 rounded bg-border-def animate-pulse shrink-0 mt-0.5" />
                 <div className="flex-1">
-                  <div className="h-3.5 bg-[#e5e7eb] rounded animate-pulse w-3/4 mb-1.5" />
-                  <div className="h-3 bg-[#e5e7eb] rounded animate-pulse w-1/2" />
+                  <div className="h-3.5 bg-border-def rounded animate-pulse w-3/4 mb-1.5" />
+                  <div className="h-3 bg-border-def rounded animate-pulse w-1/2" />
                 </div>
               </div>
             ))
@@ -583,17 +583,17 @@ function CurriculumTab({ cohortId, programId, parentLoading, onProgramIdResolved
               return (
                 <div key={m.id} className="border-b border-[#f3f4f6] last:border-0 bg-white">
                   <div className={`flex items-center gap-2.5 px-4 py-3 transition-colors ${
-                    state !== 'none' ? 'bg-[#fef9f9]' : 'hover:bg-[#f9fafb]'
+                    state !== 'none' ? 'bg-[#fef9f9]' : 'hover:bg-bg-hover'
                   }`}>
                     {/* 3-state checkbox */}
                     <button
                       onClick={() => toggleModule(m)}
-                      className={`w-5 h-5 rounded-[5px] border-2 flex-shrink-0 flex items-center justify-center transition-all ${
+                      className={`w-5 h-5 rounded-[5px] border-2 shrink-0 flex items-center justify-center transition-all ${
                         state === 'full'
                           ? 'bg-[#d51520] border-[#d51520]'
                           : state === 'partial'
                           ? 'bg-white border-[#d51520]'
-                          : 'border-[#d1d5db] bg-white hover:border-[#9ca3af]'
+                          : 'border-[#d1d5db] bg-white hover:border-text-mute'
                       }`}
                     >
                       {state === 'full' && (
@@ -608,16 +608,16 @@ function CurriculumTab({ cohortId, programId, parentLoading, onProgramIdResolved
                     {/* Title — click to toggle */}
                     <button onClick={() => toggleModule(m)} className="flex-1 min-w-0 text-left">
                       <p className={`text-[13px] font-semibold font-display leading-tight truncate ${
-                        state !== 'none' ? 'text-[#d51520]' : 'text-[#111827]'
+                        state !== 'none' ? 'text-[#d51520]' : 'text-text-pri'
                       }`}>{m.title}</p>
                       {m.description && (
-                        <p className="text-[11px] text-[#6b7280] font-body mt-0.5 truncate">{m.description.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()}</p>
+                        <p className="text-[11px] text-text-sec font-body mt-0.5 truncate">{m.description.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()}</p>
                       )}
                     </button>
                     {/* Expand toggle */}
                     <button
                       onClick={() => toggleExpand(m)}
-                      className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6] transition-colors flex-shrink-0"
+                      className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6] transition-colors shrink-0"
                     >
                       {isLoading
                         ? <Loading01Icon size={13} className="animate-spin" color="#6b7280" strokeWidth={2} />
@@ -629,23 +629,23 @@ function CurriculumTab({ cohortId, programId, parentLoading, onProgramIdResolved
                   </div>
                   {/* Expanded lessons */}
                   {isExpanded && (
-                    <div className="bg-[#f9fafb] border-t border-[#f3f4f6] px-4 py-2">
+                    <div className="bg-bg-hover border-t border-[#f3f4f6] px-4 py-2">
                       {isLoading ? (
                         <div className="py-3 pl-11">
-                          <div className="h-3 bg-[#e5e7eb] rounded animate-pulse w-1/2 mb-2" />
-                          <div className="h-3 bg-[#e5e7eb] rounded animate-pulse w-2/3" />
+                          <div className="h-3 bg-border-def rounded animate-pulse w-1/2 mb-2" />
+                          <div className="h-3 bg-border-def rounded animate-pulse w-2/3" />
                         </div>
                       ) : lessons.length === 0 ? (
-                        <p className="text-[12px] text-[#9ca3af] font-body py-3 pl-11">No lessons in this module</p>
+                        <p className="text-[12px] text-text-mute font-body py-3 pl-11">No lessons in this module</p>
                       ) : (
                         <div className="py-1">
                           {lessons.map(l => {
                             const checked = selectedLessonIds.has(l.id)
                             return (
                               <button key={l.id} onClick={() => toggleLesson(l.id, m.id)}
-                                className="w-full flex items-center gap-2.5 py-2 px-1 rounded-[6px] hover:bg-[#f0f0f2] transition-colors text-left group">
-                                <div className={`w-4 h-4 rounded-[4px] border-2 flex-shrink-0 flex items-center justify-center transition-all ml-8 ${
-                                  checked ? 'bg-[#d51520] border-[#d51520]' : 'border-[#d1d5db] bg-white group-hover:border-[#9ca3af]'
+                                className="w-full flex items-center gap-2.5 py-2 px-1 rounded-6 hover:bg-[#f0f0f2] transition-colors text-left group">
+                                <div className={`w-4 h-4 rounded-4 border-2 shrink-0 flex items-center justify-center transition-all ml-8 ${
+                                  checked ? 'bg-[#d51520] border-[#d51520]' : 'border-[#d1d5db] bg-white group-hover:border-text-mute'
                                 }`}>
                                   {checked && (
                                     <svg width="8" height="6" viewBox="0 0 8 6" fill="none">
@@ -653,12 +653,12 @@ function CurriculumTab({ cohortId, programId, parentLoading, onProgramIdResolved
                                     </svg>
                                   )}
                                 </div>
-                                <VideoReplayIcon size={11} color={checked ? '#d51520' : '#9ca3af'} strokeWidth={1.5} className="flex-shrink-0" />
+                                <VideoReplayIcon size={11} color={checked ? '#d51520' : '#9ca3af'} strokeWidth={1.5} className="shrink-0" />
                                 <span className={`flex-1 text-[12px] font-medium font-body truncate min-w-0 ${checked ? 'text-[#d51520]' : 'text-[#374151]'}`}>
                                   {l.title}
                                 </span>
                                 {l.content_type && (
-                                  <span className="text-[10px] text-[#9ca3af] font-body flex-shrink-0">
+                                  <span className="text-[10px] text-text-mute font-body shrink-0">
                                     {l.content_type}{l.duration ? ` · ${l.duration}m` : ''}
                                   </span>
                                 )}
@@ -678,13 +678,13 @@ function CurriculumTab({ cohortId, programId, parentLoading, onProgramIdResolved
 
       {/* Right panel: cohort curriculum preview */}
       <div className="flex-1 flex flex-col overflow-hidden bg-white">
-        <div className="px-6 py-4 border-b border-[#f3f4f6] flex items-center justify-between flex-shrink-0">
+        <div className="px-6 py-4 border-b border-[#f3f4f6] flex items-center justify-between shrink-0">
           <div>
             <div className="flex items-center gap-2 mb-0.5">
               <BookOpen01Icon size={14} color="#d51520" strokeWidth={1.5} />
               <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#d51520] font-display">Cohort Curriculum</p>
             </div>
-            <p className="text-[12px] text-[#6b7280] font-body">
+            <p className="text-[12px] text-text-sec font-body">
               {selectedModuleCount} module{selectedModuleCount !== 1 ? 's' : ''} · {selectedLessonIds.size} lesson{selectedLessonIds.size !== 1 ? 's' : ''} selected
             </p>
           </div>
@@ -695,11 +695,11 @@ function CurriculumTab({ cohortId, programId, parentLoading, onProgramIdResolved
               </p>
             )}
             <button onClick={() => { setMode('read'); setExpandedModuleId(null); setSelectedModuleIds(new Set()); setSelectedLessonIds(new Set()); load() }}
-              className="h-9 px-4 rounded-[8px] border border-[#e5e7eb] text-[12px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] transition-colors">
+              className="h-9 px-4 rounded-8 border border-border-def text-[12px] font-medium text-[#374151] font-body hover:bg-bg-hover transition-colors">
               Cancel
             </button>
             <button onClick={saveCurriculum} disabled={saving}
-              className="h-9 px-4 rounded-[8px] bg-[#d51520] text-[12px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-50 flex items-center gap-2 transition-colors">
+              className="h-9 px-4 rounded-8 bg-[#d51520] text-[12px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-50 flex items-center gap-2 transition-colors">
               {saving && <Loading01Icon size={12} className="animate-spin" strokeWidth={2} />}
               Save Curriculum
             </button>
@@ -708,11 +708,11 @@ function CurriculumTab({ cohortId, programId, parentLoading, onProgramIdResolved
         <div className="flex-1 overflow-y-auto p-6">
           {selectedModuleCount === 0 ? (
             <div className="flex flex-col items-center justify-center py-16 text-center">
-              <div className="w-14 h-14 rounded-[12px] bg-[#f3f4f6] flex items-center justify-center mb-4">
+              <div className="w-14 h-14 rounded-12 bg-[#f3f4f6] flex items-center justify-center mb-4">
                 <BookOpen01Icon size={24} color="#d1d5db" strokeWidth={1.5} />
               </div>
-              <p className="text-[14px] font-semibold text-[#111827] font-display mb-1">No modules selected</p>
-              <p className="text-[13px] text-[#6b7280] font-body max-w-[280px]">
+              <p className="text-[14px] font-semibold text-text-pri font-display mb-1">No modules selected</p>
+              <p className="text-[13px] text-text-sec font-body max-w-[280px]">
                 Tick modules and lessons from the programme pool on the left
               </p>
             </div>
@@ -723,35 +723,35 @@ function CurriculumTab({ cohortId, programId, parentLoading, onProgramIdResolved
                 const selectedForMe = lessons.filter(l => selectedLessonIds.has(l.id))
                 const state         = getModuleState(m.id)
                 return (
-                  <div key={m.id} className={`rounded-[10px] border px-4 py-3.5 transition-colors ${
-                    state === 'full' ? 'border-[#fecdca] bg-[#fef2f2]' : 'border-[#e5e7eb] bg-[#f9fafb]'
+                  <div key={m.id} className={`rounded-10 border px-4 py-3.5 transition-colors ${
+                    state === 'full' ? 'border-[#fecdca] bg-[#fef2f2]' : 'border-border-def bg-bg-hover'
                   }`}>
                     <div className="flex items-center gap-3">
-                      <div className="w-6 h-6 rounded-full bg-[#d51520] flex items-center justify-center flex-shrink-0">
+                      <div className="w-6 h-6 rounded-full bg-[#d51520] flex items-center justify-center shrink-0">
                         <span className="text-[10px] font-bold text-white font-display">{idx + 1}</span>
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className={`text-[13px] font-semibold font-display truncate ${
-                          state === 'full' ? 'text-[#d51520]' : 'text-[#111827]'
+                          state === 'full' ? 'text-[#d51520]' : 'text-text-pri'
                         }`}>{m.title}</p>
-                        <p className="text-[11px] text-[#6b7280] font-body mt-0.5">
+                        <p className="text-[11px] text-text-sec font-body mt-0.5">
                           {selectedForMe.length} of {lessons.length} lesson{lessons.length !== 1 ? 's' : ''} included
                         </p>
                       </div>
                       {state === 'partial' && (
-                        <span className="text-[9px] font-bold font-display px-1.5 py-0.5 rounded-[4px] uppercase bg-[#fffbeb] text-[#b45309] border border-[#fde68a] flex-shrink-0">
+                        <span className="text-[9px] font-bold font-display px-1.5 py-0.5 rounded-4 uppercase bg-status-warning-bg text-[#b45309] border border-[#fde68a] shrink-0">
                           Partial
                         </span>
                       )}
                       {state === 'full' && (
-                        <CheckmarkCircle01Icon size={14} color="#d51520" strokeWidth={1.5} className="flex-shrink-0" />
+                        <CheckmarkCircle01Icon size={14} color="#d51520" strokeWidth={1.5} className="shrink-0" />
                       )}
                     </div>
                     {state === 'partial' && selectedForMe.length > 0 && (
-                      <div className="mt-2.5 pt-2.5 border-t border-[#e5e7eb] pl-9 flex flex-col gap-1">
+                      <div className="mt-2.5 pt-2.5 border-t border-border-def pl-9 flex flex-col gap-1">
                         {selectedForMe.map(l => (
                           <div key={l.id} className="flex items-center gap-2">
-                            <VideoReplayIcon size={11} color="#9ca3af" strokeWidth={1.5} className="flex-shrink-0" />
+                            <VideoReplayIcon size={11} color="#9ca3af" strokeWidth={1.5} className="shrink-0" />
                             <span className="text-[11px] text-[#374151] font-body truncate">{l.title}</span>
                           </div>
                         ))}
@@ -833,12 +833,12 @@ function AddFacilitatorModal({ cohortId, onClose, onAdded }: { cohortId: string;
 
   return (
     <>
-      <div className="fixed inset-0 bg-black/30 z-[59]" onClick={onClose} />
-      <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[60] bg-white rounded-[12px] shadow-[0px_12px_32px_rgba(16,24,40,0.16)] w-[480px] min-h-[520px] flex flex-col overflow-hidden">
+      <div className="fixed inset-0 bg-black/30 z-59" onClick={onClose} />
+      <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-60 bg-white rounded-12 shadow-[0px_12px_32px_rgba(16,24,40,0.16)] w-[480px] min-h-[520px] flex flex-col overflow-hidden">
         {/* Header */}
         <div className="px-6 pt-5 pb-4 border-b border-[#f3f4f6] flex items-center justify-between">
           <div>
-            <h3 className="text-[15px] font-bold text-[#111827] font-display">Add Facilitator</h3>
+            <h3 className="text-[15px] font-bold text-text-pri font-display">Add Facilitator</h3>
             <p className="text-[12px] text-[#4b5563] font-body mt-0.5">Assign an instructor or admin to this cohort</p>
           </div>
           <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#f3f4f6] transition-colors">
@@ -856,13 +856,13 @@ function AddFacilitatorModal({ cohortId, onClose, onAdded }: { cohortId: string;
               <input
                 type="text" value={query} onChange={e => onQueryChange(e.target.value)}
                 placeholder="Name or email…"
-                className="w-full h-10 pl-9 pr-3.5 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body text-[#111827] placeholder:text-[#9ca3af] focus:outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10"
+                className="w-full h-10 pl-9 pr-3.5 border border-border-def rounded-6 text-[13px] font-body text-text-pri placeholder:text-text-mute focus:outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10"
               />
               {loadingExperts && <Loading01Icon size={14} className="absolute right-3 top-1/2 -translate-y-1/2 animate-spin" color="#9ca3af" strokeWidth={2} />}
 
               {/* Results dropdown — absolutely positioned so it overlays content below */}
               {results.length > 0 && !selected && (
-                <div className="absolute top-full left-0 right-0 z-20 mt-1 bg-white border border-[#e5e7eb] rounded-[8px] shadow-[0px_4px_8px_rgba(16,24,40,0.10)] overflow-hidden"
+                <div className="absolute top-full left-0 right-0 z-20 mt-1 bg-white border border-border-def rounded-8 shadow-[0px_4px_8px_rgba(16,24,40,0.10)] overflow-hidden"
                   style={{ maxHeight: '320px', overflowY: 'auto' }}>
                   {results.map(u => (
                     <button
@@ -873,17 +873,17 @@ function AddFacilitatorModal({ cohortId, onClose, onAdded }: { cohortId: string;
                         setSelected(u)
                         setQuery(u.name)
                       }}
-                      className="w-full flex items-center gap-3 px-4 py-3 hover:bg-[#f9fafb] transition-colors text-left border-b border-[#f3f4f6] last:border-0"
+                      className="w-full flex items-center gap-3 px-4 py-3 hover:bg-bg-hover transition-colors text-left border-b border-[#f3f4f6] last:border-0"
                     >
-                      <div className="w-8 h-8 rounded-full bg-[#fef2f2] flex items-center justify-center flex-shrink-0">
+                      <div className="w-8 h-8 rounded-full bg-[#fef2f2] flex items-center justify-center shrink-0">
                         <span className="text-[11px] font-bold text-[#d51520] font-display">{getInitials(u.name)}</span>
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-[13px] font-medium text-[#111827] font-body truncate">{u.name}</p>
+                        <p className="text-[13px] font-medium text-text-pri font-body truncate">{u.name}</p>
                         <p className="text-[11px] text-[#4b5563] font-body truncate">{u.email}</p>
                       </div>
                       {u.role && (
-                        <span className="text-[10px] font-semibold text-[#4b5563] bg-[#f3f4f6] px-2 py-0.5 rounded-full font-display flex-shrink-0">{u.role}</span>
+                        <span className="text-[10px] font-semibold text-[#4b5563] bg-[#f3f4f6] px-2 py-0.5 rounded-full font-display shrink-0">{u.role}</span>
                       )}
                     </button>
                   ))}
@@ -893,15 +893,15 @@ function AddFacilitatorModal({ cohortId, onClose, onAdded }: { cohortId: string;
 
             {/* Selected user chip */}
             {selected && (
-              <div className="mt-2 flex items-center gap-2 px-3 py-2 bg-[#fef2f2] border border-[#fecdca] rounded-[8px]">
-                <div className="w-7 h-7 rounded-full bg-[#d51520] flex items-center justify-center flex-shrink-0">
+              <div className="mt-2 flex items-center gap-2 px-3 py-2 bg-[#fef2f2] border border-[#fecdca] rounded-8">
+                <div className="w-7 h-7 rounded-full bg-[#d51520] flex items-center justify-center shrink-0">
                   <span className="text-[10px] font-bold text-white font-display">{getInitials(selected.name ?? selected.email)}</span>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-[12px] font-semibold text-[#111827] font-body truncate">{selected.name ?? selected.email}</p>
+                  <p className="text-[12px] font-semibold text-text-pri font-body truncate">{selected.name ?? selected.email}</p>
                   <p className="text-[11px] text-[#4b5563] font-body truncate">{selected.email}</p>
                 </div>
-                <button onClick={() => { setSelected(null); setQuery('') }} className="text-[#d51520] hover:text-[#b81119]">
+                <button onClick={() => { setSelected(null); setQuery('') }} className="text-[#d51520] hover:text-brix-red-hover">
                   <Cancel01Icon size={13} strokeWidth={2} />
                 </button>
               </div>
@@ -914,10 +914,10 @@ function AddFacilitatorModal({ cohortId, onClose, onAdded }: { cohortId: string;
             <div className="flex gap-2">
               {(['INSTRUCTOR', 'ADMIN'] as const).map(r => (
                 <button key={r} onClick={() => setRole(r)}
-                  className={`flex-1 h-10 rounded-[8px] text-[13px] font-semibold font-display border transition-colors ${
+                  className={`flex-1 h-10 rounded-8 text-[13px] font-semibold font-display border transition-colors ${
                     role === r
                       ? 'bg-[#fef2f2] border-[#fecdca] text-[#d51520]'
-                      : 'bg-white border-[#e5e7eb] text-[#374151] hover:bg-[#f9fafb]'
+                      : 'bg-white border-border-def text-[#374151] hover:bg-bg-hover'
                   }`}>
                   {r === 'INSTRUCTOR' ? 'Instructor' : 'Admin'}
                 </button>
@@ -934,11 +934,11 @@ function AddFacilitatorModal({ cohortId, onClose, onAdded }: { cohortId: string;
 
         {/* Footer */}
         <div className="px-6 pb-5 flex gap-2">
-          <button onClick={onClose} className="flex-1 h-10 rounded-[8px] border border-[#e5e7eb] text-[13px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] transition-colors">
+          <button onClick={onClose} className="flex-1 h-10 rounded-8 border border-border-def text-[13px] font-medium text-[#374151] font-body hover:bg-bg-hover transition-colors">
             Cancel
           </button>
           <button onClick={handleAdd} disabled={!selected || saving}
-            className="flex-1 h-10 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-50 flex items-center justify-center gap-2 transition-colors">
+            className="flex-1 h-10 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-50 flex items-center justify-center gap-2 transition-colors">
             {saving && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
             Add Facilitator
           </button>
@@ -1111,18 +1111,18 @@ function CertificatesTab({ cohortId, programId }: { cohortId: string; programId:
 
   if (loadingInit) return (
     <div className="p-8 flex flex-col gap-4">
-      {[120, 200, 160].map((w, i) => <div key={i} className="h-8 bg-[#f3f4f6] rounded-[8px] animate-pulse" style={{ width: w }} />)}
+      {[120, 200, 160].map((w, i) => <div key={i} className="h-8 bg-[#f3f4f6] rounded-8 animate-pulse" style={{ width: w }} />)}
     </div>
   )
 
   if (certTypes.length === 0) return (
     <div className="flex flex-col items-center justify-center h-full py-24 text-center px-6">
-      <div className="w-16 h-16 rounded-[12px] bg-[#f9fafb] flex items-center justify-center mb-4">
+      <div className="w-16 h-16 rounded-12 bg-bg-hover flex items-center justify-center mb-4">
         <Certificate01Icon size={28} color="#d1d5db" strokeWidth={1.5} />
       </div>
-      <p className="text-[15px] font-bold text-[#111827] font-display mb-2">No certificate types found</p>
+      <p className="text-[15px] font-bold text-text-pri font-display mb-2">No certificate types found</p>
       <p className="text-[13px] text-[#4b5563] font-body max-w-[320px]">
-        Create certificate types first in <span className="font-semibold text-[#111827]">Certificates → Certificate Types</span> in the sidebar.
+        Create certificate types first in <span className="font-semibold text-text-pri">Certificates → Certificate Types</span> in the sidebar.
       </p>
     </div>
   )
@@ -1138,28 +1138,28 @@ function CertificatesTab({ cohortId, programId }: { cohortId: string; programId:
           const t = certTypes.find(c => c.id === id)
           setCertTemplateUrl(t?.template_url ?? t?.templateUrl ?? '')
         }}
-          className="h-9 px-3 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body outline-none focus:border-[#d51520] bg-white">
+          className="h-9 px-3 border border-border-def rounded-8 text-[13px] font-body outline-hidden focus:border-[#d51520] bg-white">
           {certTypes.map(t => <option key={t.id} value={t.id}>{t.name ?? t.title ?? `Type #${t.id}`}</option>)}
         </select>
-        <span className="text-[12px] text-[#9ca3af] font-body">{issuedMembers.length} of {members.length} issued</span>
+        <span className="text-[12px] text-text-mute font-body">{issuedMembers.length} of {members.length} issued</span>
       </div>
 
       {/* Template URL — required by backend; auto-filled from cert type, editable */}
       <div className="flex flex-col gap-1">
         <label className="text-[12px] font-semibold text-[#374151] font-display">
           Certificate template URL
-          <span className="text-[#9ca3af] font-normal ml-1">(auto-filled from type — paste a custom link to override)</span>
+          <span className="text-text-mute font-normal ml-1">(auto-filled from type — paste a custom link to override)</span>
         </label>
         <input
           value={certTemplateUrl}
           onChange={e => setCertTemplateUrl(e.target.value)}
           placeholder="Defaults to the portal's built-in template if left empty"
-          className="h-9 px-3 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body outline-none focus:border-[#d51520] bg-white w-full"
+          className="h-9 px-3 border border-border-def rounded-8 text-[13px] font-body outline-hidden focus:border-[#d51520] bg-white w-full"
         />
       </div>
 
       {successCount !== null && (
-        <div className="flex items-center gap-2 px-4 py-3 bg-[#ecfdf3] border border-[#a7f3d0] rounded-[8px]">
+        <div className="flex items-center gap-2 px-4 py-3 bg-status-success-bg border border-[#a7f3d0] rounded-8">
           <CheckmarkCircle01Icon size={16} color="#16a34a" strokeWidth={1.5} />
           <p className="text-[13px] font-semibold text-[#027a48] font-display">{successCount} certificate{successCount !== 1 ? 's' : ''} issued successfully</p>
           <button onClick={() => setSuccessCount(null)} className="ml-auto text-[#027a48] hover:text-[#015c37]"><Cancel01Icon size={14} strokeWidth={2} /></button>
@@ -1167,7 +1167,7 @@ function CertificatesTab({ cohortId, programId }: { cohortId: string; programId:
       )}
 
       {error && (
-        <div className="flex items-center gap-2 px-4 py-3 bg-[#fef2f2] border border-[#fecdca] rounded-[8px]">
+        <div className="flex items-center gap-2 px-4 py-3 bg-[#fef2f2] border border-[#fecdca] rounded-8">
           <AlertCircleIcon size={14} color="#d51520" strokeWidth={1.5} />
           <p className="text-[13px] text-[#d51520] font-body">{error}</p>
         </div>
@@ -1175,9 +1175,9 @@ function CertificatesTab({ cohortId, programId }: { cohortId: string; programId:
 
       {/* Already issued */}
       {issuedMembers.length > 0 && (
-        <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] overflow-hidden">
-          <div className="px-5 py-3 border-b border-[#f3f4f6] bg-[#f9fafb]">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6b7280] font-display">
+        <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs overflow-hidden">
+          <div className="px-5 py-3 border-b border-[#f3f4f6] bg-bg-hover">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-text-sec font-display">
               Issued — {issuedMembers.length} student{issuedMembers.length !== 1 ? 's' : ''}
             </p>
           </div>
@@ -1185,14 +1185,14 @@ function CertificatesTab({ cohortId, programId }: { cohortId: string; programId:
             ? Array.from({ length: 3 }).map((_, i) => <div key={i} className="px-5 py-3 border-b border-[#f3f4f6]"><div className="h-4 w-48 bg-[#f3f4f6] rounded animate-pulse" /></div>)
             : issuedMembers.map(m => (
               <div key={m.userId} className="flex items-center gap-3 px-5 py-3 border-b border-[#f3f4f6] last:border-0 bg-[#fafafa]">
-                <div className="w-8 h-8 rounded-full bg-[#ecfdf3] flex items-center justify-center flex-shrink-0">
+                <div className="w-8 h-8 rounded-full bg-status-success-bg flex items-center justify-center shrink-0">
                   <span className="text-[11px] font-bold text-[#027a48] font-display">{getInitials(m.name)}</span>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-[13px] font-semibold text-[#111827] font-display truncate">{m.name}</p>
+                  <p className="text-[13px] font-semibold text-text-pri font-display truncate">{m.name}</p>
                   <p className="text-[11px] text-[#4b5563] font-body">{m.email}</p>
                 </div>
-                <div className="flex items-center gap-1 flex-shrink-0">
+                <div className="flex items-center gap-1 shrink-0">
                   <Certificate01Icon size={12} color="#16a34a" strokeWidth={1.5} />
                   <span className="text-[10px] font-semibold text-[#027a48] font-display">Issued</span>
                 </div>
@@ -1203,11 +1203,11 @@ function CertificatesTab({ cohortId, programId }: { cohortId: string; programId:
       )}
 
       {/* Not yet issued */}
-      <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] overflow-hidden">
-        <div className="px-5 py-3 border-b border-[#f3f4f6] bg-[#f9fafb] flex items-center justify-between">
+      <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs overflow-hidden">
+        <div className="px-5 py-3 border-b border-[#f3f4f6] bg-bg-hover flex items-center justify-between">
           <button onClick={toggleAll} disabled={unissuedMembers.length === 0}
-            className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6b7280] font-display hover:text-[#d51520] transition-colors disabled:opacity-40">
-            <div className={`w-4 h-4 rounded-[4px] border-2 flex items-center justify-center transition-all ${allUnissuedSelected ? 'bg-[#d51520] border-[#d51520]' : 'border-[#d1d5db] bg-white'}`}>
+            className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-text-sec font-display hover:text-[#d51520] transition-colors disabled:opacity-40">
+            <div className={`w-4 h-4 rounded-4 border-2 flex items-center justify-center transition-all ${allUnissuedSelected ? 'bg-[#d51520] border-[#d51520]' : 'border-[#d1d5db] bg-white'}`}>
               {allUnissuedSelected && <svg width="8" height="6" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>}
             </div>
             Not issued — {unissuedMembers.length} student{unissuedMembers.length !== 1 ? 's' : ''}
@@ -1218,19 +1218,19 @@ function CertificatesTab({ cohortId, programId }: { cohortId: string; programId:
         </div>
         {unissuedMembers.length === 0 ? (
           <div className="px-5 py-10 text-center">
-            <p className="text-[13px] text-[#9ca3af] font-body">All students have received this certificate.</p>
+            <p className="text-[13px] text-text-mute font-body">All students have received this certificate.</p>
           </div>
         ) : unissuedMembers.map(m => (
           <button key={m.userId} onClick={() => toggleStudent(m.userId)}
             className={`w-full flex items-center gap-3 px-5 py-3.5 border-b border-[#f3f4f6] last:border-0 text-left transition-colors ${selectedStudents.has(m.userId) ? 'bg-[#fef2f2]' : 'hover:bg-[#fafafa]'}`}>
-            <div className={`w-5 h-5 rounded-[5px] border-2 flex items-center justify-center flex-shrink-0 transition-all ${selectedStudents.has(m.userId) ? 'bg-[#d51520] border-[#d51520]' : 'border-[#d1d5db] bg-white'}`}>
+            <div className={`w-5 h-5 rounded-[5px] border-2 flex items-center justify-center shrink-0 transition-all ${selectedStudents.has(m.userId) ? 'bg-[#d51520] border-[#d51520]' : 'border-[#d1d5db] bg-white'}`}>
               {selectedStudents.has(m.userId) && <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>}
             </div>
-            <div className="w-8 h-8 rounded-full bg-[#fef2f2] flex items-center justify-center flex-shrink-0">
+            <div className="w-8 h-8 rounded-full bg-[#fef2f2] flex items-center justify-center shrink-0">
               <span className="text-[11px] font-bold text-[#d51520] font-display">{getInitials(m.name)}</span>
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-[13px] font-semibold text-[#111827] font-display truncate">{m.name}</p>
+              <p className="text-[13px] font-semibold text-text-pri font-display truncate">{m.name}</p>
               <p className="text-[11px] text-[#4b5563] font-body">{m.email}</p>
             </div>
           </button>
@@ -1239,12 +1239,12 @@ function CertificatesTab({ cohortId, programId }: { cohortId: string; programId:
 
       {/* Issue footer */}
       {selectedStudents.size > 0 && (
-        <div className="sticky bottom-0 bg-white border border-[#eaecf0] rounded-[10px] shadow-[0px_4px_8px_rgba(16,24,40,0.10)] px-5 py-4 flex items-center justify-between gap-4">
+        <div className="sticky bottom-0 bg-white border border-[#eaecf0] rounded-10 shadow-[0px_4px_8px_rgba(16,24,40,0.10)] px-5 py-4 flex items-center justify-between gap-4">
           <p className="text-[13px] font-body text-[#374151]">
-            Issue <span className="font-semibold text-[#111827]">{selectedTypeName}</span> to <span className="font-semibold text-[#111827]">{selectedStudents.size}</span> student{selectedStudents.size !== 1 ? 's' : ''}
+            Issue <span className="font-semibold text-text-pri">{selectedTypeName}</span> to <span className="font-semibold text-text-pri">{selectedStudents.size}</span> student{selectedStudents.size !== 1 ? 's' : ''}
           </p>
           <button onClick={handleIssue} disabled={issuing}
-            className="flex items-center gap-2 h-10 px-5 bg-[#d51520] text-white rounded-[8px] text-[13px] font-semibold font-display hover:bg-[#b81119] disabled:opacity-50 transition-colors">
+            className="flex items-center gap-2 h-10 px-5 bg-[#d51520] text-white rounded-8 text-[13px] font-semibold font-display hover:bg-brix-red-hover disabled:opacity-50 transition-colors">
             {issuing && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
             Issue {selectedStudents.size} Certificate{selectedStudents.size !== 1 ? 's' : ''}
           </button>
@@ -1326,21 +1326,21 @@ function PeopleTab({ cohortId }: { cohortId: string }) {
   useEffect(() => { loadPeople() }, [loadPeople])
 
   const COMP_STYLE: Record<string, string> = {
-    'COMPLETED':    'bg-[#ecfdf3] text-[#027a48]',
+    'COMPLETED':    'bg-status-success-bg text-[#027a48]',
     'IN PROGRESS':  'bg-[#eff6ff] text-[#1d4ed8]',
     'NOT STARTED':  'bg-[#f3f4f6] text-[#4b5563]',
   }
   const STATUS_STYLE: Record<string, string> = {
-    ENROLLED:   'bg-[#ecfdf3] text-[#027a48]',
-    ACTIVE:     'bg-[#ecfdf3] text-[#027a48]',
-    PENDING:    'bg-[#fffbeb] text-[#b45309]',
+    ENROLLED:   'bg-status-success-bg text-[#027a48]',
+    ACTIVE:     'bg-status-success-bg text-[#027a48]',
+    PENDING:    'bg-status-warning-bg text-[#b45309]',
     CANCELLED:  'bg-[#fef2f2] text-[#d51520]',
   }
   const ROLE_STYLE: Record<string, string> = {
-    STUDENT:     'bg-[#ecfdf3] text-[#027a48]',
+    STUDENT:     'bg-status-success-bg text-[#027a48]',
     INSTRUCTOR:  'bg-[#eff6ff] text-[#1d4ed8]',
     ADMIN:       'bg-[#fef2f2] text-[#d51520]',
-    TEAM_LEAD:   'bg-[#fffbeb] text-[#b45309]',
+    TEAM_LEAD:   'bg-status-warning-bg text-[#b45309]',
   }
 
   const isTeam = (type: string) => type === 'TEAM' || type === 'TEAM MEMBER' || type === 'TEAM_MEMBER'
@@ -1367,20 +1367,20 @@ function PeopleTab({ cohortId }: { cohortId: string }) {
       )}
       <div className="px-6 pt-4 pb-3 flex items-center justify-between gap-3">
         <div className="relative flex-1 max-w-[320px]">
-          <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#9ca3af]" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+          <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-mute" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607z" />
           </svg>
           <input
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Search by name or email…"
-            className="w-full h-9 pl-8 pr-3 rounded-[8px] border border-[#e5e7eb] text-[13px] text-[#111827] font-body outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
+            className="w-full h-9 pl-8 pr-3 rounded-8 border border-border-def text-[13px] text-text-pri font-body outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
           />
         </div>
-        <div className="flex items-center gap-2 flex-shrink-0">
-          <p className="text-[12px] text-[#9ca3af] font-body">{rows.length} member{rows.length !== 1 ? 's' : ''}</p>
+        <div className="flex items-center gap-2 shrink-0">
+          <p className="text-[12px] text-text-mute font-body">{rows.length} member{rows.length !== 1 ? 's' : ''}</p>
           <button onClick={() => setShowAddFacilitator(true)}
-            className="flex items-center gap-2 h-9 px-4 bg-[#d51520] text-white rounded-[8px] text-[12px] font-semibold font-display hover:bg-[#b81119] transition-colors">
+            className="flex items-center gap-2 h-9 px-4 bg-[#d51520] text-white rounded-8 text-[12px] font-semibold font-display hover:bg-brix-red-hover transition-colors">
             <UserAdd01Icon size={14} color="white" strokeWidth={1.5} />
             Add Facilitator
           </button>
@@ -1389,7 +1389,7 @@ function PeopleTab({ cohortId }: { cohortId: string }) {
       <div className="px-6 pb-4 overflow-x-auto">
         <table className="w-full">
           <thead>
-            <tr className="bg-[#f9fafb] border-b border-[#f3f4f6]">
+            <tr className="bg-bg-hover border-b border-[#f3f4f6]">
               {['Name', 'Email', 'Role', 'Plan', 'Seats', 'Status', 'Progress', 'Joined'].map(h => (
                 <th key={h}
                   className={`px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4b5563] font-display ${
@@ -1420,7 +1420,7 @@ function PeopleTab({ cohortId }: { cohortId: string }) {
                 }`}
               >
                 <td className="px-4 py-3.5">
-                  <p className="text-[13px] font-semibold text-[#111827] font-display">{r.name}</p>
+                  <p className="text-[13px] font-semibold text-text-pri font-display">{r.name}</p>
                   {r.organizationName && (
                     <p className="text-[11px] text-[#4b5563] font-body mt-0.5 flex items-center gap-1">
                       <Building01Icon size={10} color="#4b5563" strokeWidth={1.5} />
@@ -1441,13 +1441,13 @@ function PeopleTab({ cohortId }: { cohortId: string }) {
                 </td>
                 <td className="px-4 py-3.5">
                   <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-display ${
-                    isTeam(r.enrollmentType) ? 'bg-[#fffbeb] text-[#b45309]' : 'bg-[#f3f4f6] text-[#4b5563]'
+                    isTeam(r.enrollmentType) ? 'bg-status-warning-bg text-[#b45309]' : 'bg-[#f3f4f6] text-[#4b5563]'
                   }`}>
                     {r.enrollmentType}
                   </span>
                 </td>
                 <td className="px-4 py-3.5 text-center">
-                  <span className="text-[13px] font-semibold text-[#111827] font-display">{r.seats}</span>
+                  <span className="text-[13px] font-semibold text-text-pri font-display">{r.seats}</span>
                 </td>
                 <td className="px-4 py-3.5">
                   {r.enrollmentStatus !== '—'
@@ -1477,7 +1477,7 @@ function PeopleTab({ cohortId }: { cohortId: string }) {
       {/* ── Backdrop ─────────────────────────────────────────────────────────── */}
       {selectedPerson && (
         <div
-          className="fixed inset-0 bg-black/20 z-[49]"
+          className="fixed inset-0 bg-black/20 z-49"
           onClick={() => setSelectedPerson(null)}
         />
       )}
@@ -1489,17 +1489,17 @@ function PeopleTab({ cohortId }: { cohortId: string }) {
         {selectedPerson && (
           <>
             {/* Panel header */}
-            <div className="px-6 pt-6 pb-5 border-b border-[#f3f4f6] flex-shrink-0">
+            <div className="px-6 pt-6 pb-5 border-b border-[#f3f4f6] shrink-0">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-4">
                   {/* Avatar */}
-                  <div className="w-14 h-14 rounded-full bg-[#fef2f2] flex items-center justify-center flex-shrink-0">
+                  <div className="w-14 h-14 rounded-full bg-[#fef2f2] flex items-center justify-center shrink-0">
                     <span className="text-[18px] font-bold text-[#d51520] font-display">
                       {getInitials(selectedPerson.name)}
                     </span>
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-[16px] font-bold text-[#111827] font-display leading-tight">
+                    <h3 className="text-[16px] font-bold text-text-pri font-display leading-tight">
                       {selectedPerson.name}
                     </h3>
                     <p className="text-[13px] text-[#4b5563] font-body mt-0.5 break-all">
@@ -1516,7 +1516,7 @@ function PeopleTab({ cohortId }: { cohortId: string }) {
                 </div>
                 <button
                   onClick={() => setSelectedPerson(null)}
-                  className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#f3f4f6] transition-colors flex-shrink-0 mt-0.5"
+                  className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#f3f4f6] transition-colors shrink-0 mt-0.5"
                 >
                   <Cancel01Icon size={16} color="#4b5563" strokeWidth={1.5} />
                 </button>
@@ -1535,7 +1535,7 @@ function PeopleTab({ cohortId }: { cohortId: string }) {
                   <div>
                     <p className="text-[11px] text-[#4b5563] font-body mb-0.5">Plan Type</p>
                     <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold font-display ${
-                      isTeam(selectedPerson.enrollmentType) ? 'bg-[#fffbeb] text-[#b45309]' : 'bg-[#f3f4f6] text-[#4b5563]'
+                      isTeam(selectedPerson.enrollmentType) ? 'bg-status-warning-bg text-[#b45309]' : 'bg-[#f3f4f6] text-[#4b5563]'
                     }`}>
                       {selectedPerson.enrollmentType}
                     </span>
@@ -1590,10 +1590,10 @@ function PeopleTab({ cohortId }: { cohortId: string }) {
                   </div>
                   {/* Org name */}
                   <div className="flex items-center gap-2 mb-4">
-                    <div className="w-8 h-8 rounded-[8px] bg-[#fffbeb] flex items-center justify-center flex-shrink-0">
+                    <div className="w-8 h-8 rounded-8 bg-status-warning-bg flex items-center justify-center shrink-0">
                       <Building01Icon size={14} color="#b45309" strokeWidth={1.5} />
                     </div>
-                    <p className="text-[14px] font-semibold text-[#111827] font-display">
+                    <p className="text-[14px] font-semibold text-text-pri font-display">
                       {selectedPerson.organizationName}
                     </p>
                   </div>
@@ -1606,21 +1606,21 @@ function PeopleTab({ cohortId }: { cohortId: string }) {
                     {teammates.map(t => (
                       <div
                         key={t.key}
-                        className={`flex items-center gap-3 px-3 py-2.5 rounded-[8px] border transition-colors cursor-pointer ${
+                        className={`flex items-center gap-3 px-3 py-2.5 rounded-8 border transition-colors cursor-pointer ${
                           t.key === selectedPerson.key
                             ? 'border-[#d51520] bg-[#fef2f2]'
-                            : 'border-[#f3f4f6] bg-[#f9fafb] hover:bg-[#f3f4f6]'
+                            : 'border-[#f3f4f6] bg-bg-hover hover:bg-[#f3f4f6]'
                         }`}
                         onClick={() => setSelectedPerson(t)}
                       >
-                        <div className="w-8 h-8 rounded-full bg-[#e5e7eb] flex items-center justify-center flex-shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-border-def flex items-center justify-center shrink-0">
                           <span className="text-[11px] font-bold text-[#374151] font-display">
                             {getInitials(t.name)}
                           </span>
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className={`text-[13px] font-semibold font-display truncate ${
-                            t.key === selectedPerson.key ? 'text-[#d51520]' : 'text-[#111827]'
+                            t.key === selectedPerson.key ? 'text-[#d51520]' : 'text-text-pri'
                           }`}>
                             {t.name}
                             {t.key === selectedPerson.key && (
@@ -1631,9 +1631,9 @@ function PeopleTab({ cohortId }: { cohortId: string }) {
                           </p>
                           <p className="text-[11px] text-[#4b5563] font-body truncate">{t.email}</p>
                         </div>
-                        <span className={`flex-shrink-0 text-[9px] font-bold font-display px-1.5 py-0.5 rounded-[4px] uppercase tracking-wide ${
+                        <span className={`shrink-0 text-[9px] font-bold font-display px-1.5 py-0.5 rounded-4 uppercase tracking-wide ${
                           isTeam(t.enrollmentType) && t.enrollmentType !== 'TEAM MEMBER' && t.enrollmentType !== 'TEAM_MEMBER'
-                            ? 'bg-[#fffbeb] text-[#b45309]'
+                            ? 'bg-status-warning-bg text-[#b45309]'
                             : 'bg-[#f3f4f6] text-[#4b5563]'
                         }`}>
                           {t.enrollmentType === 'TEAM' ? 'Lead' : 'Member'}
@@ -1754,12 +1754,12 @@ function OptionEditor({ opts, onChange }: {
         <div key={i} className="flex items-center gap-2">
           <input value={opt.value} onChange={e => updateOpt(i, 'value', e.target.value)}
             placeholder="Value (e.g. YES)"
-            className="flex-1 h-8 px-2.5 border border-[#e5e7eb] rounded-[6px] text-[12px] font-body focus:outline-none focus:border-[#d51520]" />
+            className="flex-1 h-8 px-2.5 border border-border-def rounded-6 text-[12px] font-body focus:outline-hidden focus:border-[#d51520]" />
           <input value={opt.label ?? ''} onChange={e => updateOpt(i, 'label', e.target.value)}
             placeholder="Label (optional)"
-            className="flex-1 h-8 px-2.5 border border-[#e5e7eb] rounded-[6px] text-[12px] font-body focus:outline-none focus:border-[#d51520]" />
+            className="flex-1 h-8 px-2.5 border border-border-def rounded-6 text-[12px] font-body focus:outline-hidden focus:border-[#d51520]" />
           <button onClick={() => removeOpt(i)}
-            className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#fef2f2] flex-shrink-0">
+            className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#fef2f2] shrink-0">
             <Delete01Icon size={13} color="#d51520" strokeWidth={1.5} />
           </button>
         </div>
@@ -1831,10 +1831,10 @@ function QuestionModal({ formId, question, defaultReviewTarget, onClose, onSaved
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
-      <div className="bg-white rounded-[12px] shadow-[0px_12px_16px_-4px_rgba(16,24,40,0.08)] w-full max-w-[520px] max-h-[90vh] flex flex-col">
+      <div className="bg-white rounded-12 shadow-[0px_12px_16px_-4px_rgba(16,24,40,0.08)] w-full max-w-[520px] max-h-[90vh] flex flex-col">
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#f3f4f6]">
-          <h3 className="text-[15px] font-bold text-[#111827] font-display">{question ? 'Edit Question' : 'Add Question'}</h3>
-          <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6]">
+          <h3 className="text-[15px] font-bold text-text-pri font-display">{question ? 'Edit Question' : 'Add Question'}</h3>
+          <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6]">
             <Cancel01Icon size={15} color="#6b7280" strokeWidth={1.5} />
           </button>
         </div>
@@ -1844,21 +1844,21 @@ function QuestionModal({ formId, question, defaultReviewTarget, onClose, onSaved
             <label className="text-[12px] font-semibold text-[#374151] font-display block mb-1.5">Question text <span className="text-[#d51520]">*</span></label>
             <textarea value={text} onChange={e => { setText(e.target.value); setError('') }} rows={3}
               placeholder="e.g. How clear were the facilitator's explanations?"
-              className="w-full border border-[#e5e7eb] rounded-[6px] px-3 py-2 text-[13px] font-body resize-none focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]" />
+              className="w-full border border-border-def rounded-6 px-3 py-2 text-[13px] font-body resize-none focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]" />
           </div>
           {/* Type + Review Target row */}
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="text-[12px] font-semibold text-[#374151] font-display block mb-1.5">Question type</label>
               <select value={type} onChange={e => setType(e.target.value)}
-                className="w-full h-9 px-2.5 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body focus:outline-none focus:border-[#d51520] bg-white">
+                className="w-full h-9 px-2.5 border border-border-def rounded-6 text-[13px] font-body focus:outline-hidden focus:border-[#d51520] bg-white">
                 {QUESTION_TYPES.map(t => <option key={t} value={t}>{t.replace(/_/g, ' ')}</option>)}
               </select>
             </div>
             <div>
               <label className="text-[12px] font-semibold text-[#374151] font-display block mb-1.5">Review target <span className="text-[#d51520]">*</span></label>
               <select value={reviewTarget} onChange={e => setReviewTarget(e.target.value)}
-                className="w-full h-9 px-2.5 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body focus:outline-none focus:border-[#d51520] bg-white">
+                className="w-full h-9 px-2.5 border border-border-def rounded-6 text-[13px] font-body focus:outline-hidden focus:border-[#d51520] bg-white">
                 {REVIEW_TARGETS.map(t => <option key={t} value={t}>{t.replace(/_/g, ' ')}</option>)}
               </select>
             </div>
@@ -1867,7 +1867,7 @@ function QuestionModal({ formId, question, defaultReviewTarget, onClose, onSaved
           <div>
             <label className="text-[12px] font-semibold text-[#374151] font-display block mb-1.5">Display order</label>
             <input type="number" value={order} onChange={e => setOrder(Number(e.target.value))} min={1}
-              className="w-full h-9 px-2.5 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body focus:outline-none focus:border-[#d51520]" />
+              className="w-full h-9 px-2.5 border border-border-def rounded-6 text-[13px] font-body focus:outline-hidden focus:border-[#d51520]" />
           </div>
           {/* Rating config */}
           {type === 'RATING' && (
@@ -1875,12 +1875,12 @@ function QuestionModal({ formId, question, defaultReviewTarget, onClose, onSaved
               <div>
                 <label className="text-[12px] font-semibold text-[#374151] font-display block mb-1.5">Minimum</label>
                 <input type="number" value={rMin} onChange={e => setRMin(Number(e.target.value))}
-                  className="w-full h-9 px-2.5 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body focus:outline-none focus:border-[#d51520]" />
+                  className="w-full h-9 px-2.5 border border-border-def rounded-6 text-[13px] font-body focus:outline-hidden focus:border-[#d51520]" />
               </div>
               <div>
                 <label className="text-[12px] font-semibold text-[#374151] font-display block mb-1.5">Maximum</label>
                 <input type="number" value={rMax} onChange={e => setRMax(Number(e.target.value))}
-                  className="w-full h-9 px-2.5 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body focus:outline-none focus:border-[#d51520]" />
+                  className="w-full h-9 px-2.5 border border-border-def rounded-6 text-[13px] font-body focus:outline-hidden focus:border-[#d51520]" />
               </div>
             </div>
           )}
@@ -1894,7 +1894,7 @@ function QuestionModal({ formId, question, defaultReviewTarget, onClose, onSaved
           {/* Required toggle */}
           <label className="flex items-center gap-2.5 cursor-pointer">
             <div onClick={() => setRequired(v => !v)}
-              className={`w-9 h-5 rounded-full transition-colors flex-shrink-0 ${required ? 'bg-[#d51520]' : 'bg-[#e5e7eb]'}`}>
+              className={`w-9 h-5 rounded-full transition-colors shrink-0 ${required ? 'bg-[#d51520]' : 'bg-border-def'}`}>
               <div className={`w-4 h-4 bg-white rounded-full shadow mt-0.5 transition-transform ${required ? 'translate-x-4' : 'translate-x-0.5'}`} />
             </div>
             <span className="text-[13px] text-[#374151] font-body">Required question</span>
@@ -1902,9 +1902,9 @@ function QuestionModal({ formId, question, defaultReviewTarget, onClose, onSaved
           {error && <p className="text-[12px] text-[#d51520] font-body">{error}</p>}
         </div>
         <div className="px-6 py-4 border-t border-[#f3f4f6] flex items-center justify-end gap-2">
-          <button onClick={onClose} className="h-9 px-4 border border-[#e5e7eb] text-[#374151] text-[13px] font-semibold font-display rounded-[8px] hover:bg-[#f9fafb]">Cancel</button>
+          <button onClick={onClose} className="h-9 px-4 border border-border-def text-[#374151] text-[13px] font-semibold font-display rounded-8 hover:bg-bg-hover">Cancel</button>
           <button onClick={save} disabled={saving}
-            className="flex items-center gap-2 h-9 px-5 bg-[#d51520] hover:bg-[#b81119] text-white text-[13px] font-semibold font-display rounded-[8px] disabled:opacity-50 transition-colors">
+            className="flex items-center gap-2 h-9 px-5 bg-[#d51520] hover:bg-brix-red-hover text-white text-[13px] font-semibold font-display rounded-8 disabled:opacity-50 transition-colors">
             {saving && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
             {question ? 'Save changes' : 'Add question'}
           </button>
@@ -1957,10 +1957,10 @@ function FormModal({ cohortId, programId, form, onClose, onSaved }: {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
-      <div className="bg-white rounded-[12px] shadow-[0px_12px_16px_-4px_rgba(16,24,40,0.08)] w-full max-w-[480px] max-h-[90vh] flex flex-col">
+      <div className="bg-white rounded-12 shadow-[0px_12px_16px_-4px_rgba(16,24,40,0.08)] w-full max-w-[480px] max-h-[90vh] flex flex-col">
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#f3f4f6]">
-          <h3 className="text-[15px] font-bold text-[#111827] font-display">{form ? 'Edit Review Form' : 'Create Review Form'}</h3>
-          <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6]">
+          <h3 className="text-[15px] font-bold text-text-pri font-display">{form ? 'Edit Review Form' : 'Create Review Form'}</h3>
+          <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6]">
             <Cancel01Icon size={15} color="#6b7280" strokeWidth={1.5} />
           </button>
         </div>
@@ -1969,26 +1969,26 @@ function FormModal({ cohortId, programId, form, onClose, onSaved }: {
             <label className="text-[12px] font-semibold text-[#374151] font-display block mb-1.5">Title <span className="text-[#d51520]">*</span></label>
             <input value={title} onChange={e => { setTitle(e.target.value); setError('') }}
               placeholder="e.g. End-of-programme review"
-              className="w-full h-10 px-3 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]" />
+              className="w-full h-10 px-3 border border-border-def rounded-6 text-[13px] font-body focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]" />
           </div>
           <div>
             <label className="text-[12px] font-semibold text-[#374151] font-display block mb-1.5">Description</label>
             <textarea value={desc} onChange={e => setDesc(e.target.value)} rows={2}
               placeholder="Brief intro shown to students before they start"
-              className="w-full border border-[#e5e7eb] rounded-[6px] px-3 py-2 text-[13px] font-body resize-none focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]" />
+              className="w-full border border-border-def rounded-6 px-3 py-2 text-[13px] font-body resize-none focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]" />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="text-[12px] font-semibold text-[#374151] font-display block mb-1.5">Form stage</label>
               <select value={stage} onChange={e => setStage(e.target.value)}
-                className="w-full h-9 px-2.5 border border-[#e5e7eb] rounded-[6px] text-[12px] font-body focus:outline-none focus:border-[#d51520] bg-white">
+                className="w-full h-9 px-2.5 border border-border-def rounded-6 text-[12px] font-body focus:outline-hidden focus:border-[#d51520] bg-white">
                 {FORM_STAGES.map(s => <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>)}
               </select>
             </div>
             <div>
               <label className="text-[12px] font-semibold text-[#374151] font-display block mb-1.5">Status</label>
               <select value={status} onChange={e => setStatus(e.target.value)}
-                className="w-full h-9 px-2.5 border border-[#e5e7eb] rounded-[6px] text-[12px] font-body focus:outline-none focus:border-[#d51520] bg-white">
+                className="w-full h-9 px-2.5 border border-border-def rounded-6 text-[12px] font-body focus:outline-hidden focus:border-[#d51520] bg-white">
                 <option value="ACTIVE">Active</option>
                 <option value="DRAFT">Draft</option>
                 <option value="INACTIVE">Inactive</option>
@@ -1999,26 +1999,26 @@ function FormModal({ cohortId, programId, form, onClose, onSaved }: {
             <div>
               <label className="text-[12px] font-semibold text-[#374151] font-display block mb-1.5">Available from</label>
               <input type="datetime-local" value={from} onChange={e => setFrom(e.target.value)}
-                className="w-full h-9 px-2.5 border border-[#e5e7eb] rounded-[6px] text-[12px] font-body focus:outline-none focus:border-[#d51520]" />
-              <p className="text-[10px] text-[#9ca3af] font-body mt-1">Students only see this form after this date</p>
+                className="w-full h-9 px-2.5 border border-border-def rounded-6 text-[12px] font-body focus:outline-hidden focus:border-[#d51520]" />
+              <p className="text-[10px] text-text-mute font-body mt-1">Students only see this form after this date</p>
             </div>
             <div>
               <label className="text-[12px] font-semibold text-[#374151] font-display block mb-1.5">Available until</label>
               <input type="datetime-local" value={until} onChange={e => setUntil(e.target.value)}
-                className="w-full h-9 px-2.5 border border-[#e5e7eb] rounded-[6px] text-[12px] font-body focus:outline-none focus:border-[#d51520]" />
+                className="w-full h-9 px-2.5 border border-border-def rounded-6 text-[12px] font-body focus:outline-hidden focus:border-[#d51520]" />
             </div>
           </div>
           <div className="flex flex-col gap-3">
             <label className="flex items-center gap-2.5 cursor-pointer">
               <div onClick={() => setAnon(v => !v)}
-                className={`w-9 h-5 rounded-full transition-colors flex-shrink-0 ${anon ? 'bg-[#d51520]' : 'bg-[#e5e7eb]'}`}>
+                className={`w-9 h-5 rounded-full transition-colors shrink-0 ${anon ? 'bg-[#d51520]' : 'bg-border-def'}`}>
                 <div className={`w-4 h-4 bg-white rounded-full shadow mt-0.5 transition-transform ${anon ? 'translate-x-4' : 'translate-x-0.5'}`} />
               </div>
               <span className="text-[13px] text-[#374151] font-body">Anonymous responses</span>
             </label>
             <label className="flex items-center gap-2.5 cursor-pointer">
               <div onClick={() => setMulti(v => !v)}
-                className={`w-9 h-5 rounded-full transition-colors flex-shrink-0 ${multi ? 'bg-[#d51520]' : 'bg-[#e5e7eb]'}`}>
+                className={`w-9 h-5 rounded-full transition-colors shrink-0 ${multi ? 'bg-[#d51520]' : 'bg-border-def'}`}>
                 <div className={`w-4 h-4 bg-white rounded-full shadow mt-0.5 transition-transform ${multi ? 'translate-x-4' : 'translate-x-0.5'}`} />
               </div>
               <span className="text-[13px] text-[#374151] font-body">Allow multiple submissions</span>
@@ -2027,9 +2027,9 @@ function FormModal({ cohortId, programId, form, onClose, onSaved }: {
           {error && <p className="text-[12px] text-[#d51520] font-body">{error}</p>}
         </div>
         <div className="px-6 py-4 border-t border-[#f3f4f6] flex items-center justify-end gap-2">
-          <button onClick={onClose} className="h-9 px-4 border border-[#e5e7eb] text-[#374151] text-[13px] font-semibold font-display rounded-[8px] hover:bg-[#f9fafb]">Cancel</button>
+          <button onClick={onClose} className="h-9 px-4 border border-border-def text-[#374151] text-[13px] font-semibold font-display rounded-8 hover:bg-bg-hover">Cancel</button>
           <button onClick={save} disabled={saving}
-            className="flex items-center gap-2 h-9 px-5 bg-[#d51520] hover:bg-[#b81119] text-white text-[13px] font-semibold font-display rounded-[8px] disabled:opacity-50 transition-colors">
+            className="flex items-center gap-2 h-9 px-5 bg-[#d51520] hover:bg-brix-red-hover text-white text-[13px] font-semibold font-display rounded-8 disabled:opacity-50 transition-colors">
             {saving && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
             {form ? 'Save changes' : 'Create form'}
           </button>
@@ -2120,20 +2120,20 @@ function QuestionAnalyticsPanel({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
-      <div className="bg-white rounded-[12px] shadow-[0px_12px_16px_-4px_rgba(16,24,40,0.08)] w-full max-w-[560px] max-h-[88vh] flex flex-col">
+      <div className="bg-white rounded-12 shadow-[0px_12px_16px_-4px_rgba(16,24,40,0.08)] w-full max-w-[560px] max-h-[88vh] flex flex-col">
 
         {/* Header */}
         <div className="flex items-start justify-between px-6 py-4 border-b border-[#f3f4f6] gap-4">
           <div className="flex-1 min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-[#9ca3af] font-display mb-1">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-text-mute font-display mb-1">
               {qType.replace(/_/g, ' ')} question
             </p>
-            <h3 className="text-[14px] font-bold text-[#111827] font-display leading-snug">
+            <h3 className="text-[14px] font-bold text-text-pri font-display leading-snug">
               {question.question_text ?? question.questionText ?? 'Question'}
             </h3>
           </div>
           <button onClick={onClose}
-            className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6] flex-shrink-0 mt-0.5">
+            className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6] shrink-0 mt-0.5">
             <Cancel01Icon size={15} color="#6b7280" strokeWidth={1.5} />
           </button>
         </div>
@@ -2153,16 +2153,16 @@ function QuestionAnalyticsPanel({
             {/* Aggregate stats */}
             <div className="px-6 py-5 border-b border-[#f3f4f6]">
               <div className="grid grid-cols-2 gap-3">
-                <div className="bg-[#f9fafb] rounded-[8px] p-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-widest text-[#6b7280] font-display mb-1">Total responses</p>
-                  <p className="text-[28px] font-bold text-[#111827] font-display leading-none">{totalCount}</p>
+                <div className="bg-bg-hover rounded-8 p-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-widest text-text-sec font-display mb-1">Total responses</p>
+                  <p className="text-[28px] font-bold text-text-pri font-display leading-none">{totalCount}</p>
                 </div>
                 {avgScore != null && (
-                  <div className="bg-[#f9fafb] rounded-[8px] p-4">
-                    <p className="text-[11px] font-semibold uppercase tracking-widest text-[#6b7280] font-display mb-1">Average score</p>
-                    <p className="text-[28px] font-bold text-[#111827] font-display leading-none">
+                  <div className="bg-bg-hover rounded-8 p-4">
+                    <p className="text-[11px] font-semibold uppercase tracking-widest text-text-sec font-display mb-1">Average score</p>
+                    <p className="text-[28px] font-bold text-text-pri font-display leading-none">
                       {avgScore.toFixed(1)}
-                      <span className="text-[14px] font-medium text-[#9ca3af] ml-1">/ {question.configuration?.maximum ?? 5}</span>
+                      <span className="text-[14px] font-medium text-text-mute ml-1">/ {question.configuration?.maximum ?? 5}</span>
                     </p>
                   </div>
                 )}
@@ -2171,7 +2171,7 @@ function QuestionAnalyticsPanel({
               {/* Distribution */}
               {data.distribution && Object.keys(data.distribution).length > 0 && (
                 <div className="mt-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-widest text-[#6b7280] font-display mb-3">Distribution</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-widest text-text-sec font-display mb-3">Distribution</p>
                   {Object.entries(data.distribution).map(([key, count]) => {
                     const total = Object.values(data.distribution!).reduce((a, b) => a + b, 0)
                     const pct = total > 0 ? Math.round((count / total) * 100) : 0
@@ -2181,7 +2181,7 @@ function QuestionAnalyticsPanel({
                         <div className="flex-1 h-2 bg-[#f3f4f6] rounded-full overflow-hidden">
                           <div className="h-2 bg-[#d51520] rounded-full transition-all duration-300" style={{ width: `${pct}%` }} />
                         </div>
-                        <span className="text-[11px] text-[#9ca3af] font-body w-12 text-right shrink-0">{count} ({pct}%)</span>
+                        <span className="text-[11px] text-text-mute font-body w-12 text-right shrink-0">{count} ({pct}%)</span>
                       </div>
                     )
                   })}
@@ -2191,14 +2191,14 @@ function QuestionAnalyticsPanel({
 
             {/* Individual responses */}
             <div className="px-6 pt-4 pb-2">
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-[#6b7280] font-display mb-3">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-text-sec font-display mb-3">
                 Individual responses{answers.length > 0 ? ` — ${answers.length}` : ''}
               </p>
             </div>
 
             {answers.length === 0 ? (
               <div className="px-6 pb-6">
-                <p className="text-[13px] text-[#9ca3af] font-body">No individual response data returned by the API.</p>
+                <p className="text-[13px] text-text-mute font-body">No individual response data returned by the API.</p>
               </div>
             ) : (
               <div className="pb-4">
@@ -2212,13 +2212,13 @@ function QuestionAnalyticsPanel({
 
                   return (
                     <div key={i}
-                      className="flex items-start gap-3 px-6 py-3.5 border-b border-[#f9fafb] last:border-0 hover:bg-[#fafafa] transition-colors">
+                      className="flex items-start gap-3 px-6 py-3.5 border-b border-bg-hover last:border-0 hover:bg-[#fafafa] transition-colors">
                       {/* Avatar */}
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
                         isAnon ? 'bg-[#f3f4f6]' : 'bg-[#fef2f2]'
                       }`}>
                         <span className={`text-[10px] font-bold font-display ${
-                          isAnon ? 'text-[#9ca3af]' : 'text-[#d51520]'
+                          isAnon ? 'text-text-mute' : 'text-[#d51520]'
                         }`}>
                           {isAnon ? '?' : initials}
                         </span>
@@ -2226,16 +2226,16 @@ function QuestionAnalyticsPanel({
 
                       {/* Name */}
                       <div className="flex-1 min-w-0">
-                        <p className="text-[13px] font-semibold text-[#111827] font-display leading-tight">{name}</p>
+                        <p className="text-[13px] font-semibold text-text-pri font-display leading-tight">{name}</p>
                         {(entry.created_at ?? entry.createdAt) && (
-                          <p className="text-[11px] text-[#9ca3af] font-body mt-0.5">
+                          <p className="text-[11px] text-text-mute font-body mt-0.5">
                             {new Date(entry.created_at ?? entry.createdAt ?? '').toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' })}
                           </p>
                         )}
                       </div>
 
                       {/* Answer */}
-                      <div className="flex-shrink-0 text-right max-w-[180px]">
+                      <div className="shrink-0 text-right max-w-[180px]">
                         {qType === 'RATING' && isNumeric ? (
                           <div className="flex items-center gap-1 justify-end">
                             {Array.from({ length: max }, (_, n) => (
@@ -2245,20 +2245,20 @@ function QuestionAnalyticsPanel({
                                   : 'bg-[#f3f4f6]'
                               }`} />
                             ))}
-                            <span className="text-[12px] font-bold text-[#111827] font-display ml-1">
+                            <span className="text-[12px] font-bold text-text-pri font-display ml-1">
                               {entry.answer_value as number}
                             </span>
                           </div>
                         ) : Array.isArray(entry.answer_value) ? (
                           <div className="flex flex-wrap gap-1 justify-end">
                             {(entry.answer_value as string[]).map((v, vi) => (
-                              <span key={vi} className="text-[11px] font-medium text-[#374151] bg-[#f3f4f6] px-2 py-0.5 rounded-[4px] font-body">
+                              <span key={vi} className="text-[11px] font-medium text-[#374151] bg-[#f3f4f6] px-2 py-0.5 rounded-4 font-body">
                                 {v}
                               </span>
                             ))}
                           </div>
                         ) : (
-                          <p className="text-[13px] font-medium text-[#111827] font-body text-right leading-snug">{val}</p>
+                          <p className="text-[13px] font-medium text-text-pri font-body text-right leading-snug">{val}</p>
                         )}
                       </div>
                     </div>
@@ -2416,11 +2416,11 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
         {/* Toolbar */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#f3f4f6]">
           <div>
-            <p className="text-[14px] font-bold text-[#111827] font-display">Review Forms</p>
+            <p className="text-[14px] font-bold text-text-pri font-display">Review Forms</p>
             <p className="text-[12px] text-[#4b5563] font-body mt-0.5">{forms.length} form{forms.length !== 1 ? 's' : ''} for this cohort</p>
           </div>
           <button onClick={() => { setEditingForm(null); setShowFormModal(true) }}
-            className="flex items-center gap-2 h-9 px-4 bg-[#d51520] hover:bg-[#b81119] text-white text-[13px] font-semibold font-display rounded-[8px] transition-colors">
+            className="flex items-center gap-2 h-9 px-4 bg-[#d51520] hover:bg-brix-red-hover text-white text-[13px] font-semibold font-display rounded-8 transition-colors">
             <Add01Icon size={14} strokeWidth={2} />
             Create form
           </button>
@@ -2432,7 +2432,7 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
           </div>
         ) : forms.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-center px-6">
-            <div className="w-14 h-14 rounded-[12px] bg-[#f9fafb] flex items-center justify-center mb-4">
+            <div className="w-14 h-14 rounded-12 bg-bg-hover flex items-center justify-center mb-4">
               <MessageQuestionIcon size={24} color="#d1d5db" strokeWidth={1.5} />
             </div>
             <p className="text-[14px] font-semibold text-[#374151] font-display mb-1">No review forms yet</p>
@@ -2450,27 +2450,27 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
                 <div key={f.id}
                   className="flex items-center gap-4 px-6 py-4 border-b border-[#f3f4f6] hover:bg-[#fafafa] transition-colors cursor-pointer"
                   onClick={() => loadFormDetail(f)}>
-                  <div className="w-10 h-10 rounded-[8px] bg-[#fef2f2] flex items-center justify-center flex-shrink-0">
+                  <div className="w-10 h-10 rounded-8 bg-[#fef2f2] flex items-center justify-center shrink-0">
                     <MessageQuestionIcon size={18} color="#d51520" strokeWidth={1.5} />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-[13px] font-semibold text-[#111827] font-display truncate">{f.title ?? 'Untitled Form'}</p>
+                    <p className="text-[13px] font-semibold text-text-pri font-display truncate">{f.title ?? 'Untitled Form'}</p>
                     <p className="text-[11px] text-[#4b5563] font-body mt-0.5">
                       {stage.toLowerCase() || 'No stage'} · {qCount} question{qCount !== 1 ? 's' : ''}
                     </p>
                   </div>
-                  <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-full flex-shrink-0 ${
-                    isActive ? 'bg-[#ecfdf3] text-[#027a48]' : 'bg-[#f3f4f6] text-[#6b7280]'
+                  <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-full shrink-0 ${
+                    isActive ? 'bg-status-success-bg text-[#027a48]' : 'bg-[#f3f4f6] text-text-sec'
                   }`}>
                     {f.status ?? 'DRAFT'}
                   </span>
-                  <div className="flex items-center gap-1 flex-shrink-0" onClick={e => e.stopPropagation()}>
+                  <div className="flex items-center gap-1 shrink-0" onClick={e => e.stopPropagation()}>
                     <button onClick={() => { setEditingForm(f); setShowFormModal(true) }}
-                      className="w-8 h-8 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6]">
+                      className="w-8 h-8 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6]">
                       <PencilEdit01Icon size={14} color="#4b5563" strokeWidth={1.5} />
                     </button>
                     <button onClick={() => setDeleteFormId(f.id)}
-                      className="w-8 h-8 flex items-center justify-center rounded-[6px] hover:bg-[#fef2f2]">
+                      className="w-8 h-8 flex items-center justify-center rounded-6 hover:bg-[#fef2f2]">
                       <Delete01Icon size={14} color="#d51520" strokeWidth={1.5} />
                     </button>
                   </div>
@@ -2492,13 +2492,13 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
         {/* Delete confirm */}
         {deleteFormId && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
-            <div className="bg-white rounded-[12px] shadow-lg w-full max-w-[360px] p-6">
-              <p className="text-[15px] font-bold text-[#111827] font-display mb-2">Delete form?</p>
+            <div className="bg-white rounded-12 shadow-lg w-full max-w-[360px] p-6">
+              <p className="text-[15px] font-bold text-text-pri font-display mb-2">Delete form?</p>
               <p className="text-[13px] text-[#4b5563] font-body mb-5">This will permanently delete the form and all its questions.</p>
               <div className="flex items-center justify-end gap-2">
-                <button onClick={() => setDeleteFormId(null)} className="h-9 px-4 border border-[#e5e7eb] text-[#374151] text-[13px] font-semibold font-display rounded-[8px] hover:bg-[#f9fafb]">Cancel</button>
+                <button onClick={() => setDeleteFormId(null)} className="h-9 px-4 border border-border-def text-[#374151] text-[13px] font-semibold font-display rounded-8 hover:bg-bg-hover">Cancel</button>
                 <button onClick={deleteForm} disabled={deleting}
-                  className="flex items-center gap-2 h-9 px-5 bg-[#d51520] text-white text-[13px] font-semibold font-display rounded-[8px] disabled:opacity-50">
+                  className="flex items-center gap-2 h-9 px-5 bg-[#d51520] text-white text-[13px] font-semibold font-display rounded-8 disabled:opacity-50">
                   {deleting && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
                   Delete
                 </button>
@@ -2516,11 +2516,11 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
       {/* Detail header */}
       <div className="flex items-center gap-3 px-6 py-4 border-b border-[#f3f4f6]">
         <button onClick={() => setSelectedForm(null)}
-          className="w-8 h-8 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6] flex-shrink-0">
+          className="w-8 h-8 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6] shrink-0">
           <ArrowLeft01Icon size={16} color="#4b5563" strokeWidth={1.5} />
         </button>
         <div className="flex-1 min-w-0">
-          <p className="text-[14px] font-bold text-[#111827] font-display truncate">{selectedForm.title}</p>
+          <p className="text-[14px] font-bold text-text-pri font-display truncate">{selectedForm.title}</p>
           <p className="text-[11px] text-[#4b5563] font-body mt-0.5">
             {(selectedForm.form_stage ?? selectedForm.formStage ?? '').replace(/_/g, ' ').toLowerCase() || 'No stage'}
             {' · '}{formQuestions.length} question{formQuestions.length !== 1 ? 's' : ''}
@@ -2528,7 +2528,7 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
         </div>
         {detailTab === 'questions' && (
           <button onClick={() => { setEditingQ(null); setShowQModal(true) }}
-            className="flex items-center gap-2 h-8 px-3 bg-[#d51520] hover:bg-[#b81119] text-white text-[12px] font-semibold font-display rounded-[7px] transition-colors flex-shrink-0">
+            className="flex items-center gap-2 h-8 px-3 bg-[#d51520] hover:bg-brix-red-hover text-white text-[12px] font-semibold font-display rounded-[7px] transition-colors shrink-0">
             <Add01Icon size={13} strokeWidth={2} />
             Add question
           </button>
@@ -2568,13 +2568,13 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
             const qText = q.question_text ?? q.questionText ?? `Question ${i + 1}`
             return (
               <div key={q.id} className="flex items-start gap-3 px-6 py-4 border-b border-[#f3f4f6] hover:bg-[#fafafa]">
-                <div className="w-7 h-7 rounded-[6px] bg-[#f3f4f6] flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <span className="text-[10px] font-bold text-[#6b7280] font-display">{String(i + 1).padStart(2, '0')}</span>
+                <div className="w-7 h-7 rounded-6 bg-[#f3f4f6] flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="text-[10px] font-bold text-text-sec font-display">{String(i + 1).padStart(2, '0')}</span>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-[13px] font-semibold text-[#111827] font-display leading-snug">{qText}</p>
+                  <p className="text-[13px] font-semibold text-text-pri font-display leading-snug">{qText}</p>
                   <div className="flex items-center gap-2 mt-1">
-                    <span className="text-[10px] font-semibold text-[#6b7280] bg-[#f3f4f6] px-2 py-0.5 rounded-full font-display">
+                    <span className="text-[10px] font-semibold text-text-sec bg-[#f3f4f6] px-2 py-0.5 rounded-full font-display">
                       {qType.replace(/_/g, ' ')}
                     </span>
                     {(q.is_required ?? q.isRequired) && (
@@ -2582,17 +2582,17 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
                     )}
                   </div>
                 </div>
-                <div className="flex items-center gap-1 flex-shrink-0">
+                <div className="flex items-center gap-1 shrink-0">
                   <button onClick={() => setAnalyticsQ(q)}
-                    className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6]" title="View responses">
+                    className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6]" title="View responses">
                     <BarChartIcon size={13} color="#4b5563" strokeWidth={1.5} />
                   </button>
                   <button onClick={() => { setEditingQ(q); setShowQModal(true) }}
-                    className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6]">
+                    className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6]">
                     <PencilEdit01Icon size={13} color="#4b5563" strokeWidth={1.5} />
                   </button>
                   <button onClick={() => setDeleteQId(q.id)}
-                    className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#fef2f2]">
+                    className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#fef2f2]">
                     <Delete01Icon size={13} color="#d51520" strokeWidth={1.5} />
                   </button>
                 </div>
@@ -2610,13 +2610,13 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
               <Loading01Icon size={20} className="animate-spin" color="#d51520" strokeWidth={1.5} />
             </div>
           ) : resError ? (
-            <div className="m-6 flex items-center gap-3 bg-[#fef2f2] border border-[#fecdca] rounded-[10px] p-4">
+            <div className="m-6 flex items-center gap-3 bg-[#fef2f2] border border-[#fecdca] rounded-10 p-4">
               <AlertCircleIcon size={16} color="#d51520" strokeWidth={1.5} />
               <p className="text-[13px] text-[#d51520] font-body">{resError}</p>
             </div>
           ) : formQuestions.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 text-center px-6">
-              <div className="w-14 h-14 rounded-[12px] bg-[#f9fafb] flex items-center justify-center mb-4">
+              <div className="w-14 h-14 rounded-12 bg-bg-hover flex items-center justify-center mb-4">
                 <MessageQuestionIcon size={24} color="#d1d5db" strokeWidth={1.5} />
               </div>
               <p className="text-[14px] font-semibold text-[#374151] font-display mb-1">No questions yet</p>
@@ -2627,35 +2627,35 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
           ) : (
             <>
               {/* Mode toggle + stats bar */}
-              <div className="flex items-center justify-between px-6 py-3 border-b border-[#f3f4f6] bg-white flex-shrink-0">
-                <div className="flex items-center gap-1 p-0.5 bg-[#f3f4f6] rounded-[8px]">
+              <div className="flex items-center justify-between px-6 py-3 border-b border-[#f3f4f6] bg-white shrink-0">
+                <div className="flex items-center gap-1 p-0.5 bg-[#f3f4f6] rounded-8">
                   <button
                     onClick={() => { setResponseMode('grouped'); setSelectedRespondent(null); setRespondentData(null) }}
-                    className={`px-3 py-1.5 rounded-[6px] text-[12px] font-semibold font-display transition-all ${
+                    className={`px-3 py-1.5 rounded-6 text-[12px] font-semibold font-display transition-all ${
                       responseMode === 'grouped'
-                        ? 'bg-white text-[#111827] shadow-[0px_1px_2px_rgba(16,24,40,0.08)]'
-                        : 'text-[#6b7280] hover:text-[#374151]'
+                        ? 'bg-white text-text-pri shadow-[0px_1px_2px_rgba(16,24,40,0.08)]'
+                        : 'text-text-sec hover:text-[#374151]'
                     }`}>
                     By Question
                   </button>
                   {!(selectedForm?.is_anonymous) && (
                     <button
                       onClick={() => setResponseMode('individual')}
-                      className={`px-3 py-1.5 rounded-[6px] text-[12px] font-semibold font-display transition-all ${
+                      className={`px-3 py-1.5 rounded-6 text-[12px] font-semibold font-display transition-all ${
                         responseMode === 'individual'
-                          ? 'bg-white text-[#111827] shadow-[0px_1px_2px_rgba(16,24,40,0.08)]'
-                          : 'text-[#6b7280] hover:text-[#374151]'
+                          ? 'bg-white text-text-pri shadow-[0px_1px_2px_rgba(16,24,40,0.08)]'
+                          : 'text-text-sec hover:text-[#374151]'
                       }`}>
                       By Student
                     </button>
                   )}
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-[12px] text-[#9ca3af] font-body">
+                  <span className="text-[12px] text-text-mute font-body">
                     {submissions.length} submission{submissions.length !== 1 ? 's' : ''}
                   </span>
                   {selectedForm?.is_anonymous && (
-                    <span className="text-[10px] font-semibold text-[#6b7280] bg-[#f3f4f6] px-2 py-0.5 rounded-full font-display">Anonymous</span>
+                    <span className="text-[10px] font-semibold text-text-sec bg-[#f3f4f6] px-2 py-0.5 rounded-full font-display">Anonymous</span>
                   )}
                 </div>
               </div>
@@ -2718,22 +2718,22 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
                           })}
                           className="w-full flex items-center gap-3 px-6 py-4 hover:bg-[#fafafa] transition-colors text-left"
                         >
-                          <div className="w-6 h-6 rounded-full bg-[#f3f4f6] flex items-center justify-center flex-shrink-0">
-                            <span className="text-[10px] font-bold text-[#6b7280] font-display">{qi + 1}</span>
+                          <div className="w-6 h-6 rounded-full bg-[#f3f4f6] flex items-center justify-center shrink-0">
+                            <span className="text-[10px] font-bold text-text-sec font-display">{qi + 1}</span>
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="text-[13px] font-semibold text-[#111827] font-display leading-snug">
+                            <p className="text-[13px] font-semibold text-text-pri font-display leading-snug">
                               {q.question_text ?? q.questionText ?? `Question ${qi + 1}`}
                             </p>
-                            <p className="text-[11px] text-[#6b7280] font-body capitalize">
+                            <p className="text-[11px] text-text-sec font-body capitalize">
                               {qType.toLowerCase().replace(/_/g, ' ')}
                             </p>
                           </div>
-                          <div className="flex items-center gap-2 flex-shrink-0">
+                          <div className="flex items-center gap-2 shrink-0">
                             {isRating && avg !== null && (
                               <span className="text-[12px] font-bold text-[#d51520] font-display">{avg.toFixed(1)}</span>
                             )}
-                            <span className="text-[11px] text-[#9ca3af] font-body">
+                            <span className="text-[11px] text-text-mute font-body">
                               {answers.length} response{answers.length !== 1 ? 's' : ''}
                             </span>
                             {isExpanded
@@ -2745,21 +2745,21 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
                         {isExpanded && (
                           <div className="px-6 pb-5 pt-1 bg-[#fafafa] border-t border-[#f3f4f6]">
                             {answers.length === 0 ? (
-                              <p className="text-[12px] text-[#9ca3af] font-body py-3">No responses for this question yet.</p>
+                              <p className="text-[12px] text-text-mute font-body py-3">No responses for this question yet.</p>
                             ) : (isRating || isChoice) ? (
                               <div className="pt-3">
                                 {/* Summary row */}
                                 <div className="flex items-center gap-4 mb-4">
-                                  <div className="bg-white border border-[#eaecf0] rounded-[8px] px-4 py-2.5 text-center">
-                                    <p className="text-[11px] font-semibold uppercase tracking-widest text-[#9ca3af] font-display mb-0.5">Responses</p>
-                                    <p className="text-[22px] font-bold text-[#111827] font-display leading-none">{answers.length}</p>
+                                  <div className="bg-white border border-[#eaecf0] rounded-8 px-4 py-2.5 text-center">
+                                    <p className="text-[11px] font-semibold uppercase tracking-widest text-text-mute font-display mb-0.5">Responses</p>
+                                    <p className="text-[22px] font-bold text-text-pri font-display leading-none">{answers.length}</p>
                                   </div>
                                   {isRating && avg !== null && (
-                                    <div className="bg-white border border-[#eaecf0] rounded-[8px] px-4 py-2.5 text-center">
-                                      <p className="text-[11px] font-semibold uppercase tracking-widest text-[#9ca3af] font-display mb-0.5">Avg Score</p>
+                                    <div className="bg-white border border-[#eaecf0] rounded-8 px-4 py-2.5 text-center">
+                                      <p className="text-[11px] font-semibold uppercase tracking-widest text-text-mute font-display mb-0.5">Avg Score</p>
                                       <p className="text-[22px] font-bold text-[#d51520] font-display leading-none">
                                         {avg.toFixed(1)}
-                                        <span className="text-[12px] font-medium text-[#9ca3af] ml-0.5">/{max}</span>
+                                        <span className="text-[12px] font-medium text-text-mute ml-0.5">/{max}</span>
                                       </p>
                                     </div>
                                   )}
@@ -2772,10 +2772,10 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
                                       return (
                                         <div key={label} className="flex items-center gap-3">
                                           <span className="text-[12px] font-medium text-[#374151] font-body w-24 truncate shrink-0">{label}</span>
-                                          <div className="flex-1 h-2 bg-[#e5e7eb] rounded-full overflow-hidden">
+                                          <div className="flex-1 h-2 bg-border-def rounded-full overflow-hidden">
                                             <div className="h-2 bg-[#d51520] rounded-full transition-all duration-300" style={{ width: `${pct}%` }} />
                                           </div>
-                                          <span className="text-[11px] text-[#9ca3af] font-body w-16 text-right shrink-0 tabular-nums">
+                                          <span className="text-[11px] text-text-mute font-body w-16 text-right shrink-0 tabular-nums">
                                             {count} · {pct}%
                                           </span>
                                         </div>
@@ -2786,7 +2786,7 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
                                 {/* Individual answers below chart (non-anonymous only) */}
                                 {!selectedForm?.is_anonymous && answers.length > 0 && (
                                   <div className="mt-4 pt-3 border-t border-[#f3f4f6]">
-                                    <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#9ca3af] font-display mb-2">Individual answers</p>
+                                    <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-text-mute font-display mb-2">Individual answers</p>
                                     <div className="flex flex-col gap-1">
                                       {answers.map((a, ai) => {
                                         const name = a.respondent?.name ?? `Respondent ${ai + 1}`
@@ -2794,22 +2794,22 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
                                         const displayVal = Array.isArray(rawVal) ? (rawVal as string[]).join(', ')
                                           : rawVal !== null && rawVal !== undefined ? String(rawVal) : '—'
                                         return (
-                                          <div key={ai} className="flex items-center gap-2 py-1.5 border-b border-[#f9fafb] last:border-0">
-                                            <div className="w-6 h-6 rounded-full bg-[#fef2f2] flex items-center justify-center flex-shrink-0">
+                                          <div key={ai} className="flex items-center gap-2 py-1.5 border-b border-bg-hover last:border-0">
+                                            <div className="w-6 h-6 rounded-full bg-[#fef2f2] flex items-center justify-center shrink-0">
                                               <span className="text-[9px] font-bold text-[#d51520] font-display">
                                                 {getInitials(name)}
                                               </span>
                                             </div>
                                             <span className="text-[12px] font-medium text-[#374151] font-body flex-1 truncate">{name}</span>
                                             {isRating ? (
-                                              <div className="flex items-center gap-0.5 flex-shrink-0">
+                                              <div className="flex items-center gap-0.5 shrink-0">
                                                 {Array.from({ length: max }, (_, n) => (
-                                                  <div key={n} className={`w-3 h-3 rounded-[2px] ${n < Number(rawVal) ? 'bg-[#d51520]' : 'bg-[#e5e7eb]'}`} />
+                                                  <div key={n} className={`w-3 h-3 rounded-2 ${n < Number(rawVal) ? 'bg-[#d51520]' : 'bg-border-def'}`} />
                                                 ))}
-                                                <span className="text-[11px] font-bold text-[#111827] font-display ml-1">{String(rawVal)}</span>
+                                                <span className="text-[11px] font-bold text-text-pri font-display ml-1">{String(rawVal)}</span>
                                               </div>
                                             ) : (
-                                              <span className="text-[12px] text-[#111827] font-body flex-shrink-0 max-w-[160px] truncate">{displayVal}</span>
+                                              <span className="text-[12px] text-text-pri font-body shrink-0 max-w-[160px] truncate">{displayVal}</span>
                                             )}
                                           </div>
                                         )
@@ -2825,11 +2825,11 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
                                   const name = a.respondent?.name ?? (selectedForm?.is_anonymous ? 'Anonymous' : `Respondent ${ai + 1}`)
                                   const val  = a.answer_value !== null && a.answer_value !== undefined ? String(a.answer_value) : '—'
                                   return (
-                                    <div key={ai} className="bg-white border border-[#eaecf0] rounded-[8px] px-4 py-3">
+                                    <div key={ai} className="bg-white border border-[#eaecf0] rounded-8 px-4 py-3">
                                       {!selectedForm?.is_anonymous && (
-                                        <p className="text-[10px] font-semibold text-[#9ca3af] font-display mb-1 uppercase tracking-wider">{name}</p>
+                                        <p className="text-[10px] font-semibold text-text-mute font-display mb-1 uppercase tracking-wider">{name}</p>
                                       )}
-                                      <p className="text-[13px] text-[#111827] font-body leading-relaxed">{val}</p>
+                                      <p className="text-[13px] text-text-pri font-body leading-relaxed">{val}</p>
                                     </div>
                                   )
                                 })}
@@ -2843,12 +2843,12 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
                                   const displayVal = Array.isArray(rawVal) ? (rawVal as string[]).join(', ')
                                     : rawVal !== null && rawVal !== undefined ? String(rawVal) : '—'
                                   return (
-                                    <div key={ai} className="flex items-center gap-3 py-2 border-b border-[#f9fafb] last:border-0">
-                                      <div className="w-6 h-6 rounded-full bg-[#fef2f2] flex items-center justify-center flex-shrink-0">
+                                    <div key={ai} className="flex items-center gap-3 py-2 border-b border-bg-hover last:border-0">
+                                      <div className="w-6 h-6 rounded-full bg-[#fef2f2] flex items-center justify-center shrink-0">
                                         <span className="text-[9px] font-bold text-[#d51520] font-display">{getInitials(name)}</span>
                                       </div>
                                       <span className="text-[12px] font-medium text-[#374151] font-body flex-1 truncate">{name}</span>
-                                      <span className="text-[12px] text-[#111827] font-body flex-shrink-0">{displayVal}</span>
+                                      <span className="text-[12px] text-text-pri font-body shrink-0">{displayVal}</span>
                                     </div>
                                   )
                                 })}
@@ -2866,10 +2866,10 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
               {responseMode === 'individual' && (
                 <div className="flex-1 flex overflow-hidden">
                   {/* Left: respondent list */}
-                  <div className="w-[220px] flex-shrink-0 border-r border-[#f3f4f6] overflow-y-auto bg-[#fafafa]">
+                  <div className="w-[220px] shrink-0 border-r border-[#f3f4f6] overflow-y-auto bg-[#fafafa]">
                     {submissions.length === 0 ? (
                       <div className="flex flex-col items-center justify-center py-16 px-4 text-center">
-                        <p className="text-[12px] text-[#9ca3af] font-body">No submissions yet.</p>
+                        <p className="text-[12px] text-text-mute font-body">No submissions yet.</p>
                       </div>
                     ) : submissions.map((sub, si) => {
                       const name   = sub.respondent?.name ?? `Respondent ${si + 1}`
@@ -2883,20 +2883,20 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
                           className={`w-full text-left px-4 py-3 border-b border-[#f3f4f6] last:border-0 transition-colors flex items-start gap-2.5 ${
                             isActive ? 'bg-[#fef2f2] border-l-2 border-l-[#d51520]' : 'hover:bg-white'
                           }`}>
-                          <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
+                          <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
                             isActive ? 'bg-[#d51520]' : 'bg-[#f3f4f6]'
                           }`}>
-                            <span className={`text-[9px] font-bold font-display ${isActive ? 'text-white' : 'text-[#6b7280]'}`}>
+                            <span className={`text-[9px] font-bold font-display ${isActive ? 'text-white' : 'text-text-sec'}`}>
                               {getInitials(name)}
                             </span>
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className={`text-[12px] font-semibold font-display leading-tight truncate ${isActive ? 'text-[#d51520]' : 'text-[#111827]'}`}>
+                            <p className={`text-[12px] font-semibold font-display leading-tight truncate ${isActive ? 'text-[#d51520]' : 'text-text-pri'}`}>
                               {name}
                             </p>
-                            {email && <p className="text-[10px] text-[#9ca3af] font-body truncate mt-0.5">{email}</p>}
+                            {email && <p className="text-[10px] text-text-mute font-body truncate mt-0.5">{email}</p>}
                             {rating != null && (
-                              <p className="text-[10px] text-[#6b7280] font-body mt-0.5">
+                              <p className="text-[10px] text-text-sec font-body mt-0.5">
                                 {rating.toFixed(1)} avg
                               </p>
                             )}
@@ -2910,11 +2910,11 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
                   <div className="flex-1 overflow-y-auto">
                     {!selectedRespondent ? (
                       <div className="flex flex-col items-center justify-center h-full py-16 text-center px-6">
-                        <div className="w-12 h-12 rounded-[10px] bg-[#f3f4f6] flex items-center justify-center mb-3">
+                        <div className="w-12 h-12 rounded-10 bg-[#f3f4f6] flex items-center justify-center mb-3">
                           <UserGroup02Icon size={20} color="#d1d5db" strokeWidth={1.5} />
                         </div>
                         <p className="text-[13px] font-semibold text-[#374151] font-display mb-1">Select a student</p>
-                        <p className="text-[12px] text-[#9ca3af] font-body">
+                        <p className="text-[12px] text-text-mute font-body">
                           Click a name on the left to see their answers.
                         </p>
                       </div>
@@ -2925,7 +2925,7 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
                     ) : !respondentData ? (
                       <div className="flex flex-col items-center justify-center py-16 text-center px-6">
                         <p className="text-[13px] font-semibold text-[#374151] font-display mb-1">No answers found</p>
-                        <p className="text-[12px] text-[#9ca3af] font-body">This student&apos;s responses could not be loaded.</p>
+                        <p className="text-[12px] text-text-mute font-body">This student&apos;s responses could not be loaded.</p>
                       </div>
                     ) : (() => {
                       const respondent = respondentData.respondent
@@ -2935,18 +2935,18 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
                         <div className="p-5">
                           {/* Respondent header */}
                           <div className="flex items-center gap-3 mb-5 pb-4 border-b border-[#f3f4f6]">
-                            <div className="w-9 h-9 rounded-full bg-[#d51520] flex items-center justify-center flex-shrink-0">
+                            <div className="w-9 h-9 rounded-full bg-[#d51520] flex items-center justify-center shrink-0">
                               <span className="text-[11px] font-bold text-white font-display">{getInitials(respondent?.name ?? '?')}</span>
                             </div>
                             <div className="flex-1 min-w-0">
-                              <p className="text-[14px] font-bold text-[#111827] font-display">{respondent?.name ?? '—'}</p>
-                              <p className="text-[11px] text-[#9ca3af] font-body">
+                              <p className="text-[14px] font-bold text-text-pri font-display">{respondent?.name ?? '—'}</p>
+                              <p className="text-[11px] text-text-mute font-body">
                                 {respondent?.email ?? ''}
                                 {submittedAt ? ` · Submitted ${new Date(submittedAt).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}
                               </p>
                             </div>
                             {/* Navigation arrows */}
-                            <div className="flex items-center gap-1 flex-shrink-0">
+                            <div className="flex items-center gap-1 shrink-0">
                               {(() => {
                                 const idx = submissions.findIndex(s => s.id === selectedRespondent.id)
                                 const prev = idx > 0 ? submissions[idx - 1] : null
@@ -2956,16 +2956,16 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
                                     <button
                                       disabled={!prev}
                                       onClick={() => prev && loadIndividualAnswers(prev)}
-                                      className="w-7 h-7 flex items-center justify-center rounded-[6px] border border-[#e5e7eb] hover:bg-[#f9fafb] disabled:opacity-30 disabled:cursor-not-allowed transition-colors">
+                                      className="w-7 h-7 flex items-center justify-center rounded-6 border border-border-def hover:bg-bg-hover disabled:opacity-30 disabled:cursor-not-allowed transition-colors">
                                       <ArrowLeft01Icon size={13} color="#4b5563" strokeWidth={1.5} />
                                     </button>
                                     <button
                                       disabled={!next}
                                       onClick={() => next && loadIndividualAnswers(next)}
-                                      className="w-7 h-7 flex items-center justify-center rounded-[6px] border border-[#e5e7eb] hover:bg-[#f9fafb] disabled:opacity-30 disabled:cursor-not-allowed transition-colors">
+                                      className="w-7 h-7 flex items-center justify-center rounded-6 border border-border-def hover:bg-bg-hover disabled:opacity-30 disabled:cursor-not-allowed transition-colors">
                                       <ArrowRight01Icon size={13} color="#4b5563" strokeWidth={1.5} />
                                     </button>
-                                    <span className="text-[11px] text-[#9ca3af] font-body ml-1">
+                                    <span className="text-[11px] text-text-mute font-body ml-1">
                                       {submissions.findIndex(s => s.id === selectedRespondent.id) + 1}/{submissions.length}
                                     </span>
                                   </>
@@ -2982,7 +2982,7 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
                               const val   = ra.answer_value
                               const isUnanswered = val === null || val === undefined
                               return (
-                                <div key={rai} className={`rounded-[8px] border px-4 py-3.5 ${
+                                <div key={rai} className={`rounded-8 border px-4 py-3.5 ${
                                   isUnanswered ? 'bg-[#fafafa] border-[#f3f4f6]' : 'bg-white border-[#eaecf0]'
                                 }`}>
                                   <p className="text-[12px] font-semibold text-[#374151] font-display mb-2 leading-snug">{qText}</p>
@@ -2991,18 +2991,18 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
                                   ) : qType === 'RATING' ? (
                                     <div className="flex items-center gap-1.5">
                                       {Array.from({ length: max }, (_, n) => (
-                                        <div key={n} className={`w-5 h-5 rounded-[4px] ${n < Number(val) ? 'bg-[#d51520]' : 'bg-[#f3f4f6]'}`} />
+                                        <div key={n} className={`w-5 h-5 rounded-4 ${n < Number(val) ? 'bg-[#d51520]' : 'bg-[#f3f4f6]'}`} />
                                       ))}
-                                      <span className="text-[14px] font-bold text-[#111827] font-display ml-1">{String(val)}<span className="text-[11px] text-[#9ca3af] font-normal">/{max}</span></span>
+                                      <span className="text-[14px] font-bold text-text-pri font-display ml-1">{String(val)}<span className="text-[11px] text-text-mute font-normal">/{max}</span></span>
                                     </div>
                                   ) : Array.isArray(val) ? (
                                     <div className="flex flex-wrap gap-1.5">
                                       {(val as string[]).map((v, vi) => (
-                                        <span key={vi} className="text-[12px] font-medium text-[#374151] bg-[#f3f4f6] px-2 py-0.5 rounded-[4px] font-body">{v}</span>
+                                        <span key={vi} className="text-[12px] font-medium text-[#374151] bg-[#f3f4f6] px-2 py-0.5 rounded-4 font-body">{v}</span>
                                       ))}
                                     </div>
                                   ) : (
-                                    <p className="text-[13px] text-[#111827] font-body leading-relaxed">{String(val)}</p>
+                                    <p className="text-[13px] text-text-pri font-body leading-relaxed">{String(val)}</p>
                                   )}
                                 </div>
                               )
@@ -3035,13 +3035,13 @@ function ReviewsTab({ cohortId, programId }: { cohortId: string; programId: numb
 
       {deleteQId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
-          <div className="bg-white rounded-[12px] shadow-lg w-full max-w-[360px] p-6">
-            <p className="text-[15px] font-bold text-[#111827] font-display mb-2">Delete question?</p>
+          <div className="bg-white rounded-12 shadow-lg w-full max-w-[360px] p-6">
+            <p className="text-[15px] font-bold text-text-pri font-display mb-2">Delete question?</p>
             <p className="text-[13px] text-[#4b5563] font-body mb-5">This will permanently remove this question and all its responses.</p>
             <div className="flex items-center justify-end gap-2">
-              <button onClick={() => setDeleteQId(null)} className="h-9 px-4 border border-[#e5e7eb] text-[#374151] text-[13px] font-semibold font-display rounded-[8px] hover:bg-[#f9fafb]">Cancel</button>
+              <button onClick={() => setDeleteQId(null)} className="h-9 px-4 border border-border-def text-[#374151] text-[13px] font-semibold font-display rounded-8 hover:bg-bg-hover">Cancel</button>
               <button onClick={deleteQuestion} disabled={deleting}
-                className="flex items-center gap-2 h-9 px-5 bg-[#d51520] text-white text-[13px] font-semibold font-display rounded-[8px] disabled:opacity-50">
+                className="flex items-center gap-2 h-9 px-5 bg-[#d51520] text-white text-[13px] font-semibold font-display rounded-8 disabled:opacity-50">
                 {deleting && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
                 Delete
               </button>
@@ -3079,7 +3079,7 @@ const VISIBILITY     = ['PUBLISHED', 'HIDDEN']
 function schedStatusStyle(s: string) {
   switch (s?.toUpperCase()) {
     case 'SCHEDULED': return 'bg-[#eff6ff] text-[#1d4ed8]'
-    case 'LIVE':      return 'bg-[#ecfdf3] text-[#15803d]'
+    case 'LIVE':      return 'bg-status-success-bg text-[#15803d]'
     case 'COMPLETED': return 'bg-[#f3f4f6] text-[#4b5563]'
     case 'CANCELLED': return 'bg-[#fef2f2] text-[#b91c1c]'
     default:          return 'bg-[#f3f4f6] text-[#4b5563]'
@@ -3253,15 +3253,15 @@ function ScheduleModal({ cohortId, schedule, onClose, onSaved }: {
     } catch (e) { setError(getApiError(e)) } finally { setSaving(false) }
   }
 
-  const fieldClass = 'w-full h-9 px-3 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] bg-white'
+  const fieldClass = 'w-full h-9 px-3 border border-border-def rounded-6 text-[13px] font-body focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] bg-white'
   const labelClass = 'text-[11px] font-semibold text-[#374151] font-display block mb-1'
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
-      <div className="bg-white rounded-[12px] shadow-lg w-full max-w-[560px] max-h-[90vh] flex flex-col">
+      <div className="bg-white rounded-12 shadow-lg w-full max-w-[560px] max-h-[90vh] flex flex-col">
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#f3f4f6]">
-          <h3 className="text-[15px] font-bold text-[#111827] font-display">{schedule ? 'Edit Session' : 'New Session'}</h3>
-          <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6]">
+          <h3 className="text-[15px] font-bold text-text-pri font-display">{schedule ? 'Edit Session' : 'New Session'}</h3>
+          <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6]">
             <Cancel01Icon size={15} color="#6b7280" strokeWidth={1.5} />
           </button>
         </div>
@@ -3302,7 +3302,7 @@ function ScheduleModal({ cohortId, schedule, onClose, onSaved }: {
                 onChange={e => { setEndDt(e.target.value); setEndDtTouched(true) }}
                 className={fieldClass} />
               {!endDtTouched && startDt && (
-                <p className="text-[11px] text-[#9ca3af] font-body mt-0.5">Auto-set to 1 hr after start</p>
+                <p className="text-[11px] text-text-mute font-body mt-0.5">Auto-set to 1 hr after start</p>
               )}
             </div>
           </div>
@@ -3334,8 +3334,8 @@ function ScheduleModal({ cohortId, schedule, onClose, onSaved }: {
           </div>
 
           {/* Module → Lesson (optional) */}
-          <div className="border border-[#f3f4f6] rounded-[8px] p-3 bg-[#fafafa] flex flex-col gap-3">
-            <p className="text-[11px] font-semibold text-[#6b7280] font-display uppercase tracking-wide">
+          <div className="border border-[#f3f4f6] rounded-8 p-3 bg-[#fafafa] flex flex-col gap-3">
+            <p className="text-[11px] font-semibold text-text-sec font-display uppercase tracking-wide">
               Attach lesson (optional)
             </p>
             <div className="grid grid-cols-2 gap-3">
@@ -3376,13 +3376,13 @@ function ScheduleModal({ cohortId, schedule, onClose, onSaved }: {
           <div>
             <label className={labelClass}>Description (optional)</label>
             <textarea value={desc} onChange={e => setDesc(e.target.value)} rows={2} placeholder="What will be covered in this session?"
-              className="w-full border border-[#e5e7eb] rounded-[6px] px-3 py-2 text-[13px] font-body resize-none focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]" />
+              className="w-full border border-border-def rounded-6 px-3 py-2 text-[13px] font-body resize-none focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]" />
           </div>
 
           {/* Attendance toggle */}
           <label className="flex items-center gap-2.5 cursor-pointer">
             <div onClick={() => setAttendance(v => !v)}
-              className={`w-9 h-5 rounded-full transition-colors flex-shrink-0 ${attendance ? 'bg-[#d51520]' : 'bg-[#e5e7eb]'}`}>
+              className={`w-9 h-5 rounded-full transition-colors shrink-0 ${attendance ? 'bg-[#d51520]' : 'bg-border-def'}`}>
               <div className={`w-4 h-4 bg-white rounded-full shadow mt-0.5 transition-transform ${attendance ? 'translate-x-4' : 'translate-x-0.5'}`} />
             </div>
             <span className="text-[13px] text-[#374151] font-body">Enable attendance tracking</span>
@@ -3392,9 +3392,9 @@ function ScheduleModal({ cohortId, schedule, onClose, onSaved }: {
         </div>
 
         <div className="px-6 py-4 border-t border-[#f3f4f6] flex justify-end gap-2">
-          <button onClick={onClose} className="h-9 px-4 border border-[#e5e7eb] text-[#374151] text-[13px] font-semibold font-display rounded-[8px] hover:bg-[#f9fafb]">Cancel</button>
+          <button onClick={onClose} className="h-9 px-4 border border-border-def text-[#374151] text-[13px] font-semibold font-display rounded-8 hover:bg-bg-hover">Cancel</button>
           <button onClick={save} disabled={saving}
-            className="flex items-center gap-2 h-9 px-5 bg-[#d51520] hover:bg-[#b81119] text-white text-[13px] font-semibold font-display rounded-[8px] disabled:opacity-50 transition-colors">
+            className="flex items-center gap-2 h-9 px-5 bg-[#d51520] hover:bg-brix-red-hover text-white text-[13px] font-semibold font-display rounded-8 disabled:opacity-50 transition-colors">
             {saving && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
             {schedule ? 'Save changes' : 'Create session'}
           </button>
@@ -3452,30 +3452,30 @@ function OpenAttendanceModal({
   }
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 px-4">
-      <div className="bg-white rounded-[12px] shadow-lg w-full max-w-[380px] p-6">
-        <h4 className="text-[15px] font-bold text-[#111827] font-display mb-1">Open Attendance</h4>
-        <p className="text-[12px] text-[#6b7280] font-body mb-5">A unique check-in code will be generated for students to enter.</p>
+    <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/40 px-4">
+      <div className="bg-white rounded-12 shadow-lg w-full max-w-[380px] p-6">
+        <h4 className="text-[15px] font-bold text-text-pri font-display mb-1">Open Attendance</h4>
+        <p className="text-[12px] text-text-sec font-body mb-5">A unique check-in code will be generated for students to enter.</p>
         {error && (
-          <div className="mb-4 px-3 py-2 bg-[#fef2f2] border border-[#fecaca] rounded-[6px] text-[12px] text-[#b91c1c] font-body">{error}</div>
+          <div className="mb-4 px-3 py-2 bg-[#fef2f2] border border-brix-red-border rounded-6 text-[12px] text-[#b91c1c] font-body">{error}</div>
         )}
         <div className="space-y-4">
           <div>
             <label className="block text-[12px] font-medium text-[#374151] font-body mb-1">
-              Auto-close at (WAT){minClose && maxClose && <span className="text-[#9ca3af] ml-1">· within session window</span>}
+              Auto-close at (WAT){minClose && maxClose && <span className="text-text-mute ml-1">· within session window</span>}
             </label>
             <input type="datetime-local" value={closesAt} onChange={e => setClosesAt(e.target.value)}
               min={minClose} max={maxClose}
-              className="w-full h-9 px-3 text-[13px] font-body border border-[#e5e7eb] rounded-[6px] focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] bg-white" />
+              className="w-full h-9 px-3 text-[13px] font-body border border-border-def rounded-6 focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] bg-white" />
           </div>
           <div>
             <label className="block text-[12px] font-medium text-[#374151] font-body mb-1">Mark late after (minutes)</label>
             <input type="number" min="1" value={lateAfter} onChange={e => setLateAfter(e.target.value)}
-              className="w-full h-9 px-3 text-[13px] font-body border border-[#e5e7eb] rounded-[6px] focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] bg-white" />
+              className="w-full h-9 px-3 text-[13px] font-body border border-border-def rounded-6 focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] bg-white" />
           </div>
           <button onClick={() => setCountScore(v => !v)}
             className="flex items-center gap-3 w-full text-left">
-            <div className={`w-9 h-5 rounded-full transition-colors flex-shrink-0 ${countScore ? 'bg-[#d51520]' : 'bg-[#e5e7eb]'}`}>
+            <div className={`w-9 h-5 rounded-full transition-colors shrink-0 ${countScore ? 'bg-[#d51520]' : 'bg-border-def'}`}>
               <div className={`w-4 h-4 bg-white rounded-full shadow mt-0.5 transition-transform ${countScore ? 'translate-x-4' : 'translate-x-0.5'}`} />
             </div>
             <span className="text-[12px] text-[#374151] font-body">Count toward graduation score</span>
@@ -3483,11 +3483,11 @@ function OpenAttendanceModal({
         </div>
         <div className="flex justify-end gap-2 mt-6">
           <button onClick={onClose} disabled={loading}
-            className="h-9 px-4 border border-[#e5e7eb] text-[#374151] text-[13px] font-semibold font-display rounded-[8px] hover:bg-[#f9fafb] disabled:opacity-50">
+            className="h-9 px-4 border border-border-def text-[#374151] text-[13px] font-semibold font-display rounded-8 hover:bg-bg-hover disabled:opacity-50">
             Cancel
           </button>
           <button onClick={submit} disabled={loading}
-            className="flex items-center gap-2 h-9 px-4 bg-[#d51520] hover:bg-[#b81119] text-white text-[13px] font-semibold font-display rounded-[8px] disabled:opacity-50 transition-colors">
+            className="flex items-center gap-2 h-9 px-4 bg-[#d51520] hover:bg-brix-red-hover text-white text-[13px] font-semibold font-display rounded-8 disabled:opacity-50 transition-colors">
             {loading && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
             Open Attendance
           </button>
@@ -3578,16 +3578,16 @@ function AttendanceSection({ scheduleId, scheduleBounds }: { scheduleId: number;
 
   const entryStyle = (s: string) => {
     switch (s) {
-      case 'PRESENT':    return 'bg-[#ecfdf3] text-[#15803d]'
-      case 'LATE':       return 'bg-[#fffbeb] text-[#d97706]'
+      case 'PRESENT':    return 'bg-status-success-bg text-[#15803d]'
+      case 'LATE':       return 'bg-status-warning-bg text-icon-gold'
       case 'ABSENT':     return 'bg-[#fef2f2] text-[#b91c1c]'
       case 'EXCUSED':    return 'bg-[#eff6ff] text-[#1d4ed8]'
-      default:           return 'bg-[#f3f4f6] text-[#6b7280]'
+      default:           return 'bg-[#f3f4f6] text-text-sec'
     }
   }
 
   if (loading) return (
-    <div className="flex items-center gap-2 py-1 text-[#9ca3af]">
+    <div className="flex items-center gap-2 py-1 text-text-mute">
       <Loading01Icon size={13} className="animate-spin" strokeWidth={1.5} />
       <span className="text-[12px] font-body">Loading…</span>
     </div>
@@ -3598,12 +3598,12 @@ function AttendanceSection({ scheduleId, scheduleBounds }: { scheduleId: number;
   return (
     <div className="space-y-3">
       {actionError && (
-        <div className="px-3 py-2 bg-[#fef2f2] border border-[#fecaca] rounded-[6px] text-[12px] text-[#b91c1c] font-body">{actionError}</div>
+        <div className="px-3 py-2 bg-[#fef2f2] border border-brix-red-border rounded-6 text-[12px] text-[#b91c1c] font-body">{actionError}</div>
       )}
 
       {!event && (
         <button onClick={() => setShowModal(true)}
-          className="flex items-center gap-1.5 h-8 px-3 bg-[#d51520] hover:bg-[#b81119] text-white text-[12px] font-semibold font-display rounded-[6px] transition-colors">
+          className="flex items-center gap-1.5 h-8 px-3 bg-[#d51520] hover:bg-brix-red-hover text-white text-[12px] font-semibold font-display rounded-6 transition-colors">
           Open Attendance
         </button>
       )}
@@ -3613,21 +3613,21 @@ function AttendanceSection({ scheduleId, scheduleBounds }: { scheduleId: number;
           {/* Status + actions */}
           <div className="flex items-center justify-between">
             <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold font-display ${
-              event.status === 'OPEN' ? 'bg-[#ecfdf3] text-[#15803d]' :
+              event.status === 'OPEN' ? 'bg-status-success-bg text-[#15803d]' :
               event.status === 'CANCELLED' ? 'bg-[#fef2f2] text-[#b91c1c]' :
-              'bg-[#f3f4f6] text-[#6b7280]'
+              'bg-[#f3f4f6] text-text-sec'
             }`}>
-              <span className={`w-1.5 h-1.5 rounded-full ${event.status === 'OPEN' ? 'bg-[#15803d]' : event.status === 'CANCELLED' ? 'bg-[#b91c1c]' : 'bg-[#6b7280]'}`} />
+              <span className={`w-1.5 h-1.5 rounded-full ${event.status === 'OPEN' ? 'bg-[#15803d]' : event.status === 'CANCELLED' ? 'bg-[#b91c1c]' : 'bg-text-sec'}`} />
               {event.status}
             </span>
             {event.status === 'OPEN' && (
               <div className="flex gap-1.5">
                 <button onClick={() => changeStatus('CLOSED')} disabled={acting}
-                  className="h-7 px-2.5 text-[11px] font-semibold font-display border border-[#e5e7eb] text-[#374151] rounded-[6px] hover:bg-[#f9fafb] disabled:opacity-50 transition-colors">
+                  className="h-7 px-2.5 text-[11px] font-semibold font-display border border-border-def text-[#374151] rounded-6 hover:bg-bg-hover disabled:opacity-50 transition-colors">
                   Close
                 </button>
                 <button onClick={() => changeStatus('CANCELLED')} disabled={acting}
-                  className="h-7 px-2.5 text-[11px] font-semibold font-display border border-[#fecaca] text-[#b91c1c] rounded-[6px] hover:bg-[#fef2f2] disabled:opacity-50 transition-colors">
+                  className="h-7 px-2.5 text-[11px] font-semibold font-display border border-brix-red-border text-[#b91c1c] rounded-6 hover:bg-[#fef2f2] disabled:opacity-50 transition-colors">
                   Cancel
                 </button>
               </div>
@@ -3636,17 +3636,17 @@ function AttendanceSection({ scheduleId, scheduleBounds }: { scheduleId: number;
 
           {/* One-time code */}
           {event.status === 'OPEN' && code && (
-            <div className="bg-[#fef9f0] border border-[#fed7aa] rounded-[8px] p-3">
+            <div className="bg-[#fef9f0] border border-[#fed7aa] rounded-8 p-3">
               <p className="text-[10px] font-semibold uppercase tracking-widest text-[#9a3412] font-display mb-1.5">Check-in Code — show once only</p>
               <div className="flex items-center gap-2">
                 <span className="text-[24px] font-bold text-[#1c1917] font-display tracking-[0.12em] flex-1">{code}</span>
                 <button onClick={copyCode}
-                  className="h-7 px-2.5 text-[11px] font-semibold font-display border border-[#fed7aa] text-[#9a3412] rounded-[6px] hover:bg-[#fed7aa]/30 transition-colors">
+                  className="h-7 px-2.5 text-[11px] font-semibold font-display border border-[#fed7aa] text-[#9a3412] rounded-6 hover:bg-[#fed7aa]/30 transition-colors">
                   {codeCopied ? 'Copied!' : 'Copy'}
                 </button>
               </div>
               {(event.closes_at ?? event.closesAt) && (
-                <p className="text-[11px] text-[#9ca3af] font-body mt-1.5">
+                <p className="text-[11px] text-text-mute font-body mt-1.5">
                   Auto-closes: {formatScheduleDateTime(event.closes_at ?? event.closesAt)}
                 </p>
               )}
@@ -3656,27 +3656,27 @@ function AttendanceSection({ scheduleId, scheduleBounds }: { scheduleId: number;
           {/* Roster */}
           {entries.length > 0 ? (
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-[#6b7280] font-display mb-2">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-text-sec font-display mb-2">
                 Roster ({entries.length})
               </p>
-              <div className="rounded-[6px] border border-[#f3f4f6] overflow-hidden max-h-[240px] overflow-y-auto">
+              <div className="rounded-6 border border-[#f3f4f6] overflow-hidden max-h-[240px] overflow-y-auto">
                 {entries.map((entry, i) => {
                   const uid = entry.user_id ?? entry.userId
                   return (
                     <div key={entry.id ?? i}
-                      className={`flex items-center justify-between px-3 py-2 ${i < entries.length - 1 ? 'border-b border-[#f7f8fa]' : ''} hover:bg-[#fafafa]`}>
+                      className={`flex items-center justify-between px-3 py-2 ${i < entries.length - 1 ? 'border-b border-bg-canvas' : ''} hover:bg-[#fafafa]`}>
                       <div className="min-w-0 flex-1">
-                        <p className="text-[12px] font-semibold text-[#111827] font-display truncate">{entry.name ?? `User #${uid}`}</p>
-                        {entry.email && <p className="text-[10px] text-[#9ca3af] font-body truncate">{entry.email}</p>}
+                        <p className="text-[12px] font-semibold text-text-pri font-display truncate">{entry.name ?? `User #${uid}`}</p>
+                        {entry.email && <p className="text-[10px] text-text-mute font-body truncate">{entry.email}</p>}
                       </div>
-                      <div className="flex items-center gap-1.5 flex-shrink-0 ml-2">
+                      <div className="flex items-center gap-1.5 shrink-0 ml-2">
                         {overriding === uid ? (
-                          <Loading01Icon size={12} className="animate-spin text-[#9ca3af]" strokeWidth={1.5} />
+                          <Loading01Icon size={12} className="animate-spin text-text-mute" strokeWidth={1.5} />
                         ) : (
                           <div className="relative">
                             <select value={entry.status}
                               onChange={e => overrideEntry(entry, e.target.value)}
-                              className={`text-[10px] font-semibold font-display py-0.5 pl-2 pr-6 rounded-full border-0 appearance-none cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#d51520]/30 ${entryStyle(entry.status)}`}>
+                              className={`text-[10px] font-semibold font-display py-0.5 pl-2 pr-6 rounded-full border-0 appearance-none cursor-pointer focus:outline-hidden focus:ring-1 focus:ring-[#d51520]/30 ${entryStyle(entry.status)}`}>
                               {['PRESENT', 'LATE', 'ABSENT', 'EXCUSED', 'NOT_MARKED'].map(st => (
                                 <option key={st} value={st}>{st.replace('_', ' ')}</option>
                               ))}
@@ -3690,7 +3690,7 @@ function AttendanceSection({ scheduleId, scheduleBounds }: { scheduleId: number;
               </div>
             </div>
           ) : (
-            <p className="text-[12px] text-[#9ca3af] font-body">
+            <p className="text-[12px] text-text-mute font-body">
               {event.status === 'OPEN' ? 'No students have checked in yet.' : 'No attendance records.'}
             </p>
           )}
@@ -3765,11 +3765,11 @@ function ScheduleTab({ cohortId }: { cohortId: string }) {
       {/* Header */}
       <div className="flex items-center justify-between mb-5">
         <div>
-          <h3 className="text-[16px] font-bold text-[#111827] font-display">Schedule</h3>
+          <h3 className="text-[16px] font-bold text-text-pri font-display">Schedule</h3>
           <p className="text-[12px] text-[#4b5563] font-body mt-0.5">All sessions for this cohort — past and upcoming.</p>
         </div>
         <button onClick={() => { setEditing(null); setShowModal(true) }}
-          className="flex items-center gap-2 h-9 px-4 bg-[#d51520] hover:bg-[#b81119] text-white text-[13px] font-semibold font-display rounded-[8px] transition-colors">
+          className="flex items-center gap-2 h-9 px-4 bg-[#d51520] hover:bg-brix-red-hover text-white text-[13px] font-semibold font-display rounded-8 transition-colors">
           <Add01Icon size={14} strokeWidth={2} color="white" />
           Add session
         </button>
@@ -3777,8 +3777,8 @@ function ScheduleTab({ cohortId }: { cohortId: string }) {
 
       {/* Status-change error banner */}
       {statusError && (
-        <div className="mb-4 flex items-start gap-2.5 px-4 py-3 bg-[#fef2f2] border border-[#fecaca] rounded-[8px]">
-          <AlertCircleIcon size={15} color="#d51520" strokeWidth={1.5} className="flex-shrink-0 mt-0.5" />
+        <div className="mb-4 flex items-start gap-2.5 px-4 py-3 bg-[#fef2f2] border border-brix-red-border rounded-8">
+          <AlertCircleIcon size={15} color="#d51520" strokeWidth={1.5} className="shrink-0 mt-0.5" />
           <p className="text-[13px] text-[#b91c1c] font-body leading-snug">{statusError}</p>
         </div>
       )}
@@ -3794,13 +3794,13 @@ function ScheduleTab({ cohortId }: { cohortId: string }) {
       {/* Empty */}
       {!loading && schedules.length === 0 && (
         <div className="flex flex-col items-center justify-center py-16 text-center">
-          <div className="w-12 h-12 rounded-[12px] bg-[#f3f4f6] flex items-center justify-center mb-3">
+          <div className="w-12 h-12 rounded-12 bg-[#f3f4f6] flex items-center justify-center mb-3">
             <VideoReplayIcon size={22} color="#9ca3af" strokeWidth={1.5} />
           </div>
           <p className="text-[14px] font-bold text-[#374151] font-display">No sessions yet</p>
           <p className="text-[13px] text-[#4b5563] font-body mt-1 max-w-[280px]">Add your first session to give students a schedule.</p>
           <button onClick={() => { setEditing(null); setShowModal(true) }}
-            className="mt-4 flex items-center gap-2 h-9 px-4 bg-[#d51520] hover:bg-[#b81119] text-white text-[13px] font-semibold font-display rounded-[8px]">
+            className="mt-4 flex items-center gap-2 h-9 px-4 bg-[#d51520] hover:bg-brix-red-hover text-white text-[13px] font-semibold font-display rounded-8">
             <Add01Icon size={14} strokeWidth={2} color="white" />
             Add session
           </button>
@@ -3809,10 +3809,10 @@ function ScheduleTab({ cohortId }: { cohortId: string }) {
 
       {/* Schedule table */}
       {!loading && schedules.length > 0 && (
-        <div className="overflow-x-auto rounded-[10px] border border-[#f3f4f6]">
+        <div className="overflow-x-auto rounded-10 border border-[#f3f4f6]">
           <table className="w-full text-left">
             <thead>
-              <tr className="bg-[#f9fafb] border-b border-[#f3f4f6]">
+              <tr className="bg-bg-hover border-b border-[#f3f4f6]">
                 <th className="px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4b5563] font-display">#</th>
                 <th className="px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4b5563] font-display">Session</th>
                 <th className="px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4b5563] font-display">Type</th>
@@ -3827,12 +3827,12 @@ function ScheduleTab({ cohortId }: { cohortId: string }) {
             <tbody>
               {schedules.map((s, i) => (
                 <tr key={s.id}
-                  className="border-b border-[#f7f8fa] last:border-0 hover:bg-[#fafafa] cursor-pointer"
+                  className="border-b border-bg-canvas last:border-0 hover:bg-[#fafafa] cursor-pointer"
                   onClick={() => setViewingSchedule(s)}
                 >
-                  <td className="px-4 py-3.5 text-[12px] text-[#9ca3af] font-body">{i + 1}</td>
+                  <td className="px-4 py-3.5 text-[12px] text-text-mute font-body">{i + 1}</td>
                   <td className="px-4 py-3.5 max-w-[220px]">
-                    <p className="text-[13px] font-semibold text-[#111827] font-display truncate">{s.title}</p>
+                    <p className="text-[13px] font-semibold text-text-pri font-display truncate">{s.title}</p>
                     {s.description && <p className="text-[11px] text-[#4b5563] font-body truncate mt-0.5">{s.description}</p>}
                   </td>
                   <td className="px-4 py-3.5">
@@ -3848,7 +3848,7 @@ function ScheduleTab({ cohortId }: { cohortId: string }) {
                         value={s.status ?? 'SCHEDULED'}
                         onChange={e => updateStatus(s.id, e.target.value)}
                         disabled={updatingStatusId === s.id}
-                        className={`appearance-none text-[11px] font-semibold font-display pl-2.5 py-0.5 pr-7 rounded-full border-0 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#d51520]/30 disabled:opacity-60 ${schedStatusStyle(s.status ?? '')}`}
+                        className={`appearance-none text-[11px] font-semibold font-display pl-2.5 py-0.5 pr-7 rounded-full border-0 cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/30 disabled:opacity-60 ${schedStatusStyle(s.status ?? '')}`}
                       >
                         {SCHED_STATUSES.map(st => (
                           <option key={st} value={st}>{st}</option>
@@ -3866,22 +3866,22 @@ function ScheduleTab({ cohortId }: { cohortId: string }) {
                           className="text-[12px] text-[#d51520] font-body hover:underline truncate block max-w-[160px]">
                           {s.meeting_provider || 'Join link'}
                         </a>
-                      : <span className="text-[12px] text-[#9ca3af] font-body">—</span>
+                      : <span className="text-[12px] text-text-mute font-body">—</span>
                     }
                   </td>
                   <td className="px-4 py-3.5">
-                    <span className={`text-[11px] font-semibold font-display px-2 py-0.5 rounded-full ${s.attendance_enabled ? 'bg-[#ecfdf3] text-[#15803d]' : 'bg-[#f3f4f6] text-[#4b5563]'}`}>
+                    <span className={`text-[11px] font-semibold font-display px-2 py-0.5 rounded-full ${s.attendance_enabled ? 'bg-status-success-bg text-[#15803d]' : 'bg-[#f3f4f6] text-[#4b5563]'}`}>
                       {s.attendance_enabled ? 'On' : 'Off'}
                     </span>
                   </td>
                   <td className="px-4 py-3.5" onClick={e => e.stopPropagation()}>
                     <div className="flex items-center gap-1.5 justify-end">
                       <button onClick={() => { setEditing(s); setShowModal(true) }}
-                        className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6]">
+                        className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6]">
                         <PencilEdit01Icon size={13} color="#4b5563" strokeWidth={1.5} />
                       </button>
                       <button onClick={() => setDeleteId(s.id)}
-                        className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#fef2f2]">
+                        className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#fef2f2]">
                         <Delete01Icon size={13} color="#d51520" strokeWidth={1.5} />
                       </button>
                     </div>
@@ -3898,9 +3898,9 @@ function ScheduleTab({ cohortId }: { cohortId: string }) {
         <>
           <div className="fixed inset-0 z-40 bg-black/20" onClick={() => setViewingSchedule(null)} />
           <div className="fixed right-0 top-0 h-screen w-[400px] z-50 bg-white shadow-2xl flex flex-col overflow-hidden">
-            <div className="flex items-center justify-between px-6 py-5 border-b border-[#f3f4f6] flex-shrink-0">
+            <div className="flex items-center justify-between px-6 py-5 border-b border-[#f3f4f6] shrink-0">
               <div>
-                <h2 className="text-[16px] font-bold text-[#111827] font-display">Session Details</h2>
+                <h2 className="text-[16px] font-bold text-text-pri font-display">Session Details</h2>
                 <p className="text-[12px] text-[#4b5563] font-body mt-0.5">#{viewingSchedule.id}</p>
               </div>
               <button onClick={() => setViewingSchedule(null)} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#f3f4f6] transition-colors">
@@ -3919,7 +3919,7 @@ function ScheduleTab({ cohortId }: { cohortId: string }) {
               {/* Title & description */}
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-widest text-[#4b5563] font-display mb-2">Session</p>
-                <p className="text-[15px] font-bold text-[#111827] font-display">{viewingSchedule.title}</p>
+                <p className="text-[15px] font-bold text-text-pri font-display">{viewingSchedule.title}</p>
                 {viewingSchedule.description && (
                   <p className="text-[13px] text-[#4b5563] font-body mt-1 leading-relaxed">{viewingSchedule.description}</p>
                 )}
@@ -3931,15 +3931,15 @@ function ScheduleTab({ cohortId }: { cohortId: string }) {
                 <div className="space-y-1.5">
                   <div className="flex justify-between">
                     <span className="text-[12px] text-[#4b5563] font-body">Start</span>
-                    <span className="text-[12px] font-medium text-[#111827] font-body text-right">{formatScheduleDateTime(viewingSchedule.start_datetime, viewingSchedule.timezone)}</span>
+                    <span className="text-[12px] font-medium text-text-pri font-body text-right">{formatScheduleDateTime(viewingSchedule.start_datetime, viewingSchedule.timezone)}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[12px] text-[#4b5563] font-body">End</span>
-                    <span className="text-[12px] font-medium text-[#111827] font-body text-right">{formatScheduleDateTime(viewingSchedule.end_datetime, viewingSchedule.timezone)}</span>
+                    <span className="text-[12px] font-medium text-text-pri font-body text-right">{formatScheduleDateTime(viewingSchedule.end_datetime, viewingSchedule.timezone)}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[12px] text-[#4b5563] font-body">Timezone</span>
-                    <span className="text-[12px] font-medium text-[#111827] font-body">{viewingSchedule.timezone ?? '—'}</span>
+                    <span className="text-[12px] font-medium text-text-pri font-body">{viewingSchedule.timezone ?? '—'}</span>
                   </div>
                 </div>
               </div>
@@ -3950,15 +3950,15 @@ function ScheduleTab({ cohortId }: { cohortId: string }) {
                 <div className="space-y-1.5">
                   <div className="flex justify-between">
                     <span className="text-[12px] text-[#4b5563] font-body">Type</span>
-                    <span className="text-[12px] font-medium text-[#111827] font-body">{(viewingSchedule.session_type ?? '—').replace(/_/g, ' ')}</span>
+                    <span className="text-[12px] font-medium text-text-pri font-body">{(viewingSchedule.session_type ?? '—').replace(/_/g, ' ')}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[12px] text-[#4b5563] font-body">Visibility</span>
-                    <span className="text-[12px] font-medium text-[#111827] font-body">{viewingSchedule.visibility_status ?? '—'}</span>
+                    <span className="text-[12px] font-medium text-text-pri font-body">{viewingSchedule.visibility_status ?? '—'}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[12px] text-[#4b5563] font-body">Attendance</span>
-                    <span className={`text-[11px] font-semibold font-display px-2 py-0.5 rounded-full ${viewingSchedule.attendance_enabled ? 'bg-[#ecfdf3] text-[#15803d]' : 'bg-[#f3f4f6] text-[#4b5563]'}`}>
+                    <span className={`text-[11px] font-semibold font-display px-2 py-0.5 rounded-full ${viewingSchedule.attendance_enabled ? 'bg-status-success-bg text-[#15803d]' : 'bg-[#f3f4f6] text-[#4b5563]'}`}>
                       {viewingSchedule.attendance_enabled ? 'Enabled' : 'Disabled'}
                     </span>
                   </div>
@@ -3994,14 +3994,14 @@ function ScheduleTab({ cohortId }: { cohortId: string }) {
             <div className="px-6 py-4 border-t border-[#f3f4f6] flex gap-2">
               <button
                 onClick={() => { setEditing(viewingSchedule); setViewingSchedule(null); setShowModal(true) }}
-                className="flex-1 flex items-center justify-center gap-2 h-9 bg-[#d51520] hover:bg-[#b81119] text-white text-[13px] font-semibold font-display rounded-[8px] transition-colors"
+                className="flex-1 flex items-center justify-center gap-2 h-9 bg-[#d51520] hover:bg-brix-red-hover text-white text-[13px] font-semibold font-display rounded-8 transition-colors"
               >
                 <PencilEdit01Icon size={13} strokeWidth={1.5} />
                 Edit session
               </button>
               <button
                 onClick={() => { setDeleteId(viewingSchedule.id); setViewingSchedule(null) }}
-                className="h-9 w-9 flex items-center justify-center border border-[#fecaca] rounded-[8px] hover:bg-[#fef2f2] transition-colors"
+                className="h-9 w-9 flex items-center justify-center border border-brix-red-border rounded-8 hover:bg-[#fef2f2] transition-colors"
               >
                 <Delete01Icon size={14} color="#d51520" strokeWidth={1.5} />
               </button>
@@ -4023,13 +4023,13 @@ function ScheduleTab({ cohortId }: { cohortId: string }) {
       {/* Delete confirm */}
       {deleteId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
-          <div className="bg-white rounded-[12px] shadow-lg w-full max-w-[360px] p-6">
-            <h4 className="text-[15px] font-bold text-[#111827] font-display mb-2">Delete session?</h4>
+          <div className="bg-white rounded-12 shadow-lg w-full max-w-[360px] p-6">
+            <h4 className="text-[15px] font-bold text-text-pri font-display mb-2">Delete session?</h4>
             <p className="text-[13px] text-[#4b5563] font-body mb-5">This will permanently remove the session from the schedule.</p>
             <div className="flex justify-end gap-2">
-              <button onClick={() => setDeleteId(null)} className="h-9 px-4 border border-[#e5e7eb] text-[#374151] text-[13px] font-semibold font-display rounded-[8px] hover:bg-[#f9fafb]">Cancel</button>
+              <button onClick={() => setDeleteId(null)} className="h-9 px-4 border border-border-def text-[#374151] text-[13px] font-semibold font-display rounded-8 hover:bg-bg-hover">Cancel</button>
               <button onClick={doDelete} disabled={deleting}
-                className="flex items-center gap-2 h-9 px-4 bg-[#d51520] hover:bg-[#b81119] text-white text-[13px] font-semibold font-display rounded-[8px] disabled:opacity-50">
+                className="flex items-center gap-2 h-9 px-4 bg-[#d51520] hover:bg-brix-red-hover text-white text-[13px] font-semibold font-display rounded-8 disabled:opacity-50">
                 {deleting && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
                 Delete
               </button>
@@ -4203,11 +4203,11 @@ function EnrollStudentModal({
   const canSubmit = !!selectedUser && !!selectedPlan && !!selectedBreakdown
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 px-4">
-      <div className="bg-white rounded-[12px] shadow-lg w-full max-w-[480px] flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/40 px-4">
+      <div className="bg-white rounded-12 shadow-lg w-full max-w-[480px] flex flex-col max-h-[90vh]">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#f3f4f6]">
-          <h3 className="text-[15px] font-bold text-[#111827] font-display">Enroll Student</h3>
+          <h3 className="text-[15px] font-bold text-text-pri font-display">Enroll Student</h3>
           <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#f3f4f6]">
             <Cancel01Icon size={15} color="#4b5563" strokeWidth={1.5} />
           </button>
@@ -4217,11 +4217,11 @@ function EnrollStudentModal({
         <div className="flex items-center gap-0 px-6 py-3 border-b border-[#f3f4f6]">
           {(['user', 'plan'] as const).map((s, i) => (
             <div key={s} className="flex items-center gap-0">
-              <div className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold font-display ${step === s || (s === 'user' && step === 'submit') || (s === 'plan' && step === 'submit') ? 'bg-[#fef2f2] text-[#d51520]' : 'text-[#9ca3af]'}`}>
-                <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] ${step === s ? 'bg-[#d51520] text-white' : 'bg-[#e5e7eb] text-[#6b7280]'}`}>{i + 1}</span>
+              <div className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold font-display ${step === s || (s === 'user' && step === 'submit') || (s === 'plan' && step === 'submit') ? 'bg-[#fef2f2] text-[#d51520]' : 'text-text-mute'}`}>
+                <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] ${step === s ? 'bg-[#d51520] text-white' : 'bg-border-def text-text-sec'}`}>{i + 1}</span>
                 {s === 'user' ? 'Student' : 'Pricing'}
               </div>
-              {i === 0 && <div className="w-6 h-px bg-[#e5e7eb]" />}
+              {i === 0 && <div className="w-6 h-px bg-border-def" />}
             </div>
           ))}
         </div>
@@ -4229,7 +4229,7 @@ function EnrollStudentModal({
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
           {submitSuccess ? (
             <div className="flex flex-col items-center py-8 gap-3">
-              <div className="w-12 h-12 rounded-full bg-[#ecfdf3] flex items-center justify-center">
+              <div className="w-12 h-12 rounded-full bg-status-success-bg flex items-center justify-center">
                 <CheckmarkCircle01Icon size={24} color="#027a48" strokeWidth={1.5} />
               </div>
               <p className="text-[14px] font-semibold text-[#027a48] font-display">Enrollment application created</p>
@@ -4244,37 +4244,37 @@ function EnrollStudentModal({
                     value={userSearch}
                     onChange={e => { setUserSearch(e.target.value); setSelectedUser(null) }}
                     placeholder="Search by name or email…"
-                    className="w-full h-9 pl-9 pr-3 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
+                    className="w-full h-9 pl-9 pr-3 border border-border-def rounded-6 text-[13px] font-body focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
                   />
-                  <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#9ca3af]" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+                  <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-mute" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607z" />
                   </svg>
-                  {searchingUser && <Loading01Icon size={13} className="absolute right-3 top-1/2 -translate-y-1/2 animate-spin text-[#9ca3af]" strokeWidth={1.5} />}
+                  {searchingUser && <Loading01Icon size={13} className="absolute right-3 top-1/2 -translate-y-1/2 animate-spin text-text-mute" strokeWidth={1.5} />}
                 </div>
                 {userResults.length > 0 && !selectedUser && (
-                  <div className="mt-1 border border-[#e5e7eb] rounded-[8px] overflow-hidden divide-y divide-[#f3f4f6]">
+                  <div className="mt-1 border border-border-def rounded-8 overflow-hidden divide-y divide-[#f3f4f6]">
                     {userResults.map(u => (
                       <button key={u.id} onClick={() => { setSelectedUser(u); setUserSearch(u.name ?? u.email ?? '') }} className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-[#fafafa] transition-colors text-left">
-                        <div className="w-7 h-7 rounded-full bg-[#fef2f2] flex items-center justify-center flex-shrink-0">
+                        <div className="w-7 h-7 rounded-full bg-[#fef2f2] flex items-center justify-center shrink-0">
                           <span className="text-[10px] font-bold text-[#d51520] font-display">{(u.name ?? u.email ?? '?').slice(0, 2).toUpperCase()}</span>
                         </div>
                         <div className="min-w-0">
-                          <p className="text-[12px] font-semibold text-[#111827] font-display truncate">{u.name ?? '—'}</p>
-                          <p className="text-[11px] text-[#6b7280] font-body truncate">{u.email}</p>
+                          <p className="text-[12px] font-semibold text-text-pri font-display truncate">{u.name ?? '—'}</p>
+                          <p className="text-[11px] text-text-sec font-body truncate">{u.email}</p>
                         </div>
-                        <span className="ml-auto text-[10px] text-[#9ca3af] font-body flex-shrink-0">{u.role}</span>
+                        <span className="ml-auto text-[10px] text-text-mute font-body shrink-0">{u.role}</span>
                       </button>
                     ))}
                   </div>
                 )}
                 {selectedUser && (
-                  <div className="mt-2 flex items-center gap-2.5 px-3 py-2 bg-[#f0fdf4] border border-[#bbf7d0] rounded-[8px]">
+                  <div className="mt-2 flex items-center gap-2.5 px-3 py-2 bg-[#f0fdf4] border border-[#bbf7d0] rounded-8">
                     <CheckmarkCircle01Icon size={14} color="#027a48" strokeWidth={1.5} />
                     <div className="min-w-0">
                       <p className="text-[12px] font-semibold text-[#027a48] font-display truncate">{selectedUser.name}</p>
                       <p className="text-[11px] text-[#4b5563] font-body truncate">{selectedUser.email}</p>
                     </div>
-                    <button onClick={() => { setSelectedUser(null); setUserSearch('') }} className="ml-auto text-[#9ca3af] hover:text-[#374151]">
+                    <button onClick={() => { setSelectedUser(null); setUserSearch('') }} className="ml-auto text-text-mute hover:text-[#374151]">
                       <Cancel01Icon size={12} strokeWidth={2} />
                     </button>
                   </div>
@@ -4283,7 +4283,7 @@ function EnrollStudentModal({
 
               <div className="flex items-center gap-3">
                 <div className="flex-1 h-px bg-[#f3f4f6]" />
-                <span className="text-[11px] text-[#9ca3af] font-body">or</span>
+                <span className="text-[11px] text-text-mute font-body">or</span>
                 <div className="flex-1 h-px bg-[#f3f4f6]" />
               </div>
 
@@ -4299,17 +4299,17 @@ function EnrollStudentModal({
                     <div>
                       <label className="text-[11px] font-medium text-[#374151] font-body block mb-1">Full Name</label>
                       <input value={newName} onChange={e => setNewName(e.target.value)} placeholder="Adunola Okafor"
-                        className="w-full h-9 px-3 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]" />
+                        className="w-full h-9 px-3 border border-border-def rounded-6 text-[13px] font-body focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]" />
                     </div>
                     <div>
                       <label className="text-[11px] font-medium text-[#374151] font-body block mb-1">Email Address</label>
                       <input value={newEmail} onChange={e => setNewEmail(e.target.value)} placeholder="adunola.okafor@gmail.com" type="email"
-                        className="w-full h-9 px-3 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]" />
+                        className="w-full h-9 px-3 border border-border-def rounded-6 text-[13px] font-body focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]" />
                     </div>
                     <button
                       onClick={handleCreateUser}
                       disabled={creatingUser || !newName.trim() || !newEmail.trim()}
-                      className="h-9 px-4 bg-[#111827] text-white text-[12px] font-semibold font-display rounded-[8px] disabled:opacity-50 flex items-center gap-1.5 transition-colors"
+                      className="h-9 px-4 bg-text-pri text-white text-[12px] font-semibold font-display rounded-8 disabled:opacity-50 flex items-center gap-1.5 transition-colors"
                     >
                       {creatingUser && <Loading01Icon size={12} className="animate-spin" strokeWidth={2} />}
                       Create &amp; Select
@@ -4319,7 +4319,7 @@ function EnrollStudentModal({
               </div>
 
               {!programId && (
-                <p className="text-[12px] text-[#d97706] font-body bg-[#fffbeb] border border-[#fde68a] rounded-[8px] px-3 py-2">
+                <p className="text-[12px] text-icon-gold font-body bg-status-warning-bg border border-[#fde68a] rounded-8 px-3 py-2">
                   Programme ID could not be resolved for this cohort. Pricing plans cannot be loaded.
                 </p>
               )}
@@ -4327,8 +4327,8 @@ function EnrollStudentModal({
           ) : (
             // Step 2: Pricing
             <>
-              <div className="flex items-center gap-2 px-3 py-2 bg-[#f9fafb] border border-[#e5e7eb] rounded-[8px]">
-                <div className="w-6 h-6 rounded-full bg-[#fef2f2] flex items-center justify-center flex-shrink-0">
+              <div className="flex items-center gap-2 px-3 py-2 bg-bg-hover border border-border-def rounded-8">
+                <div className="w-6 h-6 rounded-full bg-[#fef2f2] flex items-center justify-center shrink-0">
                   <span className="text-[9px] font-bold text-[#d51520] font-display">{(selectedUser?.name ?? '?').slice(0, 2).toUpperCase()}</span>
                 </div>
                 <p className="text-[12px] font-medium text-[#374151] font-body truncate">{selectedUser?.name} · {selectedUser?.email}</p>
@@ -4337,31 +4337,31 @@ function EnrollStudentModal({
               {/* Pricing plan */}
               <div>
                 <label className="text-[12px] font-semibold text-[#374151] font-display block mb-1.5">Pricing Plan</label>
-                {loadingPlans ? <div className="h-9 bg-[#f3f4f6] rounded-[6px] animate-pulse" /> : (
+                {loadingPlans ? <div className="h-9 bg-[#f3f4f6] rounded-6 animate-pulse" /> : (
                   <select
                     value={selectedPlan?.id ?? ''}
                     onChange={e => {
                       const p = plans.find(pl => String(pl.id) === e.target.value) ?? null
                       setSelectedPlan(p); setSelectedBreakdown(null); setSelectedOption('FULL')
                     }}
-                    className="w-full h-9 px-3 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] bg-white"
+                    className="w-full h-9 px-3 border border-border-def rounded-6 text-[13px] font-body focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] bg-white"
                   >
                     <option value="">Select a pricing plan…</option>
                     {plans.map(p => <option key={p.id} value={p.id}>{p.title} ({p.plan_type})</option>)}
                   </select>
                 )}
-                {!loadingPlans && plans.length === 0 && programId && <p className="text-[11px] text-[#9ca3af] font-body mt-1">No active pricing plans found for this cohort.</p>}
+                {!loadingPlans && plans.length === 0 && programId && <p className="text-[11px] text-text-mute font-body mt-1">No active pricing plans found for this cohort.</p>}
               </div>
 
               {/* Currency breakdown */}
               {selectedPlan && (
                 <div>
                   <label className="text-[12px] font-semibold text-[#374151] font-display block mb-1.5">Currency &amp; Price</label>
-                  {loadingBreakdowns ? <div className="h-9 bg-[#f3f4f6] rounded-[6px] animate-pulse" /> : (
+                  {loadingBreakdowns ? <div className="h-9 bg-[#f3f4f6] rounded-6 animate-pulse" /> : (
                     <select
                       value={selectedBreakdown?.id ?? ''}
                       onChange={e => { setSelectedBreakdown(breakdowns.find(b => String(b.id) === e.target.value) ?? null); setSelectedOption('FULL') }}
-                      className="w-full h-9 px-3 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] bg-white"
+                      className="w-full h-9 px-3 border border-border-def rounded-6 text-[13px] font-body focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] bg-white"
                     >
                       <option value="">Select currency…</option>
                       {breakdowns.map(b => <option key={b.id} value={b.id}>{b.currency} — ₦{(b.final_price ?? b.base_price ?? 0).toLocaleString()}</option>)}
@@ -4374,14 +4374,14 @@ function EnrollStudentModal({
               {selectedBreakdown && (
                 <div>
                   <label className="text-[12px] font-semibold text-[#374151] font-display block mb-1.5">Payment Option</label>
-                  {loadingOptions ? <div className="h-9 bg-[#f3f4f6] rounded-[6px] animate-pulse" /> : (
+                  {loadingOptions ? <div className="h-9 bg-[#f3f4f6] rounded-6 animate-pulse" /> : (
                     <select
                       value={selectedOption === 'FULL' ? 'FULL' : typeof selectedOption === 'object' ? String((selectedOption as PaymentOption).id) : ''}
                       onChange={e => {
                         if (e.target.value === 'FULL') { setSelectedOption('FULL'); return }
                         setSelectedOption(options.find(o => String(o.id) === e.target.value) ?? 'FULL')
                       }}
-                      className="w-full h-9 px-3 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] bg-white"
+                      className="w-full h-9 px-3 border border-border-def rounded-6 text-[13px] font-body focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] bg-white"
                     >
                       <option value="FULL">Full Payment (no installment)</option>
                       {options.map(o => <option key={o.id} value={o.id}>{o.title ?? (o.payment_mode ?? o.paymentMode)?.replace(/_/g, ' ')}</option>)}
@@ -4391,7 +4391,7 @@ function EnrollStudentModal({
               )}
 
               {submitError && (
-                <p className="flex items-center gap-1.5 text-[12px] text-[#d51520] font-body bg-[#fef2f2] border border-[#fecdca] rounded-[8px] px-3 py-2">
+                <p className="flex items-center gap-1.5 text-[12px] text-[#d51520] font-body bg-[#fef2f2] border border-[#fecdca] rounded-8 px-3 py-2">
                   <AlertCircleIcon size={13} color="#d51520" strokeWidth={1.5} /> {submitError}
                 </p>
               )}
@@ -4403,22 +4403,22 @@ function EnrollStudentModal({
           <div className="px-6 py-4 border-t border-[#f3f4f6] flex justify-between gap-2">
             {step === 'user' ? (
               <>
-                <button onClick={onClose} className="h-9 px-4 border border-[#e5e7eb] text-[#374151] text-[13px] font-semibold font-display rounded-[8px] hover:bg-[#f9fafb]">Cancel</button>
+                <button onClick={onClose} className="h-9 px-4 border border-border-def text-[#374151] text-[13px] font-semibold font-display rounded-8 hover:bg-bg-hover">Cancel</button>
                 <button
                   onClick={() => { if (canProceedToStep2) setStep('plan') }}
                   disabled={!canProceedToStep2}
-                  className="h-9 px-5 bg-[#d51520] hover:bg-[#b81119] text-white text-[13px] font-semibold font-display rounded-[8px] disabled:opacity-40 transition-colors"
+                  className="h-9 px-5 bg-[#d51520] hover:bg-brix-red-hover text-white text-[13px] font-semibold font-display rounded-8 disabled:opacity-40 transition-colors"
                 >
                   Next: Pricing →
                 </button>
               </>
             ) : (
               <>
-                <button onClick={() => setStep('user')} className="h-9 px-4 border border-[#e5e7eb] text-[#374151] text-[13px] font-semibold font-display rounded-[8px] hover:bg-[#f9fafb]">← Back</button>
+                <button onClick={() => setStep('user')} className="h-9 px-4 border border-border-def text-[#374151] text-[13px] font-semibold font-display rounded-8 hover:bg-bg-hover">← Back</button>
                 <button
                   onClick={handleSubmit}
                   disabled={!canSubmit || submitting}
-                  className="h-9 px-5 bg-[#d51520] hover:bg-[#b81119] text-white text-[13px] font-semibold font-display rounded-[8px] disabled:opacity-40 flex items-center gap-1.5 transition-colors"
+                  className="h-9 px-5 bg-[#d51520] hover:bg-brix-red-hover text-white text-[13px] font-semibold font-display rounded-8 disabled:opacity-40 flex items-center gap-1.5 transition-colors"
                 >
                   {submitting && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
                   Create Enrollment
@@ -4479,10 +4479,10 @@ function fmt(n: number) {
 }
 
 const PAY_STATUS: Record<string, string> = {
-  PAID:      'bg-[#ecfdf3] text-[#027a48]',
-  PARTIAL:   'bg-[#fffbeb] text-[#d97706]',
-  PENDING:   'bg-[#f0f9ff] text-[#0369a1]',
-  ACTIVE:    'bg-[#ecfdf3] text-[#027a48]',
+  PAID:      'bg-status-success-bg text-[#027a48]',
+  PARTIAL:   'bg-status-warning-bg text-icon-gold',
+  PENDING:   'bg-status-info-bg text-[#0369a1]',
+  ACTIVE:    'bg-status-success-bg text-[#027a48]',
   COMPLETED: 'bg-[#f3f4f6] text-[#4b5563]',
   SUSPENDED: 'bg-amber-50 text-amber-700',
   DEFAULTED: 'bg-[#fef2f2] text-[#d51520]',
@@ -4706,7 +4706,7 @@ function PaymentStudentSidebar({
       <div className="fixed right-0 top-0 h-full w-[400px] z-50 bg-white shadow-2xl flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between px-5 pt-5 pb-4 border-b border-[#f3f4f6]">
-          <h2 className="text-[15px] font-bold text-[#111827] font-display">Student Payment</h2>
+          <h2 className="text-[15px] font-bold text-text-pri font-display">Student Payment</h2>
           <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#f3f4f6]">
             <Cancel01Icon size={15} color="#4b5563" strokeWidth={1.5} />
           </button>
@@ -4715,19 +4715,19 @@ function PaymentStudentSidebar({
         <div className="flex-1 overflow-y-auto px-5 py-5 flex flex-col gap-5">
           {/* Student identity */}
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-full bg-[#f3f4f6] flex items-center justify-center flex-shrink-0">
+            <div className="w-11 h-11 rounded-full bg-[#f3f4f6] flex items-center justify-center shrink-0">
               <span className="text-[14px] font-bold text-[#374151] font-display">
                 {(student.name ?? student.email ?? '?').slice(0, 2).toUpperCase()}
               </span>
             </div>
             <div className="min-w-0">
-              <p className="text-[14px] font-bold text-[#111827] font-display truncate">{student.name ?? '—'}</p>
+              <p className="text-[14px] font-bold text-text-pri font-display truncate">{student.name ?? '—'}</p>
               <p className="text-[12px] text-[#4b5563] font-body truncate">{student.email ?? '—'}</p>
             </div>
             {/* Account status chip — loaded async */}
             {!loadingUser && userDetail && (
-              <span className={`ml-auto flex-shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold font-display ${
-                accountActive ? 'bg-[#ecfdf3] text-[#027a48]' : 'bg-[#fef2f2] text-[#d51520]'
+              <span className={`ml-auto shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold font-display ${
+                accountActive ? 'bg-status-success-bg text-[#027a48]' : 'bg-[#fef2f2] text-[#d51520]'
               }`}>
                 {accountActive ? 'Active' : 'Suspended'}
               </span>
@@ -4735,9 +4735,9 @@ function PaymentStudentSidebar({
           </div>
 
           {/* Payment details */}
-          <div className="rounded-[10px] border border-[#f3f4f6] overflow-hidden">
-            <div className="px-4 py-2.5 bg-[#f9fafb] border-b border-[#f3f4f6]">
-              <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#6b7280] font-display">Payment Details</p>
+          <div className="rounded-10 border border-[#f3f4f6] overflow-hidden">
+            <div className="px-4 py-2.5 bg-bg-hover border-b border-[#f3f4f6]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-text-sec font-display">Payment Details</p>
             </div>
             {[
               { label: 'Payment Status',   value: payStatus
@@ -4748,15 +4748,15 @@ function PaymentStudentSidebar({
                   : <span className="text-[#d1d5db]">—</span> },
               { label: 'Payment Mode',     value: (student.payment_mode ?? student.paymentMode ?? 'FULL').replace(/_/g, ' ') },
               { label: 'Amount Paid',      value: <span className="font-semibold text-[#027a48]">{fmt(student.amount_paid ?? student.amountPaid ?? 0)}</span> },
-              { label: 'Outstanding',      value: <span className={`font-semibold ${outstanding > 0 ? 'text-[#d51520]' : 'text-[#9ca3af]'}`}>{fmt(outstanding)}</span> },
+              { label: 'Outstanding',      value: <span className={`font-semibold ${outstanding > 0 ? 'text-[#d51520]' : 'text-text-mute'}`}>{fmt(outstanding)}</span> },
               { label: 'Next Due Date',    value: nextDue ? new Date(nextDue).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' }) : '—' },
-              ...((student.access_grace_extended_until) ? [{ label: 'Grace Extended Until', value: <span className="font-semibold text-[#d97706]">{new Date(student.access_grace_extended_until).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' })}</span> }] : []),
-              ...((student.access_status) ? [{ label: 'Access Status', value: <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-display bg-[#fffbeb] text-[#d97706]">{student.access_status.replace(/_/g, ' ')}</span> }] : []),
+              ...((student.access_grace_extended_until) ? [{ label: 'Grace Extended Until', value: <span className="font-semibold text-icon-gold">{new Date(student.access_grace_extended_until).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' })}</span> }] : []),
+              ...((student.access_status) ? [{ label: 'Access Status', value: <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-display bg-status-warning-bg text-icon-gold">{student.access_status.replace(/_/g, ' ')}</span> }] : []),
               { label: 'Currency',         value: student.currency ?? '—' },
             ].map(({ label, value }, i, arr) => (
               <div key={label} className={`flex items-center justify-between px-4 py-3 ${i < arr.length - 1 ? 'border-b border-[#f3f4f6]' : ''}`}>
-                <span className="text-[12px] text-[#6b7280] font-body">{label}</span>
-                <span className="text-[13px] font-medium text-[#111827] font-body text-right">{value}</span>
+                <span className="text-[12px] text-text-sec font-body">{label}</span>
+                <span className="text-[13px] font-medium text-text-pri font-body text-right">{value}</span>
               </div>
             ))}
           </div>
@@ -4769,8 +4769,8 @@ function PaymentStudentSidebar({
 
           {/* Access granted banner */}
           {accessGranted && (
-            <div className="rounded-[10px] border border-[#bbf7d0] bg-[#ecfdf3] p-4 flex items-start gap-3">
-              <CheckmarkCircle01Icon size={16} color="#027a48" strokeWidth={1.5} className="flex-shrink-0 mt-0.5" />
+            <div className="rounded-10 border border-[#bbf7d0] bg-status-success-bg p-4 flex items-start gap-3">
+              <CheckmarkCircle01Icon size={16} color="#027a48" strokeWidth={1.5} className="shrink-0 mt-0.5" />
               <div>
                 <p className="text-[13px] font-semibold text-[#027a48] font-display">Access granted</p>
                 <p className="text-[12px] text-[#065f46] font-body mt-0.5">Payment threshold met — the student&apos;s cohort access has been automatically activated.</p>
@@ -4780,8 +4780,8 @@ function PaymentStudentSidebar({
 
           {/* Payment recorded success */}
           {paySuccess && !accessGranted && (
-            <div className="rounded-[10px] border border-[#bbf7d0] bg-[#ecfdf3] p-4 flex items-start gap-3">
-              <CheckmarkCircle01Icon size={16} color="#027a48" strokeWidth={1.5} className="flex-shrink-0 mt-0.5" />
+            <div className="rounded-10 border border-[#bbf7d0] bg-status-success-bg p-4 flex items-start gap-3">
+              <CheckmarkCircle01Icon size={16} color="#027a48" strokeWidth={1.5} className="shrink-0 mt-0.5" />
               <div>
                 <p className="text-[13px] font-semibold text-[#027a48] font-display">Payment recorded</p>
                 <p className="text-[12px] text-[#065f46] font-body mt-0.5">The manual payment has been saved to the student&apos;s plan.</p>
@@ -4791,8 +4791,8 @@ function PaymentStudentSidebar({
 
           {/* Price adjustment success */}
           {adjSuccess && (
-            <div className="rounded-[10px] border border-[#bbf7d0] bg-[#ecfdf3] p-4 flex items-start gap-3">
-              <CheckmarkCircle01Icon size={16} color="#027a48" strokeWidth={1.5} className="flex-shrink-0 mt-0.5" />
+            <div className="rounded-10 border border-[#bbf7d0] bg-status-success-bg p-4 flex items-start gap-3">
+              <CheckmarkCircle01Icon size={16} color="#027a48" strokeWidth={1.5} className="shrink-0 mt-0.5" />
               <div>
                 <p className="text-[13px] font-semibold text-[#027a48] font-display">Price adjusted</p>
                 <p className="text-[12px] text-[#065f46] font-body mt-0.5">The student&apos;s outstanding balance has been updated.</p>
@@ -4802,14 +4802,14 @@ function PaymentStudentSidebar({
 
           {/* Enrollment plan detail */}
           {planId && (
-            <div className="rounded-[10px] border border-[#f3f4f6] overflow-hidden">
-              <div className="px-4 py-2.5 bg-[#f9fafb] border-b border-[#f3f4f6]">
-                <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#6b7280] font-display">Enrollment Plan</p>
+            <div className="rounded-10 border border-[#f3f4f6] overflow-hidden">
+              <div className="px-4 py-2.5 bg-bg-hover border-b border-[#f3f4f6]">
+                <p className="text-[10px] font-bold uppercase tracking-[0.06em] text-text-sec font-display">Enrollment Plan</p>
               </div>
               {loadingPlan ? (
                 <div className="p-4 flex items-center gap-2">
-                  <Loading01Icon size={13} className="animate-spin text-[#9ca3af]" strokeWidth={1.5} />
-                  <span className="text-[12px] text-[#9ca3af] font-body">Loading plan…</span>
+                  <Loading01Icon size={13} className="animate-spin text-text-mute" strokeWidth={1.5} />
+                  <span className="text-[12px] text-text-mute font-body">Loading plan…</span>
                 </div>
               ) : planDetail ? (
                 <>
@@ -4818,27 +4818,27 @@ function PaymentStudentSidebar({
                     { label: 'Currency',    value: planDetail.currency ?? student.currency ?? '—' },
                     { label: 'Total',       value: planDetail.total_amount != null ? fmt(planDetail.total_amount) : '—' },
                     { label: 'Paid',        value: <span className="font-semibold text-[#027a48]">{fmt(planDetail.amount_paid ?? 0)}</span> },
-                    { label: 'Outstanding', value: <span className={`font-semibold ${(planDetail.outstanding_amount ?? 0) > 0 ? 'text-[#d51520]' : 'text-[#9ca3af]'}`}>{fmt(planDetail.outstanding_amount ?? 0)}</span> },
+                    { label: 'Outstanding', value: <span className={`font-semibold ${(planDetail.outstanding_amount ?? 0) > 0 ? 'text-[#d51520]' : 'text-text-mute'}`}>{fmt(planDetail.outstanding_amount ?? 0)}</span> },
                     ...(planDetail.status ? [{ label: 'Plan Status', value: <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-display ${PAY_STATUS[planDetail.status.toUpperCase()] ?? 'bg-[#f3f4f6] text-[#4b5563]'}`}>{planDetail.status}</span> }] : []),
-                    ...(planDetail.access_status ? [{ label: 'Access Status', value: <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-display bg-[#fffbeb] text-[#d97706]">{planDetail.access_status.replace(/_/g, ' ')}</span> }] : []),
+                    ...(planDetail.access_status ? [{ label: 'Access Status', value: <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-display bg-status-warning-bg text-icon-gold">{planDetail.access_status.replace(/_/g, ' ')}</span> }] : []),
                   ].map(({ label, value }, i, arr) => (
                     <div key={label} className={`flex items-center justify-between px-4 py-2.5 ${i < arr.length - 1 ? 'border-b border-[#f3f4f6]' : ''}`}>
-                      <span className="text-[12px] text-[#6b7280] font-body">{label}</span>
-                      <span className="text-[12px] font-medium text-[#111827] font-body text-right">{value}</span>
+                      <span className="text-[12px] text-text-sec font-body">{label}</span>
+                      <span className="text-[12px] font-medium text-text-pri font-body text-right">{value}</span>
                     </div>
                   ))}
                   {/* Installments */}
                   {(planDetail.installments ?? []).length > 0 && (
                     <div className="border-t border-[#f3f4f6]">
-                      <p className="px-4 py-2 text-[10px] font-bold uppercase tracking-[0.06em] text-[#9ca3af] font-display">Installments</p>
+                      <p className="px-4 py-2 text-[10px] font-bold uppercase tracking-[0.06em] text-text-mute font-display">Installments</p>
                       {planDetail.installments!.map((inst, i) => (
                         <div key={inst.id} className={`flex items-center justify-between px-4 py-2 ${i < planDetail.installments!.length - 1 ? 'border-b border-[#f3f4f6]' : ''}`}>
                           <div>
                             <span className="text-[12px] font-medium text-[#374151] font-body">#{inst.installment_number ?? i + 1}</span>
-                            {inst.due_date && <span className="text-[11px] text-[#9ca3af] font-body ml-2">{new Date(inst.due_date).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
+                            {inst.due_date && <span className="text-[11px] text-text-mute font-body ml-2">{new Date(inst.due_date).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
                           </div>
                           <div className="flex items-center gap-2">
-                            <span className="text-[12px] font-semibold text-[#111827] font-body">{fmt(inst.amount ?? inst.due_amount ?? 0)}</span>
+                            <span className="text-[12px] font-semibold text-text-pri font-body">{fmt(inst.amount ?? inst.due_amount ?? 0)}</span>
                             <span className={`inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold font-display ${PAY_STATUS[inst.status?.toUpperCase() ?? ''] ?? 'bg-[#f3f4f6] text-[#4b5563]'}`}>{inst.status ?? '—'}</span>
                           </div>
                         </div>
@@ -4848,12 +4848,12 @@ function PaymentStudentSidebar({
                   {/* Recent payments */}
                   {(planDetail.payments ?? []).length > 0 && (
                     <div className="border-t border-[#f3f4f6]">
-                      <p className="px-4 py-2 text-[10px] font-bold uppercase tracking-[0.06em] text-[#9ca3af] font-display">Payments Recorded</p>
+                      <p className="px-4 py-2 text-[10px] font-bold uppercase tracking-[0.06em] text-text-mute font-display">Payments Recorded</p>
                       {planDetail.payments!.slice(0, 5).map((p, i) => (
                         <div key={p.id} className={`flex items-center justify-between px-4 py-2 ${i < Math.min(planDetail.payments!.length, 5) - 1 ? 'border-b border-[#f3f4f6]' : ''}`}>
                           <div>
                             <span className="text-[12px] font-medium text-[#374151] font-body">{(p.payment_method ?? p.method ?? 'MANUAL').replace(/_/g, ' ')}</span>
-                            {(p.collected_at ?? p.created_at) && <span className="text-[11px] text-[#9ca3af] font-body ml-2">{new Date((p.collected_at ?? p.created_at)!).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
+                            {(p.collected_at ?? p.created_at) && <span className="text-[11px] text-text-mute font-body ml-2">{new Date((p.collected_at ?? p.created_at)!).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
                           </div>
                           <span className="text-[12px] font-semibold text-[#027a48] font-body">{fmt(p.amount ?? 0)}</span>
                         </div>
@@ -4863,33 +4863,33 @@ function PaymentStudentSidebar({
                   {/* Adjustments */}
                   {(planDetail.price_adjustments ?? []).length > 0 && (
                     <div className="border-t border-[#f3f4f6]">
-                      <p className="px-4 py-2 text-[10px] font-bold uppercase tracking-[0.06em] text-[#9ca3af] font-display">Price Adjustments</p>
+                      <p className="px-4 py-2 text-[10px] font-bold uppercase tracking-[0.06em] text-text-mute font-display">Price Adjustments</p>
                       {planDetail.price_adjustments!.map((a, i) => (
                         <div key={a.id} className={`flex items-center justify-between px-4 py-2 ${i < planDetail.price_adjustments!.length - 1 ? 'border-b border-[#f3f4f6]' : ''}`}>
                           <div>
                             <span className="text-[12px] font-medium text-[#374151] font-body">{(a.type ?? '—').replace(/_/g, ' ')}</span>
-                            {a.reason && <p className="text-[11px] text-[#9ca3af] font-body mt-0.5 max-w-[180px] truncate">{a.reason}</p>}
+                            {a.reason && <p className="text-[11px] text-text-mute font-body mt-0.5 max-w-[180px] truncate">{a.reason}</p>}
                           </div>
-                          <span className="text-[12px] font-semibold text-[#d97706] font-body">−{fmt(a.amount ?? 0)}</span>
+                          <span className="text-[12px] font-semibold text-icon-gold font-body">−{fmt(a.amount ?? 0)}</span>
                         </div>
                       ))}
                     </div>
                   )}
                 </>
               ) : (
-                <p className="px-4 py-3 text-[12px] text-[#9ca3af] font-body">Plan details unavailable.</p>
+                <p className="px-4 py-3 text-[12px] text-text-mute font-body">Plan details unavailable.</p>
               )}
             </div>
           )}
 
           {/* Adjust price form */}
           {showAdjust && planId && (
-            <div className="rounded-[10px] border border-[#fde68a] bg-[#fffbeb] p-4 flex flex-col gap-3">
-              <p className="text-[13px] font-semibold text-[#d97706] font-display">Adjust Price</p>
+            <div className="rounded-10 border border-[#fde68a] bg-status-warning-bg p-4 flex flex-col gap-3">
+              <p className="text-[13px] font-semibold text-icon-gold font-display">Adjust Price</p>
               <div className="flex flex-col gap-1">
                 <label className="text-[11px] font-medium text-[#374151] font-body">Adjustment Type</label>
                 <select value={adjType} onChange={e => setAdjType(e.target.value)}
-                  className="h-9 px-3 border border-[#fde68a] rounded-[6px] text-[13px] font-body bg-white focus:outline-none focus:border-[#d97706]">
+                  className="h-9 px-3 border border-[#fde68a] rounded-6 text-[13px] font-body bg-white focus:outline-hidden focus:border-icon-gold">
                   {['SCHOLARSHIP','DISCOUNT','WAIVER','CORRECTION'].map(t => <option key={t} value={t}>{t.replace(/_/g, ' ')}</option>)}
                 </select>
               </div>
@@ -4897,23 +4897,23 @@ function PaymentStudentSidebar({
                 <label className="text-[11px] font-medium text-[#374151] font-body">Amount to reduce (₦)</label>
                 <input type="number" value={adjAmount} onChange={e => { setAdjAmount(e.target.value); setAdjError('') }}
                   placeholder="0.00" min={0}
-                  className="h-9 px-3 border border-[#fde68a] rounded-[6px] text-[13px] font-body bg-white focus:outline-none focus:border-[#d97706] placeholder:text-[#9ca3af]" />
+                  className="h-9 px-3 border border-[#fde68a] rounded-6 text-[13px] font-body bg-white focus:outline-hidden focus:border-icon-gold placeholder:text-text-mute" />
                 {(planDetail?.outstanding_amount ?? 0) > 0 && (
-                  <p className="text-[11px] text-[#9ca3af] font-body">Outstanding: {fmt(planDetail!.outstanding_amount!)}</p>
+                  <p className="text-[11px] text-text-mute font-body">Outstanding: {fmt(planDetail!.outstanding_amount!)}</p>
                 )}
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-[11px] font-medium text-[#374151] font-body">Reason <span className="text-[#9ca3af] font-normal">(optional)</span></label>
+                <label className="text-[11px] font-medium text-[#374151] font-body">Reason <span className="text-text-mute font-normal">(optional)</span></label>
                 <input type="text" value={adjReason} onChange={e => setAdjReason(e.target.value)}
                   placeholder="e.g. Scholarship approved by board"
-                  className="h-9 px-3 border border-[#fde68a] rounded-[6px] text-[13px] font-body bg-white focus:outline-none focus:border-[#d97706] placeholder:text-[#9ca3af]" />
+                  className="h-9 px-3 border border-[#fde68a] rounded-6 text-[13px] font-body bg-white focus:outline-hidden focus:border-icon-gold placeholder:text-text-mute" />
               </div>
               {adjError && <p className="flex items-center gap-1.5 text-[12px] text-[#d51520] font-body"><AlertCircleIcon size={13} color="#d51520" strokeWidth={1.5} /> {adjError}</p>}
               <div className="flex gap-2">
                 <button onClick={() => { setShowAdjust(false); setAdjAmount(''); setAdjReason(''); setAdjError('') }}
-                  className="flex-1 h-9 rounded-[8px] border border-[#e5e7eb] text-[12px] font-medium font-body hover:bg-white transition-colors">Cancel</button>
+                  className="flex-1 h-9 rounded-8 border border-border-def text-[12px] font-medium font-body hover:bg-white transition-colors">Cancel</button>
                 <button onClick={handleAdjustPrice} disabled={adjSaving || !adjAmount}
-                  className="flex-1 h-9 rounded-[8px] bg-[#d97706] text-[12px] font-semibold text-white font-display hover:bg-[#b45309] disabled:opacity-60 flex items-center justify-center gap-1.5 transition-colors">
+                  className="flex-1 h-9 rounded-8 bg-icon-gold text-[12px] font-semibold text-white font-display hover:bg-[#b45309] disabled:opacity-60 flex items-center justify-center gap-1.5 transition-colors">
                   {adjSaving && <Loading01Icon size={12} className="animate-spin" strokeWidth={2} />}
                   Apply Adjustment
                 </button>
@@ -4923,42 +4923,42 @@ function PaymentStudentSidebar({
 
           {/* Record payment form */}
           {showPayment && planId && (
-            <div className="rounded-[10px] border border-[#bbf7d0] bg-[#f0fdf4] p-4 flex flex-col gap-3">
+            <div className="rounded-10 border border-[#bbf7d0] bg-[#f0fdf4] p-4 flex flex-col gap-3">
               <p className="text-[13px] font-semibold text-[#027a48] font-display">Record Manual Payment</p>
               <div className="flex flex-col gap-1">
                 <label className="text-[11px] font-medium text-[#374151] font-body">Amount (₦)</label>
                 <input type="number" value={payAmount} onChange={e => { setPayAmount(e.target.value); setPayError('') }}
                   placeholder="0.00" min={0}
-                  className="h-9 px-3 border border-[#bbf7d0] rounded-[6px] text-[13px] font-body bg-white focus:outline-none focus:border-[#027a48] placeholder:text-[#9ca3af]" />
+                  className="h-9 px-3 border border-[#bbf7d0] rounded-6 text-[13px] font-body bg-white focus:outline-hidden focus:border-[#027a48] placeholder:text-text-mute" />
               </div>
               <div className="flex flex-col gap-1">
                 <label className="text-[11px] font-medium text-[#374151] font-body">Currency</label>
                 <input readOnly value={planDetail?.currency ?? student.currency ?? 'NGN'}
-                  className="h-9 px-3 border border-[#bbf7d0] rounded-[6px] text-[13px] font-body bg-[#f3f4f6] text-[#6b7280]" />
+                  className="h-9 px-3 border border-[#bbf7d0] rounded-6 text-[13px] font-body bg-[#f3f4f6] text-text-sec" />
               </div>
               <div className="flex flex-col gap-1">
                 <label className="text-[11px] font-medium text-[#374151] font-body">Payment Method</label>
                 <select value={payMethod} onChange={e => setPayMethod(e.target.value)}
-                  className="h-9 px-3 border border-[#bbf7d0] rounded-[6px] text-[13px] font-body bg-white focus:outline-none focus:border-[#027a48]">
+                  className="h-9 px-3 border border-[#bbf7d0] rounded-6 text-[13px] font-body bg-white focus:outline-hidden focus:border-[#027a48]">
                   {['BANK_TRANSFER','CASH','POS','CHEQUE','ONLINE','OTHER'].map(m => <option key={m} value={m}>{m.replace(/_/g, ' ')}</option>)}
                 </select>
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-[11px] font-medium text-[#374151] font-body">Reference / Receipt No. <span className="text-[#9ca3af] font-normal">(optional)</span></label>
+                <label className="text-[11px] font-medium text-[#374151] font-body">Reference / Receipt No. <span className="text-text-mute font-normal">(optional)</span></label>
                 <input type="text" value={payReference} onChange={e => setPayReference(e.target.value)}
                   placeholder="e.g. TXN-20241014-001"
-                  className="h-9 px-3 border border-[#bbf7d0] rounded-[6px] text-[13px] font-body bg-white focus:outline-none focus:border-[#027a48] placeholder:text-[#9ca3af]" />
+                  className="h-9 px-3 border border-[#bbf7d0] rounded-6 text-[13px] font-body bg-white focus:outline-hidden focus:border-[#027a48] placeholder:text-text-mute" />
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-[11px] font-medium text-[#374151] font-body">Date Collected <span className="text-[#9ca3af] font-normal">(optional)</span></label>
+                <label className="text-[11px] font-medium text-[#374151] font-body">Date Collected <span className="text-text-mute font-normal">(optional)</span></label>
                 <input type="datetime-local" value={payCollectedAt} onChange={e => setPayCollectedAt(e.target.value)}
-                  className="h-9 px-3 border border-[#bbf7d0] rounded-[6px] text-[13px] font-body bg-white focus:outline-none focus:border-[#027a48]" />
+                  className="h-9 px-3 border border-[#bbf7d0] rounded-6 text-[13px] font-body bg-white focus:outline-hidden focus:border-[#027a48]" />
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-[11px] font-medium text-[#374151] font-body">Note <span className="text-[#9ca3af] font-normal">(optional)</span></label>
+                <label className="text-[11px] font-medium text-[#374151] font-body">Note <span className="text-text-mute font-normal">(optional)</span></label>
                 <input type="text" value={payNote} onChange={e => setPayNote(e.target.value)}
                   placeholder="Internal note for this payment"
-                  className="h-9 px-3 border border-[#bbf7d0] rounded-[6px] text-[13px] font-body bg-white focus:outline-none focus:border-[#027a48] placeholder:text-[#9ca3af]" />
+                  className="h-9 px-3 border border-[#bbf7d0] rounded-6 text-[13px] font-body bg-white focus:outline-hidden focus:border-[#027a48] placeholder:text-text-mute" />
               </div>
               <label className="flex items-start gap-2 cursor-pointer">
                 <input type="checkbox" checked={payConfirm} onChange={e => setPayConfirm(e.target.checked)}
@@ -4968,9 +4968,9 @@ function PaymentStudentSidebar({
               {payError && <p className="flex items-center gap-1.5 text-[12px] text-[#d51520] font-body"><AlertCircleIcon size={13} color="#d51520" strokeWidth={1.5} /> {payError}</p>}
               <div className="flex gap-2">
                 <button onClick={() => { setShowPayment(false); setPayAmount(''); setPayMethod('BANK_TRANSFER'); setPayReference(''); setPayCollectedAt(''); setPayNote(''); setPayConfirm(false); setPayError('') }}
-                  className="flex-1 h-9 rounded-[8px] border border-[#e5e7eb] text-[12px] font-medium font-body hover:bg-white transition-colors">Cancel</button>
+                  className="flex-1 h-9 rounded-8 border border-border-def text-[12px] font-medium font-body hover:bg-white transition-colors">Cancel</button>
                 <button onClick={handleRecordPayment} disabled={paySaving || !payAmount || !payConfirm}
-                  className="flex-1 h-9 rounded-[8px] bg-[#027a48] text-[12px] font-semibold text-white font-display hover:bg-[#065f46] disabled:opacity-60 flex items-center justify-center gap-1.5 transition-colors">
+                  className="flex-1 h-9 rounded-8 bg-[#027a48] text-[12px] font-semibold text-white font-display hover:bg-[#065f46] disabled:opacity-60 flex items-center justify-center gap-1.5 transition-colors">
                   {paySaving && <Loading01Icon size={12} className="animate-spin" strokeWidth={2} />}
                   Record Payment
                 </button>
@@ -4980,8 +4980,8 @@ function PaymentStudentSidebar({
 
           {/* Grace extension success */}
           {graceSuccess && (
-            <div className="rounded-[10px] border border-[#bbf7d0] bg-[#ecfdf3] p-4 flex items-start gap-3">
-              <CheckmarkCircle01Icon size={16} color="#027a48" strokeWidth={1.5} className="flex-shrink-0 mt-0.5" />
+            <div className="rounded-10 border border-[#bbf7d0] bg-status-success-bg p-4 flex items-start gap-3">
+              <CheckmarkCircle01Icon size={16} color="#027a48" strokeWidth={1.5} className="shrink-0 mt-0.5" />
               <div>
                 <p className="text-[13px] font-semibold text-[#027a48] font-display">Grace period extended</p>
                 <p className="text-[12px] text-[#065f46] font-body mt-0.5">The student&apos;s deadline has been updated and access restored if previously locked.</p>
@@ -4991,7 +4991,7 @@ function PaymentStudentSidebar({
 
           {/* Grace extension form */}
           {showGrace && (
-            <div className="rounded-[10px] border border-[#bae6fd] bg-[#f0f9ff] p-4 flex flex-col gap-3">
+            <div className="rounded-10 border border-[#bae6fd] bg-status-info-bg p-4 flex flex-col gap-3">
               <p className="text-[13px] font-semibold text-[#0369a1] font-display">Extend Grace Period</p>
               {nextDue && (
                 <p className="text-[11px] text-[#0369a1] font-body">
@@ -5005,17 +5005,17 @@ function PaymentStudentSidebar({
                   value={graceDate}
                   min={new Date().toISOString().split('T')[0]}
                   onChange={e => { setGraceDate(e.target.value); setGraceError('') }}
-                  className="h-9 px-3 border border-[#bae6fd] rounded-[6px] text-[13px] font-body text-[#111827] bg-white focus:outline-none focus:border-[#0369a1]"
+                  className="h-9 px-3 border border-[#bae6fd] rounded-6 text-[13px] font-body text-text-pri bg-white focus:outline-hidden focus:border-[#0369a1]"
                 />
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-[11px] font-medium text-[#374151] font-body">Reason <span className="text-[#9ca3af] font-normal">(optional)</span></label>
+                <label className="text-[11px] font-medium text-[#374151] font-body">Reason <span className="text-text-mute font-normal">(optional)</span></label>
                 <input
                   type="text"
                   value={graceReason}
                   onChange={e => setGraceReason(e.target.value)}
                   placeholder="e.g. Approved by finance team"
-                  className="h-9 px-3 border border-[#bae6fd] rounded-[6px] text-[13px] font-body text-[#111827] bg-white focus:outline-none focus:border-[#0369a1] placeholder:text-[#9ca3af]"
+                  className="h-9 px-3 border border-[#bae6fd] rounded-6 text-[13px] font-body text-text-pri bg-white focus:outline-hidden focus:border-[#0369a1] placeholder:text-text-mute"
                 />
               </div>
               {graceError && (
@@ -5025,11 +5025,11 @@ function PaymentStudentSidebar({
               )}
               <div className="flex gap-2">
                 <button onClick={() => { setShowGrace(false); setGraceDate(''); setGraceReason(''); setGraceError('') }}
-                  className="flex-1 h-9 rounded-[8px] border border-[#e5e7eb] text-[12px] font-medium font-body hover:bg-white transition-colors">
+                  className="flex-1 h-9 rounded-8 border border-border-def text-[12px] font-medium font-body hover:bg-white transition-colors">
                   Cancel
                 </button>
                 <button onClick={handleGraceExtension} disabled={graceSaving}
-                  className="flex-1 h-9 rounded-[8px] bg-[#0369a1] text-[12px] font-semibold text-white font-display hover:bg-[#075985] disabled:opacity-60 flex items-center justify-center gap-1.5 transition-colors">
+                  className="flex-1 h-9 rounded-8 bg-[#0369a1] text-[12px] font-semibold text-white font-display hover:bg-[#075985] disabled:opacity-60 flex items-center justify-center gap-1.5 transition-colors">
                   {graceSaving && <Loading01Icon size={12} className="animate-spin" strokeWidth={2} />}
                   Confirm Extension
                 </button>
@@ -5039,8 +5039,8 @@ function PaymentStudentSidebar({
 
           {/* Confirm suspend/reactivate */}
           {confirm && (
-            <div className={`rounded-[10px] border p-4 flex flex-col gap-3 ${accountActive ? 'border-[#fecdca] bg-[#fef2f2]' : 'border-[#bbf7d0] bg-[#ecfdf3]'}`}>
-              <p className="text-[13px] font-semibold text-[#111827] font-display">
+            <div className={`rounded-10 border p-4 flex flex-col gap-3 ${accountActive ? 'border-[#fecdca] bg-[#fef2f2]' : 'border-[#bbf7d0] bg-status-success-bg'}`}>
+              <p className="text-[13px] font-semibold text-text-pri font-display">
                 {accountActive ? `Suspend ${student.name ?? 'this student'}?` : `Reactivate ${student.name ?? 'this student'}?`}
               </p>
               <p className="text-[12px] text-[#4b5563] font-body leading-relaxed">
@@ -5050,12 +5050,12 @@ function PaymentStudentSidebar({
               </p>
               <div className="flex gap-2">
                 <button onClick={() => setConfirm(false)}
-                  className="flex-1 h-9 rounded-[8px] border border-[#e5e7eb] text-[12px] font-medium font-body hover:bg-white transition-colors">
+                  className="flex-1 h-9 rounded-8 border border-border-def text-[12px] font-medium font-body hover:bg-white transition-colors">
                   Cancel
                 </button>
                 <button onClick={toggleAccount} disabled={toggling}
-                  className={`flex-1 h-9 rounded-[8px] text-[12px] font-semibold text-white font-display disabled:opacity-60 flex items-center justify-center gap-1.5 transition-colors ${
-                    accountActive ? 'bg-[#d51520] hover:bg-[#b81119]' : 'bg-[#027a48] hover:bg-[#065f46]'
+                  className={`flex-1 h-9 rounded-8 text-[12px] font-semibold text-white font-display disabled:opacity-60 flex items-center justify-center gap-1.5 transition-colors ${
+                    accountActive ? 'bg-[#d51520] hover:bg-brix-red-hover' : 'bg-[#027a48] hover:bg-[#065f46]'
                   }`}>
                   {toggling && <Loading01Icon size={12} className="animate-spin" strokeWidth={2} />}
                   {accountActive ? 'Yes, Suspend' : 'Yes, Reactivate'}
@@ -5072,7 +5072,7 @@ function PaymentStudentSidebar({
             {planId && (
               <button
                 onClick={() => { setShowPayment(true); setPaySuccess(false); setAccessGranted(false); setPayError('') }}
-                className="w-full h-10 rounded-[8px] text-[13px] font-semibold font-display flex items-center justify-center gap-2 transition-colors border border-[#bbf7d0] bg-[#f0fdf4] text-[#027a48] hover:bg-[#dcfce7]"
+                className="w-full h-10 rounded-8 text-[13px] font-semibold font-display flex items-center justify-center gap-2 transition-colors border border-[#bbf7d0] bg-[#f0fdf4] text-[#027a48] hover:bg-[#dcfce7]"
               >
                 <Payment01Icon size={15} strokeWidth={1.5} /> Record Manual Payment
               </button>
@@ -5081,7 +5081,7 @@ function PaymentStudentSidebar({
             {planId && (
               <button
                 onClick={() => { setShowAdjust(true); setAdjSuccess(false); setAdjError('') }}
-                className="w-full h-10 rounded-[8px] text-[13px] font-semibold font-display flex items-center justify-center gap-2 transition-colors border border-[#fde68a] bg-[#fffbeb] text-[#d97706] hover:bg-[#fef3c7]"
+                className="w-full h-10 rounded-8 text-[13px] font-semibold font-display flex items-center justify-center gap-2 transition-colors border border-[#fde68a] bg-status-warning-bg text-icon-gold hover:bg-[#fef3c7]"
               >
                 <PencilEdit01Icon size={15} strokeWidth={1.5} /> Adjust Price
               </button>
@@ -5089,17 +5089,17 @@ function PaymentStudentSidebar({
             {/* Extend grace period */}
             <button
               onClick={() => { setShowGrace(true); setGraceSuccess(false); setGraceError('') }}
-              className="w-full h-10 rounded-[8px] text-[13px] font-semibold font-display flex items-center justify-center gap-2 transition-colors border border-[#bae6fd] bg-[#f0f9ff] text-[#0369a1] hover:bg-[#e0f2fe]"
+              className="w-full h-10 rounded-8 text-[13px] font-semibold font-display flex items-center justify-center gap-2 transition-colors border border-[#bae6fd] bg-status-info-bg text-[#0369a1] hover:bg-[#e0f2fe]"
             >
               <Time01Icon size={15} strokeWidth={1.5} /> Extend Grace Period
             </button>
             {/* Suspend / Reactivate */}
             <button
               onClick={() => setConfirm(true)}
-              className={`w-full h-10 rounded-[8px] text-[13px] font-semibold font-display flex items-center justify-center gap-2 transition-colors ${
+              className={`w-full h-10 rounded-8 text-[13px] font-semibold font-display flex items-center justify-center gap-2 transition-colors ${
                 accountActive
                   ? 'border border-[#fecdca] bg-[#fef2f2] text-[#d51520] hover:bg-[#fee2e2]'
-                  : 'border border-[#bbf7d0] bg-[#ecfdf3] text-[#027a48] hover:bg-[#d1fae5]'
+                  : 'border border-[#bbf7d0] bg-status-success-bg text-[#027a48] hover:bg-icon-green-bg'
               }`}
             >
               {accountActive
@@ -5142,7 +5142,7 @@ function PaymentsTab({ cohortId, programId }: { cohortId: string; programId: num
   )
 
   if (error) return (
-    <div className="m-6 flex items-center gap-3 bg-[#fef2f2] border border-[#fecdca] rounded-[10px] p-4">
+    <div className="m-6 flex items-center gap-3 bg-[#fef2f2] border border-[#fecdca] rounded-10 p-4">
       <AlertCircleIcon size={16} color="#d51520" strokeWidth={1.5} />
       <p className="text-[13px] text-[#d51520] font-body">{error}</p>
     </div>
@@ -5173,60 +5173,60 @@ function PaymentsTab({ cohortId, programId }: { cohortId: string; programId: num
             { label: 'Collected',         value: fmt(totalRevenue),        icon: <Payment01Icon   size={18} color="#0d9488" strokeWidth={1.5} />, tint: '#f0fdfa' },
             { label: 'Outstanding',       value: fmt(totalOutstanding),    icon: <AlertCircleIcon size={18} color="#d97706" strokeWidth={1.5} />, tint: '#fffbeb' },
           ].map(({ label, value, icon, tint }) => (
-            <div key={label} className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] p-4">
+            <div key={label} className="bg-white rounded-10 border border-[#eaecf0] shadow-xs p-4">
               <div className="flex items-start justify-between mb-3">
-                <p className="text-[10px] font-semibold uppercase tracking-widest text-[#9ca3af] font-display">{label}</p>
-                <div className="w-8 h-8 rounded-[8px] flex items-center justify-center flex-shrink-0" style={{ background: tint }}>
+                <p className="text-[10px] font-semibold uppercase tracking-widest text-text-mute font-display">{label}</p>
+                <div className="w-8 h-8 rounded-8 flex items-center justify-center shrink-0" style={{ background: tint }}>
                   {icon}
                 </div>
               </div>
-              <p className="text-[22px] font-bold text-[#111827] font-display leading-none">{value}</p>
+              <p className="text-[22px] font-bold text-text-pri font-display leading-none">{value}</p>
             </div>
           ))}
         </div>
 
         {/* Student payment table */}
-        <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] overflow-hidden">
+        <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs overflow-hidden">
           <div className="px-5 py-3.5 border-b border-[#f3f4f6] flex items-center gap-3">
-            <p className="text-[13px] font-semibold text-[#111827] font-display flex-shrink-0">Per-Student Breakdown</p>
+            <p className="text-[13px] font-semibold text-text-pri font-display shrink-0">Per-Student Breakdown</p>
             <div className="relative flex-1 max-w-[240px]">
-              <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#9ca3af]" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+              <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-mute" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607z" />
               </svg>
               <input
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 placeholder="Search by name or email…"
-                className="w-full h-8 pl-8 pr-3 rounded-[6px] border border-[#e5e7eb] text-[12px] text-[#111827] font-body outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
+                className="w-full h-8 pl-8 pr-3 rounded-6 border border-border-def text-[12px] text-text-pri font-body outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
               />
             </div>
             <button
               onClick={() => load(true)}
               disabled={refreshing}
-              className="flex items-center gap-1.5 h-8 px-3 border border-[#e5e7eb] rounded-[6px] text-[12px] font-body text-[#374151] hover:bg-[#f9fafb] transition-colors disabled:opacity-60 flex-shrink-0"
+              className="flex items-center gap-1.5 h-8 px-3 border border-border-def rounded-6 text-[12px] font-body text-[#374151] hover:bg-bg-hover transition-colors disabled:opacity-60 shrink-0"
             >
               <RefreshIcon size={13} color="#4b5563" strokeWidth={1.5} className={refreshing ? 'animate-spin' : ''} />
               Refresh
             </button>
             <button
               onClick={() => setShowEnroll(true)}
-              className="ml-auto flex items-center gap-1.5 h-8 px-3 bg-[#d51520] hover:bg-[#b81119] text-white rounded-[6px] text-[12px] font-semibold font-display flex-shrink-0 transition-colors"
+              className="ml-auto flex items-center gap-1.5 h-8 px-3 bg-[#d51520] hover:bg-brix-red-hover text-white rounded-6 text-[12px] font-semibold font-display shrink-0 transition-colors"
             >
               <UserAdd01Icon size={13} strokeWidth={2} /> Enroll Student
             </button>
           </div>
           {students.length === 0 ? (
             <div className="py-14 flex flex-col items-center text-center">
-              <div className="w-12 h-12 rounded-[10px] bg-[#f3f4f6] flex items-center justify-center mb-3">
+              <div className="w-12 h-12 rounded-10 bg-[#f3f4f6] flex items-center justify-center mb-3">
                 <Payment01Icon size={22} color="#9ca3af" strokeWidth={1.5} />
               </div>
               <p className="text-[14px] font-semibold text-[#374151] font-display mb-1">No payment data yet</p>
-              <p className="text-[12px] text-[#9ca3af] font-body">Payment data will appear once students complete a payment.</p>
+              <p className="text-[12px] text-text-mute font-body">Payment data will appear once students complete a payment.</p>
             </div>
           ) : (
             <table className="w-full">
               <thead>
-                <tr className="bg-[#f9fafb]">
+                <tr className="bg-bg-hover">
                   {['Student', 'Payment Mode', 'Status', 'Paid', 'Outstanding', 'Next Due'].map(h => (
                     <th key={h} className={`px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.06em] text-[#4b5563] font-display ${
                       h === 'Paid' || h === 'Outstanding' ? 'text-right' : 'text-left'
@@ -5245,8 +5245,8 @@ function PaymentsTab({ cohortId, programId }: { cohortId: string; programId: num
                       className="border-b border-[#f3f4f6] transition-colors cursor-pointer hover:bg-[#fafafa]"
                     >
                       <td className="px-4 py-3.5">
-                        <p className="text-[13px] font-semibold text-[#111827] font-display">{s.name ?? '—'}</p>
-                        {s.email && <p className="text-[11px] text-[#6b7280] font-body mt-0.5">{s.email}</p>}
+                        <p className="text-[13px] font-semibold text-text-pri font-display">{s.name ?? '—'}</p>
+                        {s.email && <p className="text-[11px] text-text-sec font-body mt-0.5">{s.email}</p>}
                       </td>
                       <td className="px-4 py-3.5">
                         <span className="text-[12px] text-[#374151] font-body">{(s.payment_mode ?? s.paymentMode ?? 'FULL').replace(/_/g, ' ')}</span>
@@ -5257,15 +5257,15 @@ function PaymentsTab({ cohortId, programId }: { cohortId: string; programId: num
                           : <span className="text-[12px] text-[#d1d5db] font-body">—</span>}
                       </td>
                       <td className="px-4 py-3.5 text-right">
-                        <span className="text-[13px] font-semibold text-[#111827] font-display">{fmt(s.amount_paid ?? s.amountPaid ?? 0)}</span>
+                        <span className="text-[13px] font-semibold text-text-pri font-display">{fmt(s.amount_paid ?? s.amountPaid ?? 0)}</span>
                       </td>
                       <td className="px-4 py-3.5 text-right">
-                        <span className={`text-[13px] font-semibold font-display ${outstanding > 0 ? 'text-[#d51520]' : 'text-[#9ca3af]'}`}>
+                        <span className={`text-[13px] font-semibold font-display ${outstanding > 0 ? 'text-[#d51520]' : 'text-text-mute'}`}>
                           {fmt(outstanding)}
                         </span>
                       </td>
                       <td className="px-4 py-3.5">
-                        <span className="text-[12px] text-[#6b7280] font-body">
+                        <span className="text-[12px] text-text-sec font-body">
                           {(s.next_due_date ?? s.nextDueDate)
                             ? new Date((s.next_due_date ?? s.nextDueDate)!).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' })
                             : '—'}
@@ -5419,18 +5419,18 @@ function ClosureTab({ cohortId, cohortStatus, onCohortClosed }: { cohortId: stri
   if (result) {
     return (
       <div className="p-8 max-w-[640px]">
-        <div className="bg-[#ecfdf3] border border-[#bbf7d0] rounded-[12px] p-6">
+        <div className="bg-status-success-bg border border-[#bbf7d0] rounded-12 p-6">
           <div className="flex items-start gap-4">
-            <div className="w-10 h-10 rounded-full bg-[#16a34a] flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 rounded-full bg-[#16a34a] flex items-center justify-center shrink-0">
               <CheckmarkCircle01Icon size={20} color="white" strokeWidth={2} />
             </div>
             <div>
-              <h3 className="text-[16px] font-bold text-[#111827] font-display mb-1">Cohort Closed Successfully</h3>
+              <h3 className="text-[16px] font-bold text-text-pri font-display mb-1">Cohort Closed Successfully</h3>
               <p className="text-[13px] text-[#374151] font-body">
                 <strong>{result.graduated_count}</strong> student{result.graduated_count !== 1 ? 's' : ''} graduated.{' '}
                 <strong>{result.incomplete_count}</strong> marked incomplete.
               </p>
-              <p className="text-[12px] text-[#6b7280] font-body mt-1">
+              <p className="text-[12px] text-text-sec font-body mt-1">
                 Graduates have been notified and added to the selected forum group(s).
               </p>
             </div>
@@ -5444,12 +5444,12 @@ function ClosureTab({ cohortId, cohortStatus, onCohortClosed }: { cohortId: stri
   if (alreadyClosed && !result) {
     return (
       <div className="p-8 max-w-[640px]">
-        <div className="bg-[#f3f4f6] border border-[#e5e7eb] rounded-[12px] p-6 flex items-start gap-4">
-          <div className="w-10 h-10 rounded-full bg-[#374151] flex items-center justify-center flex-shrink-0">
+        <div className="bg-[#f3f4f6] border border-border-def rounded-12 p-6 flex items-start gap-4">
+          <div className="w-10 h-10 rounded-full bg-[#374151] flex items-center justify-center shrink-0">
             <CheckmarkCircle01Icon size={20} color="white" strokeWidth={2} />
           </div>
           <div>
-            <h3 className="text-[15px] font-bold text-[#111827] font-display mb-1">This cohort is closed</h3>
+            <h3 className="text-[15px] font-bold text-text-pri font-display mb-1">This cohort is closed</h3>
             <p className="text-[13px] text-[#4b5563] font-body">
               The cohort has already been closed and students have been graduated. View the Certificates tab to see issued certificates.
             </p>
@@ -5463,29 +5463,29 @@ function ClosureTab({ cohortId, cohortStatus, onCohortClosed }: { cohortId: stri
     <div className="p-8 max-w-[780px] flex flex-col gap-6">
       {/* Intro */}
       <div>
-        <h2 className="text-[16px] font-bold text-[#111827] font-display mb-1">Close Cohort</h2>
-        <p className="text-[13px] text-[#6b7280] font-body">
+        <h2 className="text-[16px] font-bold text-text-pri font-display mb-1">Close Cohort</h2>
+        <p className="text-[13px] text-text-sec font-body">
           Closing a cohort graduates the selected students, issues certificates, adds them to forum groups, and sets the cohort status to CLOSED. This action is irreversible.
         </p>
       </div>
 
       {/* Step 1 — Load preview */}
       {!preview && (
-        <div className="bg-white border border-[#eaecf0] rounded-[10px] p-6">
-          <h3 className="text-[14px] font-semibold text-[#111827] font-display mb-1">Step 1 — Load Closure Preview</h3>
-          <p className="text-[13px] text-[#6b7280] font-body mb-4">
+        <div className="bg-white border border-[#eaecf0] rounded-10 p-6">
+          <h3 className="text-[14px] font-semibold text-text-pri font-display mb-1">Step 1 — Load Closure Preview</h3>
+          <p className="text-[13px] text-text-sec font-body mb-4">
             The preview checks the schedule gate, lists all students, and proposes outcomes based on the cohort&apos;s completion threshold.
           </p>
           {previewError && (
-            <div className="flex items-start gap-2 px-3 py-2 rounded-[8px] bg-[#fef2f2] text-[#d51520] text-[13px] mb-3">
-              <AlertCircleIcon size={14} strokeWidth={1.5} className="mt-0.5 flex-shrink-0" />
+            <div className="flex items-start gap-2 px-3 py-2 rounded-8 bg-[#fef2f2] text-[#d51520] text-[13px] mb-3">
+              <AlertCircleIcon size={14} strokeWidth={1.5} className="mt-0.5 shrink-0" />
               {previewError}
             </div>
           )}
           <button
             onClick={loadPreview}
             disabled={previewLoading}
-            className="flex items-center gap-2 h-9 px-4 rounded-[8px] bg-[#d51520] text-white text-[13px] font-semibold font-display hover:bg-[#b91219] transition-colors disabled:opacity-50"
+            className="flex items-center gap-2 h-9 px-4 rounded-8 bg-[#d51520] text-white text-[13px] font-semibold font-display hover:bg-[#b91219] transition-colors disabled:opacity-50"
           >
             {previewLoading && <Loading01Icon size={14} className="animate-spin" />}
             {previewLoading ? 'Loading Preview…' : 'Load Closure Preview'}
@@ -5497,16 +5497,16 @@ function ClosureTab({ cohortId, cohortStatus, onCohortClosed }: { cohortId: stri
       {preview && (
         <>
           {/* Schedule gate */}
-          <div className={`border rounded-[10px] p-4 flex items-start gap-3 ${preview.schedule_gate.passed ? 'bg-[#ecfdf3] border-[#bbf7d0]' : 'bg-[#fef2f2] border-[#fecdca]'}`}>
+          <div className={`border rounded-10 p-4 flex items-start gap-3 ${preview.schedule_gate.passed ? 'bg-status-success-bg border-[#bbf7d0]' : 'bg-[#fef2f2] border-[#fecdca]'}`}>
             {preview.schedule_gate.passed
-              ? <CheckmarkCircle01Icon size={18} color="#16a34a" strokeWidth={2} className="flex-shrink-0 mt-0.5" />
-              : <AlertCircleIcon size={18} color="#d51520" strokeWidth={1.5} className="flex-shrink-0 mt-0.5" />}
+              ? <CheckmarkCircle01Icon size={18} color="#16a34a" strokeWidth={2} className="shrink-0 mt-0.5" />
+              : <AlertCircleIcon size={18} color="#d51520" strokeWidth={1.5} className="shrink-0 mt-0.5" />}
             <div>
               <p className="text-[13px] font-semibold font-display" style={{ color: preview.schedule_gate.passed ? '#15803d' : '#b91219' }}>
                 {preview.schedule_gate.passed ? 'Schedule gate passed — all sessions completed or cancelled' : `Schedule gate failed — ${preview.schedule_gate.unresolved_count} session(s) still unresolved`}
               </p>
               {!preview.schedule_gate.passed && (
-                <p className="text-[12px] text-[#6b7280] font-body mt-0.5">
+                <p className="text-[12px] text-text-sec font-body mt-0.5">
                   Mark all remaining sessions as Completed or Cancelled before closing.
                 </p>
               )}
@@ -5520,19 +5520,19 @@ function ClosureTab({ cohortId, cohortStatus, onCohortClosed }: { cohortId: stri
               { label: 'Proposed Graduates', value: preview.proposed_graduate_count },
               { label: 'Completion Threshold', value: `${preview.completion_pass_percent}%` },
             ].map(s => (
-              <div key={s.label} className="bg-white border border-[#eaecf0] rounded-[10px] p-4">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#9ca3af] font-display mb-1">{s.label}</p>
-                <p className="text-[24px] font-bold text-[#111827] font-display">{s.value}</p>
+              <div key={s.label} className="bg-white border border-[#eaecf0] rounded-10 p-4">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-text-mute font-display mb-1">{s.label}</p>
+                <p className="text-[24px] font-bold text-text-pri font-display">{s.value}</p>
               </div>
             ))}
           </div>
 
           {/* Graduate by threshold toggle */}
-          <div className="bg-white border border-[#eaecf0] rounded-[10px] p-5">
+          <div className="bg-white border border-[#eaecf0] rounded-10 p-5">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <p className="text-[14px] font-semibold text-[#111827] font-display">Graduate by threshold</p>
-                <p className="text-[12px] text-[#6b7280] font-body mt-0.5">
+                <p className="text-[14px] font-semibold text-text-pri font-display">Graduate by threshold</p>
+                <p className="text-[12px] text-text-sec font-body mt-0.5">
                   Auto-include all students at or above {preview.completion_pass_percent}% completion.
                 </p>
               </div>
@@ -5545,10 +5545,10 @@ function ClosureTab({ cohortId, cohortStatus, onCohortClosed }: { cohortId: stri
             </div>
 
             {/* Student table */}
-            <div className="border border-[#f3f4f6] rounded-[8px] overflow-hidden">
-              <div className="grid grid-cols-[1fr_80px_120px_88px_88px] items-center px-3 py-2 bg-[#f9fafb] border-b border-[#f3f4f6]">
+            <div className="border border-[#f3f4f6] rounded-8 overflow-hidden">
+              <div className="grid grid-cols-[1fr_80px_120px_88px_88px] items-center px-3 py-2 bg-bg-hover border-b border-[#f3f4f6]">
                 {['Student', 'Score', 'Proposed', 'Include', 'Exclude'].map(h => (
-                  <span key={h} className="text-[10px] font-bold uppercase tracking-wider text-[#6b7280] font-display">{h}</span>
+                  <span key={h} className="text-[10px] font-bold uppercase tracking-wider text-text-sec font-display">{h}</span>
                 ))}
               </div>
               {preview.participants.map(p => {
@@ -5556,18 +5556,18 @@ function ClosureTab({ cohortId, cohortStatus, onCohortClosed }: { cohortId: stri
                 const isExcluded = manualExcludes.has(p.user_id)
                 const effectiveOutcome = isIncluded ? 'GRADUATED' : isExcluded ? 'INCOMPLETE' : p.proposed_outcome
                 return (
-                  <div key={p.user_id} className={`grid grid-cols-[1fr_80px_120px_88px_88px] items-center px-3 py-2.5 border-b border-[#f3f4f6] last:border-b-0 ${p.already_graduated ? 'bg-[#f0fdf4]' : 'hover:bg-[#f9fafb]'}`}>
+                  <div key={p.user_id} className={`grid grid-cols-[1fr_80px_120px_88px_88px] items-center px-3 py-2.5 border-b border-[#f3f4f6] last:border-b-0 ${p.already_graduated ? 'bg-[#f0fdf4]' : 'hover:bg-bg-hover'}`}>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <p className="text-[13px] font-semibold text-[#111827] font-display truncate">{p.user_name}</p>
+                        <p className="text-[13px] font-semibold text-text-pri font-display truncate">{p.user_name}</p>
                         {p.already_graduated && (
-                          <span className="flex-shrink-0 px-1.5 py-0.5 rounded-full text-[9px] font-bold font-display bg-[#dcfce7] text-[#15803d]">Graduated</span>
+                          <span className="shrink-0 px-1.5 py-0.5 rounded-full text-[9px] font-bold font-display bg-[#dcfce7] text-[#15803d]">Graduated</span>
                         )}
                       </div>
-                      <p className="text-[11px] text-[#6b7280] font-body truncate">{p.user_email}</p>
+                      <p className="text-[11px] text-text-sec font-body truncate">{p.user_email}</p>
                     </div>
                     <p className="text-[13px] text-[#374151] font-body">{p.completion_percent}%</p>
-                    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold font-display w-fit ${effectiveOutcome === 'GRADUATED' ? 'bg-[#ecfdf3] text-[#15803d]' : 'bg-[#f3f4f6] text-[#4b5563]'}`}>
+                    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold font-display w-fit ${effectiveOutcome === 'GRADUATED' ? 'bg-status-success-bg text-[#15803d]' : 'bg-[#f3f4f6] text-[#4b5563]'}`}>
                       {effectiveOutcome}
                     </span>
                     <div className="flex items-center">
@@ -5595,11 +5595,11 @@ function ClosureTab({ cohortId, cohortStatus, onCohortClosed }: { cohortId: stri
           </div>
 
           {/* Forum groups */}
-          <div className="bg-white border border-[#eaecf0] rounded-[10px] p-5">
-            <p className="text-[14px] font-semibold text-[#111827] font-display mb-1">Add graduates to forum groups</p>
-            <p className="text-[12px] text-[#6b7280] font-body mb-3">Select which alumni communities graduates will join.</p>
+          <div className="bg-white border border-[#eaecf0] rounded-10 p-5">
+            <p className="text-[14px] font-semibold text-text-pri font-display mb-1">Add graduates to forum groups</p>
+            <p className="text-[12px] text-text-sec font-body mb-3">Select which alumni communities graduates will join.</p>
             {forumGroups.length === 0 ? (
-              <p className="text-[13px] text-[#9ca3af] font-body">No active forum groups found. Create one in Forum Groups first.</p>
+              <p className="text-[13px] text-text-mute font-body">No active forum groups found. Create one in Forum Groups first.</p>
             ) : (
               <div className="flex flex-col gap-2">
                 {forumGroups.map(fg => (
@@ -5610,7 +5610,7 @@ function ClosureTab({ cohortId, cohortStatus, onCohortClosed }: { cohortId: stri
                       onChange={() => toggleForum(fg.id)}
                       className="w-4 h-4 rounded accent-[#d51520]"
                     />
-                    <span className="text-[13px] font-medium text-[#374151] font-body group-hover:text-[#111827]">{fg.name}</span>
+                    <span className="text-[13px] font-medium text-[#374151] font-body group-hover:text-text-pri">{fg.name}</span>
                   </label>
                 ))}
               </div>
@@ -5619,9 +5619,9 @@ function ClosureTab({ cohortId, cohortStatus, onCohortClosed }: { cohortId: stri
 
           {/* Certificates */}
           {preview.issuable_certificates.length > 0 && (
-            <div className="bg-white border border-[#eaecf0] rounded-[10px] p-5">
-              <p className="text-[14px] font-semibold text-[#111827] font-display mb-1">Issue certificates</p>
-              <p className="text-[12px] text-[#6b7280] font-body mb-3">Select certificates to issue to graduating students.</p>
+            <div className="bg-white border border-[#eaecf0] rounded-10 p-5">
+              <p className="text-[14px] font-semibold text-text-pri font-display mb-1">Issue certificates</p>
+              <p className="text-[12px] text-text-sec font-body mb-3">Select certificates to issue to graduating students.</p>
               <div className="flex flex-col gap-2">
                 {preview.issuable_certificates.map(c => (
                   <label key={c.id} className="flex items-center gap-3 cursor-pointer group">
@@ -5631,7 +5631,7 @@ function ClosureTab({ cohortId, cohortStatus, onCohortClosed }: { cohortId: stri
                       onChange={() => toggleCert(c.id)}
                       className="w-4 h-4 rounded accent-[#d51520]"
                     />
-                    <span className="text-[13px] font-medium text-[#374151] font-body group-hover:text-[#111827]">
+                    <span className="text-[13px] font-medium text-[#374151] font-body group-hover:text-text-pri">
                       {c.title}
                       {c.is_required && <span className="ml-1.5 text-[10px] font-bold text-[#d51520] font-display">REQUIRED</span>}
                     </span>
@@ -5642,22 +5642,22 @@ function ClosureTab({ cohortId, cohortStatus, onCohortClosed }: { cohortId: stri
           )}
 
           {/* Completion date */}
-          <div className="bg-white border border-[#eaecf0] rounded-[10px] p-5">
-            <label className="block text-[14px] font-semibold text-[#111827] font-display mb-1">Completion date</label>
-            <p className="text-[12px] text-[#6b7280] font-body mb-3">The official completion date recorded in graduation records.</p>
+          <div className="bg-white border border-[#eaecf0] rounded-10 p-5">
+            <label className="block text-[14px] font-semibold text-text-pri font-display mb-1">Completion date</label>
+            <p className="text-[12px] text-text-sec font-body mb-3">The official completion date recorded in graduation records.</p>
             <input
               type="date"
               value={completionDate}
               onChange={e => setCompletionDate(e.target.value)}
-              className="h-10 px-3 rounded-[6px] border border-[#e5e7eb] text-[13px] text-[#111827] font-body focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
+              className="h-10 px-3 rounded-6 border border-border-def text-[13px] text-text-pri font-body focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
             />
           </div>
 
           {/* Close button */}
           <div className="flex flex-col gap-3">
             {closeError && (
-              <div className="flex items-start gap-2 px-3 py-2 rounded-[8px] bg-[#fef2f2] text-[#d51520] text-[13px]">
-                <AlertCircleIcon size={14} strokeWidth={1.5} className="mt-0.5 flex-shrink-0" />
+              <div className="flex items-start gap-2 px-3 py-2 rounded-8 bg-[#fef2f2] text-[#d51520] text-[13px]">
+                <AlertCircleIcon size={14} strokeWidth={1.5} className="mt-0.5 shrink-0" />
                 {closeError}
               </div>
             )}
@@ -5665,7 +5665,7 @@ function ClosureTab({ cohortId, cohortStatus, onCohortClosed }: { cohortId: stri
               <button
                 onClick={() => setShowConfirm(true)}
                 disabled={closing || !preview.schedule_gate.passed}
-                className="flex items-center gap-2 h-10 px-5 rounded-[8px] bg-[#d51520] text-white text-[14px] font-semibold font-display hover:bg-[#b91219] transition-colors disabled:opacity-50"
+                className="flex items-center gap-2 h-10 px-5 rounded-8 bg-[#d51520] text-white text-[14px] font-semibold font-display hover:bg-[#b91219] transition-colors disabled:opacity-50"
               >
                 {closing && <Loading01Icon size={15} className="animate-spin" />}
                 {closing ? 'Closing Cohort…' : 'Close Cohort & Graduate Students'}
@@ -5681,14 +5681,14 @@ function ClosureTab({ cohortId, cohortStatus, onCohortClosed }: { cohortId: stri
       {/* Confirm close modal */}
       {showConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-          <div className="bg-white rounded-[12px] shadow-xl w-[460px] max-w-[95vw]">
+          <div className="bg-white rounded-12 shadow-xl w-[460px] max-w-[95vw]">
             <div className="px-6 pt-6 pb-4">
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-[#fef2f2] flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 rounded-full bg-[#fef2f2] flex items-center justify-center shrink-0">
                   <AlertCircleIcon size={20} color="#d51520" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <h3 className="text-[15px] font-bold text-[#111827] font-display mb-1">Close this cohort?</h3>
+                  <h3 className="text-[15px] font-bold text-text-pri font-display mb-1">Close this cohort?</h3>
                   <p className="text-[13px] text-[#4b5563] font-body leading-relaxed">
                     This will graduate the selected students, issue certificates, and add them to the chosen forum groups. Graduates will be notified. <strong>This action cannot be undone.</strong>
                   </p>
@@ -5698,14 +5698,14 @@ function ClosureTab({ cohortId, cohortStatus, onCohortClosed }: { cohortId: stri
             <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[#f3f4f6]">
               <button
                 onClick={() => setShowConfirm(false)}
-                className="h-9 px-4 rounded-[8px] border border-[#e5e7eb] text-[13px] font-semibold text-[#374151] font-display hover:bg-[#f9fafb] transition-colors"
+                className="h-9 px-4 rounded-8 border border-border-def text-[13px] font-semibold text-[#374151] font-display hover:bg-bg-hover transition-colors"
               >
                 Cancel
               </button>
               <button
                 onClick={() => { setShowConfirm(false); handleClose() }}
                 disabled={closing}
-                className="flex items-center gap-2 h-9 px-4 rounded-[8px] bg-[#d51520] text-white text-[13px] font-semibold font-display hover:bg-[#b91219] transition-colors disabled:opacity-50"
+                className="flex items-center gap-2 h-9 px-4 rounded-8 bg-[#d51520] text-white text-[13px] font-semibold font-display hover:bg-[#b91219] transition-colors disabled:opacity-50"
               >
                 {closing && <Loading01Icon size={14} className="animate-spin" />}
                 Yes, Close Cohort
@@ -5723,7 +5723,7 @@ const TABS = ['Curriculum', 'Schedule', 'People', 'Reviews', 'Payments', 'Certif
 type Tab = typeof TABS[number]
 
 const STATUS_STYLE: Record<string, string> = {
-  OPEN: 'bg-[#ecfdf3] text-[#027a48]', UPCOMING: 'bg-[#eff6ff] text-[#1d4ed8]', CLOSED: 'bg-[#f3f4f6] text-[#4b5563]',
+  OPEN: 'bg-status-success-bg text-[#027a48]', UPCOMING: 'bg-[#eff6ff] text-[#1d4ed8]', CLOSED: 'bg-[#f3f4f6] text-[#4b5563]',
 }
 
 export default function CohortDetailPage() {
@@ -5794,9 +5794,9 @@ export default function CohortDetailPage() {
   return (
     <div className="flex flex-col h-screen overflow-hidden">
       {/* Top bar */}
-      <div className="flex items-center gap-3 px-6 py-4 bg-white border-b border-[#f3f4f6] flex-shrink-0">
+      <div className="flex items-center gap-3 px-6 py-4 bg-white border-b border-[#f3f4f6] shrink-0">
         <button onClick={goBack}
-          className="w-8 h-8 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6] transition-colors">
+          className="w-8 h-8 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6] transition-colors">
           <ArrowLeft01Icon size={16} color="#374151" strokeWidth={1.5} />
         </button>
         {loading
@@ -5807,10 +5807,10 @@ export default function CohortDetailPage() {
                 {cohort?.program && (
                   <p className="text-[11px] text-[#4b5563] font-body truncate">{cohort.program.title}</p>
                 )}
-                <h1 className="text-[16px] font-bold text-[#111827] font-display truncate">{cohort?.title ?? 'Cohort'}</h1>
+                <h1 className="text-[16px] font-bold text-text-pri font-display truncate">{cohort?.title ?? 'Cohort'}</h1>
               </div>
               {cohort?.status && (
-                <span className={`flex-shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold font-display ${STATUS_STYLE[cohort.status] ?? 'bg-[#f3f4f6] text-[#374151]'}`}>
+                <span className={`shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold font-display ${STATUS_STYLE[cohort.status] ?? 'bg-[#f3f4f6] text-[#374151]'}`}>
                   {cohort.status}
                 </span>
               )}
@@ -5818,7 +5818,7 @@ export default function CohortDetailPage() {
           )
         }
         {cohort && (
-          <div className="flex items-center gap-4 text-[12px] text-[#4b5563] font-body ml-auto flex-shrink-0">
+          <div className="flex items-center gap-4 text-[12px] text-[#4b5563] font-body ml-auto shrink-0">
             <span>Start: <span className="text-[#374151] font-medium">{formatDate(cohort.start_date ?? cohort.startDate)}</span></span>
             <span>End: <span className="text-[#374151] font-medium">{formatDate(cohort.end_date ?? cohort.endDate)}</span></span>
           </div>
@@ -5826,7 +5826,7 @@ export default function CohortDetailPage() {
       </div>
 
       {/* Tab bar */}
-      <div className="flex items-center gap-1 px-6 bg-white border-b border-[#f3f4f6] flex-shrink-0">
+      <div className="flex items-center gap-1 px-6 bg-white border-b border-[#f3f4f6] shrink-0">
         {TABS.map(tab => (
           <button key={tab} onClick={() => setActiveTab(tab)}
             className={`flex items-center gap-1.5 px-4 py-3 text-[13px] font-semibold font-display border-b-2 transition-colors ${

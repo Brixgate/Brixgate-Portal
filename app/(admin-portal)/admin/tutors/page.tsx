@@ -69,7 +69,7 @@ function Initials({ name, size = 10 }: { name: string; size?: number }) {
   const letters = (parts[0]?.[0] ?? '') + (parts[1]?.[0] ?? '')
   const dim = size === 10 ? 'w-10 h-10 text-[13px]' : 'w-8 h-8 text-[11px]'
   return (
-    <div className={`${dim} rounded-full bg-[#fef2f2] flex items-center justify-center flex-shrink-0`}>
+    <div className={`${dim} rounded-full bg-[#fef2f2] flex items-center justify-center shrink-0`}>
       <span className="font-bold text-[#d51520] font-display uppercase">{letters || '?'}</span>
     </div>
   )
@@ -96,8 +96,8 @@ function TutorDetailPanel({ expert, onClose }: { expert: Expert; onClose: () => 
       <div className="fixed inset-0 z-40 bg-black/20" onClick={onClose} />
       <div className="fixed right-0 top-0 h-screen w-[440px] z-50 bg-white shadow-2xl flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#f3f4f6] flex-shrink-0">
-          <h2 className="text-[15px] font-bold text-[#111827] font-display">Tutor Profile</h2>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#f3f4f6] shrink-0">
+          <h2 className="text-[15px] font-bold text-text-pri font-display">Tutor Profile</h2>
           <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#f3f4f6] transition-colors">
             <Cancel01Icon size={16} color="#4b5563" strokeWidth={1.5} />
           </button>
@@ -108,20 +108,20 @@ function TutorDetailPanel({ expert, onClose }: { expert: Expert; onClose: () => 
           <div className="px-6 pt-6 pb-5 border-b border-[#f3f4f6]">
             <div className="flex items-start gap-4">
               {avatar
-                ? <Image src={avatar} alt={name} width={64} height={64} className="w-16 h-16 rounded-full object-cover flex-shrink-0" unoptimized />
+                ? <Image src={avatar} alt={name} width={64} height={64} className="w-16 h-16 rounded-full object-cover shrink-0" unoptimized />
                 : (
-                  <div className="w-16 h-16 rounded-full bg-[#fef2f2] flex items-center justify-center flex-shrink-0">
+                  <div className="w-16 h-16 rounded-full bg-[#fef2f2] flex items-center justify-center shrink-0">
                     <span className="text-[20px] font-bold text-[#d51520] font-display">{initials}</span>
                   </div>
                 )
               }
               <div className="flex-1 min-w-0 pt-1">
-                <p className="text-[17px] font-bold text-[#111827] font-display leading-tight">{name}</p>
+                <p className="text-[17px] font-bold text-text-pri font-display leading-tight">{name}</p>
                 {occupation && <p className="text-[13px] text-[#4b5563] font-body mt-0.5">{occupation}</p>}
                 {spec && <p className="text-[12px] text-[#d51520] font-body mt-1">{spec}</p>}
                 {expert.status && (
                   <span className={`inline-flex items-center mt-2 px-2.5 py-0.5 rounded-full text-[11px] font-semibold font-display ${
-                    expert.status.toUpperCase() === 'ACTIVE' ? 'bg-[#ecfdf3] text-[#027a48]' : 'bg-[#f3f4f6] text-[#4b5563]'
+                    expert.status.toUpperCase() === 'ACTIVE' ? 'bg-status-success-bg text-[#027a48]' : 'bg-[#f3f4f6] text-[#4b5563]'
                   }`}>{expert.status}</span>
                 )}
               </div>
@@ -136,7 +136,7 @@ function TutorDetailPanel({ expert, onClose }: { expert: Expert; onClose: () => 
               <div className="space-y-2.5">
                 {expert.email && (
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-[8px] flex items-center justify-center flex-shrink-0" style={{ background: '#EFF6FF' }}>
+                    <div className="w-8 h-8 rounded-8 flex items-center justify-center shrink-0" style={{ background: '#EFF6FF' }}>
                       <Mail01Icon size={14} color="#1d4ed8" strokeWidth={1.5} />
                     </div>
                     <p className="text-[13px] text-[#374151] font-body">{expert.email}</p>
@@ -144,7 +144,7 @@ function TutorDetailPanel({ expert, onClose }: { expert: Expert; onClose: () => 
                 )}
                 {phone && (
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-[8px] flex items-center justify-center flex-shrink-0" style={{ background: '#ECFDF3' }}>
+                    <div className="w-8 h-8 rounded-8 flex items-center justify-center shrink-0" style={{ background: '#ECFDF3' }}>
                       <CallIcon size={14} color="#027a48" strokeWidth={1.5} />
                     </div>
                     <p className="text-[13px] text-[#374151] font-body">{phone}</p>
@@ -152,7 +152,7 @@ function TutorDetailPanel({ expert, onClose }: { expert: Expert; onClose: () => 
                 )}
                 {location && (
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-[8px] flex items-center justify-center flex-shrink-0" style={{ background: '#FFF7ED' }}>
+                    <div className="w-8 h-8 rounded-8 flex items-center justify-center shrink-0" style={{ background: '#FFF7ED' }}>
                       <Location01Icon size={14} color="#ea580c" strokeWidth={1.5} />
                     </div>
                     <p className="text-[13px] text-[#374151] font-body">{location}</p>
@@ -160,7 +160,7 @@ function TutorDetailPanel({ expert, onClose }: { expert: Expert; onClose: () => 
                 )}
                 {linkedin && (
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-[8px] flex items-center justify-center flex-shrink-0" style={{ background: '#EFF6FF' }}>
+                    <div className="w-8 h-8 rounded-8 flex items-center justify-center shrink-0" style={{ background: '#EFF6FF' }}>
                       <Linkedin01Icon size={14} color="#0a66c2" strokeWidth={1.5} />
                     </div>
                     <a href={linkedin.startsWith('http') ? linkedin : `https://${linkedin}`}
@@ -172,23 +172,23 @@ function TutorDetailPanel({ expert, onClose }: { expert: Expert; onClose: () => 
                 )}
                 {twitter && (
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-[8px] flex items-center justify-center flex-shrink-0" style={{ background: '#F0F9FF' }}>
+                    <div className="w-8 h-8 rounded-8 flex items-center justify-center shrink-0" style={{ background: '#F0F9FF' }}>
                       <TwitterIcon size={14} color="#0ea5e9" strokeWidth={1.5} />
                     </div>
                     <a href={twitter.startsWith('http') ? twitter : `https://twitter.com/${twitter.replace('@', '')}`}
                       target="_blank" rel="noopener noreferrer"
-                      className="text-[13px] text-[#0ea5e9] font-body hover:underline truncate">
+                      className="text-[13px] text-status-info font-body hover:underline truncate">
                       {twitter.startsWith('@') ? twitter : `@${twitter.replace(/^https?:\/\/(www\.)?(twitter|x)\.com\//, '')}`}
                     </a>
                   </div>
                 )}
                 {expert.website && (
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-[8px] flex items-center justify-center flex-shrink-0" style={{ background: '#F5F3FF' }}>
+                    <div className="w-8 h-8 rounded-8 flex items-center justify-center shrink-0" style={{ background: '#F5F3FF' }}>
                       <Globe02Icon size={14} color="#7c3aed" strokeWidth={1.5} />
                     </div>
                     <a href={expert.website} target="_blank" rel="noopener noreferrer"
-                      className="text-[13px] text-[#7c3aed] font-body hover:underline truncate">
+                      className="text-[13px] text-icon-purple font-body hover:underline truncate">
                       {expert.website.replace(/^https?:\/\//, '')}
                     </a>
                   </div>
@@ -203,31 +203,31 @@ function TutorDetailPanel({ expert, onClose }: { expert: Expert; onClose: () => 
               <div className="space-y-2.5">
                 {spec && (
                   <div className="flex justify-between gap-4">
-                    <p className="text-[12px] text-[#4b5563] font-body flex-shrink-0">Expertise</p>
-                    <p className="text-[13px] font-medium text-[#111827] font-body text-right">{spec}</p>
+                    <p className="text-[12px] text-[#4b5563] font-body shrink-0">Expertise</p>
+                    <p className="text-[13px] font-medium text-text-pri font-body text-right">{spec}</p>
                   </div>
                 )}
                 {occupation && (
                   <div className="flex justify-between gap-4">
-                    <p className="text-[12px] text-[#4b5563] font-body flex-shrink-0">Occupation</p>
-                    <p className="text-[13px] font-medium text-[#111827] font-body text-right">{occupation}</p>
+                    <p className="text-[12px] text-[#4b5563] font-body shrink-0">Occupation</p>
+                    <p className="text-[13px] font-medium text-text-pri font-body text-right">{occupation}</p>
                   </div>
                 )}
                 {org && (
                   <div className="flex justify-between gap-4">
-                    <p className="text-[12px] text-[#4b5563] font-body flex-shrink-0">Organisation</p>
-                    <p className="text-[13px] font-medium text-[#111827] font-body text-right">{org}</p>
+                    <p className="text-[12px] text-[#4b5563] font-body shrink-0">Organisation</p>
+                    <p className="text-[13px] font-medium text-text-pri font-body text-right">{org}</p>
                   </div>
                 )}
                 {yoe != null && (
                   <div className="flex justify-between gap-4">
-                    <p className="text-[12px] text-[#4b5563] font-body flex-shrink-0">Experience</p>
-                    <p className="text-[13px] font-medium text-[#111827] font-body text-right">{yoe} year{yoe !== 1 ? 's' : ''}</p>
+                    <p className="text-[12px] text-[#4b5563] font-body shrink-0">Experience</p>
+                    <p className="text-[13px] font-medium text-text-pri font-body text-right">{yoe} year{yoe !== 1 ? 's' : ''}</p>
                   </div>
                 )}
                 <div className="flex justify-between gap-4">
-                  <p className="text-[12px] text-[#4b5563] font-body flex-shrink-0">Date Added</p>
-                  <p className="text-[13px] font-medium text-[#111827] font-body text-right">{formatDate(expert.createdAt ?? expert.created_at)}</p>
+                  <p className="text-[12px] text-[#4b5563] font-body shrink-0">Date Added</p>
+                  <p className="text-[13px] font-medium text-text-pri font-body text-right">{formatDate(expert.createdAt ?? expert.created_at)}</p>
                 </div>
               </div>
             </div>
@@ -302,7 +302,7 @@ function FormField({ label, required, children, hint }: {
   )
 }
 
-const INPUT_CLS = 'w-full h-10 px-3 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body text-[#111827] placeholder:text-[#4b5563] outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10'
+const INPUT_CLS = 'w-full h-10 px-3 border border-border-def rounded-6 text-[13px] font-body text-text-pri placeholder:text-[#4b5563] outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10'
 
 function CreateTutorModal({ onClose, onCreated }: { onClose: () => void; onCreated: () => void }) {
   const [form, setForm]     = useState<CreateForm>(EMPTY_FORM)
@@ -396,7 +396,7 @@ function CreateTutorModal({ onClose, onCreated }: { onClose: () => void; onCreat
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4" onClick={onClose}>
       <div className="bg-white rounded-[14px] shadow-xl w-full max-w-[540px] overflow-hidden" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-[#f3f4f6]">
-          <h2 className="text-[15px] font-bold text-[#111827] font-display">Add Tutor</h2>
+          <h2 className="text-[15px] font-bold text-text-pri font-display">Add Tutor</h2>
           <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#f3f4f6] transition-colors">
             <Cancel01Icon size={15} color="#4b5563" strokeWidth={1.5} />
           </button>
@@ -406,7 +406,7 @@ function CreateTutorModal({ onClose, onCreated }: { onClose: () => void; onCreat
 
           {/* ── Profile photo ── */}
           <div className="flex items-center gap-4 pb-1">
-            <div className="w-16 h-16 rounded-full bg-[#f3f4f6] border border-[#e5e7eb] flex items-center justify-center flex-shrink-0 overflow-hidden">
+            <div className="w-16 h-16 rounded-full bg-[#f3f4f6] border border-border-def flex items-center justify-center shrink-0 overflow-hidden">
               {form.profileImageUrl.trim() ? (
                 <Image
                   src={form.profileImageUrl.trim()}
@@ -457,7 +457,7 @@ function CreateTutorModal({ onClose, onCreated }: { onClose: () => void; onCreat
               <select
                 value={form.countryCode}
                 onChange={set('countryCode')}
-                className="h-10 pl-2 pr-6 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body text-[#111827] bg-white outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 flex-shrink-0"
+                className="h-10 pl-2 pr-6 border border-border-def rounded-6 text-[13px] font-body text-text-pri bg-white outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 shrink-0"
                 style={{ backgroundImage: 'none' }}
               >
                 {COUNTRY_CODES.map(c => (
@@ -466,7 +466,7 @@ function CreateTutorModal({ onClose, onCreated }: { onClose: () => void; onCreat
               </select>
               <input
                 value={form.phone} onChange={set('phone')} placeholder="801 234 5678"
-                className="flex-1 h-10 px-3 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body text-[#111827] placeholder:text-[#4b5563] outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10"
+                className="flex-1 h-10 px-3 border border-border-def rounded-6 text-[13px] font-body text-text-pri placeholder:text-[#4b5563] outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10"
               />
             </div>
           </FormField>
@@ -496,7 +496,7 @@ function CreateTutorModal({ onClose, onCreated }: { onClose: () => void; onCreat
           <FormField label="Biography">
             <textarea value={form.biography} onChange={set('biography')} rows={3}
               placeholder="Brief professional background and areas of expertise…"
-              className="w-full px-3 py-2.5 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body text-[#111827] placeholder:text-[#4b5563] outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 resize-none" />
+              className="w-full px-3 py-2.5 border border-border-def rounded-6 text-[13px] font-body text-text-pri placeholder:text-[#4b5563] outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 resize-none" />
           </FormField>
 
           {error && (
@@ -507,11 +507,11 @@ function CreateTutorModal({ onClose, onCreated }: { onClose: () => void; onCreat
 
           <div className="flex gap-2 pt-1">
             <button type="button" onClick={onClose}
-              className="flex-1 h-10 rounded-[8px] border border-[#e5e7eb] text-[13px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] transition-colors">
+              className="flex-1 h-10 rounded-8 border border-border-def text-[13px] font-medium text-[#374151] font-body hover:bg-bg-hover transition-colors">
               Cancel
             </button>
             <button type="submit" disabled={saving}
-              className="flex-1 h-10 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-60 transition-colors flex items-center justify-center gap-2">
+              className="flex-1 h-10 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-60 transition-colors flex items-center justify-center gap-2">
               {saving && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
               Add Tutor
             </button>
@@ -587,11 +587,11 @@ export default function AdminTutorsPage() {
       {/* Header */}
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-[22px] font-bold text-[#111827] font-display">Tutors</h1>
+          <h1 className="text-[22px] font-bold text-text-pri font-display">Tutors</h1>
           <p className="text-[13px] text-[#4b5563] font-body mt-0.5">Manage instructors and facilitators</p>
         </div>
         <button onClick={() => setShowCreate(true)}
-          className="flex items-center gap-2 h-10 px-4 bg-[#d51520] text-white rounded-[8px] text-[13px] font-semibold font-display hover:bg-[#b81119] transition-colors">
+          className="flex items-center gap-2 h-10 px-4 bg-[#d51520] text-white rounded-8 text-[13px] font-semibold font-display hover:bg-brix-red-hover transition-colors">
           <Add01Icon size={15} strokeWidth={2} /> Add Tutor
         </button>
       </div>
@@ -602,14 +602,14 @@ export default function AdminTutorsPage() {
           <Search01Icon size={14} color="#4b5563" strokeWidth={1.5} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input value={search} onChange={e => setSearch(e.target.value)}
             placeholder="Search by name, email, or expertise…"
-            className="w-full h-9 pl-8 pr-3 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body text-[#111827] placeholder:text-[#4b5563] outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10" />
+            className="w-full h-9 pl-8 pr-3 border border-border-def rounded-8 text-[13px] font-body text-text-pri placeholder:text-[#4b5563] outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10" />
         </div>
 
-        <div className="flex items-center border border-[#e5e7eb] rounded-[8px] overflow-hidden">
+        <div className="flex items-center border border-border-def rounded-8 overflow-hidden">
           {(['list', 'grid'] as const).map(v => (
             <button key={v} onClick={() => setView(v)}
               className={`h-9 px-3 text-[12px] font-medium font-body transition-colors ${
-                view === v ? 'bg-[#fef2f2] text-[#d51520]' : 'text-[#4b5563] hover:bg-[#f9fafb]'
+                view === v ? 'bg-[#fef2f2] text-[#d51520]' : 'text-[#4b5563] hover:bg-bg-hover'
               }`}>
               {v.charAt(0).toUpperCase() + v.slice(1)}
             </button>
@@ -617,7 +617,7 @@ export default function AdminTutorsPage() {
         </div>
 
         <button onClick={fetchExperts}
-          className="h-9 w-9 flex items-center justify-center border border-[#e5e7eb] rounded-[8px] hover:bg-[#f9fafb] transition-colors">
+          className="h-9 w-9 flex items-center justify-center border border-border-def rounded-8 hover:bg-bg-hover transition-colors">
           <Refresh01Icon size={14} color="#4b5563" strokeWidth={1.5} />
         </button>
       </div>
@@ -625,10 +625,10 @@ export default function AdminTutorsPage() {
       {/* Content */}
       {loading ? (
         view === 'list' ? (
-          <div className="bg-white rounded-[10px] border border-[#eaecf0] overflow-hidden">
+          <div className="bg-white rounded-10 border border-[#eaecf0] overflow-hidden">
             {Array.from({ length: 8 }).map((_, i) => (
               <div key={i} className="flex items-center gap-4 px-5 py-4 border-b border-[#f3f4f6]">
-                <div className="w-8 h-8 rounded-full bg-[#f3f4f6] animate-pulse flex-shrink-0" />
+                <div className="w-8 h-8 rounded-full bg-[#f3f4f6] animate-pulse shrink-0" />
                 <div className="flex-1 space-y-1.5">
                   <div className="h-3.5 bg-[#f3f4f6] rounded animate-pulse w-1/3" />
                   <div className="h-3 bg-[#f3f4f6] rounded animate-pulse w-1/4" />
@@ -640,7 +640,7 @@ export default function AdminTutorsPage() {
         ) : (
           <div className="grid grid-cols-3 gap-6">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="bg-white rounded-[10px] border border-[#eaecf0] p-5 space-y-3">
+              <div key={i} className="bg-white rounded-10 border border-[#eaecf0] p-5 space-y-3">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-[#f3f4f6] animate-pulse" />
                   <div className="flex-1 space-y-1.5">
@@ -656,10 +656,10 @@ export default function AdminTutorsPage() {
         )
       ) : filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 text-center">
-          <div className="w-16 h-16 rounded-[12px] bg-[#f3f4f6] flex items-center justify-center mb-4">
+          <div className="w-16 h-16 rounded-12 bg-[#f3f4f6] flex items-center justify-center mb-4">
             <TeacherIcon size={28} color="#d1d5db" strokeWidth={1.5} />
           </div>
-          <p className="text-[15px] font-semibold text-[#111827] font-display mb-2">
+          <p className="text-[15px] font-semibold text-text-pri font-display mb-2">
             {search ? 'No tutors match your search' : 'No tutors yet'}
           </p>
           <p className="text-[13px] text-[#4b5563] font-body max-w-[280px]">
@@ -667,17 +667,17 @@ export default function AdminTutorsPage() {
           </p>
           {!search && (
             <button onClick={() => setShowCreate(true)}
-              className="mt-4 flex items-center gap-2 h-10 px-4 bg-[#d51520] text-white rounded-[8px] text-[13px] font-semibold font-display hover:bg-[#b81119] transition-colors">
+              className="mt-4 flex items-center gap-2 h-10 px-4 bg-[#d51520] text-white rounded-8 text-[13px] font-semibold font-display hover:bg-brix-red-hover transition-colors">
               <Add01Icon size={15} strokeWidth={2} /> Add Tutor
             </button>
           )}
         </div>
       ) : view === 'list' ? (
         /* ── List (default) ── */
-        <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] overflow-hidden">
+        <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs overflow-hidden">
           <table className="w-full">
             <thead>
-              <tr className="bg-[#f9fafb] border-b border-[#f3f4f6]">
+              <tr className="bg-bg-hover border-b border-[#f3f4f6]">
                 {['Tutor', 'Occupation', 'Email', 'Location', 'Status', 'Added'].map(h => (
                   <th key={h} className="text-left px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4b5563] font-display">{h}</th>
                 ))}
@@ -693,10 +693,10 @@ export default function AdminTutorsPage() {
                     <td className="px-5 py-3.5">
                       <div className="flex items-center gap-3">
                         {avatar
-                          ? <Image src={avatar} alt={name} width={32} height={32} className="w-8 h-8 rounded-full object-cover flex-shrink-0" unoptimized />
+                          ? <Image src={avatar} alt={name} width={32} height={32} className="w-8 h-8 rounded-full object-cover shrink-0" unoptimized />
                           : <Initials name={name} size={8} />
                         }
-                        <p className="text-[13px] font-medium text-[#111827] font-body">{name}</p>
+                        <p className="text-[13px] font-medium text-text-pri font-body">{name}</p>
                       </div>
                     </td>
                     <td className="px-5 py-3.5"><p className="text-[13px] text-[#4b5563] font-body">{expertOccupation(e) || '—'}</p></td>
@@ -704,7 +704,7 @@ export default function AdminTutorsPage() {
                     <td className="px-5 py-3.5"><p className="text-[13px] text-[#4b5563] font-body">{expertLocation(e) || '—'}</p></td>
                     <td className="px-5 py-3.5">
                       {e.status
-                        ? <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold font-display ${e.status.toUpperCase() === 'ACTIVE' ? 'bg-[#ecfdf3] text-[#027a48]' : 'bg-[#f3f4f6] text-[#4b5563]'}`}>{e.status}</span>
+                        ? <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold font-display ${e.status.toUpperCase() === 'ACTIVE' ? 'bg-status-success-bg text-[#027a48]' : 'bg-[#f3f4f6] text-[#4b5563]'}`}>{e.status}</span>
                         : <span className="text-[#d1d5db]">—</span>}
                     </td>
                     <td className="px-5 py-3.5"><p className="text-[12px] text-[#4b5563] font-body">{formatDate(e.createdAt ?? e.created_at)}</p></td>
@@ -721,10 +721,10 @@ export default function AdminTutorsPage() {
               </p>
               <div className="flex items-center gap-1">
                 <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page <= 1}
-                  className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body text-[#374151] disabled:opacity-40 hover:bg-[#f9fafb]">Prev</button>
+                  className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body text-[#374151] disabled:opacity-40 hover:bg-bg-hover">Prev</button>
                 <span className="h-7 px-3 flex items-center text-[12px] font-body text-[#374151]">{page} / {totalPages}</span>
                 <button onClick={() => setPage(p => p + 1)} disabled={!(pagination?.hasNext ?? pagination?.has_next ?? false)}
-                  className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body text-[#374151] disabled:opacity-40 hover:bg-[#f9fafb]">Next</button>
+                  className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body text-[#374151] disabled:opacity-40 hover:bg-bg-hover">Next</button>
               </div>
             </div>
           )}
@@ -740,18 +740,18 @@ export default function AdminTutorsPage() {
             const phone  = expertPhone(e)
             return (
               <div key={e.id} onClick={() => setSelected(e)}
-                className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] p-5 hover:shadow-[0px_1px_3px_rgba(16,24,40,.10)] transition-shadow duration-150 cursor-pointer">
+                className="bg-white rounded-10 border border-[#eaecf0] shadow-xs p-5 hover:shadow-[0px_1px_3px_rgba(16,24,40,.10)] transition-shadow duration-150 cursor-pointer">
                 <div className="flex items-start gap-3 mb-4">
                   {avatar
-                    ? <Image src={avatar} alt={name} width={40} height={40} className="w-10 h-10 rounded-full object-cover flex-shrink-0" unoptimized />
+                    ? <Image src={avatar} alt={name} width={40} height={40} className="w-10 h-10 rounded-full object-cover shrink-0" unoptimized />
                     : <Initials name={name} />
                   }
                   <div className="flex-1 min-w-0">
-                    <p className="text-[14px] font-semibold text-[#111827] font-display truncate">{name}</p>
+                    <p className="text-[14px] font-semibold text-text-pri font-display truncate">{name}</p>
                     {spec !== '—' && <p className="text-[12px] text-[#d51520] font-body truncate mt-0.5">{spec}</p>}
                   </div>
                   {e.status && (
-                    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-display flex-shrink-0 ${e.status.toUpperCase() === 'ACTIVE' ? 'bg-[#ecfdf3] text-[#027a48]' : 'bg-[#f3f4f6] text-[#4b5563]'}`}>
+                    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-display shrink-0 ${e.status.toUpperCase() === 'ACTIVE' ? 'bg-status-success-bg text-[#027a48]' : 'bg-[#f3f4f6] text-[#4b5563]'}`}>
                       {e.status}
                     </span>
                   )}

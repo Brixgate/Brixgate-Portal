@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import { DM_Sans, Inter } from 'next/font/google'
+import { GeistMono } from 'geist/font/mono'
 import Providers from '@/components/providers'
 import './globals.css'
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  axes: ['opsz'],
   variable: '--font-dm-sans',
   display: 'swap',
 })
@@ -32,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${inter.variable}`}>
+    <html lang="en" className={`${dmSans.variable} ${inter.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <body>
         <Providers>{children}</Providers>
       </body>

@@ -19,7 +19,7 @@ interface ApiCohort {
 interface Pagination { totalElements?: number; total_elements?: number; total?: number; totalPages?: number; total_pages?: number; hasNext?: boolean; has_next?: boolean }
 
 const COHORT_STATUS_STYLE: Record<string, string> = {
-  OPEN:     'bg-[#ecfdf3] text-[#027a48]',
+  OPEN:     'bg-status-success-bg text-[#027a48]',
   UPCOMING: 'bg-[#eff6ff] text-[#1d4ed8]',
   CLOSED:   'bg-[#f3f4f6] text-[#4b5563]',
 }
@@ -81,13 +81,13 @@ function CreateCohortModal({
     } catch (err) { setError(getApiError(err)) } finally { setSaving(false) }
   }
 
-  const inputCls = 'w-full h-10 px-3 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10'
+  const inputCls = 'w-full h-10 px-3 border border-border-def rounded-6 text-[13px] font-body outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10'
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4" onClick={onClose}>
       <div className="bg-white rounded-[14px] shadow-xl w-full max-w-[480px] overflow-hidden" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-[#f3f4f6]">
-          <h2 className="text-[15px] font-bold text-[#111827] font-display">New Cohort</h2>
+          <h2 className="text-[15px] font-bold text-text-pri font-display">New Cohort</h2>
           <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#f3f4f6]">
             <Cancel01Icon size={15} color="#4b5563" strokeWidth={1.5} />
           </button>
@@ -122,7 +122,7 @@ function CreateCohortModal({
                   className={`${inputCls} pr-7 text-center`}
                 />
                 {durationWeeks && (
-                  <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-[#9ca3af] font-body pointer-events-none">wk</span>
+                  <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-text-mute font-body pointer-events-none">wk</span>
                 )}
               </div>
             </div>
@@ -130,7 +130,7 @@ function CreateCohortModal({
               <label className="block text-[13px] font-medium text-[#374151] font-body mb-1.5 flex items-center gap-1.5">
                 End Date
                 {durationWeeks && form.end_date && (
-                  <span className="text-[10px] font-normal text-[#027a48] bg-[#ecfdf3] px-1.5 py-0.5 rounded-full">auto</span>
+                  <span className="text-[10px] font-normal text-[#027a48] bg-status-success-bg px-1.5 py-0.5 rounded-full">auto</span>
                 )}
               </label>
               <input type="date" value={form.end_date} onChange={e => set('end_date', e.target.value)} className={inputCls} />
@@ -156,9 +156,9 @@ function CreateCohortModal({
           )}
           <div className="flex gap-2 pt-1">
             <button type="button" onClick={onClose}
-              className="flex-1 h-10 rounded-[8px] border border-[#e5e7eb] text-[13px] font-body hover:bg-[#f9fafb]">Cancel</button>
+              className="flex-1 h-10 rounded-8 border border-border-def text-[13px] font-body hover:bg-bg-hover">Cancel</button>
             <button type="submit" disabled={saving}
-              className="flex-1 h-10 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-60 flex items-center justify-center gap-2">
+              className="flex-1 h-10 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-60 flex items-center justify-center gap-2">
               {saving && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />} Create Cohort
             </button>
           </div>
@@ -209,11 +209,11 @@ export default function AdminCohortsPage() {
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-[22px] font-bold text-[#111827] font-display">Cohorts</h1>
+          <h1 className="text-[22px] font-bold text-text-pri font-display">Cohorts</h1>
           <p className="text-[13px] text-[#4b5563] font-body mt-0.5">Manage running cohort instances</p>
         </div>
         <button onClick={() => setShowCreate(true)}
-          className="flex items-center gap-2 h-10 px-4 bg-[#d51520] text-white rounded-[8px] text-[13px] font-semibold font-display hover:bg-[#b81119] transition-colors">
+          className="flex items-center gap-2 h-10 px-4 bg-[#d51520] text-white rounded-8 text-[13px] font-semibold font-display hover:bg-brix-red-hover transition-colors">
           <Add01Icon size={15} strokeWidth={2} /> New Cohort
         </button>
       </div>
@@ -224,7 +224,7 @@ export default function AdminCohortsPage() {
           <select
             value={activeProgramId ?? ''}
             onChange={e => { setActiveProgram(Number(e.target.value)); setPage(1) }}
-            className="h-10 px-3 pr-8 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body text-[#374151] bg-white outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 min-w-[240px]"
+            className="h-10 px-3 pr-8 border border-border-def rounded-8 text-[13px] font-body text-[#374151] bg-white outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 min-w-[240px]"
           >
             {programs.map(p => (
               <option key={p.id} value={p.id}>{p.title}</option>
@@ -234,11 +234,11 @@ export default function AdminCohortsPage() {
       )}
 
       {/* Table */}
-      <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] overflow-hidden">
+      <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-[#f9fafb] border-b border-[#f3f4f6]">
+              <tr className="bg-bg-hover border-b border-[#f3f4f6]">
                 {['Cohort', 'Status', 'Start Date', 'End Date', 'Students', ''].map(h => (
                   <th key={h} className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4b5563] font-display">
                     {h}
@@ -261,7 +261,7 @@ export default function AdminCohortsPage() {
                 <tr>
                   <td colSpan={6} className="px-4 py-16 text-center">
                     <PresentationBarChart01Icon size={32} color="#d1d5db" strokeWidth={1.5} className="mx-auto mb-3" />
-                    <p className="text-[14px] font-semibold text-[#111827] font-display">No cohorts yet</p>
+                    <p className="text-[14px] font-semibold text-text-pri font-display">No cohorts yet</p>
                     <p className="text-[13px] text-[#4b5563] font-body mt-1">Create the first cohort for this programme</p>
                   </td>
                 </tr>
@@ -271,7 +271,7 @@ export default function AdminCohortsPage() {
                     onClick={() => router.push(`/admin/cohorts/${c.id}?programId=${activeProgram ?? programs[0]?.id}`)}
                     className="border-b border-[#f3f4f6] hover:bg-[#fafafa] transition-colors cursor-pointer">
                     <td className="px-4 py-4">
-                      <p className="text-[13px] font-semibold text-[#111827] font-display">{c.title}</p>
+                      <p className="text-[13px] font-semibold text-text-pri font-display">{c.title}</p>
                     </td>
                     <td className="px-4 py-4">
                       {c.status
@@ -284,7 +284,7 @@ export default function AdminCohortsPage() {
                     <td className="px-4 py-4"><span className="text-[13px] text-[#4b5563] font-body">{formatDate(c.start_date)}</span></td>
                     <td className="px-4 py-4"><span className="text-[13px] text-[#4b5563] font-body">{formatDate(c.end_date)}</span></td>
                     <td className="px-4 py-4">
-                      <span className="text-[13px] font-medium text-[#111827] font-body">
+                      <span className="text-[13px] font-medium text-text-pri font-body">
                         {c.enrolled_count ?? 0} / {c.max_students ?? '—'}
                       </span>
                     </td>
@@ -302,9 +302,9 @@ export default function AdminCohortsPage() {
             <p className="text-[12px] text-[#4b5563] font-body">Page {page} of {pagination.totalPages ?? pagination.total_pages ?? 1}</p>
             <div className="flex items-center gap-1">
               <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page <= 1}
-                className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body disabled:opacity-40 hover:bg-[#f9fafb]">Prev</button>
+                className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body disabled:opacity-40 hover:bg-bg-hover">Prev</button>
               <button onClick={() => setPage(p => p + 1)} disabled={!(pagination.hasNext ?? pagination.has_next)}
-                className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body disabled:opacity-40 hover:bg-[#f9fafb]">Next</button>
+                className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body disabled:opacity-40 hover:bg-bg-hover">Next</button>
             </div>
           </div>
         )}

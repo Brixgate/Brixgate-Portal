@@ -111,8 +111,8 @@ export default function NotificationDropdown() {
         className={cn(
           'relative w-[44px] h-[44px] flex items-center justify-center rounded-full border transition-colors',
           open
-            ? 'bg-[#fef2f2] border-[#fecaca] text-[#d51520]'
-            : 'bg-[#f9fafb] border-[#e5e7eb] text-[#374151] hover:bg-[#f3f4f6]'
+            ? 'bg-[#fef2f2] border-brix-red-border text-[#d51520]'
+            : 'bg-bg-hover border-border-def text-[#374151] hover:bg-[#f3f4f6]'
         )}
         aria-label="Notifications"
       >
@@ -125,15 +125,15 @@ export default function NotificationDropdown() {
       {/* Dropdown */}
       {open && (
         <div
-          className="fixed lg:absolute left-4 right-4 top-[72px] lg:left-auto lg:right-0 lg:top-[calc(100%+8px)] lg:w-[380px] bg-white rounded-[12px] shadow-[0px_12px_32px_rgba(16,24,40,0.14)] border border-[#f3f4f6] z-50 overflow-hidden"
+          className="fixed lg:absolute left-4 right-4 top-[72px] lg:left-auto lg:right-0 lg:top-[calc(100%+8px)] lg:w-[380px] bg-white rounded-12 shadow-[0px_12px_32px_rgba(16,24,40,0.14)] border border-[#f3f4f6] z-50 overflow-hidden"
           style={{ animation: 'fadeInDown 0.15s ease-out' }}
         >
           {/* Header */}
           <div className="flex items-center justify-between px-5 py-4 border-b border-[#f3f4f6]">
             <div className="flex items-center gap-2">
-              <p className="text-[16px] font-bold text-[#111827] font-display">Notifications</p>
+              <p className="text-[16px] font-bold text-text-pri font-display">Notifications</p>
               {unreadCount > 0 && (
-                <span className="text-[12px] font-semibold text-[#d51520] bg-[#fef2f2] border border-[#fecaca] rounded-full px-2.5 py-0.5 font-display">
+                <span className="text-[12px] font-semibold text-[#d51520] bg-[#fef2f2] border border-brix-red-border rounded-full px-2.5 py-0.5 font-display">
                   {unreadCount} new
                 </span>
               )}
@@ -160,10 +160,10 @@ export default function NotificationDropdown() {
               </div>
             ) : notifications.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-14 px-6 text-center">
-                <div className="w-12 h-12 rounded-[10px] bg-[#f7f8fa] flex items-center justify-center mb-3">
+                <div className="w-12 h-12 rounded-10 bg-bg-canvas flex items-center justify-center mb-3">
                   <Notification01Icon size={22} color="#4b5563" strokeWidth={1.5} />
                 </div>
-                <p className="text-[14px] font-semibold text-[#111827] font-display mb-1">
+                <p className="text-[14px] font-semibold text-text-pri font-display mb-1">
                   You&apos;re all caught up
                 </p>
                 <p className="text-[13px] text-[#4b5563] font-body">No notifications right now.</p>
@@ -173,13 +173,13 @@ export default function NotificationDropdown() {
                 <div
                   key={n.id}
                   className={cn(
-                    'flex items-start gap-3 px-5 py-3.5 group transition-colors hover:bg-[#f9fafb]',
+                    'flex items-start gap-3 px-5 py-3.5 group transition-colors hover:bg-bg-hover',
                     !n.isRead && 'bg-[#fefefe]',
                     i < notifications.length - 1 && 'border-b border-[#f3f4f6]'
                   )}
                 >
                   <div
-                    className="w-8 h-8 rounded-[8px] flex items-center justify-center flex-shrink-0 mt-0.5"
+                    className="w-8 h-8 rounded-8 flex items-center justify-center shrink-0 mt-0.5"
                     style={{ backgroundColor: TYPE_BG[n.type] ?? '#f7f8fa' }}
                   >
                     <div
@@ -190,7 +190,7 @@ export default function NotificationDropdown() {
 
                   <div className="flex-1 min-w-0">
                     <p className={cn(
-                      'text-[14px] leading-snug text-[#111827] font-display',
+                      'text-[14px] leading-snug text-text-pri font-display',
                       !n.isRead ? 'font-bold' : 'font-semibold'
                     )}>
                       {n.title}
@@ -211,14 +211,14 @@ export default function NotificationDropdown() {
 
                   <button
                     onClick={() => dismissOne(n.id)}
-                    className="opacity-0 group-hover:opacity-100 text-[#d1d5db] hover:text-[#4b5563] transition-all flex-shrink-0 mt-0.5"
+                    className="opacity-0 group-hover:opacity-100 text-[#d1d5db] hover:text-[#4b5563] transition-all shrink-0 mt-0.5"
                     aria-label="Dismiss"
                   >
                     <Delete02Icon size={15} color="currentColor" strokeWidth={1.5} />
                   </button>
 
                   {!n.isRead && (
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#d51520] flex-shrink-0 mt-2" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#d51520] shrink-0 mt-2" />
                   )}
                 </div>
               ))

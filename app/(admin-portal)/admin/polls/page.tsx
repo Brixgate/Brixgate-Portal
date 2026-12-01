@@ -82,7 +82,7 @@ function LevelBadge({ level }: { level: string }) {
   return (
     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border font-body"
       style={{ background: s.bg, color: s.text, borderColor: s.border }}>
-      <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: s.text }} />
+      <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: s.text }} />
       {level.charAt(0) + level.slice(1).toLowerCase()}
     </span>
   )
@@ -94,10 +94,10 @@ function PaginationBar({ page, totalPages, onPageChange }: { page: number; total
   if (totalPages <= 1) return null
 
   const btnClass = (active: boolean) =>
-    `h-8 min-w-[32px] px-2 rounded-[6px] text-[12px] font-medium font-body border transition-colors ${
+    `h-8 min-w-[32px] px-2 rounded-6 text-[12px] font-medium font-body border transition-colors ${
       active
         ? 'bg-[#d51520] text-white border-[#d51520]'
-        : 'border-[#e5e7eb] text-[#374151] hover:bg-[#f9fafb]'
+        : 'border-border-def text-[#374151] hover:bg-bg-hover'
     }`
 
   const pages: (number | '…')[] = []
@@ -114,7 +114,7 @@ function PaginationBar({ page, totalPages, onPageChange }: { page: number; total
   return (
     <div className="flex items-center gap-1">
       <button onClick={() => onPageChange(page - 1)} disabled={page === 1}
-        className="h-8 px-2.5 rounded-[6px] text-[12px] font-body border border-[#e5e7eb] text-[#374151] hover:bg-[#f9fafb] disabled:opacity-40 transition-colors">
+        className="h-8 px-2.5 rounded-6 text-[12px] font-body border border-border-def text-[#374151] hover:bg-bg-hover disabled:opacity-40 transition-colors">
         ‹
       </button>
       {pages.map((p, i) =>
@@ -123,7 +123,7 @@ function PaginationBar({ page, totalPages, onPageChange }: { page: number; total
           : <button key={p} onClick={() => onPageChange(p)} className={btnClass(p === page)}>{p}</button>
       )}
       <button onClick={() => onPageChange(page + 1)} disabled={page === totalPages}
-        className="h-8 px-2.5 rounded-[6px] text-[12px] font-body border border-[#e5e7eb] text-[#374151] hover:bg-[#f9fafb] disabled:opacity-40 transition-colors">
+        className="h-8 px-2.5 rounded-6 text-[12px] font-body border border-border-def text-[#374151] hover:bg-bg-hover disabled:opacity-40 transition-colors">
         ›
       </button>
     </div>
@@ -243,17 +243,17 @@ export default function PollsPage() {
       {/* Header */}
       <div className="mb-8 flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-[22px] font-bold text-[#111827] font-display">Polls</h1>
+          <h1 className="text-[22px] font-bold text-text-pri font-display">Polls</h1>
           <p className="text-[13px] text-[#4b5563] font-body mt-0.5">Create and manage polls</p>
         </div>
         <div className="text-right">
           <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#98a2b3] font-display mb-0.5">Total Responses</p>
-          <p className="text-[28px] font-bold text-[#111827] font-display leading-none">{allRows.length.toLocaleString()}</p>
+          <p className="text-[28px] font-bold text-text-pri font-display leading-none">{allRows.length.toLocaleString()}</p>
         </div>
       </div>
 
       {error && (
-        <div className="bg-[#fef2f2] border border-[#fecdca] rounded-[10px] px-5 py-4 mb-6 flex items-center gap-2">
+        <div className="bg-[#fef2f2] border border-[#fecdca] rounded-10 px-5 py-4 mb-6 flex items-center gap-2">
           <AlertCircleIcon size={15} color="#d51520" strokeWidth={1.5} />
           <p className="text-[13px] font-medium text-[#d51520] font-body">{error}</p>
         </div>
@@ -262,10 +262,10 @@ export default function PollsPage() {
       {/* Empty state */}
       {!loading && questionnaires.length === 0 && (
         <div className="flex flex-col items-center justify-center py-20 text-center">
-          <div className="w-16 h-16 rounded-[12px] bg-[#f3f4f6] flex items-center justify-center mb-4">
+          <div className="w-16 h-16 rounded-12 bg-[#f3f4f6] flex items-center justify-center mb-4">
             <ChartBarLineIcon size={28} color="#98a2b3" strokeWidth={1.5} />
           </div>
-          <h3 className="text-[16px] font-semibold text-[#111827] font-display mb-1">No questionnaires found</h3>
+          <h3 className="text-[16px] font-semibold text-text-pri font-display mb-1">No questionnaires found</h3>
           <p className="text-[13px] text-[#4b5563] font-body max-w-[300px]">
             No questionnaires have been created yet, or the endpoint is not yet available.
           </p>
@@ -282,7 +282,7 @@ export default function PollsPage() {
               { label: 'Intermediate',    value: intermediate,       sub: 'AI Aware',          accent: '#b45309', tint: '#fffaeb' },
               { label: 'Beginner',        value: beginner,           sub: 'needs development', accent: '#d51520', tint: '#fef2f2' },
             ].map(s => (
-              <div key={s.label} className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] p-6">
+              <div key={s.label} className="bg-white rounded-10 border border-[#eaecf0] shadow-xs p-6">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#98a2b3] font-display mb-3">{s.label}</p>
                 <p className="text-[30px] font-bold leading-none font-display text-[#101828]">{s.value.toLocaleString()}</p>
                 <p className="mt-1 text-[12px] text-[#98a2b3] font-body">{s.sub}</p>
@@ -292,12 +292,12 @@ export default function PollsPage() {
 
           {/* Average score banner */}
           {visibleRows.length > 0 && (
-            <div className="bg-[#fef2f2] border border-[#fecdca] rounded-[10px] px-6 py-4 mb-6 flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-[#d51520] flex items-center justify-center flex-shrink-0">
+            <div className="bg-[#fef2f2] border border-[#fecdca] rounded-10 px-6 py-4 mb-6 flex items-center gap-4">
+              <div className="w-12 h-12 rounded-full bg-[#d51520] flex items-center justify-center shrink-0">
                 <span className="text-white font-bold text-[16px] font-display">{avgScore}%</span>
               </div>
               <div>
-                <p className="text-[14px] font-semibold text-[#111827] font-display">Average AI Readiness Score: {avgScore}%</p>
+                <p className="text-[14px] font-semibold text-text-pri font-display">Average AI Readiness Score: {avgScore}%</p>
                 <p className="text-[12px] text-[#4b5563] font-body mt-0.5">
                   Across {visibleRows.length.toLocaleString()} response{visibleRows.length !== 1 ? 's' : ''}
                 </p>
@@ -306,13 +306,13 @@ export default function PollsPage() {
           )}
 
           {/* Table card */}
-          <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] overflow-hidden">
+          <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs overflow-hidden">
             <div className="px-5 py-4 border-b border-[#f3f4f6] flex items-center gap-3 flex-wrap">
               <div className="relative flex-1 min-w-[200px]">
                 <Search01Icon className="absolute left-3.5 top-1/2 -translate-y-1/2" size={15} color="#4b5563" strokeWidth={1.5} />
                 <input type="text" placeholder="Search by name, email, phone…"
                   value={search} onChange={e => changeFilter(() => setSearch(e.target.value))}
-                  className="w-full h-[38px] pl-9 pr-3.5 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body text-[#111827] placeholder:text-[#4b5563] focus:outline-none focus:border-[#d51520]/40 focus:ring-2 focus:ring-[#d51520]/10" />
+                  className="w-full h-[38px] pl-9 pr-3.5 border border-border-def rounded-6 text-[13px] font-body text-text-pri placeholder:text-[#4b5563] focus:outline-hidden focus:border-[#d51520]/40 focus:ring-2 focus:ring-[#d51520]/10" />
               </div>
 
               {/* Questionnaire filter */}
@@ -320,7 +320,7 @@ export default function PollsPage() {
                 <select
                   value={qFilter}
                   onChange={e => changeFilter(() => setQFilter(e.target.value === 'ALL' ? 'ALL' : Number(e.target.value)))}
-                  className="h-[38px] pl-3 pr-8 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body text-[#374151] bg-white outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 min-w-[200px]">
+                  className="h-[38px] pl-3 pr-8 border border-border-def rounded-6 text-[13px] font-body text-[#374151] bg-white outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 min-w-[200px]">
                   <option value="ALL">All Questionnaires</option>
                   {questionnaires.map(q => (
                     <option key={q.id} value={q.id}>{qTitle(q)}</option>
@@ -329,7 +329,7 @@ export default function PollsPage() {
               )}
 
               <select value={levelFilter} onChange={e => changeFilter(() => setLevel(e.target.value))}
-                className="h-[38px] pl-3 pr-8 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body text-[#374151] bg-white outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 min-w-[140px]">
+                className="h-[38px] pl-3 pr-8 border border-border-def rounded-6 text-[13px] font-body text-[#374151] bg-white outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 min-w-[140px]">
                 <option value="ALL">All Levels</option>
                 <option value="ADVANCED">Advanced</option>
                 <option value="INTERMEDIATE">Intermediate</option>
@@ -347,7 +347,7 @@ export default function PollsPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full">
                     <thead>
-                      <tr className="bg-[#f9fafb] border-b border-[#f3f4f6]">
+                      <tr className="bg-bg-hover border-b border-[#f3f4f6]">
                         {['Name', 'Email', 'Phone', 'Questionnaire', 'Level'].map(h => (
                           <th key={h} className="text-left px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#98a2b3] font-display whitespace-nowrap">{h}</th>
                         ))}
@@ -361,8 +361,8 @@ export default function PollsPage() {
                     </thead>
                     <tbody>
                       {paginated.map(r => (
-                        <tr key={`${r._questionnaireId}-${r.id}`} className="border-b border-[#f3f4f6] last:border-0 hover:bg-[#f9fafb] transition-colors">
-                          <td className="px-5 py-3.5 text-[13px] font-medium text-[#111827] font-body whitespace-nowrap">{displayName(r)}</td>
+                        <tr key={`${r._questionnaireId}-${r.id}`} className="border-b border-[#f3f4f6] last:border-0 hover:bg-bg-hover transition-colors">
+                          <td className="px-5 py-3.5 text-[13px] font-medium text-text-pri font-body whitespace-nowrap">{displayName(r)}</td>
                           <td className="px-5 py-3.5 text-[13px] text-[#374151] font-body">{displayEmail(r)}</td>
                           <td className="px-5 py-3.5 text-[13px] text-[#4b5563] font-body whitespace-nowrap">{displayPhone(r)}</td>
                           <td className="px-5 py-3.5 max-w-[180px]">
@@ -370,7 +370,7 @@ export default function PollsPage() {
                           </td>
 
                           <td className="px-5 py-3.5"><LevelBadge level={ratingLevel(r)} /></td>
-                          <td className="px-5 py-3.5 text-right text-[13px] font-semibold text-[#111827] font-display">{r.score != null ? `${r.score}%` : '—'}</td>
+                          <td className="px-5 py-3.5 text-right text-[13px] font-semibold text-text-pri font-display">{r.score != null ? `${r.score}%` : '—'}</td>
                           <td className="px-5 py-3.5 text-[13px] text-[#4b5563] font-body whitespace-nowrap">{submittedAt(r)}</td>
                         </tr>
                       ))}

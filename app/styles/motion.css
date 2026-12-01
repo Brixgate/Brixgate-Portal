@@ -1,0 +1,52 @@
+/* Motion for rebuilt screens. Everything here stops under prefers-reduced-motion. */
+
+@keyframes bx-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8px); }
+}
+@keyframes bx-photo {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-6px) scale(1.01); }
+}
+@keyframes bx-ping {
+  0% { transform: scale(1); opacity: 0.6; }
+  80%, 100% { transform: scale(2.6); opacity: 0; }
+}
+@keyframes bx-send {
+  0% { transform: translate(-10px, 14px) rotate(-8deg); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes bx-pop {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes bx-rise {
+  from { transform: translateY(4px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@utility animate-float {
+  animation: bx-float 6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+@utility animate-photo {
+  animation: bx-photo 9s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+@utility animate-live-ping {
+  animation: bx-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+@utility animate-send {
+  animation: bx-send 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+@utility animate-pop {
+  animation: bx-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.75s both;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+@utility animate-rise {
+  animation: bx-rise 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}

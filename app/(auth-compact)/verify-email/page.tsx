@@ -35,7 +35,7 @@ function VerifyEmailContent() {
         </div>
 
         {/* Heading */}
-        <h1 className="text-[26px] font-bold text-[#111827] font-display text-center mb-3">
+        <h1 className="text-[26px] font-bold text-text-pri font-display text-center mb-3">
           Check your inbox
         </h1>
 
@@ -49,7 +49,7 @@ function VerifyEmailContent() {
         {/* Return to log in */}
         <Link
           href="/login"
-          className="w-full h-[48px] border border-[#E5E7EB] rounded-[8px] flex items-center justify-center gap-2 text-[14px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] transition-colors"
+          className="w-full h-[48px] border border-[#E5E7EB] rounded-8 flex items-center justify-center gap-2 text-[14px] font-medium text-[#374151] font-body hover:bg-bg-hover transition-colors"
         >
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
             <path d="M11.667 7H2.333M2.333 7l4.334-4.333M2.333 7l4.334 4.333" stroke="#374151" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>

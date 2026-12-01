@@ -44,7 +44,7 @@ export default function AuthShell({
        * classes that are never compiled.
        */}
       <div
-        className="w-full grid grid-cols-1 lg:[grid-template-columns:var(--auth-cols)] gap-5 lg:gap-6"
+        className="w-full grid grid-cols-1 lg:grid-cols-(--auth-cols) gap-5 lg:gap-6"
         style={
           {
             '--auth-cols': gridTemplate,

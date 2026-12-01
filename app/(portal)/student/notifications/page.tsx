@@ -137,7 +137,7 @@ export default function NotificationsPage() {
         {/* Page header */}
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-[24px] font-bold text-[#111827] font-display leading-[32px]">Notifications</h1>
+            <h1 className="text-[24px] font-bold text-text-pri font-display leading-[32px]">Notifications</h1>
             {unreadCount > 0 && (
               <p className="text-[14px] text-[#4b5563] font-body mt-0.5">
                 {unreadCount} unread notification{unreadCount !== 1 ? 's' : ''}
@@ -148,7 +148,7 @@ export default function NotificationsPage() {
             <button
               onClick={markAllRead}
               disabled={markingAll}
-              className="flex items-center gap-2 px-4 h-9 rounded-[8px] border border-[#e5e7eb] bg-white text-[13px] font-medium text-[#374151] font-display hover:bg-[#f9fafb] transition-colors disabled:opacity-50"
+              className="flex items-center gap-2 px-4 h-9 rounded-8 border border-border-def bg-white text-[13px] font-medium text-[#374151] font-display hover:bg-bg-hover transition-colors disabled:opacity-50"
             >
               <Tick01Icon size={14} strokeWidth={2} />
               {markingAll ? 'Marking…' : 'Mark all as read'}
@@ -166,7 +166,7 @@ export default function NotificationsPage() {
                 'h-8 px-4 rounded-full text-[13px] font-medium transition-colors',
                 filter === value
                   ? 'bg-[#d51520] text-white'
-                  : 'bg-white border border-[#e5e7eb] text-[#4b5563] hover:bg-[#f9fafb]'
+                  : 'bg-white border border-border-def text-[#4b5563] hover:bg-bg-hover'
               )}
             >
               {label}
@@ -175,12 +175,12 @@ export default function NotificationsPage() {
         </div>
 
         {/* Notifications list */}
-        <div className="bg-white rounded-[10px] border border-[#e5e7eb] overflow-hidden">
+        <div className="bg-white rounded-10 border border-border-def overflow-hidden">
           {loading ? (
             <div className="divide-y divide-[#f3f4f6]">
               {[...Array(5)].map((_, i) => (
                 <div key={i} className="flex items-start gap-3 px-6 py-4">
-                  <div className="w-10 h-10 rounded-[8px] bg-[#f3f4f6] animate-pulse flex-shrink-0" />
+                  <div className="w-10 h-10 rounded-8 bg-[#f3f4f6] animate-pulse shrink-0" />
                   <div className="flex-1 space-y-2">
                     <div className="h-3 w-1/3 bg-[#f3f4f6] rounded animate-pulse" />
                     <div className="h-3 w-2/3 bg-[#f3f4f6] rounded animate-pulse" />
@@ -190,21 +190,21 @@ export default function NotificationsPage() {
             </div>
           ) : error ? (
             <div className="py-16 flex flex-col items-center gap-2">
-              <div className="w-12 h-12 rounded-[12px] bg-[#fef2f2] flex items-center justify-center mb-1">
+              <div className="w-12 h-12 rounded-12 bg-[#fef2f2] flex items-center justify-center mb-1">
                 <Notification01Icon size={22} color="#d51520" strokeWidth={1.5} />
               </div>
-              <p className="text-[14px] font-semibold text-[#111827] font-display">Failed to load</p>
+              <p className="text-[14px] font-semibold text-text-pri font-display">Failed to load</p>
               <p className="text-[13px] text-[#4b5563] font-body">{error}</p>
               <button
                 onClick={() => load(1, filter)}
-                className="mt-3 px-4 h-9 rounded-[8px] bg-[#d51520] text-white text-[13px] font-medium"
+                className="mt-3 px-4 h-9 rounded-8 bg-[#d51520] text-white text-[13px] font-medium"
               >
                 Retry
               </button>
             </div>
           ) : notifications.length === 0 ? (
             <div className="py-16 flex flex-col items-center gap-2">
-              <div className="w-14 h-14 rounded-[12px] bg-[#f9fafb] flex items-center justify-center mb-2">
+              <div className="w-14 h-14 rounded-12 bg-bg-hover flex items-center justify-center mb-2">
                 <Notification01Icon size={26} color="#9ca3af" strokeWidth={1.5} />
               </div>
               <p className="text-[15px] font-semibold text-[#374151] font-display">No notifications</p>
@@ -218,7 +218,7 @@ export default function NotificationsPage() {
               {filter !== 'ALL' && (
                 <button
                   onClick={() => setFilter('ALL')}
-                  className="mt-3 px-4 h-9 rounded-[8px] border border-[#e5e7eb] text-[13px] font-medium text-[#374151] hover:bg-[#f9fafb]"
+                  className="mt-3 px-4 h-9 rounded-8 border border-border-def text-[13px] font-medium text-[#374151] hover:bg-bg-hover"
                 >
                   View all
                 </button>
@@ -240,7 +240,7 @@ export default function NotificationsPage() {
                     onClick={() => { if (!n.is_read) markOneRead(n.id) }}
                   >
                     {/* Icon */}
-                    <div className="w-10 h-10 rounded-[10px] flex items-center justify-center flex-shrink-0 mt-0.5"
+                    <div className="w-10 h-10 rounded-10 flex items-center justify-center shrink-0 mt-0.5"
                       style={{ background: bg }}>
                       <Icon size={18} color={color} strokeWidth={1.5} />
                     </div>
@@ -252,7 +252,7 @@ export default function NotificationsPage() {
                           <div className="flex items-center gap-2 flex-wrap">
                             <p className={cn(
                               'text-[14px] leading-[20px] font-display',
-                              n.is_read ? 'font-medium text-[#374151]' : 'font-semibold text-[#111827]'
+                              n.is_read ? 'font-medium text-[#374151]' : 'font-semibold text-text-pri'
                             )}>
                               {n.title}
                             </p>
@@ -265,12 +265,12 @@ export default function NotificationsPage() {
                             {n.message}
                           </p>
                         </div>
-                        <div className="flex items-center gap-2 flex-shrink-0">
-                          <span className="text-[12px] text-[#9ca3af] font-body whitespace-nowrap">
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span className="text-[12px] text-text-mute font-body whitespace-nowrap">
                             {formatDate(n.created_at)}
                           </span>
                           {!n.is_read && (
-                            <span className="w-2 h-2 rounded-full bg-[#d51520] flex-shrink-0" />
+                            <span className="w-2 h-2 rounded-full bg-[#d51520] shrink-0" />
                           )}
                         </div>
                       </div>
@@ -291,14 +291,14 @@ export default function NotificationsPage() {
                 <button
                   onClick={() => load(page - 1, filter)}
                   disabled={page === 1}
-                  className="px-3 h-8 rounded-[6px] border border-[#e5e7eb] text-[13px] font-medium text-[#374151] hover:bg-[#f9fafb] disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="px-3 h-8 rounded-6 border border-border-def text-[13px] font-medium text-[#374151] hover:bg-bg-hover disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   Previous
                 </button>
                 <button
                   onClick={() => load(page + 1, filter)}
                   disabled={page >= totalPages}
-                  className="px-3 h-8 rounded-[6px] border border-[#e5e7eb] text-[13px] font-medium text-[#374151] hover:bg-[#f9fafb] disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="px-3 h-8 rounded-6 border border-border-def text-[13px] font-medium text-[#374151] hover:bg-bg-hover disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   Next
                 </button>

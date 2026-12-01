@@ -138,21 +138,21 @@ export default function MiniCalendar() {
   }
 
   return (
-    <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,0.05)]">
+    <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs">
       {/* Header */}
       <div className="flex items-center justify-between px-4 pt-4 pb-2">
         <button
           onClick={prev}
-          className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6] transition-colors"
+          className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6] transition-colors"
         >
           <ArrowLeft01Icon size={13} color="#374151" strokeWidth={2} />
         </button>
-        <p className="text-[13px] font-bold text-[#111827] font-display">
+        <p className="text-[13px] font-bold text-text-pri font-display">
           {MONTHS_SHORT[month]} {year}
         </p>
         <button
           onClick={next}
-          className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6] transition-colors"
+          className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6] transition-colors"
         >
           <ArrowRight01Icon size={13} color="#374151" strokeWidth={2} />
         </button>
@@ -161,7 +161,7 @@ export default function MiniCalendar() {
       {/* Weekday headers */}
       <div className="grid grid-cols-7 px-3 pb-1">
         {WEEKDAYS_SHORT.map((d, i) => (
-          <div key={i} className="text-center text-[10px] font-semibold text-[#9ca3af] font-display py-1">
+          <div key={i} className="text-center text-[10px] font-semibold text-text-mute font-display py-1">
             {d}
           </div>
         ))}
@@ -180,7 +180,7 @@ export default function MiniCalendar() {
               key={idx}
               onClick={() => handleDayClick()}
               className={[
-                'flex flex-col items-center justify-center py-0.5 rounded-[6px] cursor-pointer group',
+                'flex flex-col items-center justify-center py-0.5 rounded-6 cursor-pointer group',
                 isToday ? '' : 'hover:bg-[#fef2f2]',
               ].join(' ')}
             >
@@ -203,15 +203,15 @@ export default function MiniCalendar() {
       {/* Upcoming sessions */}
       {!loading && nextEvents.length > 0 && (
         <div className="border-t border-[#f3f4f6] px-4 py-3 flex flex-col gap-2">
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-[#9ca3af] font-display">
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-text-mute font-display">
             Upcoming
           </p>
           {nextEvents.map((ev, i) => (
             <div key={i} className="flex items-center gap-2">
-              <div className="w-1.5 h-1.5 rounded-full bg-[#d51520] flex-shrink-0 mt-0.5" />
+              <div className="w-1.5 h-1.5 rounded-full bg-[#d51520] shrink-0 mt-0.5" />
               <div className="min-w-0">
-                <p className="text-[12px] font-medium text-[#111827] font-display truncate">{ev.title}</p>
-                <p className="text-[11px] text-[#9ca3af] font-body">{ev.dateStr}</p>
+                <p className="text-[12px] font-medium text-text-pri font-display truncate">{ev.title}</p>
+                <p className="text-[11px] text-text-mute font-body">{ev.dateStr}</p>
               </div>
             </div>
           ))}
@@ -227,7 +227,7 @@ export default function MiniCalendar() {
 
       {!loading && nextEvents.length === 0 && (
         <div className="border-t border-[#f3f4f6] px-4 py-3">
-          <p className="text-[11px] text-[#9ca3af] font-body text-center">No upcoming sessions</p>
+          <p className="text-[11px] text-text-mute font-body text-center">No upcoming sessions</p>
           <button
             onClick={() => router.push('/student/calendar')}
             className="mt-2 w-full text-[11px] font-semibold text-[#d51520] font-display hover:underline text-center flex items-center justify-center gap-1"

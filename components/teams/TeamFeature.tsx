@@ -126,7 +126,7 @@ function StatusChip({ status }: { status: string }) {
   const v = variants[status] ?? { label: status, bg: '#F9FAFB', color: '#6B7280' }
   return (
     <span
-      className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold font-display flex-shrink-0"
+      className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold font-display shrink-0"
       style={{ background: v.bg, color: v.color }}
     >
       {v.label}
@@ -147,9 +147,9 @@ function ConfirmDeleteModal({
   loading: boolean
 }) {
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/50 px-4">
+    <div className="fixed inset-0 z-70 flex items-center justify-center bg-black/50 px-4">
       <div className="bg-white rounded-[14px] shadow-xl w-full max-w-[340px] p-6">
-        <p className="text-[15px] font-semibold text-[#111827] font-display mb-1">Delete invite?</p>
+        <p className="text-[15px] font-semibold text-text-pri font-display mb-1">Delete invite?</p>
         <p className="text-[13px] text-[#4b5563] font-body leading-[1.6] mb-5">
           The invite for{' '}
           <span className="font-medium text-[#374151]">{email}</span>{' '}
@@ -159,14 +159,14 @@ function ConfirmDeleteModal({
           <button
             onClick={onCancel}
             disabled={loading}
-            className="flex-1 h-9 rounded-[8px] border border-[#e5e7eb] text-[13px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] transition-colors"
+            className="flex-1 h-9 rounded-8 border border-border-def text-[13px] font-medium text-[#374151] font-body hover:bg-bg-hover transition-colors"
           >
             Keep
           </button>
           <button
             onClick={onConfirm}
             disabled={loading}
-            className="flex-1 h-9 rounded-[8px] bg-[#D51520] text-[13px] font-semibold text-white font-display hover:bg-[#B81119] disabled:opacity-60 transition-colors flex items-center justify-center gap-1.5"
+            className="flex-1 h-9 rounded-8 bg-[#D51520] text-[13px] font-semibold text-white font-display hover:bg-[#B81119] disabled:opacity-60 transition-colors flex items-center justify-center gap-1.5"
           >
             {loading && <Loading01Icon size={12} className="animate-spin" strokeWidth={2} />}
             Delete
@@ -245,7 +245,7 @@ function InviteeRow({
     <>
       <div className="flex items-center gap-3 py-2.5 px-1 group">
         {/* Avatar — initials when accepted, mail icon when pending */}
-        <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-[10px] font-bold font-display ${
+        <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-[10px] font-bold font-display ${
           hasName ? 'bg-[#d51520] text-white' : 'bg-[#f3f4f6] text-[#4b5563]'
         }`}>
           {hasName
@@ -255,7 +255,7 @@ function InviteeRow({
         </div>
 
         <div className="flex-1 min-w-0">
-          <p className="text-[13px] font-medium text-[#111827] font-body truncate">
+          <p className="text-[13px] font-medium text-text-pri font-body truncate">
             {display.primary}
           </p>
           {display.secondary && (
@@ -276,7 +276,7 @@ function InviteeRow({
           <button
             onClick={() => setOpen((v) => !v)}
             disabled={actionLoading}
-            className="w-6 h-6 flex items-center justify-center rounded-[4px] hover:bg-[#f3f4f6] transition-colors opacity-0 group-hover:opacity-100 disabled:opacity-50"
+            className="w-6 h-6 flex items-center justify-center rounded-4 hover:bg-[#f3f4f6] transition-colors opacity-0 group-hover:opacity-100 disabled:opacity-50"
           >
             {actionLoading
               ? <Loading01Icon size={11} className="animate-spin text-[#4b5563]" strokeWidth={2} />
@@ -285,11 +285,11 @@ function InviteeRow({
           </button>
 
           {open && (
-            <div className="absolute right-0 top-[calc(100%+4px)] z-50 bg-white rounded-[8px] shadow-[0px_4px_16px_rgba(16,24,40,0.12)] border border-[#f3f4f6] w-[148px] py-1 overflow-hidden">
+            <div className="absolute right-0 top-[calc(100%+4px)] z-50 bg-white rounded-8 shadow-[0px_4px_16px_rgba(16,24,40,0.12)] border border-[#f3f4f6] w-[148px] py-1 overflow-hidden">
               {invitee.status === 'PENDING' && (
                 <button
                   onClick={handleResend}
-                  className="w-full text-left px-3 py-2 text-[12px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] transition-colors"
+                  className="w-full text-left px-3 py-2 text-[12px] font-medium text-[#374151] font-body hover:bg-bg-hover transition-colors"
                 >
                   Resend invite
                 </button>
@@ -435,12 +435,12 @@ function PlanCard({
   const seats   = plan?.included_seats ?? null
 
   return (
-    <div className={`relative bg-white rounded-[12px] flex flex-col overflow-hidden ${
-      isTeam ? 'border-2 border-[#d51520] shadow-md' : 'border border-[#e5e7eb] shadow-sm'
+    <div className={`relative bg-white rounded-12 flex flex-col overflow-hidden ${
+      isTeam ? 'border-2 border-[#d51520] shadow-md' : 'border border-border-def shadow-sm'
     }`}>
       {/* Most Popular corner banner */}
       {isTeam && (
-        <div className="absolute top-0 right-0 overflow-hidden w-[80px] h-[80px] rounded-tr-[10px]">
+        <div className="absolute top-0 right-0 overflow-hidden w-[80px] h-[80px] rounded-tr-10">
           <div className="absolute top-[16px] right-[-22px] bg-[#d51520] text-white text-[7px] font-bold font-display tracking-wider px-8 py-[3px] rotate-45">
             MOST POPULAR
           </div>
@@ -450,11 +450,11 @@ function PlanCard({
       <div className="p-5 flex flex-col flex-1">
         {/* Tier label + current plan badge */}
         <div className="flex items-center gap-2 mb-3 flex-wrap">
-          <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#374151] font-display">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-[#374151] font-display">
             {content.label}
           </p>
           {isCurrentPlan && (
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#ecfdf3] text-[#027a48] border border-[#a6f4c5] text-[9px] font-semibold font-display whitespace-nowrap">
+            <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-status-success-bg text-[#027a48] border border-[#a6f4c5] text-[9px] font-semibold font-display whitespace-nowrap">
               Current Plan
             </span>
           )}
@@ -472,7 +472,7 @@ function PlanCard({
           </div>
         ) : price !== null ? (
           <div className="mb-2">
-            <p className="text-[22px] font-bold text-[#111827] font-display leading-none">
+            <p className="text-[22px] font-bold text-text-pri font-display leading-none">
               {formatPrice(price, currency)}
             </p>
             <p className="text-[11px] text-[#4b5563] font-body mt-1">
@@ -499,7 +499,7 @@ function PlanCard({
         <ul className="flex flex-col gap-2 flex-1 mb-4">
           {content.features.map((feat, i) => (
             <li key={i} className="flex items-start gap-2">
-              <Tick01Icon size={12} color="#d51520" strokeWidth={2} className="flex-shrink-0 mt-0.5" />
+              <Tick01Icon size={12} color="#d51520" strokeWidth={2} className="shrink-0 mt-0.5" />
               <span className="text-[11px] text-[#374151] font-body leading-snug">{feat}</span>
             </li>
           ))}
@@ -512,9 +512,9 @@ function PlanCard({
             isCurrentPlan
               ? 'bg-[#f3f4f6] text-[#4b5563] cursor-default'
               : isTeam
-              ? 'bg-[#d51520] text-white hover:bg-[#b81119]'
+              ? 'bg-[#d51520] text-white hover:bg-brix-red-hover'
               : isCorp
-              ? 'bg-white border border-[#e5e7eb] text-[#374151] hover:bg-[#f9fafb]'
+              ? 'bg-white border border-border-def text-[#374151] hover:bg-bg-hover'
               : 'bg-white border border-[#d51520] text-[#d51520] hover:bg-[#fef2f2]'
           }`}
         >
@@ -563,13 +563,13 @@ function PricingModal({ onClose }: { onClose: () => void }) {
       onClick={onClose}
     >
       <div
-        className="bg-[#f5f5f7] rounded-[16px] shadow-2xl w-full max-w-[780px] overflow-hidden"
+        className="bg-[#f5f5f7] rounded-16 shadow-2xl w-full max-w-[780px] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-3.5 bg-white border-b border-[#f3f4f6]">
           <div>
-            <h2 className="text-[14px] font-bold text-[#111827] font-display">Choose a Plan</h2>
+            <h2 className="text-[14px] font-bold text-text-pri font-display">Choose a Plan</h2>
             <p className="text-[11px] text-[#4b5563] font-body mt-0.5">
               Upgrade your Brixgate experience
             </p>
@@ -583,7 +583,7 @@ function PricingModal({ onClose }: { onClose: () => void }) {
                   onClick={() => setCurrency(c)}
                   className={`px-3 py-1 rounded-full text-[10px] font-semibold font-display transition-all ${
                     currency === c
-                      ? 'bg-white text-[#111827] shadow-sm'
+                      ? 'bg-white text-text-pri shadow-sm'
                       : 'text-[#4b5563] hover:text-[#374151]'
                   }`}
                 >
@@ -624,10 +624,10 @@ function PricingModal({ onClose }: { onClose: () => void }) {
                   <button
                     key={g.programId}
                     onClick={() => setActiveTab(i)}
-                    className={`flex-shrink-0 px-3 h-6 rounded-full text-[10px] font-semibold font-display transition-all ${
+                    className={`shrink-0 px-3 h-6 rounded-full text-[10px] font-semibold font-display transition-all ${
                       activeTab === i
                         ? 'bg-[#d51520] text-white'
-                        : 'bg-white border border-[#e5e7eb] text-[#4b5563] hover:text-[#374151]'
+                        : 'bg-white border border-border-def text-[#4b5563] hover:text-[#374151]'
                     }`}
                   >
                     {g.programName}
@@ -667,13 +667,13 @@ function TeamUpgradeModal({ onClose }: { onClose: () => void }) {
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-t-[20px] sm:rounded-[16px] shadow-xl w-full sm:max-w-[400px] p-6 sm:p-8 text-center"
+        className="bg-white rounded-t-[20px] sm:rounded-16 shadow-xl w-full sm:max-w-[400px] p-6 sm:p-8 text-center"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="w-14 h-14 rounded-[12px] bg-[#fef2f2] flex items-center justify-center mx-auto mb-5">
+        <div className="w-14 h-14 rounded-12 bg-[#fef2f2] flex items-center justify-center mx-auto mb-5">
           <UserGroup02Icon size={24} color="#d51520" strokeWidth={1.5} />
         </div>
-        <h2 className="text-[20px] font-bold text-[#111827] font-display mb-2">
+        <h2 className="text-[20px] font-bold text-text-pri font-display mb-2">
           Unlock Team Access
         </h2>
         <p className="text-[13px] text-[#4b5563] font-body leading-[1.7] max-w-[300px] mx-auto mb-6">
@@ -681,7 +681,7 @@ function TeamUpgradeModal({ onClose }: { onClose: () => void }) {
         </p>
         <button
           onClick={() => setShowPricing(true)}
-          className="w-full h-10 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] transition-colors"
+          className="w-full h-10 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover transition-colors"
         >
           Upgrade to Teams
         </button>
@@ -704,26 +704,26 @@ function TeamMemberModal({ team, onClose }: { team: TeamData; onClose: () => voi
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-t-[20px] sm:rounded-[16px] shadow-xl w-full sm:max-w-[400px] overflow-hidden"
+        className="bg-white rounded-t-[20px] sm:rounded-16 shadow-xl w-full sm:max-w-[400px] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-6 pt-6 pb-4 flex items-start justify-between border-b border-[#f3f4f6]">
           <div>
-            <p className="text-[16px] font-bold text-[#111827] font-display">Team Membership</p>
+            <p className="text-[16px] font-bold text-text-pri font-display">Team Membership</p>
             <p className="text-[12px] text-[#4b5563] font-body mt-0.5">{team.cohortTitle}</p>
           </div>
           <button
             onClick={onClose}
-            className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6] transition-colors"
+            className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6] transition-colors"
           >
             <Cancel01Icon size={15} color="#4b5563" strokeWidth={1.5} />
           </button>
         </div>
 
         <div className="px-6 py-5">
-          <div className="bg-[#fef2f2] border border-[#fecdca] rounded-[10px] p-4 text-center mb-4">
+          <div className="bg-[#fef2f2] border border-[#fecdca] rounded-10 p-4 text-center mb-4">
             <UserGroup02Icon size={20} color="#d51520" strokeWidth={1.5} className="mx-auto mb-2" />
-            <p className="text-[13px] font-semibold text-[#111827] font-display">
+            <p className="text-[13px] font-semibold text-text-pri font-display">
               You&apos;re part of a team
             </p>
             <p className="text-[12px] text-[#4b5563] font-body mt-1 leading-[1.6]">
@@ -733,19 +733,19 @@ function TeamMemberModal({ team, onClose }: { team: TeamData; onClose: () => voi
           <div className="space-y-2.5">
             <div className="flex items-center justify-between text-[13px]">
               <span className="text-[#4b5563] font-body">Programme</span>
-              <span className="text-[#111827] font-semibold font-display truncate ml-4">
+              <span className="text-text-pri font-semibold font-display truncate ml-4">
                 {team.programTitle}
               </span>
             </div>
             <div className="flex items-center justify-between text-[13px]">
               <span className="text-[#4b5563] font-body">Cohort</span>
-              <span className="text-[#111827] font-semibold font-display truncate ml-4">
+              <span className="text-text-pri font-semibold font-display truncate ml-4">
                 {team.cohortTitle}
               </span>
             </div>
             <div className="flex items-center justify-between text-[13px]">
               <span className="text-[#4b5563] font-body">Enrolment type</span>
-              <span className="text-[#111827] font-semibold font-display">Team</span>
+              <span className="text-text-pri font-semibold font-display">Team</span>
             </div>
           </div>
         </div>
@@ -827,23 +827,23 @@ function TeamLeadModal({ team, onClose }: { team: TeamData; onClose: () => void 
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-t-[20px] sm:rounded-[16px] shadow-xl w-full sm:max-w-[480px] max-h-[88vh] sm:max-h-[90vh] flex flex-col overflow-hidden"
+        className="bg-white rounded-t-[20px] sm:rounded-16 shadow-xl w-full sm:max-w-[480px] max-h-[88vh] sm:max-h-[90vh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Drag handle — mobile only */}
-        <div className="flex justify-center pt-3 pb-1 sm:hidden flex-shrink-0">
-          <div className="w-9 h-1 bg-[#e5e7eb] rounded-full" />
+        <div className="flex justify-center pt-3 pb-1 sm:hidden shrink-0">
+          <div className="w-9 h-1 bg-border-def rounded-full" />
         </div>
 
         {/* Header */}
-        <div className="px-5 sm:px-6 pt-3 sm:pt-6 pb-4 border-b border-[#f3f4f6] flex items-start justify-between flex-shrink-0">
+        <div className="px-5 sm:px-6 pt-3 sm:pt-6 pb-4 border-b border-[#f3f4f6] flex items-start justify-between shrink-0">
           <div>
-            <p className="text-[16px] font-bold text-[#111827] font-display">Manage Team</p>
+            <p className="text-[16px] font-bold text-text-pri font-display">Manage Team</p>
             <p className="text-[12px] text-[#4b5563] font-body mt-0.5">{team.cohortTitle}</p>
           </div>
           <button
             onClick={onClose}
-            className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6] transition-colors"
+            className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6] transition-colors"
           >
             <Cancel01Icon size={15} color="#4b5563" strokeWidth={1.5} />
           </button>
@@ -852,14 +852,14 @@ function TeamLeadModal({ team, onClose }: { team: TeamData; onClose: () => void 
         <div className="overflow-y-auto flex-1 px-5 sm:px-6 py-4 sm:py-5 flex flex-col gap-4 sm:gap-5">
 
           {/* Seat usage bar */}
-          <div className="bg-[#f9fafb] rounded-[10px] p-4">
+          <div className="bg-bg-hover rounded-10 p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-[12px] text-[#4b5563] font-body">Seats used</span>
-              <span className="text-[13px] font-bold text-[#111827] font-display">
+              <span className="text-[13px] font-bold text-text-pri font-display">
                 {team.seatsUsed} / {team.seatsPurchased}
               </span>
             </div>
-            <div className="h-2 bg-[#e5e7eb] rounded-full overflow-hidden">
+            <div className="h-2 bg-border-def rounded-full overflow-hidden">
               <div
                 className="h-full bg-[#d51520] rounded-full transition-all duration-500"
                 style={{
@@ -880,7 +880,7 @@ function TeamLeadModal({ team, onClose }: { team: TeamData; onClose: () => void 
 
           {/* Invite form */}
           <div>
-            <p className="text-[13px] font-semibold text-[#111827] font-display mb-2">
+            <p className="text-[13px] font-semibold text-text-pri font-display mb-2">
               Invite a teammate
             </p>
             <form onSubmit={handleInvite} className="flex gap-2">
@@ -901,17 +901,17 @@ function TeamLeadModal({ team, onClose }: { team: TeamData; onClose: () => void 
                   }}
                   placeholder="colleague@company.com"
                   disabled={seatsAvailable <= 0 || inviting || invitees.length >= team.seatsPurchased}
-                  className={`w-full h-[38px] pl-8 pr-3 border rounded-[8px] text-[13px] font-body text-[#111827] placeholder:text-[#4b5563] outline-none transition-all bg-white disabled:bg-[#f9fafb] disabled:cursor-not-allowed ${
+                  className={`w-full h-[38px] pl-8 pr-3 border rounded-8 text-[13px] font-body text-text-pri placeholder:text-[#4b5563] outline-hidden transition-all bg-white disabled:bg-bg-hover disabled:cursor-not-allowed ${
                     inviteError
                       ? 'border-[#D51520] focus:ring-2 focus:ring-[#D51520]/10'
-                      : 'border-[#e5e7eb] focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10'
+                      : 'border-border-def focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10'
                   }`}
                 />
               </div>
               <button
                 type="submit"
                 disabled={inviting || seatsAvailable <= 0 || invitees.length >= team.seatsPurchased}
-                className="h-[38px] px-4 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-1.5 flex-shrink-0"
+                className="h-[38px] px-4 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-1.5 shrink-0"
               >
                 {inviting
                   ? <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />
@@ -936,7 +936,7 @@ function TeamLeadModal({ team, onClose }: { team: TeamData; onClose: () => void 
 
           {/* Invitees list */}
           <div>
-            <p className="text-[13px] font-semibold text-[#111827] font-display mb-1">
+            <p className="text-[13px] font-semibold text-text-pri font-display mb-1">
               Invitees
               {!loadingInvitees && invitees.length > 0 && (
                 <span className="ml-1.5 text-[11px] font-normal text-[#4b5563]">
@@ -1035,7 +1035,7 @@ export default function TeamFeature({ onClose }: { onClose: () => void }) {
   if (loading) {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-        <div className="bg-white rounded-[16px] px-8 py-6 flex items-center gap-3 shadow-xl">
+        <div className="bg-white rounded-16 px-8 py-6 flex items-center gap-3 shadow-xl">
           <Loading01Icon size={18} className="animate-spin text-[#d51520]" strokeWidth={1.5} />
           <span className="text-[13px] font-body text-[#4b5563]">Loading team info…</span>
         </div>

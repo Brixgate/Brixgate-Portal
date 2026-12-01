@@ -100,8 +100,8 @@ function truncRef(ref: string, len = 20): string {
 
 // ── Status configs ────────────────────────────────────────────────────────────
 const STATUS_STYLE: Record<string, string> = {
-  SUCCESS: 'bg-[#ecfdf3] text-[#027a48]',
-  PENDING: 'bg-[#fffbeb] text-[#b45309]',
+  SUCCESS: 'bg-status-success-bg text-[#027a48]',
+  PENDING: 'bg-status-warning-bg text-[#b45309]',
   FAILED:  'bg-[#fef2f2] text-[#d51520]',
 }
 const STATUS_DOT: Record<string, string> = {
@@ -111,19 +111,19 @@ const STATUS_DOT: Record<string, string> = {
 const INTENT_STATUS_CONFIG: Record<string, { bg: string; text: string; dot: string; label: string }> = {
   CREATED:     { bg: 'bg-[#eff6ff]',  text: 'text-[#1d4ed8]', dot: '#1d4ed8', label: 'Created' },
   INITIALIZED: { bg: 'bg-[#f5f3ff]',  text: 'text-[#6d28d9]', dot: '#6d28d9', label: 'Initialized' },
-  PAID:        { bg: 'bg-[#ecfdf3]',  text: 'text-[#027a48]', dot: '#027a48', label: 'Paid' },
-  CONSUMED:    { bg: 'bg-[#f0fdfa]',  text: 'text-[#0d9488]', dot: '#0d9488', label: 'Consumed' },
+  PAID:        { bg: 'bg-status-success-bg',  text: 'text-[#027a48]', dot: '#027a48', label: 'Paid' },
+  CONSUMED:    { bg: 'bg-[#f0fdfa]',  text: 'text-icon-teal', dot: '#0d9488', label: 'Consumed' },
   FAILED:      { bg: 'bg-[#fef2f2]',  text: 'text-[#d51520]', dot: '#d51520', label: 'Failed' },
-  EXPIRED:     { bg: 'bg-[#f3f4f6]',  text: 'text-[#6b7280]', dot: '#6b7280', label: 'Expired' },
-  CANCELLED:   { bg: 'bg-[#f3f4f6]',  text: 'text-[#6b7280]', dot: '#6b7280', label: 'Cancelled' },
+  EXPIRED:     { bg: 'bg-[#f3f4f6]',  text: 'text-text-sec', dot: '#6b7280', label: 'Expired' },
+  CANCELLED:   { bg: 'bg-[#f3f4f6]',  text: 'text-text-sec', dot: '#6b7280', label: 'Cancelled' },
 }
 
 function IntentStatusBadge({ status }: { status?: string }) {
   const s = (status ?? '').toUpperCase()
-  const cfg = INTENT_STATUS_CONFIG[s] ?? { bg: 'bg-[#f3f4f6]', text: 'text-[#6b7280]', dot: '#6b7280', label: s || '—' }
+  const cfg = INTENT_STATUS_CONFIG[s] ?? { bg: 'bg-[#f3f4f6]', text: 'text-text-sec', dot: '#6b7280', label: s || '—' }
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold font-display ${cfg.bg} ${cfg.text}`}>
-      <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: cfg.dot }} />
+      <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: cfg.dot }} />
       {cfg.label}
     </span>
   )
@@ -134,7 +134,7 @@ function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-center justify-between py-1.5">
       <p className="text-[12px] text-[#4b5563] font-body">{label}</p>
-      <p className="text-[13px] font-medium text-[#111827] font-body text-right max-w-[240px] break-all">{value}</p>
+      <p className="text-[13px] font-medium text-text-pri font-body text-right max-w-[240px] break-all">{value}</p>
     </div>
   )
 }
@@ -148,7 +148,7 @@ function CopyRow({ label, value, id, copied, onCopy }: {
         <p className="text-[12px] font-mono text-[#374151] font-body truncate">{value}</p>
         {value !== '—' && (
           <button onClick={() => onCopy(value, id)}
-            className="flex-shrink-0 w-6 h-6 flex items-center justify-center rounded-[4px] hover:bg-[#f3f4f6] transition-colors"
+            className="shrink-0 w-6 h-6 flex items-center justify-center rounded-4 hover:bg-[#f3f4f6] transition-colors"
             title="Copy">
             <Copy01Icon size={12} color={copied === id ? '#027a48' : '#9ca3af'} strokeWidth={1.5} />
           </button>
@@ -210,28 +210,28 @@ function StatusPill({ payment, size = 'sm', onUpdated }: {
   return (
     <div className="relative inline-block" ref={ref}>
       {toast && (
-        <div className={`absolute bottom-full mb-2 right-0 whitespace-nowrap px-3 py-1.5 rounded-[8px] text-[12px] font-body shadow-md z-20 ${
-          toast.ok ? 'bg-[#ecfdf3] text-[#15803d] border border-[#bbf7d0]' : 'bg-[#fef2f2] text-[#dc2626] border border-[#fecaca]'
+        <div className={`absolute bottom-full mb-2 right-0 whitespace-nowrap px-3 py-1.5 rounded-8 text-[12px] font-body shadow-md z-20 ${
+          toast.ok ? 'bg-status-success-bg text-[#15803d] border border-[#bbf7d0]' : 'bg-[#fef2f2] text-[#dc2626] border border-brix-red-border'
         }`}>{toast.msg}</div>
       )}
       {!isPending ? (
         <span className={`${base} ${STATUS_STYLE[status] ?? 'bg-[#f3f4f6] text-[#374151]'}`}>
-          <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: STATUS_DOT[status] ?? '#6b7280' }} />
+          <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: STATUS_DOT[status] ?? '#6b7280' }} />
           {status}
         </span>
       ) : (
         <>
           <button onClick={e => { e.stopPropagation(); setOpen(o => !o) }} disabled={loading}
             className={`${base} ${STATUS_STYLE.PENDING} hover:opacity-80 transition-opacity disabled:opacity-60 cursor-pointer`}>
-            {loading ? <Loading01Icon size={11} className="animate-spin flex-shrink-0" strokeWidth={2} />
-              : <span className="w-1.5 h-1.5 rounded-full flex-shrink-0 bg-[#b45309]" />}
+            {loading ? <Loading01Icon size={11} className="animate-spin shrink-0" strokeWidth={2} />
+              : <span className="w-1.5 h-1.5 rounded-full shrink-0 bg-[#b45309]" />}
             {loading ? 'Checking…' : 'PENDING'}
             {!loading && <ArrowDown01Icon size={10} strokeWidth={2} />}
           </button>
           {open && (
-            <div className="absolute top-full left-0 mt-1.5 bg-white border border-[#e5e7eb] rounded-[8px] shadow-lg z-10 min-w-[150px] overflow-hidden">
+            <div className="absolute top-full left-0 mt-1.5 bg-white border border-border-def rounded-8 shadow-lg z-10 min-w-[150px] overflow-hidden">
               <button onClick={requery}
-                className="w-full flex items-center gap-2.5 px-3 py-2.5 text-[12px] font-medium text-[#374151] hover:bg-[#f9fafb] transition-colors font-body">
+                className="w-full flex items-center gap-2.5 px-3 py-2.5 text-[12px] font-medium text-[#374151] hover:bg-bg-hover transition-colors font-body">
                 <RefreshIcon size={13} color="#374151" strokeWidth={1.5} />
                 Refresh Status
               </button>
@@ -255,9 +255,9 @@ function PaymentDetailPanel({ payment, onClose, onUpdated }: { payment: Payment;
     <>
       <div className="fixed inset-0 z-40 bg-black/20" onClick={onClose} />
       <div className="fixed right-0 top-0 h-screen w-[420px] z-50 bg-white shadow-2xl flex flex-col overflow-hidden">
-        <div className="flex items-center justify-between px-6 py-5 border-b border-[#f3f4f6] flex-shrink-0">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-[#f3f4f6] shrink-0">
           <div>
-            <h2 className="text-[16px] font-bold text-[#111827] font-display">Transaction Details</h2>
+            <h2 className="text-[16px] font-bold text-text-pri font-display">Transaction Details</h2>
             <p className="text-[12px] text-[#4b5563] font-body mt-0.5">#{payment.id}</p>
           </div>
           <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#f3f4f6] transition-colors">
@@ -265,10 +265,10 @@ function PaymentDetailPanel({ payment, onClose, onUpdated }: { payment: Payment;
           </button>
         </div>
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
-          <div className="bg-[#f9fafb] rounded-[10px] p-5 flex items-center justify-between">
+          <div className="bg-bg-hover rounded-10 p-5 flex items-center justify-between">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-widest text-[#4b5563] font-display mb-1">Amount Paid</p>
-              <p className="text-[28px] font-bold text-[#111827] font-display leading-none">{resolveAmount(payment)}</p>
+              <p className="text-[28px] font-bold text-text-pri font-display leading-none">{resolveAmount(payment)}</p>
             </div>
             <StatusPill payment={payment} size="md" onUpdated={onUpdated} />
           </div>
@@ -299,7 +299,7 @@ function PaymentDetailPanel({ payment, onClose, onUpdated }: { payment: Payment;
                 <div className="flex items-center justify-between py-2">
                   <p className="text-[12px] text-[#4b5563] font-body">Coupon Applied</p>
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-[#f5f3ff] text-[#7c3aed] text-[11px] font-bold font-display">{payment.coupon.code}</span>
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-4 bg-[#f5f3ff] text-icon-purple text-[11px] font-bold font-display">{payment.coupon.code}</span>
                     {payment.coupon.discount != null && <span className="text-[12px] text-[#4b5563] font-body">−{payment.coupon.discount}%</span>}
                   </div>
                 </div>
@@ -363,9 +363,9 @@ function IntentDetailPanel({ intent, onClose, onUpdated }: {
       <div className="fixed inset-0 z-40 bg-black/20" onClick={onClose} />
       <div className="fixed right-0 top-0 h-screen w-[420px] z-50 bg-white shadow-2xl flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-[#f3f4f6] flex-shrink-0">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-[#f3f4f6] shrink-0">
           <div>
-            <h2 className="text-[16px] font-bold text-[#111827] font-display">Payment Intent</h2>
+            <h2 className="text-[16px] font-bold text-text-pri font-display">Payment Intent</h2>
             <p className="text-[12px] text-[#4b5563] font-body mt-0.5">#{intent.id}</p>
           </div>
           <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#f3f4f6] transition-colors">
@@ -376,17 +376,17 @@ function IntentDetailPanel({ intent, onClose, onUpdated }: {
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
           {/* Toast */}
           {toast && (
-            <div className={`rounded-[8px] px-4 py-3 text-[13px] font-body flex items-center gap-2 ${
-              toast.ok ? 'bg-[#ecfdf3] text-[#15803d] border border-[#bbf7d0]' : 'bg-[#fef2f2] text-[#dc2626] border border-[#fecaca]'
+            <div className={`rounded-8 px-4 py-3 text-[13px] font-body flex items-center gap-2 ${
+              toast.ok ? 'bg-status-success-bg text-[#15803d] border border-[#bbf7d0]' : 'bg-[#fef2f2] text-[#dc2626] border border-brix-red-border'
             }`}>{toast.msg}</div>
           )}
 
           {/* Amount + status */}
-          <div className="bg-[#f9fafb] rounded-[10px] p-5">
+          <div className="bg-bg-hover rounded-10 p-5">
             <div className="flex items-center justify-between mb-3">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-widest text-[#4b5563] font-display mb-1">Amount</p>
-                <p className="text-[28px] font-bold text-[#111827] font-display leading-none">{intentAmount(intent)}</p>
+                <p className="text-[28px] font-bold text-text-pri font-display leading-none">{intentAmount(intent)}</p>
               </div>
               <IntentStatusBadge status={status} />
             </div>
@@ -406,7 +406,7 @@ function IntentDetailPanel({ intent, onClose, onUpdated }: {
                 <button
                   onClick={requery}
                   disabled={reqLoading}
-                  className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#6d28d9] bg-[#f5f3ff] border border-[#ddd6fe] rounded-[6px] px-3 py-1.5 hover:bg-[#ede9fe] transition-colors disabled:opacity-60 disabled:cursor-not-allowed font-body"
+                  className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#6d28d9] bg-[#f5f3ff] border border-[#ddd6fe] rounded-6 px-3 py-1.5 hover:bg-[#ede9fe] transition-colors disabled:opacity-60 disabled:cursor-not-allowed font-body"
                 >
                   {reqLoading
                     ? <Loading01Icon size={12} className="animate-spin" strokeWidth={2} />
@@ -562,7 +562,7 @@ function PaymentIntentsTab() {
         <select
           value={selectedProg}
           onChange={e => { setSelectedProg(e.target.value); setPage(1) }}
-          className="h-9 pl-3 pr-8 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body outline-none focus:border-[#d51520] bg-white"
+          className="h-9 pl-3 pr-8 border border-border-def rounded-8 text-[13px] font-body outline-hidden focus:border-[#d51520] bg-white"
         >
           <option value="">All Programmes</option>
           {programs.map(p => <option key={p.id} value={String(p.id)}>{p.title}</option>)}
@@ -572,7 +572,7 @@ function PaymentIntentsTab() {
           value={selectedCohort}
           onChange={e => { setSelectedCohort(e.target.value); setPage(1) }}
           disabled={!selectedProg || cohortsLoading}
-          className="h-9 pl-3 pr-8 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body outline-none focus:border-[#d51520] bg-white disabled:opacity-50 disabled:cursor-not-allowed"
+          className="h-9 pl-3 pr-8 border border-border-def rounded-8 text-[13px] font-body outline-hidden focus:border-[#d51520] bg-white disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <option value="">{cohortsLoading ? 'Loading…' : 'All Cohorts'}</option>
           {cohorts.map(c => <option key={c.id} value={String(c.id)}>{c.title ?? c.name}</option>)}
@@ -581,18 +581,18 @@ function PaymentIntentsTab() {
         <select
           value={selectedStatus}
           onChange={e => { setSelectedStatus(e.target.value); setPage(1) }}
-          className="h-9 pl-3 pr-8 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body outline-none focus:border-[#d51520] bg-white"
+          className="h-9 pl-3 pr-8 border border-border-def rounded-8 text-[13px] font-body outline-hidden focus:border-[#d51520] bg-white"
         >
           {INTENT_STATUSES.map(s => <option key={s} value={s}>{s || 'All Statuses'}</option>)}
         </select>
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] overflow-hidden">
+      <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-[#f9fafb] border-b border-[#f3f4f6]">
+              <tr className="bg-bg-hover border-b border-[#f3f4f6]">
                 {['User', 'Amount', 'Reference', 'Type', 'Coupon', 'Status', 'Date'].map(h => (
                   <th key={h} className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4b5563] font-display">{h}</th>
                 ))}
@@ -608,7 +608,7 @@ function PaymentIntentsTab() {
               )) : intents.length === 0 ? (
                 <tr><td colSpan={7} className="px-4 py-16 text-center">
                   <Invoice01Icon size={32} color="#d1d5db" strokeWidth={1.5} className="mx-auto mb-3" />
-                  <p className="text-[14px] font-semibold text-[#111827] font-display">No payment intents found</p>
+                  <p className="text-[14px] font-semibold text-text-pri font-display">No payment intents found</p>
                   <p className="text-[13px] text-[#4b5563] font-body mt-1">Try adjusting your filters</p>
                 </td></tr>
               ) : intents.map(intent => (
@@ -618,11 +618,11 @@ function PaymentIntentsTab() {
                   className="border-b border-[#f3f4f6] hover:bg-[#fafafa] cursor-pointer transition-colors"
                 >
                   <td className="px-4 py-3.5">
-                    <p className="text-[13px] font-medium text-[#111827] font-body">{userName(intent.user)}</p>
+                    <p className="text-[13px] font-medium text-text-pri font-body">{userName(intent.user)}</p>
                     {intent.user?.email && <p className="text-[11px] text-[#4b5563] font-body">{intent.user.email}</p>}
                   </td>
                   <td className="px-4 py-3.5">
-                    <span className="text-[13px] font-semibold text-[#111827] font-display">{intentAmount(intent)}</span>
+                    <span className="text-[13px] font-semibold text-text-pri font-display">{intentAmount(intent)}</span>
                   </td>
                   <td className="px-4 py-3.5 max-w-[160px]">
                     <span className="text-[11px] font-mono text-[#4b5563] font-body tracking-wide" title={intent.brixgate_reference ?? '—'}>
@@ -634,7 +634,7 @@ function PaymentIntentsTab() {
                   </td>
                   <td className="px-4 py-3.5">
                     {(intent.discount_amount ?? 0) > 0
-                      ? <span className="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-[#f5f3ff] text-[#7c3aed] text-[11px] font-bold font-display">₦{intent.discount_amount?.toLocaleString('en-NG')}</span>
+                      ? <span className="inline-flex items-center px-2 py-0.5 rounded-4 bg-[#f5f3ff] text-icon-purple text-[11px] font-bold font-display">₦{intent.discount_amount?.toLocaleString('en-NG')}</span>
                       : <span className="text-[#d1d5db] text-[12px] font-body">—</span>}
                   </td>
                   <td className="px-4 py-3.5">
@@ -654,8 +654,8 @@ function PaymentIntentsTab() {
               Showing {((page - 1) * 20) + 1}–{Math.min(page * 20, totalItems)} of {totalItems.toLocaleString()}
             </p>
             <div className="flex items-center gap-1">
-              <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page <= 1} className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body disabled:opacity-40 hover:bg-[#f9fafb]">Prev</button>
-              <button onClick={() => setPage(p => p + 1)} disabled={!hasNext} className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body disabled:opacity-40 hover:bg-[#f9fafb]">Next</button>
+              <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page <= 1} className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body disabled:opacity-40 hover:bg-bg-hover">Prev</button>
+              <button onClick={() => setPage(p => p + 1)} disabled={!hasNext} className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body disabled:opacity-40 hover:bg-bg-hover">Next</button>
             </div>
           </div>
         )}
@@ -707,7 +707,7 @@ export default function AdminPaymentsPage() {
     <div className="p-8">
       {/* Page header */}
       <div className="mb-6">
-        <h1 className="text-[22px] font-bold text-[#111827] font-display">Payments</h1>
+        <h1 className="text-[22px] font-bold text-text-pri font-display">Payments</h1>
         <p className="text-[13px] text-[#4b5563] font-body mt-0.5">View transactions and payment history</p>
       </div>
       {loading && payments.length === 0 && activeTab === 'transactions' && <AdminPageLoader />}
@@ -726,7 +726,7 @@ export default function AdminPaymentsPage() {
             className={`px-4 py-2.5 text-[13px] font-medium font-body border-b-2 transition-colors ${
               activeTab === tab.id
                 ? 'border-[#d51520] text-[#d51520]'
-                : 'border-transparent text-[#4b5563] hover:text-[#111827]'
+                : 'border-transparent text-[#4b5563] hover:text-text-pri'
             }`}
           >
             {tab.label}
@@ -739,20 +739,20 @@ export default function AdminPaymentsPage() {
         <>
           <div className="flex items-center gap-3 mb-6">
             <select value={payType} onChange={e => { setPayType(e.target.value); setPage(1) }}
-              className="h-9 pl-3 pr-8 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body outline-none focus:border-[#d51520] bg-white">
+              className="h-9 pl-3 pr-8 border border-border-def rounded-8 text-[13px] font-body outline-hidden focus:border-[#d51520] bg-white">
               {PAYMENT_TYPES.map(t => <option key={t} value={t}>{t || 'All Types'}</option>)}
             </select>
             <select value={payStatus} onChange={e => { setPayStatus(e.target.value); setPage(1) }}
-              className="h-9 pl-3 pr-8 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body outline-none focus:border-[#d51520] bg-white">
+              className="h-9 pl-3 pr-8 border border-border-def rounded-8 text-[13px] font-body outline-hidden focus:border-[#d51520] bg-white">
               {PAY_STATUSES.map(s => <option key={s} value={s}>{s || 'All Statuses'}</option>)}
             </select>
           </div>
 
-          <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] overflow-hidden">
+          <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="bg-[#f9fafb] border-b border-[#f3f4f6]">
+                  <tr className="bg-bg-hover border-b border-[#f3f4f6]">
                     {['User', 'Amount', 'Reference', 'Type', 'Coupon', 'Status', 'Date'].map(h => (
                       <th key={h} className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4b5563] font-display">{h}</th>
                     ))}
@@ -768,16 +768,16 @@ export default function AdminPaymentsPage() {
                   )) : payments.length === 0 ? (
                     <tr><td colSpan={7} className="px-4 py-16 text-center">
                       <Invoice01Icon size={32} color="#d1d5db" strokeWidth={1.5} className="mx-auto mb-3" />
-                      <p className="text-[14px] font-semibold text-[#111827] font-display">No payments found</p>
+                      <p className="text-[14px] font-semibold text-text-pri font-display">No payments found</p>
                     </td></tr>
                   ) : payments.map(p => (
                     <tr key={p.id} onClick={() => setSelected(p)}
                       className="border-b border-[#f3f4f6] hover:bg-[#fafafa] cursor-pointer transition-colors">
                       <td className="px-4 py-3.5">
-                        <p className="text-[13px] font-medium text-[#111827] font-body">{userName(p.user)}</p>
+                        <p className="text-[13px] font-medium text-text-pri font-body">{userName(p.user)}</p>
                         {p.user?.email && <p className="text-[11px] text-[#4b5563] font-body">{p.user.email}</p>}
                       </td>
-                      <td className="px-4 py-3.5"><span className="text-[13px] font-semibold text-[#111827] font-display">{resolveAmount(p)}</span></td>
+                      <td className="px-4 py-3.5"><span className="text-[13px] font-semibold text-text-pri font-display">{resolveAmount(p)}</span></td>
                       <td className="px-4 py-3.5 max-w-[160px]">
                         <span className="text-[11px] font-mono text-[#4b5563] font-body tracking-wide" title={resolvePayRef(p)}>
                           {truncRef(resolvePayRef(p))}
@@ -786,7 +786,7 @@ export default function AdminPaymentsPage() {
                       <td className="px-4 py-3.5"><span className="text-[12px] text-[#4b5563] font-body">{p.paymentType ?? p.payment_type ?? '—'}</span></td>
                       <td className="px-4 py-3.5">
                         {p.coupon?.code
-                          ? <span className="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-[#f5f3ff] text-[#7c3aed] text-[11px] font-bold font-display">{p.coupon.code}</span>
+                          ? <span className="inline-flex items-center px-2 py-0.5 rounded-4 bg-[#f5f3ff] text-icon-purple text-[11px] font-bold font-display">{p.coupon.code}</span>
                           : <span className="text-[#d1d5db] text-[12px] font-body">—</span>}
                       </td>
                       <td className="px-4 py-3.5"><StatusPill payment={p} onUpdated={handleUpdated} /></td>
@@ -802,8 +802,8 @@ export default function AdminPaymentsPage() {
                   Showing {((page - 1) * 20) + 1}–{Math.min(page * 20, totalTx)} of {totalTx.toLocaleString()}
                 </p>
                 <div className="flex items-center gap-1">
-                  <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page <= 1} className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body disabled:opacity-40 hover:bg-[#f9fafb]">Prev</button>
-                  <button onClick={() => setPage(p => p + 1)} disabled={!(pagination.hasNext ?? pagination.has_next)} className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body disabled:opacity-40 hover:bg-[#f9fafb]">Next</button>
+                  <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page <= 1} className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body disabled:opacity-40 hover:bg-bg-hover">Prev</button>
+                  <button onClick={() => setPage(p => p + 1)} disabled={!(pagination.hasNext ?? pagination.has_next)} className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body disabled:opacity-40 hover:bg-bg-hover">Next</button>
                 </div>
               </div>
             )}

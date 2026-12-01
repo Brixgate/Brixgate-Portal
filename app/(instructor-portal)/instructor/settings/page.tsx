@@ -7,9 +7,9 @@ import { EyeIcon, ViewOffIcon, CheckmarkCircle01Icon, AlertCircleIcon, Camera02I
 
 function SectionCard({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
-    <div className="bg-white rounded-[10px] shadow-[0px_1px_3px_rgba(16,24,40,0.06)] overflow-hidden">
+    <div className="bg-white rounded-10 shadow-card overflow-hidden">
       <div className="px-6 py-5 border-b border-[#f3f4f6]">
-        <p className="text-[16px] font-semibold text-[#111827] font-display">{title}</p>
+        <p className="text-[16px] font-semibold text-text-pri font-display">{title}</p>
         {description && <p className="text-[13px] text-[#4b5563] font-body mt-0.5">{description}</p>}
       </div>
       <div className="p-6">{children}</div>
@@ -26,9 +26,9 @@ function FormField({
   return (
     <div>
       <label className="block text-[13px] font-medium text-[#374151] mb-1.5 font-body">{label}</label>
-      <div className={`flex items-center h-[44px] rounded-[6px] border ${readOnly ? 'bg-[#f9fafb] border-[#eaecf0]' : 'bg-white border-[#d1d5db] focus-within:ring-2 focus-within:ring-[#d51520]/20 focus-within:border-[#d51520]'} transition-all`}>
+      <div className={`flex items-center h-[44px] rounded-6 border ${readOnly ? 'bg-bg-hover border-[#eaecf0]' : 'bg-white border-[#d1d5db] focus-within:ring-2 focus-within:ring-[#d51520]/20 focus-within:border-[#d51520]'} transition-all`}>
         {prefix && (
-          <span className="px-3 text-[13px] text-[#6b7280] border-r border-[#e5e7eb] bg-[#f9fafb] h-full flex items-center rounded-l-[6px] font-body">
+          <span className="px-3 text-[13px] text-text-sec border-r border-border-def bg-bg-hover h-full flex items-center rounded-l-6 font-body">
             {prefix}
           </span>
         )}
@@ -38,7 +38,7 @@ function FormField({
           readOnly={readOnly}
           placeholder={placeholder}
           onChange={e => onChange?.(e.target.value)}
-          className="flex-1 px-3 h-full text-[14px] text-[#111827] bg-transparent outline-none font-body placeholder:text-[#9ca3af]"
+          className="flex-1 px-3 h-full text-[14px] text-text-pri bg-transparent outline-hidden font-body placeholder:text-text-mute"
         />
       </div>
     </div>
@@ -56,7 +56,7 @@ function FormTextarea({ label, value, onChange, placeholder, rows = 3 }: {
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}
         rows={rows}
-        className="w-full px-3 py-2.5 rounded-[6px] border border-[#d1d5db] bg-white text-[14px] text-[#111827] font-body placeholder:text-[#9ca3af] outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] resize-none transition-all"
+        className="w-full px-3 py-2.5 rounded-6 border border-[#d1d5db] bg-white text-[14px] text-text-pri font-body placeholder:text-text-mute outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] resize-none transition-all"
       />
     </div>
   )
@@ -245,7 +245,7 @@ export default function InstructorSettingsPage() {
   return (
     <div className="p-8 max-w-[760px]">
       <div className="mb-8">
-        <h1 className="text-[28px] font-bold text-[#111827] font-display leading-[36px]">Settings</h1>
+        <h1 className="text-[28px] font-bold text-text-pri font-display leading-[36px]">Settings</h1>
         <p className="mt-1 text-[14px] text-[#4b5563] font-body">Manage your profile and account security.</p>
       </div>
 
@@ -265,7 +265,7 @@ export default function InstructorSettingsPage() {
               <button
                 type="button"
                 onClick={() => !uploadingAvatar && setShowAvatarMenu(v => !v)}
-                className="relative block focus:outline-none group"
+                className="relative block focus:outline-hidden group"
                 disabled={uploadingAvatar}
               >
                 {avatarUrl ? (
@@ -273,7 +273,7 @@ export default function InstructorSettingsPage() {
                   <img
                     src={avatarUrl}
                     alt="Profile"
-                    className="w-16 h-16 rounded-full object-cover border-2 border-[#e5e7eb] group-hover:border-[#d51520] transition-colors"
+                    className="w-16 h-16 rounded-full object-cover border-2 border-border-def group-hover:border-[#d51520] transition-colors"
                     onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; setAvatarUrl(null) }}
                   />
                 ) : (
@@ -290,18 +290,18 @@ export default function InstructorSettingsPage() {
                   </div>
                 )}
                 {!uploadingAvatar && (
-                  <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-white border border-[#e5e7eb] shadow-sm flex items-center justify-center pointer-events-none">
+                  <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-white border border-border-def shadow-sm flex items-center justify-center pointer-events-none">
                     <Camera02Icon size={12} color="#374151" strokeWidth={1.5} />
                   </div>
                 )}
               </button>
 
               {showAvatarMenu && (
-                <div className="absolute top-[calc(100%+8px)] left-0 z-50 bg-white rounded-[10px] shadow-[0px_8px_24px_rgba(16,24,40,0.12)] border border-[#f3f4f6] py-1.5 w-[200px]">
+                <div className="absolute top-[calc(100%+8px)] left-0 z-50 bg-white rounded-10 shadow-[0px_8px_24px_rgba(16,24,40,0.12)] border border-[#f3f4f6] py-1.5 w-[200px]">
                   <button
                     type="button"
                     onClick={() => { setShowAvatarMenu(false); setTimeout(() => fileInputRef.current?.click(), 50) }}
-                    className="w-full flex items-center gap-3 px-4 py-2.5 text-[13px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] transition-colors text-left"
+                    className="w-full flex items-center gap-3 px-4 py-2.5 text-[13px] font-medium text-[#374151] font-body hover:bg-bg-hover transition-colors text-left"
                   >
                     <Upload01Icon size={15} color="#374151" strokeWidth={1.5} />
                     {avatarUrl ? 'Change photo' : 'Upload photo'}
@@ -321,7 +321,7 @@ export default function InstructorSettingsPage() {
             </div>
 
             <div>
-              <p className="text-[14px] font-semibold text-[#111827] font-display">{firstName} {lastName}</p>
+              <p className="text-[14px] font-semibold text-text-pri font-display">{firstName} {lastName}</p>
               <p className="text-[12px] text-[#4b5563] font-body mt-0.5">Instructor</p>
               <button
                 type="button"
@@ -369,7 +369,7 @@ export default function InstructorSettingsPage() {
             <button
               onClick={handleSave}
               disabled={saving}
-              className="h-10 px-5 bg-[#d51520] hover:bg-[#b91c1c] text-white text-[14px] font-semibold rounded-[8px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-display"
+              className="h-10 px-5 bg-[#d51520] hover:bg-[#b91c1c] text-white text-[14px] font-semibold rounded-8 transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-display"
             >
               {saving ? 'Saving…' : 'Save Changes'}
             </button>
@@ -409,7 +409,7 @@ export default function InstructorSettingsPage() {
             <button
               onClick={handleSaveProfessional}
               disabled={savingProf}
-              className="h-10 px-5 bg-[#d51520] hover:bg-[#b91c1c] text-white text-[14px] font-semibold rounded-[8px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-display"
+              className="h-10 px-5 bg-[#d51520] hover:bg-[#b91c1c] text-white text-[14px] font-semibold rounded-8 transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-display"
             >
               {savingProf ? 'Saving…' : 'Save Professional Profile'}
             </button>
@@ -429,20 +429,20 @@ export default function InstructorSettingsPage() {
           <div className="space-y-4">
             <div>
               <label className="block text-[13px] font-medium text-[#374151] mb-1.5 font-body">Current Password</label>
-              <div className="flex items-center h-[44px] rounded-[6px] border border-[#d1d5db] bg-white focus-within:ring-2 focus-within:ring-[#d51520]/20 focus-within:border-[#d51520] transition-all">
+              <div className="flex items-center h-[44px] rounded-6 border border-[#d1d5db] bg-white focus-within:ring-2 focus-within:ring-[#d51520]/20 focus-within:border-[#d51520] transition-all">
                 <input type={showCur ? 'text' : 'password'} value={curPw} onChange={e => setCurPw(e.target.value)}
-                  className="flex-1 px-3 h-full text-[14px] text-[#111827] bg-transparent outline-none font-body" />
-                <button onClick={() => setShowCur(v => !v)} className="px-3 text-[#9ca3af] hover:text-[#374151]">
+                  className="flex-1 px-3 h-full text-[14px] text-text-pri bg-transparent outline-hidden font-body" />
+                <button onClick={() => setShowCur(v => !v)} className="px-3 text-text-mute hover:text-[#374151]">
                   {showCur ? <ViewOffIcon size={18} strokeWidth={1.5} /> : <EyeIcon size={18} strokeWidth={1.5} />}
                 </button>
               </div>
             </div>
             <div>
               <label className="block text-[13px] font-medium text-[#374151] mb-1.5 font-body">New Password</label>
-              <div className="flex items-center h-[44px] rounded-[6px] border border-[#d1d5db] bg-white focus-within:ring-2 focus-within:ring-[#d51520]/20 focus-within:border-[#d51520] transition-all">
+              <div className="flex items-center h-[44px] rounded-6 border border-[#d1d5db] bg-white focus-within:ring-2 focus-within:ring-[#d51520]/20 focus-within:border-[#d51520] transition-all">
                 <input type={showNew ? 'text' : 'password'} value={newPw} onChange={e => setNewPw(e.target.value)}
-                  className="flex-1 px-3 h-full text-[14px] text-[#111827] bg-transparent outline-none font-body" />
-                <button onClick={() => setShowNew(v => !v)} className="px-3 text-[#9ca3af] hover:text-[#374151]">
+                  className="flex-1 px-3 h-full text-[14px] text-text-pri bg-transparent outline-hidden font-body" />
+                <button onClick={() => setShowNew(v => !v)} className="px-3 text-text-mute hover:text-[#374151]">
                   {showNew ? <ViewOffIcon size={18} strokeWidth={1.5} /> : <EyeIcon size={18} strokeWidth={1.5} />}
                 </button>
               </div>
@@ -463,7 +463,7 @@ export default function InstructorSettingsPage() {
             <button
               onClick={handlePasswordChange}
               disabled={pwSaving || !curPw || !newPw || !confPw}
-              className="h-10 px-5 bg-[#d51520] hover:bg-[#b91c1c] text-white text-[14px] font-semibold rounded-[8px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-display"
+              className="h-10 px-5 bg-[#d51520] hover:bg-[#b91c1c] text-white text-[14px] font-semibold rounded-8 transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-display"
             >
               {pwSaving ? 'Updating…' : 'Update Password'}
             </button>

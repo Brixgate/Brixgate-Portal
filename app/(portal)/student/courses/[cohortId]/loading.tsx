@@ -2,13 +2,13 @@ export default function CourseLoading() {
   return (
     <div className="flex h-[calc(100vh-64px)] overflow-hidden">
       {/* Syllabus sidebar skeleton */}
-      <aside className="w-[280px] flex-shrink-0 bg-white border-r border-[#f3f4f6] flex flex-col h-full p-5 gap-4">
+      <aside className="w-[280px] shrink-0 bg-white border-r border-[#f3f4f6] flex flex-col h-full p-5 gap-4">
         <div className="h-5 w-3/4 bg-[#f3f4f6] rounded-full animate-pulse" />
         <div className="h-3 w-1/2 bg-[#f3f4f6] rounded-full animate-pulse" />
         <div className="mt-2 flex flex-col gap-3">
           {[...Array(8)].map((_, i) => (
             <div key={i} className="flex items-center gap-3">
-              <div className="w-5 h-5 rounded-full bg-[#f3f4f6] animate-pulse flex-shrink-0" />
+              <div className="w-5 h-5 rounded-full bg-[#f3f4f6] animate-pulse shrink-0" />
               <div className="h-3 rounded-full bg-[#f3f4f6] animate-pulse" style={{ width: `${55 + (i % 3) * 15}%` }} />
             </div>
           ))}
@@ -28,7 +28,7 @@ export default function CourseLoading() {
               <div key={i} className="h-4 bg-[#f3f4f6] rounded-full animate-pulse" style={{ width: `${70 + (i % 4) * 8}%` }} />
             ))}
           </div>
-          <div className="bg-[#f3f4f6] rounded-[10px] h-[200px] animate-pulse mt-2" />
+          <div className="bg-[#f3f4f6] rounded-10 h-[200px] animate-pulse mt-2" />
         </div>
       </div>
     </div>

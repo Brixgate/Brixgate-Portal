@@ -55,12 +55,12 @@ function extractPagination(d: any): Pagination | null {
 }
 
 const STATUS_STYLE: Record<string, string> = {
-  ENROLLED:  'bg-[#ecfdf3] text-[#027a48]', APPLIED: 'bg-[#fffbeb] text-[#b45309]',
+  ENROLLED:  'bg-status-success-bg text-[#027a48]', APPLIED: 'bg-status-warning-bg text-[#b45309]',
   CANCELLED: 'bg-[#fef2f2] text-[#d51520]', DROPPED: 'bg-[#f3f4f6] text-[#4b5563]',
-  REFUNDED:  'bg-[#f5f3ff] text-[#7c3aed]',
+  REFUNDED:  'bg-[#f5f3ff] text-icon-purple',
 }
 const COMP_STYLE: Record<string, string> = {
-  COMPLETED:   'bg-[#ecfdf3] text-[#027a48]',
+  COMPLETED:   'bg-status-success-bg text-[#027a48]',
   IN_PROGRESS: 'bg-[#eff6ff] text-[#1d4ed8]',
   NOT_STARTED: 'bg-[#f3f4f6] text-[#4b5563]',
 }
@@ -154,7 +154,7 @@ export default function AdminEnrollmentsPage() {
     <div className="p-8">
       {/* Page header */}
       <div className="mb-6">
-        <h1 className="text-[22px] font-bold text-[#111827] font-display">Enrollments</h1>
+        <h1 className="text-[22px] font-bold text-text-pri font-display">Enrollments</h1>
         <p className="text-[13px] text-[#4b5563] font-body mt-0.5">Track student enrolments across cohorts</p>
       </div>
       {/* Filters */}
@@ -163,7 +163,7 @@ export default function AdminEnrollmentsPage() {
         <select
           value={programId}
           onChange={e => { setProgramId(e.target.value); setPage(1) }}
-          className="h-9 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body text-[#374151] bg-white outline-none focus:border-[#d51520] min-w-[180px]"
+          className="h-9 border border-border-def rounded-8 text-[13px] font-body text-[#374151] bg-white outline-hidden focus:border-[#d51520] min-w-[180px]"
         >
           <option value="">All Programmes</option>
           {programs.map(p => <option key={p.id} value={String(p.id)}>{p.title}</option>)}
@@ -174,7 +174,7 @@ export default function AdminEnrollmentsPage() {
           <select
             value={cohortId}
             onChange={e => { setCohortId(e.target.value); setPage(1) }}
-            className="h-9 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body text-[#374151] bg-white outline-none focus:border-[#d51520] min-w-[180px]"
+            className="h-9 border border-border-def rounded-8 text-[13px] font-body text-[#374151] bg-white outline-hidden focus:border-[#d51520] min-w-[180px]"
           >
             <option value="">All Cohorts</option>
             {cohorts.map(c => <option key={c.id} value={String(c.id)}>{c.title}</option>)}
@@ -184,7 +184,7 @@ export default function AdminEnrollmentsPage() {
         <select
           value={status}
           onChange={e => { setStatus(e.target.value); setPage(1) }}
-          className="h-9 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body text-[#374151] bg-white outline-none focus:border-[#d51520]"
+          className="h-9 border border-border-def rounded-8 text-[13px] font-body text-[#374151] bg-white outline-hidden focus:border-[#d51520]"
         >
           {STATUSES.map(s => <option key={s} value={s}>{s || 'All Statuses'}</option>)}
         </select>
@@ -192,17 +192,17 @@ export default function AdminEnrollmentsPage() {
         <select
           value={compStatus}
           onChange={e => { setCompStatus(e.target.value); setPage(1) }}
-          className="h-9 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body text-[#374151] bg-white outline-none focus:border-[#d51520]"
+          className="h-9 border border-border-def rounded-8 text-[13px] font-body text-[#374151] bg-white outline-hidden focus:border-[#d51520]"
         >
           {COMP_STATUSES.map(s => <option key={s} value={s}>{s ? s.replace(/_/g, ' ') : 'All Completion'}</option>)}
         </select>
       </div>
 
-      <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] overflow-hidden">
+      <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-[#f9fafb] border-b border-[#f3f4f6]">
+              <tr className="bg-bg-hover border-b border-[#f3f4f6]">
                 {['User', 'Cohort', 'Type', 'Seats', 'Plan', 'Status', 'Completion', 'Date'].map(h => (
                   <th key={h} className={`px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4b5563] font-display ${h === 'Seats' ? 'text-center' : 'text-left'}`}>{h}</th>
                 ))}
@@ -220,7 +220,7 @@ export default function AdminEnrollmentsPage() {
               )) : enrollments.length === 0 ? (
                 <tr><td colSpan={8} className="px-4 py-16 text-center">
                   <File01Icon size={32} color="#d1d5db" strokeWidth={1.5} className="mx-auto mb-3" />
-                  <p className="text-[14px] font-semibold text-[#111827] font-display">No enrollments found</p>
+                  <p className="text-[14px] font-semibold text-text-pri font-display">No enrollments found</p>
                   <p className="text-[13px] text-[#4b5563] font-body mt-1">Try adjusting the filters above</p>
                 </td></tr>
               ) : enrollments.map(e => {
@@ -233,7 +233,7 @@ export default function AdminEnrollmentsPage() {
                 return (
                   <tr key={e.id} className="border-b border-[#f3f4f6] hover:bg-[#fafafa]">
                     <td className="px-4 py-3.5">
-                      <p className="text-[13px] font-medium text-[#111827] font-body">{userName(e.user)}</p>
+                      <p className="text-[13px] font-medium text-text-pri font-body">{userName(e.user)}</p>
                     </td>
                     <td className="px-4 py-3.5">
                       <p className="text-[12px] text-[#4b5563] font-body truncate max-w-[160px]">{cohortTitle}</p>
@@ -242,7 +242,7 @@ export default function AdminEnrollmentsPage() {
                       <span className="text-[12px] text-[#374151] font-body">{type}</span>
                     </td>
                     <td className="px-4 py-3.5 text-center">
-                      <span className="text-[12px] font-medium text-[#111827] font-body">{seats}</span>
+                      <span className="text-[12px] font-medium text-text-pri font-body">{seats}</span>
                     </td>
                     <td className="px-4 py-3.5">
                       <p className="text-[12px] text-[#4b5563] font-body truncate max-w-[120px]">{plan}</p>
@@ -275,9 +275,9 @@ export default function AdminEnrollmentsPage() {
             </p>
             <div className="flex items-center gap-1">
               <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page <= 1}
-                className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body disabled:opacity-40 hover:bg-[#f9fafb]">Prev</button>
+                className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body disabled:opacity-40 hover:bg-bg-hover">Prev</button>
               <button onClick={() => setPage(p => p + 1)} disabled={!(pagination.hasNext ?? pagination.has_next)}
-                className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body disabled:opacity-40 hover:bg-[#f9fafb]">Next</button>
+                className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body disabled:opacity-40 hover:bg-bg-hover">Next</button>
             </div>
           </div>
         )}

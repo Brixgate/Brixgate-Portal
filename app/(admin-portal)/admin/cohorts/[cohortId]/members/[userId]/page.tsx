@@ -102,7 +102,7 @@ function fmtDateTime(d?: string | null) {
 }
 
 const PLAN_STATUS_STYLE: Record<string, string> = {
-  ACTIVE:    'bg-[#ecfdf3] border border-[#bbf7d0] text-[#16a34a]',
+  ACTIVE:    'bg-status-success-bg border border-[#bbf7d0] text-[#16a34a]',
   COMPLETED: 'bg-gray-100 border border-gray-200 text-gray-600',
   SUSPENDED: 'bg-amber-50 border border-amber-200 text-amber-700',
   DEFAULTED: 'bg-[#fef2f2] border border-[#fecdca] text-[#d51520]',
@@ -110,7 +110,7 @@ const PLAN_STATUS_STYLE: Record<string, string> = {
 }
 
 const INST_STATUS_STYLE: Record<string, { chip: string; dot: string }> = {
-  PAID:     { chip: 'bg-[#ecfdf3] border border-[#bbf7d0] text-[#16a34a]',   dot: 'bg-[#16a34a]'  },
+  PAID:     { chip: 'bg-status-success-bg border border-[#bbf7d0] text-[#16a34a]',   dot: 'bg-[#16a34a]'  },
   PENDING:  { chip: 'bg-blue-50 border border-blue-200 text-blue-700',        dot: 'bg-blue-500'   },
   UPCOMING: { chip: 'bg-blue-50 border border-blue-200 text-blue-700',        dot: 'bg-blue-400'   },
   OVERDUE:  { chip: 'bg-[#fef2f2] border border-[#fecdca] text-[#d51520]',   dot: 'bg-[#d51520]'  },
@@ -147,13 +147,13 @@ function GraceExtensionModal({
 
   return (
     <>
-      <div className="fixed inset-0 bg-black/30 z-[59]" onClick={!saving ? onClose : undefined} />
-      <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[60] bg-white rounded-[12px] shadow-[0px_12px_32px_rgba(16,24,40,0.16)] w-[440px] overflow-hidden">
+      <div className="fixed inset-0 bg-black/30 z-59" onClick={!saving ? onClose : undefined} />
+      <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-60 bg-white rounded-12 shadow-[0px_12px_32px_rgba(16,24,40,0.16)] w-[440px] overflow-hidden">
         <div className="px-6 pt-5 pb-4 border-b border-[#f3f4f6]">
-          <h3 className="text-[15px] font-bold text-[#111827] font-display">Extend Grace Period</h3>
+          <h3 className="text-[15px] font-bold text-text-pri font-display">Extend Grace Period</h3>
           {currentDeadline && (
-            <p className="text-[12px] text-[#6b7280] font-body mt-0.5">
-              Current deadline: <span className="font-semibold text-[#111827]">{fmtDate(currentDeadline)}</span>
+            <p className="text-[12px] text-text-sec font-body mt-0.5">
+              Current deadline: <span className="font-semibold text-text-pri">{fmtDate(currentDeadline)}</span>
             </p>
           )}
         </div>
@@ -165,17 +165,17 @@ function GraceExtensionModal({
               value={graceDate}
               min={new Date().toISOString().split('T')[0]}
               onChange={e => { setGraceDate(e.target.value); setError('') }}
-              className="w-full h-10 px-3.5 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body text-[#111827] focus:outline-none focus:border-[#0369a1] focus:ring-2 focus:ring-[#0369a1]/10"
+              className="w-full h-10 px-3.5 border border-border-def rounded-6 text-[13px] font-body text-text-pri focus:outline-hidden focus:border-[#0369a1] focus:ring-2 focus:ring-[#0369a1]/10"
             />
           </div>
           <div>
-            <p className="text-[12px] font-medium text-[#374151] font-body mb-1.5">Reason <span className="text-[#9ca3af] font-normal">(optional)</span></p>
+            <p className="text-[12px] font-medium text-[#374151] font-body mb-1.5">Reason <span className="text-text-mute font-normal">(optional)</span></p>
             <input
               type="text"
               value={reason}
               onChange={e => setReason(e.target.value)}
               placeholder="e.g. Approved by finance team"
-              className="w-full h-10 px-3.5 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body text-[#111827] placeholder:text-[#9ca3af] focus:outline-none focus:border-[#0369a1] focus:ring-2 focus:ring-[#0369a1]/10"
+              className="w-full h-10 px-3.5 border border-border-def rounded-6 text-[13px] font-body text-text-pri placeholder:text-text-mute focus:outline-hidden focus:border-[#0369a1] focus:ring-2 focus:ring-[#0369a1]/10"
             />
           </div>
           {error && (
@@ -185,9 +185,9 @@ function GraceExtensionModal({
           )}
         </div>
         <div className="px-6 pb-5 flex gap-2">
-          <button onClick={onClose} className="flex-1 h-10 rounded-[8px] border border-[#e5e7eb] text-[13px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] transition-colors">Cancel</button>
+          <button onClick={onClose} className="flex-1 h-10 rounded-8 border border-border-def text-[13px] font-medium text-[#374151] font-body hover:bg-bg-hover transition-colors">Cancel</button>
           <button onClick={handleSubmit} disabled={saving}
-            className="flex-1 h-10 rounded-[8px] bg-[#0369a1] text-[13px] font-semibold text-white font-display hover:bg-[#075985] disabled:opacity-50 flex items-center justify-center gap-2 transition-colors">
+            className="flex-1 h-10 rounded-8 bg-[#0369a1] text-[13px] font-semibold text-white font-display hover:bg-[#075985] disabled:opacity-50 flex items-center justify-center gap-2 transition-colors">
             {saving && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
             Confirm Extension
           </button>
@@ -215,9 +215,9 @@ function SuspendModal({ user, onClose, onDone }: {
 
   return (
     <>
-      <div className="fixed inset-0 bg-black/30 z-[59]" onClick={!saving ? onClose : undefined} />
-      <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[60] bg-white rounded-[12px] shadow-[0px_12px_32px_rgba(16,24,40,0.16)] w-[440px] overflow-hidden">
-        <div className={`px-6 pt-5 pb-4 border-b ${isSuspended ? 'border-[#bbf7d0] bg-[#ecfdf3]' : 'border-[#fecdca] bg-[#fef2f2]'}`}>
+      <div className="fixed inset-0 bg-black/30 z-59" onClick={!saving ? onClose : undefined} />
+      <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-60 bg-white rounded-12 shadow-[0px_12px_32px_rgba(16,24,40,0.16)] w-[440px] overflow-hidden">
+        <div className={`px-6 pt-5 pb-4 border-b ${isSuspended ? 'border-[#bbf7d0] bg-status-success-bg' : 'border-[#fecdca] bg-[#fef2f2]'}`}>
           <h3 className={`text-[15px] font-bold font-display ${isSuspended ? 'text-[#16a34a]' : 'text-[#d51520]'}`}>
             {isSuspended ? 'Reactivate account?' : 'Suspend account?'}
           </h3>
@@ -235,10 +235,10 @@ function SuspendModal({ user, onClose, onDone }: {
           </div>
         )}
         <div className="px-6 py-5 flex gap-2">
-          <button onClick={onClose} className="flex-1 h-10 rounded-[8px] border border-[#e5e7eb] text-[13px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] transition-colors">Cancel</button>
+          <button onClick={onClose} className="flex-1 h-10 rounded-8 border border-border-def text-[13px] font-medium text-[#374151] font-body hover:bg-bg-hover transition-colors">Cancel</button>
           <button onClick={handleSubmit} disabled={saving}
-            className={`flex-1 h-10 rounded-[8px] text-[13px] font-semibold text-white font-display disabled:opacity-50 flex items-center justify-center gap-2 transition-colors ${
-              isSuspended ? 'bg-[#16a34a] hover:bg-[#15803d]' : 'bg-[#d51520] hover:bg-[#b81119]'
+            className={`flex-1 h-10 rounded-8 text-[13px] font-semibold text-white font-display disabled:opacity-50 flex items-center justify-center gap-2 transition-colors ${
+              isSuspended ? 'bg-[#16a34a] hover:bg-[#15803d]' : 'bg-[#d51520] hover:bg-brix-red-hover'
             }`}>
             {saving && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
             {isSuspended ? 'Yes, Reactivate' : 'Yes, Suspend'}
@@ -354,7 +354,7 @@ export default function CohortMemberPage() {
 
   if (error) return (
     <div className="p-10">
-      <div className="flex items-center gap-3 bg-[#fef2f2] border border-[#fecdca] rounded-[10px] p-4 max-w-lg">
+      <div className="flex items-center gap-3 bg-[#fef2f2] border border-[#fecdca] rounded-10 p-4 max-w-lg">
         <AlertCircleIcon size={16} color="#d51520" strokeWidth={1.5} />
         <p className="text-[13px] text-[#d51520] font-body">{error}</p>
       </div>
@@ -394,7 +394,7 @@ export default function CohortMemberPage() {
         {/* Back nav */}
         <button
           onClick={() => router.back()}
-          className="flex items-center gap-2 text-[13px] text-[#4b5563] font-body hover:text-[#111827] transition-colors mb-6"
+          className="flex items-center gap-2 text-[13px] text-[#4b5563] font-body hover:text-text-pri transition-colors mb-6"
         >
           <ArrowLeft01Icon size={15} strokeWidth={2} />
           Back to People
@@ -403,20 +403,20 @@ export default function CohortMemberPage() {
         {/* Page header */}
         <div className="flex items-start justify-between gap-4 mb-8">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-full bg-[#fef2f2] flex items-center justify-center flex-shrink-0">
+            <div className="w-16 h-16 rounded-full bg-[#fef2f2] flex items-center justify-center shrink-0">
               <span className="text-[20px] font-bold text-[#d51520] font-display">{initials(name)}</span>
             </div>
             <div>
-              <h1 className="text-[22px] font-bold text-[#111827] font-display leading-tight">{name}</h1>
+              <h1 className="text-[22px] font-bold text-text-pri font-display leading-tight">{name}</h1>
               <p className="text-[13px] text-[#4b5563] font-body mt-0.5">{user?.email ?? '—'}</p>
               <div className="flex items-center gap-2 mt-2 flex-wrap">
                 {user?.role && (
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold font-display bg-[#ecfdf3] text-[#027a48]">
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold font-display bg-status-success-bg text-[#027a48]">
                     {user.role}
                   </span>
                 )}
                 <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold font-display ${
-                  isActive ? 'bg-[#ecfdf3] text-[#027a48]' : 'bg-[#fef2f2] text-[#d51520]'
+                  isActive ? 'bg-status-success-bg text-[#027a48]' : 'bg-[#fef2f2] text-[#d51520]'
                 }`}>
                   {isActive ? 'Active' : 'Suspended'}
                 </span>
@@ -425,20 +425,20 @@ export default function CohortMemberPage() {
           </div>
 
           {/* Action buttons */}
-          <div className="flex items-center gap-2 flex-shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => { setGraceSuccess(false); setShowGrace(true) }}
-              className="flex items-center gap-2 h-9 px-4 border border-[#bae6fd] bg-[#f0f9ff] text-[#0369a1] rounded-[8px] text-[12px] font-semibold font-display hover:bg-[#e0f2fe] transition-colors"
+              className="flex items-center gap-2 h-9 px-4 border border-[#bae6fd] bg-status-info-bg text-[#0369a1] rounded-8 text-[12px] font-semibold font-display hover:bg-[#e0f2fe] transition-colors"
             >
               <Time01Icon size={14} strokeWidth={1.5} />
               Extend Grace Period
             </button>
             <button
               onClick={() => setShowSuspend(true)}
-              className={`flex items-center gap-2 h-9 px-4 rounded-[8px] text-[12px] font-semibold font-display transition-colors ${
+              className={`flex items-center gap-2 h-9 px-4 rounded-8 text-[12px] font-semibold font-display transition-colors ${
                 isActive
                   ? 'border border-[#fecdca] bg-[#fef2f2] text-[#d51520] hover:bg-[#fee2e2]'
-                  : 'border border-[#bbf7d0] bg-[#ecfdf3] text-[#027a48] hover:bg-[#d1fae5]'
+                  : 'border border-[#bbf7d0] bg-status-success-bg text-[#027a48] hover:bg-icon-green-bg'
               }`}
             >
               {isActive
@@ -451,8 +451,8 @@ export default function CohortMemberPage() {
 
         {/* Grace success banner */}
         {graceSuccess && (
-          <div className="mb-6 rounded-[10px] border border-[#bbf7d0] bg-[#ecfdf3] px-5 py-4 flex items-start gap-3">
-            <CheckmarkCircle01Icon size={16} color="#027a48" strokeWidth={1.5} className="flex-shrink-0 mt-0.5" />
+          <div className="mb-6 rounded-10 border border-[#bbf7d0] bg-status-success-bg px-5 py-4 flex items-start gap-3">
+            <CheckmarkCircle01Icon size={16} color="#027a48" strokeWidth={1.5} className="shrink-0 mt-0.5" />
             <div>
               <p className="text-[13px] font-semibold text-[#027a48] font-display">Grace period extended</p>
               <p className="text-[12px] text-[#065f46] font-body mt-0.5">The student&apos;s deadline has been updated and access restored if previously locked.</p>
@@ -465,48 +465,48 @@ export default function CohortMemberPage() {
           <div className="flex flex-col gap-6">
 
             {/* Personal details */}
-            <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)]">
+            <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs">
               <div className="px-6 pt-5 pb-3 border-b border-[#f3f4f6]">
-                <p className="text-[13px] font-bold text-[#111827] font-display">Personal Information</p>
+                <p className="text-[13px] font-bold text-text-pri font-display">Personal Information</p>
               </div>
               <div className="px-6 py-5 grid grid-cols-2 gap-x-8 gap-y-5">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#9ca3af] font-display mb-1">Full Name</p>
-                  <p className="text-[13px] font-medium text-[#111827] font-body">{name}</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-text-mute font-display mb-1">Full Name</p>
+                  <p className="text-[13px] font-medium text-text-pri font-body">{name}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#9ca3af] font-display mb-1">Email Address</p>
-                  <p className="text-[13px] font-medium text-[#111827] font-body flex items-center gap-1.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-text-mute font-display mb-1">Email Address</p>
+                  <p className="text-[13px] font-medium text-text-pri font-body flex items-center gap-1.5">
                     <Mail01Icon size={13} color="#6b7280" strokeWidth={1.5} />
                     {user?.email ?? '—'}
                   </p>
                 </div>
                 {phone && (
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#9ca3af] font-display mb-1">Phone</p>
-                    <p className="text-[13px] font-medium text-[#111827] font-body flex items-center gap-1.5">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-text-mute font-display mb-1">Phone</p>
+                    <p className="text-[13px] font-medium text-text-pri font-body flex items-center gap-1.5">
                       <Call02Icon size={13} color="#6b7280" strokeWidth={1.5} />
                       {phone}
                     </p>
                   </div>
                 )}
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#9ca3af] font-display mb-1">Registered</p>
-                  <p className="text-[13px] font-medium text-[#111827] font-body flex items-center gap-1.5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-text-mute font-display mb-1">Registered</p>
+                  <p className="text-[13px] font-medium text-text-pri font-body flex items-center gap-1.5">
                     <Calendar01Icon size={13} color="#6b7280" strokeWidth={1.5} />
                     {fmtDate(user?.created_at ?? user?.createdAt)}
                   </p>
                 </div>
                 {(user?.last_login_at ?? user?.lastLoginAt) && (
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#9ca3af] font-display mb-1">Last Login</p>
-                    <p className="text-[13px] font-medium text-[#111827] font-body">{fmtDateTime(user?.last_login_at ?? user?.lastLoginAt)}</p>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-text-mute font-display mb-1">Last Login</p>
+                    <p className="text-[13px] font-medium text-text-pri font-body">{fmtDateTime(user?.last_login_at ?? user?.lastLoginAt)}</p>
                   </div>
                 )}
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#9ca3af] font-display mb-1">Account Status</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-text-mute font-display mb-1">Account Status</p>
                   <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold font-display ${
-                    isActive ? 'bg-[#ecfdf3] text-[#027a48]' : 'bg-[#fef2f2] text-[#d51520]'
+                    isActive ? 'bg-status-success-bg text-[#027a48]' : 'bg-[#fef2f2] text-[#d51520]'
                   }`}>
                     {isActive ? 'Active' : 'Suspended'}
                   </span>
@@ -515,13 +515,13 @@ export default function CohortMemberPage() {
             </div>
 
             {/* Enrollment details */}
-            <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)]">
+            <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs">
               <div className="px-6 pt-5 pb-3 border-b border-[#f3f4f6]">
-                <p className="text-[13px] font-bold text-[#111827] font-display">Cohort Enrollment</p>
+                <p className="text-[13px] font-bold text-text-pri font-display">Cohort Enrollment</p>
               </div>
               {!enrollment ? (
                 <div className="px-6 py-8 text-center">
-                  <p className="text-[13px] text-[#9ca3af] font-body">No enrollment record found for this cohort.</p>
+                  <p className="text-[13px] text-text-mute font-body">No enrollment record found for this cohort.</p>
                 </div>
               ) : (
                 <div className="px-6 py-5 grid grid-cols-2 gap-x-8 gap-y-5">
@@ -538,8 +538,8 @@ export default function CohortMemberPage() {
                       : []),
                   ].map(({ label, value }) => (
                     <div key={label}>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#9ca3af] font-display mb-1">{label}</p>
-                      <p className="text-[13px] font-medium text-[#111827] font-body">{value}</p>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-text-mute font-display mb-1">{label}</p>
+                      <p className="text-[13px] font-medium text-text-pri font-body">{value}</p>
                     </div>
                   ))}
                 </div>
@@ -548,14 +548,14 @@ export default function CohortMemberPage() {
 
             {/* Installment schedule */}
             {installments.length > 0 && (
-              <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)]">
+              <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs">
                 <div className="px-6 pt-5 pb-3 border-b border-[#f3f4f6]">
-                  <p className="text-[13px] font-bold text-[#111827] font-display">Installment Schedule</p>
+                  <p className="text-[13px] font-bold text-text-pri font-display">Installment Schedule</p>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full">
                     <thead>
-                      <tr className="bg-[#f9fafb]">
+                      <tr className="bg-bg-hover">
                         {['#', 'Amount Due', 'Paid', 'Outstanding', 'Due Date', 'Paid On', 'Status'].map(h => (
                           <th key={h} className={`px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.06em] text-[#4b5563] font-display ${
                             ['Amount Due', 'Paid', 'Outstanding'].includes(h) ? 'text-right' : 'text-left'
@@ -573,14 +573,14 @@ export default function CohortMemberPage() {
                         const style = INST_STATUS_STYLE[st] ?? INST_STATUS_STYLE['PENDING']
                         return (
                           <tr key={inst.id ?? i} className="border-b border-[#f3f4f6] last:border-0">
-                            <td className="px-4 py-3.5 text-[13px] font-semibold text-[#111827] font-display">{num}</td>
-                            <td className="px-4 py-3.5 text-right text-[13px] font-semibold text-[#111827] font-display">{fmt(due, currency)}</td>
+                            <td className="px-4 py-3.5 text-[13px] font-semibold text-text-pri font-display">{num}</td>
+                            <td className="px-4 py-3.5 text-right text-[13px] font-semibold text-text-pri font-display">{fmt(due, currency)}</td>
                             <td className="px-4 py-3.5 text-right text-[13px] font-semibold text-[#027a48] font-display">{fmt(paid, currency)}</td>
                             <td className="px-4 py-3.5 text-right text-[13px] font-semibold font-display" style={{ color: os > 0 ? '#d51520' : '#9ca3af' }}>{fmt(os, currency)}</td>
                             <td className="px-4 py-3.5">
                               <p className="text-[12px] text-[#374151] font-body">{fmtDate(inst.due_date ?? inst.dueDate)}</p>
                               {(inst.grace_due_date ?? inst.graceDueDate) && (
-                                <p className="text-[10px] text-[#9ca3af] font-body mt-0.5">Grace: {fmtDate(inst.grace_due_date ?? inst.graceDueDate)}</p>
+                                <p className="text-[10px] text-text-mute font-body mt-0.5">Grace: {fmtDate(inst.grace_due_date ?? inst.graceDueDate)}</p>
                               )}
                             </td>
                             <td className="px-4 py-3.5 text-[12px] text-[#4b5563] font-body">{fmtDate(inst.paid_at ?? inst.paidAt)}</td>
@@ -602,31 +602,31 @@ export default function CohortMemberPage() {
 
           {/* Right column — payment summary */}
           <div className="flex flex-col gap-6">
-            <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)]">
+            <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs">
               <div className="px-6 pt-5 pb-3 border-b border-[#f3f4f6]">
-                <p className="text-[13px] font-bold text-[#111827] font-display">Payment Summary</p>
+                <p className="text-[13px] font-bold text-text-pri font-display">Payment Summary</p>
               </div>
 
               {!plan ? (
                 <div className="px-6 py-8 text-center">
-                  <div className="w-12 h-12 rounded-[10px] bg-[#f3f4f6] flex items-center justify-center mx-auto mb-3">
+                  <div className="w-12 h-12 rounded-10 bg-[#f3f4f6] flex items-center justify-center mx-auto mb-3">
                     <Payment01Icon size={22} color="#9ca3af" strokeWidth={1.5} />
                   </div>
                   <p className="text-[13px] text-[#374151] font-display font-semibold mb-1">No payment record</p>
-                  <p className="text-[12px] text-[#9ca3af] font-body">No payment plan found for this cohort.</p>
+                  <p className="text-[12px] text-text-mute font-body">No payment plan found for this cohort.</p>
                 </div>
               ) : (
                 <div className="px-6 py-5 flex flex-col gap-4">
                   {/* Status banner */}
                   {planStatus && (
-                    <div className={`rounded-[8px] px-4 py-3 flex items-center justify-between ${PLAN_STATUS_STYLE[planStatus] ?? 'bg-[#f3f4f6] text-[#4b5563]'}`}>
+                    <div className={`rounded-8 px-4 py-3 flex items-center justify-between ${PLAN_STATUS_STYLE[planStatus] ?? 'bg-[#f3f4f6] text-[#4b5563]'}`}>
                       <p className="text-[12px] font-semibold font-display">Plan status</p>
                       <span className="text-[12px] font-bold font-display">{planStatus}</span>
                     </div>
                   )}
 
                   {/* Amounts */}
-                  <div className="flex flex-col gap-0 rounded-[8px] border border-[#f3f4f6] overflow-hidden">
+                  <div className="flex flex-col gap-0 rounded-8 border border-[#f3f4f6] overflow-hidden">
                     {[
                       { icon: <Invoice01Icon     size={14} color="#7c3aed" strokeWidth={1.5} />, tint: '#f5f3ff', label: 'Total Amount',  value: fmt(plan.total_amount ?? plan.totalAmount ?? 0, currency) },
                       { icon: <MoneyReceive01Icon size={14} color="#0d9488" strokeWidth={1.5} />, tint: '#f0fdfa', label: 'Amount Paid',   value: fmt(plan.amount_paid ?? plan.amountPaid ?? 0, currency), green: true },
@@ -634,10 +634,10 @@ export default function CohortMemberPage() {
                     ].map(({ icon, tint, label, value, green, red }, i, arr) => (
                       <div key={label} className={`flex items-center justify-between px-4 py-3.5 ${i < arr.length - 1 ? 'border-b border-[#f3f4f6]' : ''}`}>
                         <div className="flex items-center gap-2.5">
-                          <div className="w-7 h-7 rounded-[6px] flex items-center justify-center flex-shrink-0" style={{ background: tint }}>{icon}</div>
+                          <div className="w-7 h-7 rounded-6 flex items-center justify-center shrink-0" style={{ background: tint }}>{icon}</div>
                           <span className="text-[12px] text-[#4b5563] font-body">{label}</span>
                         </div>
-                        <span className={`text-[14px] font-bold font-display ${green ? 'text-[#027a48]' : red ? 'text-[#d51520]' : 'text-[#111827]'}`}>{value}</span>
+                        <span className={`text-[14px] font-bold font-display ${green ? 'text-[#027a48]' : red ? 'text-[#d51520]' : 'text-text-pri'}`}>{value}</span>
                       </div>
                     ))}
                   </div>
@@ -650,8 +650,8 @@ export default function CohortMemberPage() {
                       { label: 'Next Due Date',  value: fmtDate(nextDue) },
                     ].map(({ label, value }) => (
                       <div key={label} className="flex items-center justify-between">
-                        <span className="text-[12px] text-[#6b7280] font-body">{label}</span>
-                        <span className="text-[12px] font-medium text-[#111827] font-body">{value}</span>
+                        <span className="text-[12px] text-text-sec font-body">{label}</span>
+                        <span className="text-[12px] font-medium text-text-pri font-body">{value}</span>
                       </div>
                     ))}
                   </div>
@@ -659,7 +659,7 @@ export default function CohortMemberPage() {
                   {/* Extend grace CTA inside the card too */}
                   <button
                     onClick={() => { setGraceSuccess(false); setShowGrace(true) }}
-                    className="w-full h-9 rounded-[8px] border border-[#bae6fd] bg-[#f0f9ff] text-[#0369a1] text-[12px] font-semibold font-display flex items-center justify-center gap-2 hover:bg-[#e0f2fe] transition-colors mt-1"
+                    className="w-full h-9 rounded-8 border border-[#bae6fd] bg-status-info-bg text-[#0369a1] text-[12px] font-semibold font-display flex items-center justify-center gap-2 hover:bg-[#e0f2fe] transition-colors mt-1"
                   >
                     <Time01Icon size={13} strokeWidth={1.5} />
                     Extend Grace Period

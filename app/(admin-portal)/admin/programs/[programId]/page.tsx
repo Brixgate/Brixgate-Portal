@@ -75,12 +75,12 @@ type PricingForm = Record<PricingFormKey, string>
 const PLAN_TYPE_BADGE: Record<string, string> = {
   INDIVIDUAL: 'bg-[#eff6ff] text-[#1d4ed8]',
   TEAM:       'bg-[#f5f3ff] text-[#6d28d9]',
-  CORPORATE:  'bg-[#fffbeb] text-[#b45309]',
+  CORPORATE:  'bg-status-warning-bg text-[#b45309]',
 }
 const PLAN_STATUS_BADGE: Record<string, string> = {
-  ACTIVE:   'bg-[#ecfdf3] text-[#027a48]',
+  ACTIVE:   'bg-status-success-bg text-[#027a48]',
   INACTIVE: 'bg-[#f3f4f6] text-[#4b5563]',
-  ARCHIVED: 'bg-[#f3f4f6] text-[#9ca3af]',
+  ARCHIVED: 'bg-[#f3f4f6] text-text-mute',
 }
 function fmtAmt(amount: number | undefined, currency: string) {
   if (amount === undefined || amount === null) return '—'
@@ -95,7 +95,7 @@ function ResourceTypeIcon({ type }: { type: string }) {
     IMAGE: '#0d9488', PRESENTATION: '#d97706', LECTURE: '#374151',
   }
   return (
-    <span className="inline-flex items-center px-1.5 py-0.5 rounded-[4px] text-[9px] font-bold font-display uppercase"
+    <span className="inline-flex items-center px-1.5 py-0.5 rounded-4 text-[9px] font-bold font-display uppercase"
       style={{ background: colors[type] ? colors[type] + '18' : '#f3f4f6', color: colors[type] ?? '#374151' }}>
       {type}
     </span>
@@ -108,7 +108,7 @@ function Modal({ title, onClose, children }: { title: string; onClose: () => voi
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4" onClick={onClose}>
       <div className="bg-white rounded-[14px] shadow-xl w-full max-w-[480px] overflow-hidden" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-[#f3f4f6]">
-          <h2 className="text-[15px] font-bold text-[#111827] font-display">{title}</h2>
+          <h2 className="text-[15px] font-bold text-text-pri font-display">{title}</h2>
           <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#f3f4f6]">
             <Cancel01Icon size={15} color="#4b5563" strokeWidth={1.5} />
           </button>
@@ -124,25 +124,25 @@ function ConfirmModal({
   itemName, onConfirm, onCancel, deleting,
 }: { itemName: string; onConfirm: () => void; onCancel: () => void; deleting: boolean }) {
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 px-4" onClick={onCancel}>
+    <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/50 px-4" onClick={onCancel}>
       <div className="bg-white rounded-[14px] shadow-xl w-full max-w-[400px] overflow-hidden" onClick={e => e.stopPropagation()}>
         <div className="px-6 pt-7 pb-5 text-center">
           <div className="w-12 h-12 rounded-full bg-[#fef2f2] flex items-center justify-center mx-auto mb-4">
             <Delete01Icon size={20} color="#d51520" strokeWidth={1.5} />
           </div>
-          <h3 className="text-[16px] font-bold text-[#111827] font-display mb-2">Delete item?</h3>
+          <h3 className="text-[16px] font-bold text-text-pri font-display mb-2">Delete item?</h3>
           <p className="text-[13px] text-[#475467] font-body leading-[1.6]">
-            <span className="font-semibold text-[#111827]">&ldquo;{itemName}&rdquo;</span> will be permanently deleted.
+            <span className="font-semibold text-text-pri">&ldquo;{itemName}&rdquo;</span> will be permanently deleted.
             This action cannot be undone.
           </p>
         </div>
         <div className="flex gap-3 px-6 pb-6">
           <button onClick={onCancel}
-            className="flex-1 h-10 rounded-[8px] border border-[#e5e7eb] text-[13px] font-medium font-body text-[#374151] hover:bg-[#f9fafb] transition-colors">
+            className="flex-1 h-10 rounded-8 border border-border-def text-[13px] font-medium font-body text-[#374151] hover:bg-bg-hover transition-colors">
             Cancel
           </button>
           <button onClick={onConfirm} disabled={deleting}
-            className="flex-1 h-10 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-60 flex items-center justify-center gap-2 transition-colors">
+            className="flex-1 h-10 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-60 flex items-center justify-center gap-2 transition-colors">
             {deleting && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
             Delete
           </button>
@@ -162,7 +162,7 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
     </div>
   )
 }
-const inputCls  = 'w-full h-10 px-3 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body text-[#111827] outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10'
+const inputCls  = 'w-full h-10 px-3 border border-border-def rounded-6 text-[13px] font-body text-text-pri outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10'
 const selectCls = `${inputCls} bg-white`
 
 // ── Drag-and-drop file upload zone ────────────────────────────────────────────
@@ -195,12 +195,12 @@ function FileDropZone({
       onDragOver={e => { e.preventDefault(); setDragging(true) }}
       onDragLeave={() => setDragging(false)}
       onDrop={handleDrop}
-      className={`relative flex flex-col items-center justify-center gap-2 rounded-[8px] border-2 border-dashed cursor-pointer transition-colors px-4 py-6 text-center ${
+      className={`relative flex flex-col items-center justify-center gap-2 rounded-8 border-2 border-dashed cursor-pointer transition-colors px-4 py-6 text-center ${
         dragging
           ? 'border-[#d51520] bg-[#fef2f2]'
           : uploadedFileName
           ? 'border-[#22c55e] bg-[#f0fdf4]'
-          : 'border-[#e5e7eb] hover:border-[#d51520]/40 hover:bg-[#fafafa]'
+          : 'border-border-def hover:border-[#d51520]/40 hover:bg-[#fafafa]'
       }`}
     >
       <input ref={inputRef} type="file" accept={accept} onChange={handleChange} className="hidden" />
@@ -212,7 +212,7 @@ function FileDropZone({
         </>
       ) : uploadedFileName ? (
         <>
-          <div className="w-9 h-9 rounded-[8px] bg-[#dcfce7] flex items-center justify-center">
+          <div className="w-9 h-9 rounded-8 bg-[#dcfce7] flex items-center justify-center">
             <File01Icon size={18} color="#16a34a" strokeWidth={1.5} />
           </div>
           <p className="text-[13px] font-medium text-[#16a34a] font-body truncate max-w-full">{uploadedFileName}</p>
@@ -220,7 +220,7 @@ function FileDropZone({
         </>
       ) : (
         <>
-          <div className="w-9 h-9 rounded-[8px] bg-[#f3f4f6] flex items-center justify-center">
+          <div className="w-9 h-9 rounded-8 bg-[#f3f4f6] flex items-center justify-center">
             <Upload01Icon size={18} color="#4b5563" strokeWidth={1.5} />
           </div>
           <div>
@@ -255,7 +255,7 @@ function ModuleItem({
   return (
     <>
       <div className={`border-b border-[#f3f4f6] last:border-0 transition-colors ${
-        isSelected ? 'bg-[#fef2f2] border-l-2 border-l-[#d51520]' : 'bg-white hover:bg-[#f9fafb]'
+        isSelected ? 'bg-[#fef2f2] border-l-2 border-l-[#d51520]' : 'bg-white hover:bg-bg-hover'
       }`}>
         <div className="flex items-center gap-2 px-4 py-3.5 cursor-pointer"
           onClick={() => { setExpanded(e => !e); onSelect(mod) }}>
@@ -263,18 +263,18 @@ function ModuleItem({
             ? <ArrowDown01Icon size={14} color="#4b5563" strokeWidth={2} />
             : <ArrowRight01Icon size={14} color="#4b5563" strokeWidth={2} />}
           <BookOpen01Icon size={14} color={isSelected ? '#d51520' : '#9ca3af'} strokeWidth={1.5} />
-          <span className={`flex-1 text-[13px] font-semibold font-display truncate ${isSelected ? 'text-[#d51520]' : 'text-[#111827]'}`}>
+          <span className={`flex-1 text-[13px] font-semibold font-display truncate ${isSelected ? 'text-[#d51520]' : 'text-text-pri'}`}>
             {mod.title}
           </span>
-          <span className="text-[11px] text-[#4b5563] font-body flex-shrink-0">
+          <span className="text-[11px] text-[#4b5563] font-body shrink-0">
             {mod.lessons.length}L · {mod.resources.length}R
           </span>
           <button onClick={e => { e.stopPropagation(); onEdit(mod) }}
-            className="w-6 h-6 flex items-center justify-center rounded-[4px] hover:bg-[#f3f4f6] transition-colors flex-shrink-0 ml-1">
+            className="w-6 h-6 flex items-center justify-center rounded-4 hover:bg-[#f3f4f6] transition-colors shrink-0 ml-1">
             <PencilEdit01Icon size={12} color="#4b5563" strokeWidth={1.5} />
           </button>
           <button onClick={e => { e.stopPropagation(); setConfirmOpen(true) }} disabled={deleting}
-            className="w-6 h-6 flex items-center justify-center rounded-[4px] hover:bg-[#fef2f2] transition-colors flex-shrink-0">
+            className="w-6 h-6 flex items-center justify-center rounded-4 hover:bg-[#fef2f2] transition-colors shrink-0">
             {deleting
               ? <Loading01Icon size={11} className="animate-spin text-[#d51520]" strokeWidth={2} />
               : <Delete01Icon size={12} color="#4b5563" strokeWidth={1.5} />}
@@ -284,14 +284,14 @@ function ModuleItem({
         {expanded && (
           <div className="px-4 pb-3 border-t border-[#f3f4f6] pt-2 space-y-1 bg-[#fafafa]">
             {mod.lessons.map(l => (
-              <div key={l.id} className="flex items-center gap-2 py-1.5 pl-4 rounded-[6px]">
+              <div key={l.id} className="flex items-center gap-2 py-1.5 pl-4 rounded-6">
                 <VideoReplayIcon size={11} color="#4b5563" strokeWidth={1.5} />
                 <span className="text-[12px] text-[#374151] font-body flex-1 truncate">{l.title}</span>
                 <span className="text-[10px] text-[#4b5563] font-body">{l.content_type}</span>
               </div>
             ))}
             {mod.resources.map(r => (
-              <div key={r.id} className="flex items-center gap-2 py-1.5 pl-4 rounded-[6px]">
+              <div key={r.id} className="flex items-center gap-2 py-1.5 pl-4 rounded-6">
                 <File01Icon size={11} color="#4b5563" strokeWidth={1.5} />
                 <span className="text-[12px] text-[#374151] font-body flex-1 truncate">{r.title}</span>
                 <ResourceTypeIcon type={r.type} />
@@ -338,12 +338,12 @@ function RichTextEditor({ value, onChange }: { value: string; onChange: (html: s
     if (editorRef.current) onChange(stripInlineStyles(editorRef.current.innerHTML))
   }
 
-  const btnCls = 'w-7 h-7 flex items-center justify-center rounded-[4px] hover:bg-[#e5e7eb] text-[#374151] transition-colors'
+  const btnCls = 'w-7 h-7 flex items-center justify-center rounded-4 hover:bg-border-def text-[#374151] transition-colors'
 
   return (
-    <div className="border border-[#e5e7eb] rounded-[6px] overflow-hidden focus-within:ring-2 focus-within:ring-[#d51520]/20 focus-within:border-[#d51520]">
+    <div className="border border-border-def rounded-6 overflow-hidden focus-within:ring-2 focus-within:ring-[#d51520]/20 focus-within:border-[#d51520]">
       {/* Toolbar */}
-      <div className="flex items-center gap-0.5 px-2 py-1.5 border-b border-[#e5e7eb] bg-[#f9fafb]">
+      <div className="flex items-center gap-0.5 px-2 py-1.5 border-b border-border-def bg-bg-hover">
         <button type="button" className={btnCls} onMouseDown={e => { e.preventDefault(); exec('bold') }} title="Bold">
           <TextBoldIcon size={13} strokeWidth={2} />
         </button>
@@ -353,16 +353,16 @@ function RichTextEditor({ value, onChange }: { value: string; onChange: (html: s
         <button type="button" className={btnCls} onMouseDown={e => { e.preventDefault(); exec('underline') }} title="Underline">
           <TextUnderlineIcon size={13} strokeWidth={2} />
         </button>
-        <div className="w-px h-4 bg-[#e5e7eb] mx-1" />
+        <div className="w-px h-4 bg-border-def mx-1" />
         <button type="button" className={btnCls} onMouseDown={e => { e.preventDefault(); exec('insertUnorderedList') }} title="Bullet list">
           <ListViewIcon size={13} strokeWidth={2} />
         </button>
         <button type="button" className={btnCls} onMouseDown={e => { e.preventDefault(); exec('insertOrderedList') }} title="Numbered list">
           <LeftToRightListNumberIcon size={13} strokeWidth={2} />
         </button>
-        <div className="w-px h-4 bg-[#e5e7eb] mx-1" />
+        <div className="w-px h-4 bg-border-def mx-1" />
         <select
-          className="h-6 text-[11px] font-body text-[#374151] bg-transparent border-0 outline-none cursor-pointer"
+          className="h-6 text-[11px] font-body text-[#374151] bg-transparent border-0 outline-hidden cursor-pointer"
           defaultValue=""
           onChange={e => { exec('formatBlock', e.target.value); e.target.value = '' }}
         >
@@ -378,7 +378,7 @@ function RichTextEditor({ value, onChange }: { value: string; onChange: (html: s
         contentEditable
         suppressContentEditableWarning
         onInput={() => { if (editorRef.current) onChange(stripInlineStyles(editorRef.current.innerHTML)) }}
-        className="min-h-[160px] px-3 py-2.5 text-[13px] font-body text-[#111827] outline-none prose prose-sm max-w-none [&_h2]:text-[16px] [&_h2]:font-semibold [&_h2]:mb-1 [&_h3]:text-[14px] [&_h3]:font-semibold [&_ul]:list-disc [&_ul]:pl-4 [&_ol]:list-decimal [&_ol]:pl-4"
+        className="min-h-[160px] px-3 py-2.5 text-[13px] font-body text-text-pri outline-hidden prose prose-sm max-w-none [&_h2]:text-[16px] [&_h2]:font-semibold [&_h2]:mb-1 [&_h3]:text-[14px] [&_h3]:font-semibold [&_ul]:list-disc [&_ul]:pl-4 [&_ol]:list-decimal [&_ol]:pl-4"
         data-placeholder="In this lesson, students will learn…"
         style={{ caretColor: '#d51520' }}
       />
@@ -698,9 +698,9 @@ function DetailPanel({ mod, programId, onRefresh }: { mod: Module | null; progra
       {/* Module header */}
       <div className="pb-5 mb-5 border-b border-[#f3f4f6]">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="text-[17px] font-bold text-[#111827] font-display leading-[24px]">{mod.title}</h3>
-          <span className={`flex-shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold font-display ${
-            mod.status === 'PUBLISHED' ? 'bg-[#ecfdf3] text-[#027a48]' : 'bg-[#fffbeb] text-[#b45309]'
+          <h3 className="text-[17px] font-bold text-text-pri font-display leading-[24px]">{mod.title}</h3>
+          <span className={`shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold font-display ${
+            mod.status === 'PUBLISHED' ? 'bg-status-success-bg text-[#027a48]' : 'bg-status-warning-bg text-[#b45309]'
           }`}>
             {mod.status ?? 'DRAFT'}
           </span>
@@ -727,15 +727,15 @@ function DetailPanel({ mod, programId, onRefresh }: { mod: Module | null; progra
             <Add01Icon size={11} strokeWidth={2} /> Add Lesson
           </button>
         </div>
-        <div className="bg-white rounded-[8px] border border-[#f3f4f6] overflow-hidden">
+        <div className="bg-white rounded-8 border border-[#f3f4f6] overflow-hidden">
           {mod.lessons.length === 0 ? (
             <p className="text-[13px] text-[#4b5563] font-body py-4 text-center">No lessons yet</p>
           ) : (
             mod.lessons.map(l => (
-              <div key={l.id} className="flex items-center gap-3 px-4 py-3 border-b border-[#f3f4f6] last:border-0 group hover:bg-[#f9fafb] transition-colors">
-                <VideoReplayIcon size={14} color="#4b5563" strokeWidth={1.5} className="flex-shrink-0" />
+              <div key={l.id} className="flex items-center gap-3 px-4 py-3 border-b border-[#f3f4f6] last:border-0 group hover:bg-bg-hover transition-colors">
+                <VideoReplayIcon size={14} color="#4b5563" strokeWidth={1.5} className="shrink-0" />
                 <div className="flex-1 min-w-0">
-                  <p className="text-[13px] font-medium text-[#111827] font-body truncate">{l.title}</p>
+                  <p className="text-[13px] font-medium text-text-pri font-body truncate">{l.title}</p>
                   <p className="text-[12px] text-[#4b5563] font-body mt-0.5">
                     {l.content_type}{l.duration ? ` · ${l.duration} min` : ''}
                     {l.description ? ` · Has description` : ''}
@@ -743,11 +743,11 @@ function DetailPanel({ mod, programId, onRefresh }: { mod: Module | null; progra
                 </div>
                 <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                   <button onClick={() => openEditLesson(l)}
-                    className="w-6 h-6 flex items-center justify-center rounded-[4px] hover:bg-[#eff6ff] transition-colors" title="Edit lesson">
+                    className="w-6 h-6 flex items-center justify-center rounded-4 hover:bg-[#eff6ff] transition-colors" title="Edit lesson">
                     <Add01Icon size={11} color="#1d4ed8" strokeWidth={2} />
                   </button>
                   <button onClick={() => setConfirmLesson(l)} disabled={deletingLessonId === l.id}
-                    className="w-6 h-6 flex items-center justify-center rounded-[4px] hover:bg-[#fef2f2] transition-colors" title="Delete lesson">
+                    className="w-6 h-6 flex items-center justify-center rounded-4 hover:bg-[#fef2f2] transition-colors" title="Delete lesson">
                     {deletingLessonId === l.id
                       ? <Loading01Icon size={11} className="animate-spin text-[#d51520]" strokeWidth={2} />
                       : <Delete01Icon size={11} color="#d51520" strokeWidth={1.5} />}
@@ -769,35 +769,35 @@ function DetailPanel({ mod, programId, onRefresh }: { mod: Module | null; progra
             <Add01Icon size={11} strokeWidth={2} /> Add Resource
           </button>
         </div>
-        <div className="bg-white rounded-[8px] border border-[#f3f4f6] overflow-hidden">
+        <div className="bg-white rounded-8 border border-[#f3f4f6] overflow-hidden">
           {mod.resources.length === 0 ? (
             <p className="text-[13px] text-[#4b5563] font-body py-4 text-center">No resources yet</p>
           ) : (
             mod.resources.map(r => (
-              <div key={r.id} className="flex items-center gap-3 px-4 py-3 border-b border-[#f3f4f6] last:border-0 group hover:bg-[#f9fafb] transition-colors">
-                <File01Icon size={14} color="#4b5563" strokeWidth={1.5} className="flex-shrink-0" />
+              <div key={r.id} className="flex items-center gap-3 px-4 py-3 border-b border-[#f3f4f6] last:border-0 group hover:bg-bg-hover transition-colors">
+                <File01Icon size={14} color="#4b5563" strokeWidth={1.5} className="shrink-0" />
                 <div className="flex-1 min-w-0">
-                  <p className="text-[13px] font-medium text-[#111827] font-body truncate">{r.title}</p>
+                  <p className="text-[13px] font-medium text-text-pri font-body truncate">{r.title}</p>
                   <p className="text-[12px] text-[#4b5563] font-body truncate">{r.type}</p>
                 </div>
                 <ResourceTypeIcon type={r.type} />
                 <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                   <button onClick={() => openPreview(r)} disabled={previewingId === r.id}
-                    className="w-6 h-6 flex items-center justify-center rounded-[4px] hover:bg-[#ecfdf3] transition-colors" title="Preview">
+                    className="w-6 h-6 flex items-center justify-center rounded-4 hover:bg-status-success-bg transition-colors" title="Preview">
                     {previewingId === r.id
-                      ? <Loading01Icon size={11} className="animate-spin text-[#059669]" strokeWidth={2} />
+                      ? <Loading01Icon size={11} className="animate-spin text-icon-green" strokeWidth={2} />
                       : <EyeIcon size={11} color="#059669" strokeWidth={1.5} />}
                   </button>
                   <button onClick={() => downloadResource(r)}
-                    className="w-6 h-6 flex items-center justify-center rounded-[4px] hover:bg-[#eff6ff] transition-colors" title="Download">
+                    className="w-6 h-6 flex items-center justify-center rounded-4 hover:bg-[#eff6ff] transition-colors" title="Download">
                     <Download01Icon size={11} color="#1d4ed8" strokeWidth={1.5} />
                   </button>
                   <button onClick={() => openEditResource(r)}
-                    className="w-6 h-6 flex items-center justify-center rounded-[4px] hover:bg-[#f3f4f6] transition-colors" title="Edit resource">
+                    className="w-6 h-6 flex items-center justify-center rounded-4 hover:bg-[#f3f4f6] transition-colors" title="Edit resource">
                     <PencilEdit01Icon size={11} color="#4b5563" strokeWidth={1.5} />
                   </button>
                   <button onClick={() => setConfirmResource(r)} disabled={deletingResourceId === r.id}
-                    className="w-6 h-6 flex items-center justify-center rounded-[4px] hover:bg-[#fef2f2] transition-colors" title="Delete resource">
+                    className="w-6 h-6 flex items-center justify-center rounded-4 hover:bg-[#fef2f2] transition-colors" title="Delete resource">
                     {deletingResourceId === r.id
                       ? <Loading01Icon size={11} className="animate-spin text-[#d51520]" strokeWidth={2} />
                       : <Delete01Icon size={11} color="#d51520" strokeWidth={1.5} />}
@@ -844,7 +844,7 @@ function DetailPanel({ mod, programId, onRefresh }: { mod: Module | null; progra
                     className={`px-3 h-7 rounded-full text-[12px] font-medium font-body transition-colors ${
                       lessonContentMode === m
                         ? 'bg-[#d51520] text-white'
-                        : 'bg-[#f3f4f6] text-[#4b5563] hover:bg-[#e5e7eb]'
+                        : 'bg-[#f3f4f6] text-[#4b5563] hover:bg-border-def'
                     }`}>
                     {m === 'url' ? 'Paste URL' : 'Upload File'}
                   </button>
@@ -856,8 +856,8 @@ function DetailPanel({ mod, programId, onRefresh }: { mod: Module | null; progra
                   placeholder="https://youtube.com/watch?v=… or https://…"
                   className={inputCls} />
               ) : (
-                <label className={`flex flex-col items-center justify-center gap-2 border-2 border-dashed rounded-[8px] p-5 cursor-pointer transition-colors ${
-                  lessonUploadFile ? 'border-[#d51520]/40 bg-[#fef2f2]' : 'border-[#e5e7eb] hover:border-[#d51520]/40 hover:bg-[#fef9f9]'
+                <label className={`flex flex-col items-center justify-center gap-2 border-2 border-dashed rounded-8 p-5 cursor-pointer transition-colors ${
+                  lessonUploadFile ? 'border-[#d51520]/40 bg-[#fef2f2]' : 'border-border-def hover:border-[#d51520]/40 hover:bg-[#fef9f9]'
                 }`}>
                   <input type="file" className="hidden" accept=".pdf,.mp4,.mov,.webm,.mp3,.m4a"
                     onChange={e => setLessonUploadFile(e.target.files?.[0] ?? null)} />
@@ -865,19 +865,19 @@ function DetailPanel({ mod, programId, onRefresh }: { mod: Module | null; progra
                     <>
                       <CheckmarkCircle01Icon size={20} color="#d51520" strokeWidth={1.5} />
                       <p className="text-[13px] font-medium text-[#d51520] font-body text-center truncate max-w-full">{lessonUploadFile.name}</p>
-                      <p className="text-[11px] text-[#9ca3af] font-body">{(lessonUploadFile.size / 1024 / 1024).toFixed(1)} MB</p>
+                      <p className="text-[11px] text-text-mute font-body">{(lessonUploadFile.size / 1024 / 1024).toFixed(1)} MB</p>
                     </>
                   ) : (
                     <>
                       <Upload01Icon size={20} color="#9ca3af" strokeWidth={1.5} />
                       <p className="text-[13px] text-[#4b5563] font-body text-center">Drop a PDF, MP4, or audio file here</p>
-                      <p className="text-[11px] text-[#9ca3af] font-body">Max 20 MB</p>
+                      <p className="text-[11px] text-text-mute font-body">Max 20 MB</p>
                     </>
                   )}
                 </label>
               )}
               {lessonContentMode === 'url' && (
-                <p className="text-[11px] text-[#9ca3af] font-body mt-1">YouTube, Vimeo, or direct video/PDF link</p>
+                <p className="text-[11px] text-text-mute font-body mt-1">YouTube, Vimeo, or direct video/PDF link</p>
               )}
             </Field>
 
@@ -898,11 +898,11 @@ function DetailPanel({ mod, programId, onRefresh }: { mod: Module | null; progra
             )}
             <div className="flex gap-2 pt-1">
               <button type="button" onClick={() => { setShowAddLesson(false); setEditLesson(null) }}
-                className="flex-1 h-10 rounded-[8px] border border-[#e5e7eb] text-[13px] font-body hover:bg-[#f9fafb]">
+                className="flex-1 h-10 rounded-8 border border-border-def text-[13px] font-body hover:bg-bg-hover">
                 Cancel
               </button>
               <button type="submit" disabled={saving || lessonUploading}
-                className="flex-1 h-10 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-60 flex items-center justify-center gap-2">
+                className="flex-1 h-10 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-60 flex items-center justify-center gap-2">
                 {(saving || lessonUploading) && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
                 {lessonUploading ? 'Uploading…' : editLesson ? 'Save Changes' : 'Add Lesson'}
               </button>
@@ -932,18 +932,18 @@ function DetailPanel({ mod, programId, onRefresh }: { mod: Module | null; progra
 
             {/* URL vs Upload toggle — only for new resources */}
             {!editResource && (
-              <div className="flex rounded-[8px] border border-[#e5e7eb] overflow-hidden">
+              <div className="flex rounded-8 border border-border-def overflow-hidden">
                 <button type="button"
                   onClick={() => { setResourceMode('url'); setUploadFile(null) }}
                   className={`flex-1 flex items-center justify-center gap-2 h-9 text-[12px] font-medium font-body transition-colors ${
-                    resourceMode === 'url' ? 'bg-[#f3f4f6] text-[#111827]' : 'text-[#4b5563] hover:bg-[#f9fafb]'
+                    resourceMode === 'url' ? 'bg-[#f3f4f6] text-text-pri' : 'text-[#4b5563] hover:bg-bg-hover'
                   }`}>
                   <Link01Icon size={13} strokeWidth={1.5} /> Paste URL
                 </button>
                 <button type="button"
                   onClick={() => setResourceMode('upload')}
-                  className={`flex-1 flex items-center justify-center gap-2 h-9 text-[12px] font-medium font-body transition-colors border-l border-[#e5e7eb] ${
-                    resourceMode === 'upload' ? 'bg-[#f3f4f6] text-[#111827]' : 'text-[#4b5563] hover:bg-[#f9fafb]'
+                  className={`flex-1 flex items-center justify-center gap-2 h-9 text-[12px] font-medium font-body transition-colors border-l border-border-def ${
+                    resourceMode === 'upload' ? 'bg-[#f3f4f6] text-text-pri' : 'text-[#4b5563] hover:bg-bg-hover'
                   }`}>
                   <Upload01Icon size={13} strokeWidth={1.5} /> Upload File
                 </button>
@@ -957,7 +957,7 @@ function DetailPanel({ mod, programId, onRefresh }: { mod: Module | null; progra
                   onChange={e => setResourceForm(p => ({ ...p, link: e.target.value }))}
                   placeholder="https://drive.google.com/uc?export=download&id=FILE_ID"
                   className={inputCls} />
-                <p className="text-[11px] text-[#6b7280] font-body mt-1.5 leading-relaxed">
+                <p className="text-[11px] text-text-sec font-body mt-1.5 leading-relaxed">
                   Google Drive: use a <strong>direct download</strong> link —{' '}
                   <code className="bg-[#f3f4f6] px-1 rounded text-[10px]">drive.google.com/uc?export=download&amp;id=FILE_ID</code>
                   , not a viewer link. The server rejects viewer/share links.
@@ -980,16 +980,16 @@ function DetailPanel({ mod, programId, onRefresh }: { mod: Module | null; progra
             {!editResource && (
               <Field label={`Assign to Cohorts${selectedCohortIds.size > 0 ? ` (${selectedCohortIds.size} selected)` : ' (optional)'}`}>
                 {loadingCohorts ? (
-                  <p className="text-[12px] text-[#9ca3af] font-body">Loading cohorts…</p>
+                  <p className="text-[12px] text-text-mute font-body">Loading cohorts…</p>
                 ) : cohortFetchError ? (
                   <p className="text-[12px] text-[#d51520] font-body">{cohortFetchError}</p>
                 ) : cohortOptions.length === 0 ? (
-                  <p className="text-[12px] text-[#9ca3af] font-body">No cohorts found. Create a cohort under the Cohorts tab first.</p>
+                  <p className="text-[12px] text-text-mute font-body">No cohorts found. Create a cohort under the Cohorts tab first.</p>
                 ) : (
-                  <div className="border border-[#e5e7eb] rounded-[8px] overflow-hidden">
+                  <div className="border border-border-def rounded-8 overflow-hidden">
                     {/* Select / deselect all */}
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#f9fafb] border-b border-[#e5e7eb]">
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-[#9ca3af] font-display">
+                    <div className="flex items-center justify-between px-3 py-2 bg-bg-hover border-b border-border-def">
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-text-mute font-display">
                         {cohortOptions.length} cohort{cohortOptions.length !== 1 ? 's' : ''}
                       </span>
                       <button
@@ -1011,7 +1011,7 @@ function DetailPanel({ mod, programId, onRefresh }: { mod: Module | null; progra
                         return (
                           <label
                             key={c.id}
-                            className="flex items-center gap-3 px-3 py-2.5 hover:bg-[#f9fafb] cursor-pointer transition-colors"
+                            className="flex items-center gap-3 px-3 py-2.5 hover:bg-bg-hover cursor-pointer transition-colors"
                           >
                             <input
                               type="checkbox"
@@ -1021,7 +1021,7 @@ function DetailPanel({ mod, programId, onRefresh }: { mod: Module | null; progra
                                 if (checked) { next.delete(c.id) } else { next.add(c.id) }
                                 return next
                               })}
-                              className="w-4 h-4 rounded border-[#d0d5dd] accent-[#d51520] cursor-pointer flex-shrink-0"
+                              className="w-4 h-4 rounded border-[#d0d5dd] accent-[#d51520] cursor-pointer shrink-0"
                             />
                             <span className="text-[13px] text-[#374151] font-body leading-snug">{c.title}</span>
                           </label>
@@ -1040,11 +1040,11 @@ function DetailPanel({ mod, programId, onRefresh }: { mod: Module | null; progra
             )}
             <div className="flex gap-2 pt-1">
               <button type="button" onClick={closeResourceModal}
-                className="flex-1 h-10 rounded-[8px] border border-[#e5e7eb] text-[13px] font-body hover:bg-[#f9fafb]">
+                className="flex-1 h-10 rounded-8 border border-border-def text-[13px] font-body hover:bg-bg-hover">
                 Cancel
               </button>
               <button type="submit" disabled={saving}
-                className="flex-1 h-10 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-60 flex items-center justify-center gap-2">
+                className="flex-1 h-10 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-60 flex items-center justify-center gap-2">
                 {(saving) && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
                 {editResource ? 'Save Changes' : 'Add Resource'}
               </button>
@@ -1066,15 +1066,15 @@ function DetailPanel({ mod, programId, onRefresh }: { mod: Module | null; progra
       {/* Resource preview modal */}
       {previewResource && (
         <div className="fixed inset-0 z-50 flex flex-col">
-          <div className="flex items-center justify-between px-5 py-3 bg-white border-b border-[#e5e7eb] shadow-sm flex-shrink-0">
+          <div className="flex items-center justify-between px-5 py-3 bg-white border-b border-border-def shadow-sm shrink-0">
             <div className="flex items-center gap-2 min-w-0">
-              <File01Icon size={15} color="#4b5563" strokeWidth={1.5} className="flex-shrink-0" />
-              <p className="text-[14px] font-semibold text-[#111827] font-display truncate">{previewResource.title}</p>
+              <File01Icon size={15} color="#4b5563" strokeWidth={1.5} className="shrink-0" />
+              <p className="text-[14px] font-semibold text-text-pri font-display truncate">{previewResource.title}</p>
             </div>
-            <div className="flex items-center gap-2 flex-shrink-0 ml-4">
+            <div className="flex items-center gap-2 shrink-0 ml-4">
               <button
                 onClick={() => window.open(previewResource.s3Url, '_blank')}
-                className="flex items-center gap-1.5 h-8 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-medium text-[#374151] font-body hover:bg-[#f3f4f6] transition-colors">
+                className="flex items-center gap-1.5 h-8 px-3 rounded-6 border border-border-def text-[12px] font-medium text-[#374151] font-body hover:bg-[#f3f4f6] transition-colors">
                 <Download01Icon size={13} color="#374151" strokeWidth={1.5} />
                 Download
               </button>
@@ -1098,7 +1098,7 @@ function DetailPanel({ mod, programId, onRefresh }: { mod: Module | null; progra
               <div className="text-center text-white px-6">
                 <File01Icon size={40} color="#6b7280" strokeWidth={1} className="mx-auto mb-3" />
                 <p className="text-[15px] font-semibold font-display mb-1">Preview not available</p>
-                <p className="text-[13px] text-[#9ca3af] font-body">This file type cannot be previewed in the browser. Use the Download button above to open it.</p>
+                <p className="text-[13px] text-text-mute font-body">This file type cannot be previewed in the browser. Use the Download button above to open it.</p>
               </div>
             )}
           </div>
@@ -1203,13 +1203,13 @@ function PricingPlanModal({
     } catch (err) { setError(getApiError(err)) } finally { setSaving(false) }
   }
 
-  const clsIn = 'w-full h-10 px-3 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10'
+  const clsIn = 'w-full h-10 px-3 border border-border-def rounded-6 text-[13px] font-body outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10'
 
   return (
-    <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/40 px-4" onClick={onClose}>
+    <div className="fixed inset-0 z-999 flex items-center justify-center bg-black/40 px-4" onClick={onClose}>
       <div className="bg-white rounded-[14px] shadow-xl w-full max-w-[480px] max-h-[90vh] flex flex-col" onClick={e => e.stopPropagation()}>
-        <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-[#f3f4f6] flex-shrink-0">
-          <h2 className="text-[15px] font-bold text-[#111827] font-display">{isEdit ? 'Edit Pricing Plan' : 'New Pricing Plan'}</h2>
+        <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-[#f3f4f6] shrink-0">
+          <h2 className="text-[15px] font-bold text-text-pri font-display">{isEdit ? 'Edit Pricing Plan' : 'New Pricing Plan'}</h2>
           <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#f3f4f6]">
             <Cancel01Icon size={15} color="#4b5563" strokeWidth={1.5} />
           </button>
@@ -1240,24 +1240,24 @@ function PricingPlanModal({
           </div>
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#374151] font-display mb-2">Prices by Currency</p>
-            <div className="rounded-[8px] border border-[#e5e7eb] overflow-hidden">
-              <div className="grid grid-cols-[100px_1fr_1fr] bg-[#f9fafb] border-b border-[#e5e7eb]">
+            <div className="rounded-8 border border-border-def overflow-hidden">
+              <div className="grid grid-cols-[100px_1fr_1fr] bg-bg-hover border-b border-border-def">
                 <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-[0.06em] text-[#4b5563] font-display">Currency</div>
-                <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-[0.06em] text-[#4b5563] font-display border-l border-[#e5e7eb]">Base Price</div>
-                <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-[0.06em] text-[#4b5563] font-display border-l border-[#e5e7eb]">Final Price</div>
+                <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-[0.06em] text-[#4b5563] font-display border-l border-border-def">Base Price</div>
+                <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-[0.06em] text-[#4b5563] font-display border-l border-border-def">Final Price</div>
               </div>
               {CURRENCY_ROWS.map((c, i) => (
-                <div key={c.code} className={`grid grid-cols-[100px_1fr_1fr] ${i < 2 ? 'border-b border-[#e5e7eb]' : ''}`}>
+                <div key={c.code} className={`grid grid-cols-[100px_1fr_1fr] ${i < 2 ? 'border-b border-border-def' : ''}`}>
                   <div className="px-3 py-2.5 flex items-center">
-                    <span className="text-[12px] font-semibold text-[#111827] font-body">{c.label}</span>
+                    <span className="text-[12px] font-semibold text-text-pri font-body">{c.label}</span>
                   </div>
-                  <div className="border-l border-[#e5e7eb] px-2 py-1.5">
+                  <div className="border-l border-border-def px-2 py-1.5">
                     <PriceInput value={String(form[c.bk] ?? '')} onChange={v => setF(c.bk, v)}
-                      placeholder="0" className="w-full h-8 px-2 text-[12px] font-body text-[#111827] outline-none rounded-[4px] bg-transparent focus:bg-[#f9fafb]" />
+                      placeholder="0" className="w-full h-8 px-2 text-[12px] font-body text-text-pri outline-hidden rounded-4 bg-transparent focus:bg-bg-hover" />
                   </div>
-                  <div className="border-l border-[#e5e7eb] px-2 py-1.5">
+                  <div className="border-l border-border-def px-2 py-1.5">
                     <PriceInput value={String(form[c.fk] ?? '')} onChange={v => setF(c.fk, v)}
-                      placeholder="0" className="w-full h-8 px-2 text-[12px] font-body text-[#111827] outline-none rounded-[4px] bg-transparent focus:bg-[#f9fafb]" />
+                      placeholder="0" className="w-full h-8 px-2 text-[12px] font-body text-text-pri outline-hidden rounded-4 bg-transparent focus:bg-bg-hover" />
                   </div>
                 </div>
               ))}
@@ -1271,9 +1271,9 @@ function PricingPlanModal({
           )}
           <div className="flex gap-2 pt-1">
             <button type="button" onClick={onClose}
-              className="flex-1 h-10 rounded-[8px] border border-[#e5e7eb] text-[13px] font-body hover:bg-[#f9fafb]">Cancel</button>
+              className="flex-1 h-10 rounded-8 border border-border-def text-[13px] font-body hover:bg-bg-hover">Cancel</button>
             <button type="submit" disabled={saving}
-              className="flex-1 h-10 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-60 flex items-center justify-center gap-2">
+              className="flex-1 h-10 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-60 flex items-center justify-center gap-2">
               {saving && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
               {isEdit ? 'Save Changes' : 'Create Plan'}
             </button>
@@ -1429,17 +1429,17 @@ function PaymentOptionsModal({ planId, breakdown, planTitle, onClose }: {
 
   return (
     <>
-      <div className="fixed inset-0 bg-black/30 z-[59]" onClick={!saving ? onClose : undefined} />
-      <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[60] bg-white rounded-[12px] shadow-[0px_12px_32px_rgba(16,24,40,0.16)] w-[560px] max-h-[86vh] flex flex-col overflow-hidden">
+      <div className="fixed inset-0 bg-black/30 z-59" onClick={!saving ? onClose : undefined} />
+      <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-60 bg-white rounded-12 shadow-[0px_12px_32px_rgba(16,24,40,0.16)] w-[560px] max-h-[86vh] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="px-6 pt-5 pb-4 border-b border-[#f3f4f6] flex items-start justify-between flex-shrink-0">
+        <div className="px-6 pt-5 pb-4 border-b border-[#f3f4f6] flex items-start justify-between shrink-0">
           <div>
-            <h3 className="text-[15px] font-bold text-[#111827] font-display">Payment Options</h3>
-            <p className="text-[12px] text-[#6b7280] font-body mt-0.5">
+            <h3 className="text-[15px] font-bold text-text-pri font-display">Payment Options</h3>
+            <p className="text-[12px] text-text-sec font-body mt-0.5">
               {breakdown.currency} breakdown — define how students can pay
             </p>
           </div>
-          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#f3f4f6] transition-colors flex-shrink-0">
+          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#f3f4f6] transition-colors shrink-0">
             <Cancel01Icon size={16} color="#4b5563" strokeWidth={1.5} />
           </button>
         </div>
@@ -1453,11 +1453,11 @@ function PaymentOptionsModal({ planId, breakdown, planTitle, onClose }: {
               </div>
             ) : options.length === 0 && !creating ? (
               <div className="text-center py-8">
-                <div className="w-12 h-12 rounded-[10px] bg-[#f3f4f6] flex items-center justify-center mx-auto mb-3">
+                <div className="w-12 h-12 rounded-10 bg-[#f3f4f6] flex items-center justify-center mx-auto mb-3">
                   <Payment01Icon size={22} color="#9ca3af" strokeWidth={1.5} />
                 </div>
                 <p className="text-[13px] font-semibold text-[#374151] font-display mb-0.5">No payment options yet</p>
-                <p className="text-[12px] text-[#9ca3af] font-body">Add at least one option so students can pay at enrolment.</p>
+                <p className="text-[12px] text-text-mute font-body">Add at least one option so students can pay at enrolment.</p>
               </div>
             ) : (
               <div className="flex flex-col gap-2 mb-4">
@@ -1471,7 +1471,7 @@ function PaymentOptionsModal({ planId, breakdown, planTitle, onClose }: {
                   const insts      = opt.installments ?? []
                   const isExpanded = expandedOpt === opt.id
                   return (
-                    <div key={opt.id} className="rounded-[8px] border border-[#eaecf0] overflow-hidden">
+                    <div key={opt.id} className="rounded-8 border border-[#eaecf0] overflow-hidden">
                       {/* Header row */}
                       <div
                         className="flex items-center justify-between gap-3 p-4 bg-[#fafafa] cursor-pointer hover:bg-[#f3f4f6] transition-colors"
@@ -1479,7 +1479,7 @@ function PaymentOptionsModal({ planId, breakdown, planTitle, onClose }: {
                       >
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <p className="text-[13px] font-semibold text-[#111827] font-display">{modeLabel}</p>
+                            <p className="text-[13px] font-semibold text-text-pri font-display">{modeLabel}</p>
                             {instCount && (
                               <span className="text-[10px] font-semibold bg-[#eff6ff] text-[#1d4ed8] px-2 py-0.5 rounded-full font-display">
                                 {instCount} instalments
@@ -1491,18 +1491,18 @@ function PaymentOptionsModal({ planId, breakdown, planTitle, onClose }: {
                               </span>
                             )}
                             {grace != null && (
-                              <span className="text-[10px] text-[#6b7280] font-body">{grace}d grace</span>
+                              <span className="text-[10px] text-text-sec font-body">{grace}d grace</span>
                             )}
                           </div>
                           {(opt.suspend_access_on_overdue ?? opt.suspendAccessOnOverdue) && (
                             <p className="text-[11px] text-amber-600 font-body mt-0.5">Suspends access on overdue</p>
                           )}
                         </div>
-                        <div className="flex items-center gap-2 flex-shrink-0" onClick={e => e.stopPropagation()}>
+                        <div className="flex items-center gap-2 shrink-0" onClick={e => e.stopPropagation()}>
                           <button
                             onClick={() => handleToggle(opt)}
                             disabled={toggling === opt.id}
-                            className={`relative w-10 h-5 rounded-full transition-colors duration-200 flex-shrink-0 ${isActive ? 'bg-[#d51520]' : 'bg-[#d1d5db]'} disabled:opacity-60`}
+                            className={`relative w-10 h-5 rounded-full transition-colors duration-200 shrink-0 ${isActive ? 'bg-[#d51520]' : 'bg-[#d1d5db]'} disabled:opacity-60`}
                             title={isActive ? 'Disable' : 'Enable'}
                           >
                             {toggling === opt.id
@@ -1511,7 +1511,7 @@ function PaymentOptionsModal({ planId, breakdown, planTitle, onClose }: {
                             }
                           </button>
                           <button onClick={() => setConfirmDeleteOpt(opt.id)}
-                            className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#fef2f2] transition-colors">
+                            className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#fef2f2] transition-colors">
                             <Delete01Icon size={13} color="#d51520" strokeWidth={1.5} />
                           </button>
                           <ArrowDown01Icon size={14} color="#9ca3af" strokeWidth={2}
@@ -1525,42 +1525,42 @@ function PaymentOptionsModal({ planId, breakdown, planTitle, onClose }: {
                           {/* Key-value summary */}
                           <div className="grid grid-cols-2 gap-x-6 gap-y-2">
                             <div>
-                              <p className="text-[10px] uppercase tracking-wider text-[#9ca3af] font-display mb-0.5">Payment Mode</p>
-                              <p className="text-[12px] font-medium text-[#111827] font-body">{modeLabel}</p>
+                              <p className="text-[10px] uppercase tracking-wider text-text-mute font-display mb-0.5">Payment Mode</p>
+                              <p className="text-[12px] font-medium text-text-pri font-body">{modeLabel}</p>
                             </div>
                             {interval && (
                               <div>
-                                <p className="text-[10px] uppercase tracking-wider text-[#9ca3af] font-display mb-0.5">Payment Interval</p>
-                                <p className="text-[12px] font-medium text-[#111827] font-body">{interval}</p>
+                                <p className="text-[10px] uppercase tracking-wider text-text-mute font-display mb-0.5">Payment Interval</p>
+                                <p className="text-[12px] font-medium text-text-pri font-body">{interval}</p>
                               </div>
                             )}
                             {calcType && (
                               <div>
-                                <p className="text-[10px] uppercase tracking-wider text-[#9ca3af] font-display mb-0.5">Calculation Type</p>
-                                <p className="text-[12px] font-medium text-[#111827] font-body">{calcType === 'CUSTOM' ? 'Custom amounts' : 'Equal splits'}</p>
+                                <p className="text-[10px] uppercase tracking-wider text-text-mute font-display mb-0.5">Calculation Type</p>
+                                <p className="text-[12px] font-medium text-text-pri font-body">{calcType === 'CUSTOM' ? 'Custom amounts' : 'Equal splits'}</p>
                               </div>
                             )}
                             {instCount && (
                               <div>
-                                <p className="text-[10px] uppercase tracking-wider text-[#9ca3af] font-display mb-0.5">No. of Instalments</p>
-                                <p className="text-[12px] font-medium text-[#111827] font-body">{instCount}</p>
+                                <p className="text-[10px] uppercase tracking-wider text-text-mute font-display mb-0.5">No. of Instalments</p>
+                                <p className="text-[12px] font-medium text-text-pri font-body">{instCount}</p>
                               </div>
                             )}
                             {grace != null && (
                               <div>
-                                <p className="text-[10px] uppercase tracking-wider text-[#9ca3af] font-display mb-0.5">Grace Period</p>
-                                <p className="text-[12px] font-medium text-[#111827] font-body">{grace} day{grace !== 1 ? 's' : ''}</p>
+                                <p className="text-[10px] uppercase tracking-wider text-text-mute font-display mb-0.5">Grace Period</p>
+                                <p className="text-[12px] font-medium text-text-pri font-body">{grace} day{grace !== 1 ? 's' : ''}</p>
                               </div>
                             )}
                             <div>
-                              <p className="text-[10px] uppercase tracking-wider text-[#9ca3af] font-display mb-0.5">Suspend on Overdue</p>
-                              <p className="text-[12px] font-medium text-[#111827] font-body">
+                              <p className="text-[10px] uppercase tracking-wider text-text-mute font-display mb-0.5">Suspend on Overdue</p>
+                              <p className="text-[12px] font-medium text-text-pri font-body">
                                 {(opt.suspend_access_on_overdue ?? opt.suspendAccessOnOverdue) ? 'Yes' : 'No'}
                               </p>
                             </div>
                             <div>
-                              <p className="text-[10px] uppercase tracking-wider text-[#9ca3af] font-display mb-0.5">Status</p>
-                              <p className={`text-[12px] font-semibold font-body ${isActive ? 'text-[#15803d]' : 'text-[#6b7280]'}`}>
+                              <p className="text-[10px] uppercase tracking-wider text-text-mute font-display mb-0.5">Status</p>
+                              <p className={`text-[12px] font-semibold font-body ${isActive ? 'text-[#15803d]' : 'text-text-sec'}`}>
                                 {isActive ? 'Active' : 'Inactive'}
                               </p>
                             </div>
@@ -1569,13 +1569,13 @@ function PaymentOptionsModal({ planId, breakdown, planTitle, onClose }: {
                           {/* Instalment schedule table */}
                           {insts.length > 0 && (
                             <div>
-                              <p className="text-[10px] uppercase tracking-wider text-[#9ca3af] font-display mb-2">Instalment Schedule</p>
-                              <div className="rounded-[6px] border border-[#f3f4f6] overflow-hidden">
+                              <p className="text-[10px] uppercase tracking-wider text-text-mute font-display mb-2">Instalment Schedule</p>
+                              <div className="rounded-6 border border-[#f3f4f6] overflow-hidden">
                                 <table className="w-full">
                                   <thead>
-                                    <tr className="bg-[#f9fafb] border-b border-[#f3f4f6]">
+                                    <tr className="bg-bg-hover border-b border-[#f3f4f6]">
                                       {['#', 'Type', 'Amount', 'Due (days after enrol)'].map(h => (
-                                        <th key={h} className="text-left px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-[#6b7280] font-display">{h}</th>
+                                        <th key={h} className="text-left px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-text-sec font-display">{h}</th>
                                       ))}
                                     </tr>
                                   </thead>
@@ -1589,7 +1589,7 @@ function PaymentOptionsModal({ planId, breakdown, planTitle, onClose }: {
                                         <tr key={i} className="border-b border-[#f3f4f6] last:border-0">
                                           <td className="px-3 py-2 text-[12px] text-[#374151] font-body">{num}</td>
                                           <td className="px-3 py-2 text-[12px] text-[#374151] font-body">{type === 'FIXED_AMOUNT' ? '₦ Fixed' : '%'}</td>
-                                          <td className="px-3 py-2 text-[12px] font-semibold text-[#111827] font-body">
+                                          <td className="px-3 py-2 text-[12px] font-semibold text-text-pri font-body">
                                             {val != null ? (type === 'FIXED_AMOUNT' ? `₦${Number(val).toLocaleString('en-NG')}` : `${val}%`) : '—'}
                                           </td>
                                           <td className="px-3 py-2 text-[12px] text-[#374151] font-body">{due != null ? `Day ${due}` : '—'}</td>
@@ -1613,8 +1613,8 @@ function PaymentOptionsModal({ planId, breakdown, planTitle, onClose }: {
           {/* Create form */}
           {creating && (
             <div className="px-6 pb-2">
-              <div className="border border-[#eaecf0] rounded-[10px] p-5 bg-white flex flex-col gap-4">
-                <p className="text-[13px] font-bold text-[#111827] font-display">New Payment Option</p>
+              <div className="border border-[#eaecf0] rounded-10 p-5 bg-white flex flex-col gap-4">
+                <p className="text-[13px] font-bold text-text-pri font-display">New Payment Option</p>
 
                 {/* Payment mode */}
                 <div>
@@ -1622,10 +1622,10 @@ function PaymentOptionsModal({ planId, breakdown, planTitle, onClose }: {
                   <div className="flex flex-col gap-1.5">
                     {(['FULL', 'FIXED_INSTALLMENT', 'FLEXIBLE_PART_PAYMENT'] as const).map(m => (
                       <button key={m} onClick={() => setMode(m)}
-                        className={`flex items-center gap-2.5 h-10 px-3 rounded-[8px] border text-left text-[13px] font-medium font-display transition-colors ${
-                          mode === m ? 'border-[#d51520] bg-[#fef2f2] text-[#d51520]' : 'border-[#e5e7eb] bg-white text-[#374151] hover:bg-[#f9fafb]'
+                        className={`flex items-center gap-2.5 h-10 px-3 rounded-8 border text-left text-[13px] font-medium font-display transition-colors ${
+                          mode === m ? 'border-[#d51520] bg-[#fef2f2] text-[#d51520]' : 'border-border-def bg-white text-[#374151] hover:bg-bg-hover'
                         }`}>
-                        <div className={`w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center ${mode === m ? 'border-[#d51520]' : 'border-[#d1d5db]'}`}>
+                        <div className={`w-4 h-4 rounded-full border-2 shrink-0 flex items-center justify-center ${mode === m ? 'border-[#d51520]' : 'border-[#d1d5db]'}`}>
                           {mode === m && <div className="w-2 h-2 rounded-full bg-[#d51520]" />}
                         </div>
                         {MODE_LABELS[m]}
@@ -1642,8 +1642,8 @@ function PaymentOptionsModal({ planId, breakdown, planTitle, onClose }: {
                       <div className="flex gap-2">
                         {(['MONTHLY', 'WEEKLY'] as const).map(iv => (
                           <button key={iv} onClick={() => setPaymentInterval(iv)}
-                            className={`flex-1 h-9 rounded-[8px] text-[12px] font-semibold font-display border transition-colors ${
-                              paymentInterval === iv ? 'bg-[#fef2f2] border-[#fecdca] text-[#d51520]' : 'bg-white border-[#e5e7eb] text-[#374151] hover:bg-[#f9fafb]'
+                            className={`flex-1 h-9 rounded-8 text-[12px] font-semibold font-display border transition-colors ${
+                              paymentInterval === iv ? 'bg-[#fef2f2] border-[#fecdca] text-[#d51520]' : 'bg-white border-border-def text-[#374151] hover:bg-bg-hover'
                             }`}>
                             {iv === 'MONTHLY' ? 'Monthly' : 'Weekly'}
                           </button>
@@ -1657,8 +1657,8 @@ function PaymentOptionsModal({ planId, breakdown, planTitle, onClose }: {
                       <div className="flex gap-2">
                         {(['EQUAL', 'CUSTOM'] as const).map(t => (
                           <button key={t} onClick={() => setCalcType(t)}
-                            className={`flex-1 h-9 rounded-[8px] text-[12px] font-semibold font-display border transition-colors ${
-                              calcType === t ? 'bg-[#fef2f2] border-[#fecdca] text-[#d51520]' : 'bg-white border-[#e5e7eb] text-[#374151] hover:bg-[#f9fafb]'
+                            className={`flex-1 h-9 rounded-8 text-[12px] font-semibold font-display border transition-colors ${
+                              calcType === t ? 'bg-[#fef2f2] border-[#fecdca] text-[#d51520]' : 'bg-white border-border-def text-[#374151] hover:bg-bg-hover'
                             }`}>
                             {t === 'EQUAL' ? 'Equal splits' : 'Custom amounts'}
                           </button>
@@ -1670,7 +1670,7 @@ function PaymentOptionsModal({ planId, breakdown, planTitle, onClose }: {
                       <div>
                         <p className="text-[11px] font-medium text-[#374151] font-body mb-1.5">Number of Installments</p>
                         <input type="number" min="2" max="24" value={numInstallments} onChange={e => setNumInstallments(e.target.value)}
-                          className="w-full h-9 px-3 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body text-[#111827] focus:outline-none focus:border-[#d51520]" />
+                          className="w-full h-9 px-3 border border-border-def rounded-6 text-[13px] font-body text-text-pri focus:outline-hidden focus:border-[#d51520]" />
                       </div>
                     )}
 
@@ -1678,34 +1678,34 @@ function PaymentOptionsModal({ planId, breakdown, planTitle, onClose }: {
                       <div>
                         <div className="flex items-center justify-between mb-2">
                           <p className="text-[11px] font-medium text-[#374151] font-body">Installment Schedule</p>
-                          <p className="text-[10px] text-[#9ca3af] font-body">{customInsts.length} installment{customInsts.length !== 1 ? 's' : ''}</p>
+                          <p className="text-[10px] text-text-mute font-body">{customInsts.length} installment{customInsts.length !== 1 ? 's' : ''}</p>
                         </div>
                         {/* Column headers */}
                         <div className="flex items-center gap-2 mb-1 px-0.5">
-                          <span className="w-5 flex-shrink-0" />
-                          <span className="text-[10px] text-[#9ca3af] font-body" style={{ width: '80px', flexShrink: 0 }}>Type</span>
-                          <span className="text-[10px] text-[#9ca3af] font-body flex-1">Amount</span>
-                          <span className="text-[10px] text-[#9ca3af] font-body flex-1">Due (days after enrol)</span>
-                          <span className="w-4 flex-shrink-0" />
+                          <span className="w-5 shrink-0" />
+                          <span className="text-[10px] text-text-mute font-body" style={{ width: '80px', flexShrink: 0 }}>Type</span>
+                          <span className="text-[10px] text-text-mute font-body flex-1">Amount</span>
+                          <span className="text-[10px] text-text-mute font-body flex-1">Due (days after enrol)</span>
+                          <span className="w-4 shrink-0" />
                         </div>
                         <div className="flex flex-col gap-2">
                           {customInsts.map((row, i) => (
                             <div key={i} className="flex items-center gap-2">
-                              <span className="text-[11px] text-[#9ca3af] font-body w-5 flex-shrink-0 text-center">{i + 1}.</span>
+                              <span className="text-[11px] text-text-mute font-body w-5 shrink-0 text-center">{i + 1}.</span>
                               <select value={row.amount_type} onChange={e => updateCustomRow(i, 'amount_type', e.target.value)}
-                                className="h-8 px-2 border border-[#e5e7eb] rounded-[6px] text-[11px] font-body text-[#374151] focus:outline-none focus:border-[#d51520]"
+                                className="h-8 px-2 border border-border-def rounded-6 text-[11px] font-body text-[#374151] focus:outline-hidden focus:border-[#d51520]"
                                 style={{ width: '80px', flexShrink: 0 }}>
                                 <option value="FIXED_AMOUNT">₦ Fixed</option>
                                 <option value="PERCENTAGE">%</option>
                               </select>
                               <PriceInput value={String(row.amount_value ?? '')} onChange={v => updateCustomRow(i, 'amount_value', v)}
                                 placeholder={row.amount_type === 'PERCENTAGE' ? '30' : '50000'}
-                                className="flex-1 h-8 px-2 border border-[#e5e7eb] rounded-[6px] text-[12px] font-body text-[#111827] focus:outline-none focus:border-[#d51520]" />
+                                className="flex-1 h-8 px-2 border border-border-def rounded-6 text-[12px] font-body text-text-pri focus:outline-hidden focus:border-[#d51520]" />
                               <input type="number" min="0" value={row.due_offset_days} onChange={e => updateCustomRow(i, 'due_offset_days', e.target.value)}
                                 placeholder="e.g. 0 or 30"
-                                className="flex-1 h-8 px-2 border border-[#e5e7eb] rounded-[6px] text-[12px] font-body text-[#111827] focus:outline-none focus:border-[#d51520]" />
+                                className="flex-1 h-8 px-2 border border-border-def rounded-6 text-[12px] font-body text-text-pri focus:outline-hidden focus:border-[#d51520]" />
                               {customInsts.length > 1 && (
-                                <button onClick={() => removeCustomRow(i)} className="flex-shrink-0">
+                                <button onClick={() => removeCustomRow(i)} className="shrink-0">
                                   <Cancel01Icon size={13} color="#d51520" strokeWidth={2} />
                                 </button>
                               )}
@@ -1726,12 +1726,12 @@ function PaymentOptionsModal({ planId, breakdown, planTitle, onClose }: {
                   <div>
                     <p className="text-[11px] font-medium text-[#374151] font-body mb-1.5">Grace Period (days)</p>
                     <input type="number" min="0" value={graceDays} onChange={e => setGraceDays(e.target.value)}
-                      className="w-full h-9 px-3 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body text-[#111827] focus:outline-none focus:border-[#d51520]" />
+                      className="w-full h-9 px-3 border border-border-def rounded-6 text-[13px] font-body text-text-pri focus:outline-hidden focus:border-[#d51520]" />
                   </div>
                   <div className="flex flex-col justify-end">
                     <button onClick={() => setSuspendOnOverdue(p => !p)}
-                      className="flex items-center gap-2 h-9 px-3 rounded-[8px] border border-[#e5e7eb] text-[12px] font-medium font-body text-[#374151] hover:bg-[#f9fafb] transition-colors">
-                      <div className={`w-4 h-4 rounded-[4px] border-2 flex items-center justify-center transition-all ${suspendOnOverdue ? 'bg-[#d51520] border-[#d51520]' : 'border-[#d1d5db]'}`}>
+                      className="flex items-center gap-2 h-9 px-3 rounded-8 border border-border-def text-[12px] font-medium font-body text-[#374151] hover:bg-bg-hover transition-colors">
+                      <div className={`w-4 h-4 rounded-4 border-2 flex items-center justify-center transition-all ${suspendOnOverdue ? 'bg-[#d51520] border-[#d51520]' : 'border-[#d1d5db]'}`}>
                         {suspendOnOverdue && <CheckmarkCircle01Icon size={10} color="white" strokeWidth={2} />}
                       </div>
                       Suspend on overdue
@@ -1743,11 +1743,11 @@ function PaymentOptionsModal({ planId, breakdown, planTitle, onClose }: {
 
                 <div className="flex gap-2">
                   <button onClick={() => { setCreating(false); setError('') }}
-                    className="flex-1 h-9 rounded-[8px] border border-[#e5e7eb] text-[12px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] transition-colors">
+                    className="flex-1 h-9 rounded-8 border border-border-def text-[12px] font-medium text-[#374151] font-body hover:bg-bg-hover transition-colors">
                     Cancel
                   </button>
                   <button onClick={handleCreate} disabled={saving}
-                    className="flex-1 h-9 rounded-[8px] bg-[#d51520] text-[12px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-50 flex items-center justify-center gap-2 transition-colors">
+                    className="flex-1 h-9 rounded-8 bg-[#d51520] text-[12px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-50 flex items-center justify-center gap-2 transition-colors">
                     {saving && <Loading01Icon size={12} className="animate-spin" strokeWidth={2} />}
                     Save Option
                   </button>
@@ -1759,9 +1759,9 @@ function PaymentOptionsModal({ planId, breakdown, planTitle, onClose }: {
 
         {/* Footer */}
         {!creating && (
-          <div className="px-6 py-4 border-t border-[#f3f4f6] flex-shrink-0">
+          <div className="px-6 py-4 border-t border-[#f3f4f6] shrink-0">
             <button onClick={() => { setCreating(true); setError('') }}
-              className="w-full flex items-center justify-center gap-1.5 h-9 rounded-[8px] border border-dashed border-[#d51520] text-[12px] font-semibold font-display text-[#d51520] hover:bg-[#fef2f2] transition-colors">
+              className="w-full flex items-center justify-center gap-1.5 h-9 rounded-8 border border-dashed border-[#d51520] text-[12px] font-semibold font-display text-[#d51520] hover:bg-[#fef2f2] transition-colors">
               <Add01Icon size={13} strokeWidth={2} /> Add Payment Option
             </button>
           </div>
@@ -1844,24 +1844,24 @@ function PricingTab({ programId }: { programId: string }) {
           {loading ? 'Loading…' : `${plans.length} pricing plan${plans.length !== 1 ? 's' : ''}`}
         </p>
         <button onClick={() => setShowCreate(true)}
-          className="flex items-center gap-1.5 h-9 px-4 bg-[#d51520] text-white rounded-[8px] text-[12px] font-semibold font-display hover:bg-[#b81119] transition-colors">
+          className="flex items-center gap-1.5 h-9 px-4 bg-[#d51520] text-white rounded-8 text-[12px] font-semibold font-display hover:bg-brix-red-hover transition-colors">
           <Add01Icon size={13} strokeWidth={2} /> New Plan
         </button>
       </div>
 
       {loading ? (
         <div className="flex flex-col gap-3">
-          {Array.from({ length: 2 }).map((_, i) => <div key={i} className="h-[88px] bg-[#f9fafb] rounded-[10px] animate-pulse" />)}
+          {Array.from({ length: 2 }).map((_, i) => <div key={i} className="h-[88px] bg-bg-hover rounded-10 animate-pulse" />)}
         </div>
       ) : plans.length === 0 ? (
         <div className="text-center py-16">
-          <div className="w-14 h-14 rounded-[12px] bg-[#f3f4f6] flex items-center justify-center mx-auto mb-4">
+          <div className="w-14 h-14 rounded-12 bg-[#f3f4f6] flex items-center justify-center mx-auto mb-4">
             <Invoice01Icon size={28} color="#9ca3af" strokeWidth={1.5} />
           </div>
-          <p className="text-[14px] font-semibold text-[#111827] font-display mb-1">No pricing plans yet</p>
+          <p className="text-[14px] font-semibold text-text-pri font-display mb-1">No pricing plans yet</p>
           <p className="text-[13px] text-[#4b5563] font-body max-w-[280px] mx-auto">Set up pricing so students can enrol in this programme</p>
           <button onClick={() => setShowCreate(true)}
-            className="mt-4 h-9 px-4 bg-[#d51520] text-white rounded-[8px] text-[12px] font-semibold font-display hover:bg-[#b81119] transition-colors">
+            className="mt-4 h-9 px-4 bg-[#d51520] text-white rounded-8 text-[12px] font-semibold font-display hover:bg-brix-red-hover transition-colors">
             Add Pricing Plan
           </button>
         </div>
@@ -1872,33 +1872,33 @@ function PricingTab({ programId }: { programId: string }) {
             const st  = plan.status ?? 'ACTIVE'
             const bds = plan.breakdowns ?? []
             return (
-              <div key={plan.id} className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] p-5">
+              <div key={plan.id} className="bg-white rounded-10 border border-[#eaecf0] shadow-xs p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-2 flex-wrap">
-                      <p className="text-[14px] font-semibold text-[#111827] font-display">{plan.title ?? '—'}</p>
-                      <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-display flex-shrink-0 ${PLAN_TYPE_BADGE[pt] ?? 'bg-[#f3f4f6] text-[#374151]'}`}>
+                      <p className="text-[14px] font-semibold text-text-pri font-display">{plan.title ?? '—'}</p>
+                      <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-display shrink-0 ${PLAN_TYPE_BADGE[pt] ?? 'bg-[#f3f4f6] text-[#374151]'}`}>
                         {pt.charAt(0) + pt.slice(1).toLowerCase()}
                       </span>
-                      <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-display flex-shrink-0 ${PLAN_STATUS_BADGE[st] ?? 'bg-[#f3f4f6] text-[#374151]'}`}>
+                      <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-display shrink-0 ${PLAN_STATUS_BADGE[st] ?? 'bg-[#f3f4f6] text-[#374151]'}`}>
                         {st.charAt(0) + st.slice(1).toLowerCase()}
                       </span>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-body flex-shrink-0 bg-[#f0f9ff] text-[#0369a1] border border-[#bae6fd]">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-body shrink-0 bg-status-info-bg text-[#0369a1] border border-[#bae6fd]">
                         Plan ID: {plan.id}
                       </span>
                     </div>
                     <div className="flex items-center gap-5 flex-wrap">
                       {bds.length === 0 ? (
-                        <span className="text-[12px] text-[#9ca3af] font-body">No prices set</span>
+                        <span className="text-[12px] text-text-mute font-body">No prices set</span>
                       ) : bds.map(bd => {
                         const base  = bd.basePrice  ?? bd.base_price
                         const final = bd.finalPrice ?? bd.final_price
                         return (
                           <div key={bd.id} className="flex items-center gap-1.5">
                             <span className="text-[11px] font-semibold text-[#4b5563] font-body">{bd.currency}</span>
-                            <span className="text-[14px] font-bold text-[#111827] font-display">{fmtAmt(final, bd.currency)}</span>
+                            <span className="text-[14px] font-bold text-text-pri font-display">{fmtAmt(final, bd.currency)}</span>
                             {base !== undefined && base !== final && (
-                              <span className="text-[11px] text-[#9ca3af] font-body line-through">{fmtAmt(base, bd.currency)}</span>
+                              <span className="text-[11px] text-text-mute font-body line-through">{fmtAmt(base, bd.currency)}</span>
                             )}
                           </div>
                         )
@@ -1911,7 +1911,7 @@ function PricingTab({ programId }: { programId: string }) {
                           <button
                             key={bd.id}
                             onClick={() => setPayOptTarget({ planId: plan.id, breakdown: bd, planTitle: plan.title ?? '' })}
-                            className="flex items-center gap-1.5 h-7 px-2.5 rounded-[6px] border border-[#e5e7eb] text-[11px] font-semibold font-display text-[#374151] hover:bg-[#f9fafb] hover:border-[#d51520] hover:text-[#d51520] transition-colors"
+                            className="flex items-center gap-1.5 h-7 px-2.5 rounded-6 border border-border-def text-[11px] font-semibold font-display text-[#374151] hover:bg-bg-hover hover:border-[#d51520] hover:text-[#d51520] transition-colors"
                           >
                             <Payment01Icon size={11} strokeWidth={1.5} />
                             {bd.currency} Payment Options
@@ -1920,13 +1920,13 @@ function PricingTab({ programId }: { programId: string }) {
                       </div>
                     )}
                   </div>
-                  <div className="flex items-center gap-1 flex-shrink-0">
+                  <div className="flex items-center gap-1 shrink-0">
                     <button onClick={() => setEditPlan(plan)}
-                      className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6] transition-colors" title="Edit plan">
+                      className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6] transition-colors" title="Edit plan">
                       <PencilEdit01Icon size={13} color="#4b5563" strokeWidth={1.5} />
                     </button>
                     <button onClick={() => { setDeleteError(''); setDeletePlan(plan) }}
-                      className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#fef2f2] transition-colors" title="Delete plan">
+                      className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#fef2f2] transition-colors" title="Delete plan">
                       <Delete01Icon size={13} color="#d51520" strokeWidth={1.5} />
                     </button>
                   </div>
@@ -1956,12 +1956,12 @@ function PricingTab({ programId }: { programId: string }) {
       )}
 
       {deletePlan && (
-        <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/40 px-4" onClick={() => setDeletePlan(null)}>
+        <div className="fixed inset-0 z-999 flex items-center justify-center bg-black/40 px-4" onClick={() => setDeletePlan(null)}>
           <div className="bg-white rounded-[14px] shadow-xl w-full max-w-[400px] p-6" onClick={e => e.stopPropagation()}>
             <div className="w-10 h-10 rounded-full bg-[#fef2f2] flex items-center justify-center mb-4">
               <Delete01Icon size={18} color="#d51520" strokeWidth={1.5} />
             </div>
-            <h2 className="text-[15px] font-bold text-[#111827] font-display mb-1">Delete Pricing Plan?</h2>
+            <h2 className="text-[15px] font-bold text-text-pri font-display mb-1">Delete Pricing Plan?</h2>
             <p className="text-[13px] text-[#4b5563] font-body mb-5">
               <span className="font-semibold text-[#374151]">{deletePlan.title}</span> and all its price breakdowns will be permanently deleted.
             </p>
@@ -1972,9 +1972,9 @@ function PricingTab({ programId }: { programId: string }) {
             )}
             <div className="flex gap-2">
               <button onClick={() => setDeletePlan(null)}
-                className="flex-1 h-10 rounded-[8px] border border-[#e5e7eb] text-[13px] font-medium font-body hover:bg-[#f9fafb] transition-colors">Cancel</button>
+                className="flex-1 h-10 rounded-8 border border-border-def text-[13px] font-medium font-body hover:bg-bg-hover transition-colors">Cancel</button>
               <button onClick={doDelete} disabled={deleting}
-                className="flex-1 h-10 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-60 flex items-center justify-center gap-2">
+                className="flex-1 h-10 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-60 flex items-center justify-center gap-2">
                 {deleting && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
                 Delete
               </button>
@@ -2009,9 +2009,9 @@ function GeneralTab({ program, loading }: { program: Program | null; loading: bo
   }
 
   const PROG_STATUS: Record<string, string> = {
-    ACTIVE:    'bg-[#ecfdf3] text-[#027a48]',
-    PUBLISHED: 'bg-[#ecfdf3] text-[#027a48]',
-    DRAFT:     'bg-[#fffbeb] text-[#b45309]',
+    ACTIVE:    'bg-status-success-bg text-[#027a48]',
+    PUBLISHED: 'bg-status-success-bg text-[#027a48]',
+    DRAFT:     'bg-status-warning-bg text-[#b45309]',
     INACTIVE:  'bg-[#f3f4f6] text-[#4b5563]',
     ARCHIVED:  'bg-[#f3f4f6] text-[#4b5563]',
   }
@@ -2054,12 +2054,12 @@ function GeneralTab({ program, loading }: { program: Program | null; loading: bo
     <div className="p-8 flex flex-col gap-6 max-w-[900px]">
 
       {/* Overview */}
-      <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] p-6">
+      <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs p-6">
         <div className="flex items-start gap-4 mb-3">
           <div className="flex-1 min-w-0">
             {loading
               ? <div className="h-6 w-72 bg-[#f3f4f6] rounded animate-pulse mb-2" />
-              : <h2 className="text-[20px] font-bold text-[#111827] font-display leading-snug">{program?.title ?? '—'}</h2>
+              : <h2 className="text-[20px] font-bold text-text-pri font-display leading-snug">{program?.title ?? '—'}</h2>
             }
             {loading
               ? <div className="h-4 w-64 bg-[#f3f4f6] rounded animate-pulse mt-2" />
@@ -2069,7 +2069,7 @@ function GeneralTab({ program, loading }: { program: Program | null; loading: bo
             }
           </div>
           {!loading && program?.status && (
-            <div className="flex items-center gap-2 flex-shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               {program.type && (
                 <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold font-display bg-[#eff6ff] text-[#1d4ed8]">
                   {program.type}
@@ -2084,7 +2084,7 @@ function GeneralTab({ program, loading }: { program: Program | null; loading: bo
 
         <div className="h-px bg-[#f3f4f6] my-4" />
 
-        <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#9ca3af] font-display mb-2">Description</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-text-mute font-display mb-2">Description</p>
         {loading
           ? <div className="flex flex-col gap-2">{[300, 260, 200].map((w, i) => <div key={i} className="h-4 bg-[#f3f4f6] rounded animate-pulse" style={{ width: w }} />)}</div>
           : <p className="text-[14px] text-[#374151] font-body leading-[1.7]">{program?.description || 'No description provided.'}</p>
@@ -2111,29 +2111,29 @@ function GeneralTab({ program, loading }: { program: Program | null; loading: bo
       </div>
 
       {/* Details grid */}
-      <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] p-6">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#9ca3af] font-display mb-4">Programme Details</p>
+      <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs p-6">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-text-mute font-display mb-4">Programme Details</p>
         <div className="grid grid-cols-2 gap-x-10 gap-y-4">
           {details.map(f => (
             <div key={f.label}>
-              <p className="text-[11px] font-semibold text-[#9ca3af] font-display uppercase tracking-[0.05em] mb-0.5">{f.label}</p>
-              {loading ? sk(100) : <p className="text-[14px] font-medium text-[#111827] font-body">{f.value || '—'}</p>}
+              <p className="text-[11px] font-semibold text-text-mute font-display uppercase tracking-[0.05em] mb-0.5">{f.label}</p>
+              {loading ? sk(100) : <p className="text-[14px] font-medium text-text-pri font-body">{f.value || '—'}</p>}
             </div>
           ))}
         </div>
       </div>
 
       {/* Pricing */}
-      <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] p-6">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#9ca3af] font-display mb-4">Pricing</p>
+      <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs p-6">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-text-mute font-display mb-4">Pricing</p>
         {loading ? (
           <div className="grid grid-cols-4 gap-6">{[1,2,3,4].map(i => <div key={i} className="h-10 bg-[#f3f4f6] rounded animate-pulse" />)}</div>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {pricing.map(p => (
               <div key={p.label}>
-                <p className="text-[11px] font-semibold text-[#9ca3af] font-display uppercase tracking-[0.05em] mb-0.5">{p.label}</p>
-                <p className="text-[18px] font-bold text-[#111827] font-display leading-tight">{p.value}</p>
+                <p className="text-[11px] font-semibold text-text-mute font-display uppercase tracking-[0.05em] mb-0.5">{p.label}</p>
+                <p className="text-[18px] font-bold text-text-pri font-display leading-tight">{p.value}</p>
               </div>
             ))}
           </div>
@@ -2142,12 +2142,12 @@ function GeneralTab({ program, loading }: { program: Program | null; loading: bo
 
       {/* Content summary */}
       {(!loading && contentStats.length > 0) && (
-        <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] p-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#9ca3af] font-display mb-4">Content Summary</p>
+        <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs p-6">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-text-mute font-display mb-4">Content Summary</p>
           <div className="flex flex-wrap gap-3">
             {contentStats.map(s => (
-              <div key={s.label} className="flex items-center gap-2 px-4 py-2 bg-[#f9fafb] border border-[#f3f4f6] rounded-[8px]">
-                <span className="text-[20px] font-bold text-[#111827] font-display leading-none">{s.count}</span>
+              <div key={s.label} className="flex items-center gap-2 px-4 py-2 bg-bg-hover border border-[#f3f4f6] rounded-8">
+                <span className="text-[20px] font-bold text-text-pri font-display leading-none">{s.count}</span>
                 <span className="text-[12px] text-[#4b5563] font-body">{s.label}</span>
               </div>
             ))}
@@ -2209,7 +2209,7 @@ function parseAdmissionPeriod(str?: string): { start: string; end: string } {
 }
 
 const COHORT_STATUS_STYLE: Record<string, string> = {
-  OPEN:     'bg-[#ecfdf3] text-[#027a48]',
+  OPEN:     'bg-status-success-bg text-[#027a48]',
   UPCOMING: 'bg-[#eff6ff] text-[#1d4ed8]',
   CLOSED:   'bg-[#f3f4f6] text-[#4b5563]',
 }
@@ -2232,7 +2232,7 @@ function CohortsTab({ programId }: { programId: string }) {
   const [deleting, setDeleting]       = useState(false)
   const [formError, setFormError]     = useState('')
 
-  const clsInput = 'w-full h-10 px-3 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 bg-white'
+  const clsInput = 'w-full h-10 px-3 border border-border-def rounded-6 text-[13px] font-body outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 bg-white'
 
   function setF(k: string, v: string) { setForm(p => ({ ...p, [k]: v })) }
 
@@ -2368,10 +2368,10 @@ function CohortsTab({ programId }: { programId: string }) {
   }
 
   const cohortFormModal = (isEdit: boolean) => (
-    <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/40 px-4" onClick={() => { if (isEdit) { setEditCohort(null) } else { setShowCreate(false) } }}>
+    <div className="fixed inset-0 z-999 flex items-center justify-center bg-black/40 px-4" onClick={() => { if (isEdit) { setEditCohort(null) } else { setShowCreate(false) } }}>
       <div className="bg-white rounded-[14px] shadow-xl w-full max-w-[540px] overflow-hidden" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-[#f3f4f6]">
-          <h2 className="text-[15px] font-bold text-[#111827] font-display">{isEdit ? 'Edit Cohort' : 'New Cohort'}</h2>
+          <h2 className="text-[15px] font-bold text-text-pri font-display">{isEdit ? 'Edit Cohort' : 'New Cohort'}</h2>
           <button type="button" onClick={() => { if (isEdit) { setEditCohort(null) } else { setShowCreate(false) } }} className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#f3f4f6]">
             <Cancel01Icon size={15} color="#4b5563" strokeWidth={1.5} />
           </button>
@@ -2384,7 +2384,7 @@ function CohortsTab({ programId }: { programId: string }) {
               placeholder="AI Prompt Engineering — Cohort 3" className={clsInput} />
           </div>
           <div>
-            <label className="block text-[13px] font-medium text-[#374151] font-body mb-1.5">Description <span className="text-[#9ca3af] font-normal">(optional)</span></label>
+            <label className="block text-[13px] font-medium text-[#374151] font-body mb-1.5">Description <span className="text-text-mute font-normal">(optional)</span></label>
             <textarea value={form.description} onChange={e => setF('description', e.target.value)}
               rows={2} placeholder="Brief overview of what this cohort covers…"
               className={`${clsInput} h-auto resize-none py-2.5`} />
@@ -2393,11 +2393,11 @@ function CohortsTab({ programId }: { programId: string }) {
             <label className="block text-[13px] font-medium text-[#374151] font-body mb-1.5">Cohort Dates</label>
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <p className="text-[11px] text-[#9ca3af] font-body mb-1">Start date</p>
+                <p className="text-[11px] text-text-mute font-body mb-1">Start date</p>
                 <input type="date" value={form.start_date} onChange={e => handleCohortStartDate(e.target.value)} className={clsInput} />
               </div>
               <div>
-                <p className="text-[11px] text-[#9ca3af] font-body mb-1">Duration (weeks)</p>
+                <p className="text-[11px] text-text-mute font-body mb-1">Duration (weeks)</p>
                 <input
                   type="text" inputMode="numeric" value={durationWeeks}
                   onChange={e => handleCohortDurationWeeks(e.target.value)}
@@ -2406,28 +2406,28 @@ function CohortsTab({ programId }: { programId: string }) {
                 />
               </div>
               <div>
-                <p className="text-[11px] text-[#9ca3af] font-body mb-1">
-                  End date {durationWeeks && form.end_date && <span className="text-[#12b76a]">· auto</span>}
+                <p className="text-[11px] text-text-mute font-body mb-1">
+                  End date {durationWeeks && form.end_date && <span className="text-status-success">· auto</span>}
                 </p>
                 <input type="date" value={form.end_date} onChange={e => setF('end_date', e.target.value)} className={clsInput} />
               </div>
             </div>
           </div>
           <div>
-            <label className="block text-[13px] font-medium text-[#374151] font-body mb-1.5">Admission Period <span className="text-[#9ca3af] font-normal">(optional)</span></label>
+            <label className="block text-[13px] font-medium text-[#374151] font-body mb-1.5">Admission Period <span className="text-text-mute font-normal">(optional)</span></label>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <p className="text-[11px] text-[#9ca3af] font-body mb-1">From</p>
+                <p className="text-[11px] text-text-mute font-body mb-1">From</p>
                 <input type="date" value={form.admission_start} onChange={e => setF('admission_start', e.target.value)} className={clsInput} />
               </div>
               <div>
-                <p className="text-[11px] text-[#9ca3af] font-body mb-1">To</p>
+                <p className="text-[11px] text-text-mute font-body mb-1">To</p>
                 <input type="date" value={form.admission_end} onChange={e => setF('admission_end', e.target.value)} className={clsInput} />
               </div>
             </div>
             {formatAdmissionPeriod(form.admission_start, form.admission_end) && (
               <p className="mt-1.5 text-[11px] text-[#4b5563] font-body">
-                Preview: <span className="font-semibold text-[#111827]">{formatAdmissionPeriod(form.admission_start, form.admission_end)}</span>
+                Preview: <span className="font-semibold text-text-pri">{formatAdmissionPeriod(form.admission_start, form.admission_end)}</span>
               </p>
             )}
           </div>
@@ -2440,7 +2440,7 @@ function CohortsTab({ programId }: { programId: string }) {
                 ))}
               </select>
               {isEdit && (
-                <p className="mt-1 text-[11px] text-[#9ca3af] font-body">To close a cohort, use the Closure tab on the cohort page.</p>
+                <p className="mt-1 text-[11px] text-text-mute font-body">To close a cohort, use the Closure tab on the cohort page.</p>
               )}
             </div>
             <div>
@@ -2474,9 +2474,9 @@ function CohortsTab({ programId }: { programId: string }) {
           )}
           <div className="flex gap-2 pt-1">
             <button type="button" onClick={() => { if (isEdit) { setEditCohort(null) } else { setShowCreate(false) } }}
-              className="flex-1 h-10 rounded-[8px] border border-[#e5e7eb] text-[13px] font-body hover:bg-[#f9fafb]">Cancel</button>
+              className="flex-1 h-10 rounded-8 border border-border-def text-[13px] font-body hover:bg-bg-hover">Cancel</button>
             <button type="submit" disabled={saving}
-              className="flex-1 h-10 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-60 flex items-center justify-center gap-2">
+              className="flex-1 h-10 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-60 flex items-center justify-center gap-2">
               {saving && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
               {isEdit ? 'Save Changes' : 'Create Cohort'}
             </button>
@@ -2493,7 +2493,7 @@ function CohortsTab({ programId }: { programId: string }) {
           {loading ? 'Loading…' : `${cohorts.length} cohort${cohorts.length !== 1 ? 's' : ''}`}
         </p>
         <button onClick={() => { setForm({ program_id: programId, title: '', start_date: '', end_date: '', status: 'UPCOMING', max_students: '30', learning_format: '', frequency: '', description: '', admission_start: '', admission_end: '' }); setDurationWeeks(''); setFormError(''); setShowCreate(true) }}
-          className="flex items-center gap-1.5 h-9 px-4 bg-[#d51520] text-white rounded-[8px] text-[12px] font-semibold font-display hover:bg-[#b81119] transition-colors">
+          className="flex items-center gap-1.5 h-9 px-4 bg-[#d51520] text-white rounded-8 text-[12px] font-semibold font-display hover:bg-brix-red-hover transition-colors">
           <Add01Icon size={13} strokeWidth={2} /> New Cohort
         </button>
       </div>
@@ -2501,17 +2501,17 @@ function CohortsTab({ programId }: { programId: string }) {
       {loading ? (
         <div className="flex flex-col gap-2">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="h-14 bg-[#f9fafb] rounded-[8px] animate-pulse" />
+            <div key={i} className="h-14 bg-bg-hover rounded-8 animate-pulse" />
           ))}
         </div>
       ) : cohorts.length === 0 ? (
         <div className="text-center py-16">
           <BookOpen01Icon size={28} color="#e5e7eb" strokeWidth={1.5} className="mx-auto mb-3" />
-          <p className="text-[14px] font-semibold text-[#111827] font-display">No cohorts yet</p>
+          <p className="text-[14px] font-semibold text-text-pri font-display">No cohorts yet</p>
           <p className="text-[13px] text-[#4b5563] font-body mt-1">Create the first cohort for this programme</p>
         </div>
       ) : (
-        <div className="rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] overflow-hidden bg-white">
+        <div className="rounded-10 border border-[#eaecf0] shadow-xs overflow-hidden bg-white">
           <Table>
             <TableHeader>
               <TableRow>
@@ -2526,7 +2526,7 @@ function CohortsTab({ programId }: { programId: string }) {
                   onClick={() => router.push(`/admin/cohorts/${c.id}?programId=${programId}`)}
                   className="cursor-pointer">
                   <TableCell>
-                    <p className="text-[13px] font-semibold text-[#111827] font-display">{c.title}</p>
+                    <p className="text-[13px] font-semibold text-text-pri font-display">{c.title}</p>
                   </TableCell>
                   <TableCell>
                     {c.status
@@ -2538,18 +2538,18 @@ function CohortsTab({ programId }: { programId: string }) {
                   </TableCell>
                   <TableCell className="text-[13px] text-[#4b5563] font-body">{formatDate(c.start_date)}</TableCell>
                   <TableCell className="text-[13px] text-[#4b5563] font-body">{formatDate(c.end_date)}</TableCell>
-                  <TableCell className="text-[13px] font-medium text-[#111827] font-body">
+                  <TableCell className="text-[13px] font-medium text-text-pri font-body">
                     {c.total_students ?? c.enrolled_count ?? 0} / {c.max_students ?? '—'}
                   </TableCell>
                   <TableCell onClick={e => e.stopPropagation()}>
                     <div className="flex items-center justify-end gap-1">
                       <button onClick={() => openEdit(c)}
-                        className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6] transition-colors"
+                        className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6] transition-colors"
                         title="Edit cohort">
                         <PencilEdit01Icon size={13} color="#4b5563" strokeWidth={1.5} />
                       </button>
                       <button onClick={() => setDeleteCohort(c)}
-                        className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#fef2f2] transition-colors"
+                        className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#fef2f2] transition-colors"
                         title="Delete cohort">
                         <Delete01Icon size={13} color="#d51520" strokeWidth={1.5} />
                       </button>
@@ -2567,12 +2567,12 @@ function CohortsTab({ programId }: { programId: string }) {
 
       {/* Delete cohort confirm */}
       {deleteCohort && (
-        <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/40 px-4" onClick={() => setDeleteCohort(null)}>
+        <div className="fixed inset-0 z-999 flex items-center justify-center bg-black/40 px-4" onClick={() => setDeleteCohort(null)}>
           <div className="bg-white rounded-[14px] shadow-xl w-full max-w-[400px] p-6" onClick={e => e.stopPropagation()}>
             <div className="w-10 h-10 rounded-full bg-[#fef2f2] flex items-center justify-center mb-4">
               <Delete01Icon size={18} color="#d51520" strokeWidth={1.5} />
             </div>
-            <h2 className="text-[15px] font-bold text-[#111827] font-display mb-1">Delete Cohort?</h2>
+            <h2 className="text-[15px] font-bold text-text-pri font-display mb-1">Delete Cohort?</h2>
             <p className="text-[13px] text-[#4b5563] font-body mb-5">
               <span className="font-semibold text-[#374151]">{deleteCohort.title}</span> will be permanently deleted. This cannot be undone.
             </p>
@@ -2583,11 +2583,11 @@ function CohortsTab({ programId }: { programId: string }) {
             )}
             <div className="flex gap-2">
               <button onClick={() => setDeleteCohort(null)}
-                className="flex-1 h-10 rounded-[8px] border border-[#e5e7eb] text-[13px] font-medium font-body hover:bg-[#f9fafb] transition-colors">
+                className="flex-1 h-10 rounded-8 border border-border-def text-[13px] font-medium font-body hover:bg-bg-hover transition-colors">
                 Cancel
               </button>
               <button onClick={doDeleteCohort} disabled={deleting}
-                className="flex-1 h-10 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-60 flex items-center justify-center gap-2">
+                className="flex-1 h-10 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-60 flex items-center justify-center gap-2">
                 {deleting && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
                 Delete
               </button>
@@ -2683,18 +2683,18 @@ function AccessFeeTab({ programId, program, onProgramUpdated }: {
   return (
     <div className="p-8 max-w-[720px] mx-auto space-y-6">
       {/* Header / toggle */}
-      <div className="bg-white border border-[#f3f4f6] rounded-[12px] p-6">
+      <div className="bg-white border border-[#f3f4f6] rounded-12 p-6">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h3 className="text-[15px] font-bold text-[#111827] font-display">Access Fee</h3>
-            <p className="text-[13px] text-[#6b7280] font-body mt-1">
+            <h3 className="text-[15px] font-bold text-text-pri font-display">Access Fee</h3>
+            <p className="text-[13px] text-text-sec font-body mt-1">
               Charge a one-time registration fee. Prospects pay, get portal access, and see a locked dashboard until full tuition is paid.
             </p>
           </div>
           <button
             onClick={() => handleToggle(!enabled)}
-            className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none ${
-              enabled ? 'bg-[#d51520]' : 'bg-[#e5e7eb]'
+            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-hidden ${
+              enabled ? 'bg-[#d51520]' : 'bg-border-def'
             }`}
           >
             <span className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
@@ -2703,64 +2703,64 @@ function AccessFeeTab({ programId, program, onProgramUpdated }: {
           </button>
         </div>
         {!enabled && (
-          <div className="mt-4 flex items-center gap-2 bg-[#fffbeb] border border-[#fde68a] rounded-[8px] px-4 py-3">
-            <AlertCircleIcon size={14} strokeWidth={1.5} className="text-[#b45309] flex-shrink-0" />
+          <div className="mt-4 flex items-center gap-2 bg-status-warning-bg border border-[#fde68a] rounded-8 px-4 py-3">
+            <AlertCircleIcon size={14} strokeWidth={1.5} className="text-[#b45309] shrink-0" />
             <p className="text-[12px] text-[#b45309] font-body">Access fee is disabled. Enable it to start accepting registrations for this programme.</p>
           </div>
         )}
       </div>
 
       {/* Fee amounts */}
-      <div className="bg-white border border-[#f3f4f6] rounded-[12px] p-6 space-y-5">
-        <h4 className="text-[11px] font-bold text-[#9ca3af] font-display uppercase tracking-widest">Fee Amounts</h4>
+      <div className="bg-white border border-[#f3f4f6] rounded-12 p-6 space-y-5">
+        <h4 className="text-[11px] font-bold text-text-mute font-display uppercase tracking-widest">Fee Amounts</h4>
         <div className="grid grid-cols-2 gap-4">
           <div>
             <label className="block text-[12px] font-semibold text-[#374151] font-display mb-1.5">NGN Amount</label>
             <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[13px] text-[#9ca3af] font-body select-none">₦</span>
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[13px] text-text-mute font-body select-none">₦</span>
               <input
                 type="text"
                 value={fmtInputNum(ngnAmount)}
                 onChange={e => setNgn(stripInputNum(e.target.value))}
                 placeholder="50,000"
-                className="w-full h-10 pl-7 pr-3 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
+                className="w-full h-10 pl-7 pr-3 border border-border-def rounded-8 text-[13px] font-body text-text-pri focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
               />
             </div>
-            <p className="mt-1 text-[11px] text-[#9ca3af] font-body">Processed via Paystack</p>
+            <p className="mt-1 text-[11px] text-text-mute font-body">Processed via Paystack</p>
           </div>
           <div>
             <label className="block text-[12px] font-semibold text-[#374151] font-display mb-1.5">USD Amount</label>
             <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[13px] text-[#9ca3af] font-body select-none">$</span>
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[13px] text-text-mute font-body select-none">$</span>
               <input
                 type="text"
                 value={fmtInputNum(usdAmount)}
                 onChange={e => setUsd(stripInputNum(e.target.value))}
                 placeholder="30"
-                className="w-full h-10 pl-7 pr-3 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
+                className="w-full h-10 pl-7 pr-3 border border-border-def rounded-8 text-[13px] font-body text-text-pri focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
               />
             </div>
-            <p className="mt-1 text-[11px] text-[#9ca3af] font-body">Processed via Stripe</p>
+            <p className="mt-1 text-[11px] text-text-mute font-body">Processed via Stripe</p>
           </div>
         </div>
       </div>
 
       {/* Terms */}
-      <div className="bg-white border border-[#f3f4f6] rounded-[12px] p-6 space-y-4">
+      <div className="bg-white border border-[#f3f4f6] rounded-12 p-6 space-y-4">
         <div>
-          <h4 className="text-[11px] font-bold text-[#9ca3af] font-display uppercase tracking-widest">Terms & Conditions</h4>
-          <p className="text-[12px] text-[#9ca3af] font-body mt-0.5">Displayed to the prospect on the registration page before payment.</p>
+          <h4 className="text-[11px] font-bold text-text-mute font-display uppercase tracking-widest">Terms & Conditions</h4>
+          <p className="text-[12px] text-text-mute font-body mt-0.5">Displayed to the prospect on the registration page before payment.</p>
         </div>
         <textarea
           value={terms}
           onChange={e => setTerms(e.target.value)}
           rows={6}
           placeholder="By paying this access fee, you confirm that you understand..."
-          className="w-full px-4 py-3 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body text-[#111827] placeholder-[#9ca3af] resize-none focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
+          className="w-full px-4 py-3 border border-border-def rounded-8 text-[13px] font-body text-text-pri placeholder-text-mute resize-none focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
         />
         {terms && (
-          <div className="bg-[#f9fafb] border border-[#e5e7eb] rounded-[8px] p-4">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-[#9ca3af] font-display mb-2">Preview — what the prospect reads</p>
+          <div className="bg-bg-hover border border-border-def rounded-8 p-4">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-text-mute font-display mb-2">Preview — what the prospect reads</p>
             <p className="text-[13px] text-[#374151] font-body leading-relaxed whitespace-pre-wrap">{terms}</p>
           </div>
         )}
@@ -2768,21 +2768,21 @@ function AccessFeeTab({ programId, program, onProgramUpdated }: {
 
       {/* Registration link */}
       {pageKey && (
-        <div className="bg-white border border-[#f3f4f6] rounded-[12px] p-6 space-y-3">
-          <h4 className="text-[11px] font-bold text-[#9ca3af] font-display uppercase tracking-widest">Registration Link</h4>
-          <p className="text-[12px] text-[#6b7280] font-body">
+        <div className="bg-white border border-[#f3f4f6] rounded-12 p-6 space-y-3">
+          <h4 className="text-[11px] font-bold text-text-mute font-display uppercase tracking-widest">Registration Link</h4>
+          <p className="text-[12px] text-text-sec font-body">
             This link registers people for{' '}
-            <span className="font-semibold text-[#111827]">{program?.title}</span>.
+            <span className="font-semibold text-text-pri">{program?.title}</span>.
             Share it to start accepting registrations.
           </p>
           <div className="flex items-center gap-2">
-            <div className="flex-1 flex items-center gap-2 h-10 px-3 bg-[#f9fafb] border border-[#e5e7eb] rounded-[8px] min-w-0">
-              <Link01Icon size={13} strokeWidth={1.5} className="text-[#9ca3af] flex-shrink-0" />
+            <div className="flex-1 flex items-center gap-2 h-10 px-3 bg-bg-hover border border-border-def rounded-8 min-w-0">
+              <Link01Icon size={13} strokeWidth={1.5} className="text-text-mute shrink-0" />
               <span className="text-[12px] text-[#374151] font-body truncate flex-1">{accessFeeLink}</span>
             </div>
             <button
               onClick={copyLink}
-              className="flex items-center gap-1.5 h-10 px-4 border border-[#e5e7eb] rounded-[8px] text-[12px] font-semibold font-display text-[#374151] hover:bg-[#f9fafb] transition-colors flex-shrink-0"
+              className="flex items-center gap-1.5 h-10 px-4 border border-border-def rounded-8 text-[12px] font-semibold font-display text-[#374151] hover:bg-bg-hover transition-colors shrink-0"
             >
               {copied
                 ? <CheckmarkCircle01Icon size={13} strokeWidth={1.5} className="text-[#16a34a]" />
@@ -2795,8 +2795,8 @@ function AccessFeeTab({ programId, program, onProgramUpdated }: {
 
       {/* Error */}
       {error && (
-        <div className="flex items-center gap-2 bg-[#fef2f2] border border-[#fecaca] rounded-[8px] px-4 py-3">
-          <AlertCircleIcon size={14} strokeWidth={1.5} className="text-[#d51520] flex-shrink-0" />
+        <div className="flex items-center gap-2 bg-[#fef2f2] border border-brix-red-border rounded-8 px-4 py-3">
+          <AlertCircleIcon size={14} strokeWidth={1.5} className="text-[#d51520] shrink-0" />
           <p className="text-[12px] text-[#d51520] font-body">{error}</p>
         </div>
       )}
@@ -2806,7 +2806,7 @@ function AccessFeeTab({ programId, program, onProgramUpdated }: {
         <button
           onClick={() => handleSave()}
           disabled={saving}
-          className="flex items-center gap-2 h-10 px-6 bg-[#d51520] text-white rounded-[8px] text-[13px] font-semibold font-display hover:bg-[#b81119] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex items-center gap-2 h-10 px-6 bg-[#d51520] text-white rounded-8 text-[13px] font-semibold font-display hover:bg-brix-red-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {saving && <Loading01Icon size={14} strokeWidth={2} className="animate-spin" />}
           {saving ? 'Saving…' : 'Save changes'}
@@ -2817,21 +2817,21 @@ function AccessFeeTab({ programId, program, onProgramUpdated }: {
       {showDisableConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4" onClick={() => setShowDisableConfirm(false)}>
           <div className="bg-white rounded-[14px] shadow-xl w-full max-w-[440px] p-6" onClick={e => e.stopPropagation()}>
-            <h3 className="text-[15px] font-bold text-[#111827] font-display mb-2">Disable access fee?</h3>
-            <p className="text-[13px] text-[#6b7280] font-body mb-6">
+            <h3 className="text-[15px] font-bold text-text-pri font-display mb-2">Disable access fee?</h3>
+            <p className="text-[13px] text-text-sec font-body mb-6">
               This will stop accepting new registrations via the link. Existing payment records are preserved and will not be affected.
             </p>
             <div className="flex gap-3 justify-end">
               <button
                 onClick={() => setShowDisableConfirm(false)}
-                className="h-9 px-4 border border-[#e5e7eb] rounded-[8px] text-[13px] font-semibold font-display text-[#374151] hover:bg-[#f9fafb] transition-colors"
+                className="h-9 px-4 border border-border-def rounded-8 text-[13px] font-semibold font-display text-[#374151] hover:bg-bg-hover transition-colors"
               >
                 Cancel
               </button>
               <button
                 onClick={() => handleSave(false)}
                 disabled={saving}
-                className="flex items-center gap-2 h-9 px-4 bg-[#d51520] text-white rounded-[8px] text-[13px] font-semibold font-display hover:bg-[#b81119] transition-colors disabled:opacity-50"
+                className="flex items-center gap-2 h-9 px-4 bg-[#d51520] text-white rounded-8 text-[13px] font-semibold font-display hover:bg-brix-red-hover transition-colors disabled:opacity-50"
               >
                 {saving && <Loading01Icon size={14} strokeWidth={2} className="animate-spin" />}
                 Disable
@@ -2960,15 +2960,15 @@ export default function ProgramDetailPage() {
   return (
     <div className="flex flex-col h-screen overflow-hidden">
       {/* Top bar */}
-      <div className="flex items-center gap-3 px-6 py-4 bg-white border-b border-[#f3f4f6] flex-shrink-0">
+      <div className="flex items-center gap-3 px-6 py-4 bg-white border-b border-[#f3f4f6] shrink-0">
         <button onClick={() => router.push('/admin/programs')}
-          className="w-8 h-8 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6] transition-colors">
+          className="w-8 h-8 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6] transition-colors">
           <ArrowLeft01Icon size={16} color="#374151" strokeWidth={1.5} />
         </button>
         <div className="flex-1 min-w-0">
           {loading
             ? <div className="h-5 w-48 bg-[#f3f4f6] rounded animate-pulse" />
-            : <h1 className="text-[16px] font-bold text-[#111827] font-display truncate">{program?.title ?? 'Programme'}</h1>
+            : <h1 className="text-[16px] font-bold text-text-pri font-display truncate">{program?.title ?? 'Programme'}</h1>
           }
           <p className="text-[13px] text-[#4b5563] font-body mt-0.5">
             {activeTab === 'General'            ? 'Overview and programme details'
@@ -2980,14 +2980,14 @@ export default function ProgramDetailPage() {
         </div>
         {activeTab === 'General Curriculum' && (
           <button onClick={openAddMod}
-            className="flex items-center gap-2 h-9 px-4 bg-[#d51520] text-white rounded-[8px] text-[12px] font-semibold font-display hover:bg-[#b81119] transition-colors">
+            className="flex items-center gap-2 h-9 px-4 bg-[#d51520] text-white rounded-8 text-[12px] font-semibold font-display hover:bg-brix-red-hover transition-colors">
             <Add01Icon size={14} strokeWidth={2} /> Add Module
           </button>
         )}
       </div>
 
       {/* Tab bar */}
-      <div className="flex items-center gap-1 px-6 bg-white border-b border-[#f3f4f6] flex-shrink-0">
+      <div className="flex items-center gap-1 px-6 bg-white border-b border-[#f3f4f6] shrink-0">
         {(['General', 'Cohorts', 'Pricing', 'Access Fee', 'General Curriculum'] as PageTab[]).map(tab => (
           <button key={tab} onClick={() => setActiveTab(tab)}
             className={`flex items-center gap-1.5 px-4 py-3 text-[13px] font-semibold font-display border-b-2 transition-colors ${
@@ -3005,25 +3005,25 @@ export default function ProgramDetailPage() {
 
       {/* Tab content */}
       {activeTab === 'General' && (
-        <div className="flex-1 overflow-y-auto bg-[#f9fafb]">
+        <div className="flex-1 overflow-y-auto bg-bg-hover">
           <GeneralTab program={program} loading={loading} />
         </div>
       )}
 
       {activeTab === 'Cohorts' && (
-        <div className="flex-1 overflow-y-auto bg-[#f9fafb]">
+        <div className="flex-1 overflow-y-auto bg-bg-hover">
           <CohortsTab programId={programId} />
         </div>
       )}
 
       {activeTab === 'Pricing' && (
-        <div className="flex-1 overflow-y-auto bg-[#f9fafb]">
+        <div className="flex-1 overflow-y-auto bg-bg-hover">
           <PricingTab programId={programId} />
         </div>
       )}
 
       {activeTab === 'Access Fee' && (
-        <div className="flex-1 overflow-y-auto bg-[#f9fafb]">
+        <div className="flex-1 overflow-y-auto bg-bg-hover">
           <AccessFeeTab programId={programId} program={program} onProgramUpdated={setProgram} />
         </div>
       )}
@@ -3031,8 +3031,8 @@ export default function ProgramDetailPage() {
       {activeTab === 'General Curriculum' && (
         <div className="flex flex-1 overflow-hidden">
           {/* Left: module list */}
-          <div className={`${curriculumSidebarOpen ? 'w-[300px]' : 'w-10'} flex-shrink-0 bg-white border-r border-[#f3f4f6] overflow-hidden flex flex-col transition-[width] duration-200`}>
-            <div className="px-3 py-3 border-b border-[#f3f4f6] flex items-center justify-between flex-shrink-0 min-w-0">
+          <div className={`${curriculumSidebarOpen ? 'w-[300px]' : 'w-10'} shrink-0 bg-white border-r border-[#f3f4f6] overflow-hidden flex flex-col transition-[width] duration-200`}>
+            <div className="px-3 py-3 border-b border-[#f3f4f6] flex items-center justify-between shrink-0 min-w-0">
               {curriculumSidebarOpen && (
                 <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#4b5563] font-display truncate">
                   {modules.length} Module{modules.length !== 1 ? 's' : ''}
@@ -3040,7 +3040,7 @@ export default function ProgramDetailPage() {
               )}
               <button
                 onClick={() => setCurriculumSidebarOpen(v => !v)}
-                className="w-6 h-6 flex items-center justify-center rounded-[4px] hover:bg-[#f3f4f6] flex-shrink-0 ml-auto transition-colors"
+                className="w-6 h-6 flex items-center justify-center rounded-4 hover:bg-[#f3f4f6] shrink-0 ml-auto transition-colors"
                 title={curriculumSidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'}
               >
                 {curriculumSidebarOpen
@@ -3084,7 +3084,7 @@ export default function ProgramDetailPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4" onClick={closeModModal}>
           <div className="bg-white rounded-[14px] shadow-xl w-full max-w-[640px] overflow-hidden" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-[#f3f4f6]">
-              <h2 className="text-[15px] font-bold text-[#111827] font-display">
+              <h2 className="text-[15px] font-bold text-text-pri font-display">
                 {editMod ? 'Edit Module' : 'Add Module'}
               </h2>
               <button onClick={closeModModal} className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#f3f4f6]">
@@ -3100,31 +3100,31 @@ export default function ProgramDetailPage() {
                     className={inputCls} />
                 </Field>
                 <Field label="Description">
-                  <div className="border border-[#e5e7eb] rounded-[6px] overflow-hidden focus-within:ring-2 focus-within:ring-[#d51520]/20 focus-within:border-[#d51520]">
+                  <div className="border border-border-def rounded-6 overflow-hidden focus-within:ring-2 focus-within:ring-[#d51520]/20 focus-within:border-[#d51520]">
                     {/* Rich text toolbar */}
-                    <div className="flex items-center gap-0.5 px-2 py-1.5 border-b border-[#f3f4f6] bg-[#f9fafb]">
+                    <div className="flex items-center gap-0.5 px-2 py-1.5 border-b border-[#f3f4f6] bg-bg-hover">
                       <button type="button"
                         onMouseDown={e => { e.preventDefault(); document.execCommand('bold') }}
-                        className="w-7 h-7 rounded-[4px] hover:bg-[#e5e7eb] flex items-center justify-center text-[13px] font-bold text-[#374151] transition-colors"
+                        className="w-7 h-7 rounded-4 hover:bg-border-def flex items-center justify-center text-[13px] font-bold text-[#374151] transition-colors"
                         title="Bold">
                         B
                       </button>
                       <button type="button"
                         onMouseDown={e => { e.preventDefault(); document.execCommand('italic') }}
-                        className="w-7 h-7 rounded-[4px] hover:bg-[#e5e7eb] flex items-center justify-center text-[13px] italic text-[#374151] transition-colors"
+                        className="w-7 h-7 rounded-4 hover:bg-border-def flex items-center justify-center text-[13px] italic text-[#374151] transition-colors"
                         title="Italic">
                         I
                       </button>
-                      <div className="w-px h-4 bg-[#e5e7eb] mx-1" />
+                      <div className="w-px h-4 bg-border-def mx-1" />
                       <button type="button"
                         onMouseDown={e => { e.preventDefault(); document.execCommand('insertUnorderedList') }}
-                        className="w-7 h-7 rounded-[4px] hover:bg-[#e5e7eb] flex items-center justify-center text-[13px] text-[#374151] transition-colors"
+                        className="w-7 h-7 rounded-4 hover:bg-border-def flex items-center justify-center text-[13px] text-[#374151] transition-colors"
                         title="Bullet list">
                         ≡
                       </button>
                       <button type="button"
                         onMouseDown={e => { e.preventDefault(); document.execCommand('insertOrderedList') }}
-                        className="w-7 h-7 rounded-[4px] hover:bg-[#e5e7eb] flex items-center justify-center text-[12px] text-[#374151] transition-colors"
+                        className="w-7 h-7 rounded-4 hover:bg-border-def flex items-center justify-center text-[12px] text-[#374151] transition-colors"
                         title="Numbered list">
                         1.
                       </button>
@@ -3134,7 +3134,7 @@ export default function ProgramDetailPage() {
                       ref={descEditorRef}
                       contentEditable
                       suppressContentEditableWarning
-                      className="min-h-[140px] p-3 text-[13px] text-[#374151] font-body outline-none leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:mt-0.5 empty:before:content-[attr(data-placeholder)] empty:before:text-[#9ca3af]"
+                      className="min-h-[140px] p-3 text-[13px] text-[#374151] font-body outline-hidden leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:mt-0.5 empty:before:content-[attr(data-placeholder)] empty:before:text-text-mute"
                       data-placeholder="What students will learn in this module…"
                     />
                   </div>
@@ -3153,11 +3153,11 @@ export default function ProgramDetailPage() {
                 )}
                 <div className="flex gap-2 pt-1">
                   <button type="button" onClick={closeModModal}
-                    className="flex-1 h-10 rounded-[8px] border border-[#e5e7eb] text-[13px] font-body hover:bg-[#f9fafb]">
+                    className="flex-1 h-10 rounded-8 border border-border-def text-[13px] font-body hover:bg-bg-hover">
                     Cancel
                   </button>
                   <button type="submit" disabled={modSaving}
-                    className="flex-1 h-10 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-60 flex items-center justify-center gap-2">
+                    className="flex-1 h-10 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-60 flex items-center justify-center gap-2">
                     {modSaving && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
                     {editMod ? 'Save Changes' : 'Add Module'}
                   </button>

@@ -52,7 +52,7 @@ function StatusBadge({ status }: { status: Session['status'] }) {
       style={{ background: cfg.bg, color: cfg.text, borderColor: cfg.border }}
     >
       <span
-        className={cn('w-1.5 h-1.5 rounded-full flex-shrink-0', status === 'live' && 'animate-pulse')}
+        className={cn('w-1.5 h-1.5 rounded-full shrink-0', status === 'live' && 'animate-pulse')}
         style={{ background: cfg.dot }}
       />
       {cfg.label}
@@ -82,13 +82,13 @@ function SessionRow({
     <div
       className={cn(
         'flex items-center gap-4 px-5 py-4 border-b border-[#f3f4f6] last:border-b-0 transition-colors',
-        isHighlighted ? 'bg-[#fef2f2]' : 'hover:bg-[#f9fafb]'
+        isHighlighted ? 'bg-[#fef2f2]' : 'hover:bg-bg-hover'
       )}
     >
       {/* Session number */}
       <div
         className={cn(
-          'w-10 h-10 rounded-[8px] flex items-center justify-center flex-shrink-0 text-[13px] font-bold font-display',
+          'w-10 h-10 rounded-8 flex items-center justify-center shrink-0 text-[13px] font-bold font-display',
           isHighlighted ? 'bg-[#d51520] text-white' : 'bg-[#f3f4f6] text-[#4b5563]'
         )}
       >
@@ -97,7 +97,7 @@ function SessionRow({
 
       {/* Info */}
       <div className="flex-1 min-w-0">
-        <p className="text-[14px] font-semibold text-[#111827] font-display truncate">
+        <p className="text-[14px] font-semibold text-text-pri font-display truncate">
           {session.title}
         </p>
         <div className="flex items-center gap-3 mt-0.5">
@@ -105,12 +105,12 @@ function SessionRow({
             <Calendar01Icon size={12} color="#4b5563" strokeWidth={1.5} />
             {formatDate(session.date)}
           </span>
-          <span className="text-[#e5e7eb]">·</span>
+          <span className="text-border-def">·</span>
           <span className="flex items-center gap-1 text-[12px] text-[#4b5563] font-body">
             <Clock01Icon size={12} color="#4b5563" strokeWidth={1.5} />
             {session.time}
           </span>
-          <span className="text-[#e5e7eb]">·</span>
+          <span className="text-border-def">·</span>
           <span className="text-[12px] text-[#4b5563] font-body">{session.duration}</span>
         </div>
       </div>
@@ -119,13 +119,13 @@ function SessionRow({
       <StatusBadge status={session.status} />
 
       {/* Action */}
-      <div className="flex-shrink-0">
+      <div className="shrink-0">
         {session.status === 'live' && (
           <a
             href={session.zoomLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#d51520] text-white text-[12px] font-medium font-display px-4 py-2 rounded-[7px] hover:bg-[#b81119] transition-colors"
+            className="inline-flex items-center gap-2 bg-[#d51520] text-white text-[12px] font-medium font-display px-4 py-2 rounded-[7px] hover:bg-brix-red-hover transition-colors"
           >
             <RadioIcon size={13} color="white" strokeWidth={2} />
             Join Now
@@ -136,7 +136,7 @@ function SessionRow({
             href={session.zoomLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border border-[#e5e7eb] text-[#374151] text-[12px] font-medium font-display px-4 py-2 rounded-[7px] hover:bg-[#f9fafb] transition-colors"
+            className="inline-flex items-center gap-2 border border-border-def text-[#374151] text-[12px] font-medium font-display px-4 py-2 rounded-[7px] hover:bg-bg-hover transition-colors"
           >
             <ArrowRight01Icon size={13} color="#374151" strokeWidth={2} />
             Add to Calendar
@@ -188,7 +188,7 @@ export default function SessionsPage() {
         {/* Page header */}
         <div className="pt-7 pb-6 flex items-start justify-between">
           <div>
-            <h1 className="text-[24px] font-bold text-[#111827] font-display leading-tight">
+            <h1 className="text-[24px] font-bold text-text-pri font-display leading-tight">
               Live Sessions
             </h1>
             <p className="text-[14px] text-[#4b5563] font-body mt-1">
@@ -196,7 +196,7 @@ export default function SessionsPage() {
             </p>
           </div>
           {liveCount > 0 && (
-            <div className="flex items-center gap-2 bg-[#ecfdf3] border border-[#bbf7d0] rounded-[8px] px-3 py-2">
+            <div className="flex items-center gap-2 bg-status-success-bg border border-[#bbf7d0] rounded-8 px-3 py-2">
               <span className="w-2 h-2 rounded-full bg-[#16a34a] animate-pulse" />
               <span className="text-[13px] font-semibold text-[#16a34a] font-display">
                 {liveCount} session live now
@@ -206,7 +206,7 @@ export default function SessionsPage() {
         </div>
 
         {!isEnrolled ? (
-          <div className="bg-white rounded-[10px] shadow-[0px_1px_3px_rgba(16,24,40,0.06)]">
+          <div className="bg-white rounded-10 shadow-card">
             <EmptyState
               icon={Video01Icon}
               title="No sessions yet"
@@ -215,7 +215,7 @@ export default function SessionsPage() {
             />
           </div>
         ) : (
-          <div className="bg-white rounded-[10px] shadow-[0px_1px_3px_rgba(16,24,40,0.06)] overflow-hidden">
+          <div className="bg-white rounded-10 shadow-card overflow-hidden">
             {/* Tabs */}
             <div className="flex border-b border-[#f3f4f6] px-5">
               {TABS.map((tab) => (
@@ -259,7 +259,7 @@ export default function SessionsPage() {
             {/* Session list */}
             {displayed.length === 0 ? (
               <div className="py-16 flex flex-col items-center text-center">
-                <div className="w-14 h-14 rounded-[12px] bg-[#f3f4f6] flex items-center justify-center mb-4">
+                <div className="w-14 h-14 rounded-12 bg-[#f3f4f6] flex items-center justify-center mb-4">
                   <Video01Icon size={24} color="#4b5563" strokeWidth={1.5} />
                 </div>
                 <p className="text-[14px] font-semibold text-[#374151] font-display mb-1">
@@ -285,7 +285,7 @@ export default function SessionsPage() {
 
             {/* Footer summary */}
             {displayed.length > 0 && (
-              <div className="px-5 py-3 bg-[#f9fafb] border-t border-[#f3f4f6]">
+              <div className="px-5 py-3 bg-bg-hover border-t border-[#f3f4f6]">
                 <p className="text-[12px] text-[#4b5563] font-body">
                   Showing {displayed.length} session{displayed.length !== 1 ? 's' : ''}
                   {activeTab === 'Past Sessions' && ' · Recordings available for watched classes'}

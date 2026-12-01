@@ -66,7 +66,7 @@ export default function DashboardPage() {
             </div>
 
             {/* Right panel — Mini Calendar + Announcements + Notifications */}
-            <div className="hidden lg:flex lg:w-[300px] xl:w-[320px] lg:flex-shrink-0 flex-col gap-4">
+            <div className="hidden lg:flex lg:w-[300px] xl:w-[320px] lg:shrink-0 flex-col gap-4">
               <MiniCalendar />
               <NotificationsPanel />
             </div>

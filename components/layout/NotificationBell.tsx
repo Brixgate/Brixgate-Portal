@@ -138,7 +138,7 @@ export default function NotificationBell() {
       <button
         onClick={() => { setOpen(v => !v); if (!open) load() }}
         aria-label={`Notifications${unreadCount > 0 ? ` (${displayCount} unread)` : ''}`}
-        className="relative flex items-center justify-center w-9 h-9 rounded-[8px] hover:bg-[#f3f4f6] transition-colors"
+        className="relative flex items-center justify-center w-9 h-9 rounded-8 hover:bg-[#f3f4f6] transition-colors"
       >
         <Notification01Icon size={20} color="#374151" strokeWidth={1.5} />
         {unreadCount > 0 && (
@@ -149,11 +149,11 @@ export default function NotificationBell() {
       </button>
 
       {open && (
-        <div className="absolute top-[calc(100%+10px)] right-0 z-50 w-[380px] bg-white rounded-[12px] shadow-[0px_8px_30px_rgba(16,24,40,0.12)] border border-[#f3f4f6] overflow-hidden">
+        <div className="absolute top-[calc(100%+10px)] right-0 z-50 w-[380px] bg-white rounded-12 shadow-[0px_8px_30px_rgba(16,24,40,0.12)] border border-[#f3f4f6] overflow-hidden">
           {/* Header */}
           <div className="px-4 py-3 border-b border-[#f3f4f6] flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <p className="text-[14px] font-semibold text-[#111827] font-display">Notifications</p>
+              <p className="text-[14px] font-semibold text-text-pri font-display">Notifications</p>
               {unreadCount > 0 && (
                 <span className="px-2 py-0.5 bg-[#fef2f2] text-[#d51520] text-[11px] font-semibold rounded-full font-display">
                   {displayCount} new
@@ -180,7 +180,7 @@ export default function NotificationBell() {
               </div>
             ) : items.length === 0 ? (
               <div className="py-12 flex flex-col items-center gap-2">
-                <div className="w-12 h-12 rounded-[10px] bg-[#f9fafb] flex items-center justify-center mb-1">
+                <div className="w-12 h-12 rounded-10 bg-bg-hover flex items-center justify-center mb-1">
                   <Notification01Icon size={22} color="#9ca3af" strokeWidth={1.5} />
                 </div>
                 <p className="text-[13px] font-semibold text-[#374151] font-display">No notifications yet</p>
@@ -196,11 +196,11 @@ export default function NotificationBell() {
                     key={n.id}
                     onClick={() => handleItemClick(n)}
                     className={cn(
-                      'w-full flex items-start gap-3 px-4 py-3 text-left hover:bg-[#f9fafb] transition-colors',
+                      'w-full flex items-start gap-3 px-4 py-3 text-left hover:bg-bg-hover transition-colors',
                       !n.is_read && 'bg-[#fffbfb]'
                     )}
                   >
-                    <div className="w-8 h-8 rounded-[8px] flex items-center justify-center flex-shrink-0 mt-0.5"
+                    <div className="w-8 h-8 rounded-8 flex items-center justify-center shrink-0 mt-0.5"
                       style={{ background: bg }}>
                       <Icon size={16} color={color} strokeWidth={1.5} />
                     </div>
@@ -208,11 +208,11 @@ export default function NotificationBell() {
                       <div className="flex items-start justify-between gap-2">
                         <p className={cn(
                           'text-[13px] leading-[18px] font-display truncate',
-                          n.is_read ? 'font-medium text-[#374151]' : 'font-semibold text-[#111827]'
+                          n.is_read ? 'font-medium text-[#374151]' : 'font-semibold text-text-pri'
                         )}>
                           {n.title}
                         </p>
-                        <span className="text-[11px] text-[#9ca3af] font-body flex-shrink-0 mt-[1px]">
+                        <span className="text-[11px] text-text-mute font-body shrink-0 mt-px">
                           {timeAgo(n.created_at)}
                         </span>
                       </div>
@@ -221,7 +221,7 @@ export default function NotificationBell() {
                       </p>
                     </div>
                     {!n.is_read && (
-                      <span className="w-2 h-2 rounded-full bg-[#d51520] flex-shrink-0 mt-2" />
+                      <span className="w-2 h-2 rounded-full bg-[#d51520] shrink-0 mt-2" />
                     )}
                   </button>
                 )

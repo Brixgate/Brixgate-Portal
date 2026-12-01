@@ -184,9 +184,9 @@ function formatDisplay(format: string): string {
 // ── Browse view for registered (non-enrolled) users ───────────────────────────
 function ProgrammeCard({ prog }: { prog: BrixgateProgramme }) {
   return (
-    <div className="bg-white rounded-[10px] shadow-[0px_1px_3px_rgba(16,24,40,0.06)] overflow-hidden flex flex-col hover:shadow-[0px_4px_12px_rgba(16,24,40,0.10)] transition-shadow">
+    <div className="bg-white rounded-10 shadow-card overflow-hidden flex flex-col hover:shadow-card-hover transition-shadow">
       <div
-        className="h-[120px] bg-[#1a1d2e] bg-cover bg-center relative flex-shrink-0"
+        className="h-[120px] bg-[#1a1d2e] bg-cover bg-center relative shrink-0"
         style={{ backgroundImage: `url(${prog.image})` }}
       >
         <div className="absolute inset-0 bg-black/40" />
@@ -197,17 +197,17 @@ function ProgrammeCard({ prog }: { prog: BrixgateProgramme }) {
         </div>
       </div>
       <div className="flex flex-col flex-1 p-4">
-        <p className="text-[14px] font-semibold text-[#111827] font-display leading-snug mb-1">
+        <p className="text-[14px] font-semibold text-text-pri font-display leading-snug mb-1">
           {prog.title}
         </p>
-        <p className="text-[12px] text-[#4b5563] font-body leading-[1.5] line-clamp-2 mb-4 flex-1">
+        <p className="text-[12px] text-[#4b5563] font-body leading-normal line-clamp-2 mb-4 flex-1">
           {prog.subtitle}
         </p>
         <a
           href={enrollUrl(prog)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-1.5 bg-[#d51520] text-white text-[12px] font-medium font-display px-4 py-2 rounded-[8px] hover:bg-[#b81119] transition-colors"
+          className="inline-flex items-center justify-center gap-1.5 bg-[#d51520] text-white text-[12px] font-medium font-display px-4 py-2 rounded-8 hover:bg-brix-red-hover transition-colors"
         >
           Enrol Now
           <ArrowRight01Icon size={12} color="white" strokeWidth={2} />
@@ -226,7 +226,7 @@ function BrowseProgrammesView() {
       {/* AI for Professionals */}
       <section className="mb-10">
         <div className="flex items-center justify-between mb-1">
-          <h2 className="text-[16px] font-semibold text-[#111827] font-display">AI for Professionals</h2>
+          <h2 className="text-[16px] font-semibold text-text-pri font-display">AI for Professionals</h2>
           <a
             href={`${BRIXGATE_WEBSITE}/professionals`}
             target="_blank"
@@ -247,7 +247,7 @@ function BrowseProgrammesView() {
       {/* AI Foundations */}
       <section>
         <div className="flex items-center justify-between mb-1">
-          <h2 className="text-[16px] font-semibold text-[#111827] font-display">AI Foundations</h2>
+          <h2 className="text-[16px] font-semibold text-text-pri font-display">AI Foundations</h2>
           <a
             href={`${BRIXGATE_WEBSITE}/foundations`}
             target="_blank"
@@ -307,7 +307,7 @@ export default function ProgramsPage() {
         <TopNav title="Programmes" />
         <div className="px-4 md:px-8 pb-10">
           <div className="pt-7 pb-6">
-            <h1 className="text-[24px] font-bold text-[#111827] font-display leading-tight">
+            <h1 className="text-[24px] font-bold text-text-pri font-display leading-tight">
               Programmes
             </h1>
             <p className="text-[14px] text-[#4b5563] font-body mt-1">
@@ -327,7 +327,7 @@ export default function ProgramsPage() {
       <div className="px-4 md:px-8 pb-10">
         {/* Page header */}
         <div className="pt-7 pb-6">
-          <h1 className="text-[24px] font-bold text-[#111827] font-display leading-tight">
+          <h1 className="text-[24px] font-bold text-text-pri font-display leading-tight">
             My Programs
           </h1>
           <p className="text-[14px] text-[#4b5563] font-body mt-1">
@@ -351,7 +351,7 @@ export default function ProgramsPage() {
 
           {/* Error */}
           {!loading && error && (
-            <div className="bg-white rounded-[10px] shadow-[0px_1px_3px_rgba(16,24,40,0.06)] p-8 text-center">
+            <div className="bg-white rounded-10 shadow-card p-8 text-center">
               <p className="text-[14px] text-[#d51520] font-body">{error}</p>
               <button
                 onClick={() => { setError(null); setLoading(true) }}
@@ -364,7 +364,7 @@ export default function ProgramsPage() {
 
           {/* Empty */}
           {!loading && !error && programs.length === 0 && (
-            <div className="bg-white rounded-[10px] shadow-[0px_1px_3px_rgba(16,24,40,0.06)]">
+            <div className="bg-white rounded-10 shadow-card">
               <EmptyState
                 icon={BookOpen01Icon}
                 title="No programmes yet"
@@ -379,11 +379,11 @@ export default function ProgramsPage() {
               {programs.map((p) => (
                 <div
                   key={p.programId}
-                  className="bg-white rounded-[10px] shadow-[0px_1px_3px_rgba(16,24,40,0.06)] overflow-hidden flex flex-col hover:shadow-[0px_4px_12px_rgba(16,24,40,0.10)] transition-shadow"
+                  className="bg-white rounded-10 shadow-card overflow-hidden flex flex-col hover:shadow-card-hover transition-shadow"
                 >
                   {/* Thumbnail */}
                   <div
-                    className="h-[148px] bg-[#1a1d2e] bg-cover bg-center relative flex-shrink-0"
+                    className="h-[148px] bg-[#1a1d2e] bg-cover bg-center relative shrink-0"
                     style={{ backgroundImage: `url(${getProgramImage(p.title)})` }}
                   >
                     <div className="absolute inset-0 bg-black/40" />
@@ -393,7 +393,7 @@ export default function ProgramsPage() {
                         {levelLabel(p.level)}
                       </span>
                       {formatDisplay(p.format) && (
-                        <span className="bg-white/20 backdrop-blur-sm text-white text-[9px] font-semibold px-2 py-0.5 rounded-full font-display">
+                        <span className="bg-white/20 backdrop-blur-xs text-white text-[9px] font-semibold px-2 py-0.5 rounded-full font-display">
                           {formatDisplay(p.format)}
                         </span>
                       )}
@@ -405,17 +405,17 @@ export default function ProgramsPage() {
 
                     {/* Title + completion status badge */}
                     <div className="flex items-start justify-between gap-2 mb-1">
-                      <p className="text-[15px] font-semibold text-[#111827] font-display leading-snug flex-1">
+                      <p className="text-[15px] font-semibold text-text-pri font-display leading-snug flex-1">
                         {p.title}
                       </p>
-                      <span className={`text-[10px] font-semibold font-display px-2 py-0.5 rounded-full flex-shrink-0 mt-0.5 ${completionStatusStyle(p.completionStatus)}`}>
+                      <span className={`text-[10px] font-semibold font-display px-2 py-0.5 rounded-full shrink-0 mt-0.5 ${completionStatusStyle(p.completionStatus)}`}>
                         {completionStatusLabel(p.completionStatus)}
                       </span>
                     </div>
 
                     {/* Subtitle / description */}
                     {p.subtitle && (
-                      <p className="text-[12px] text-[#4b5563] font-body leading-[1.5] mb-2 line-clamp-2">
+                      <p className="text-[12px] text-[#4b5563] font-body leading-normal mb-2 line-clamp-2">
                         {stripHtml(p.subtitle)}
                       </p>
                     )}
@@ -426,14 +426,14 @@ export default function ProgramsPage() {
                         {p.cohortLabel || p.cohortName || '—'}
                       </p>
                       {roleLabel(p.role) && (
-                        <span className="text-[10px] font-semibold font-display text-[#1a1d2e] bg-[#eaebf0] px-2 py-0.5 rounded-full flex-shrink-0">
+                        <span className="text-[10px] font-semibold font-display text-[#1a1d2e] bg-[#eaebf0] px-2 py-0.5 rounded-full shrink-0">
                           {roleLabel(p.role)}
                         </span>
                       )}
                       {p.enrollmentType === 'TEAM' && (
                         <button
                           onClick={() => setTeamProgram(p)}
-                          className="inline-flex items-center gap-1 text-[10px] font-semibold font-display text-[#b45309] bg-[#fffbeb] border border-[#fde68a] px-2 py-0.5 rounded-full flex-shrink-0 hover:bg-[#fef9c3] transition-colors"
+                          className="inline-flex items-center gap-1 text-[10px] font-semibold font-display text-[#b45309] bg-status-warning-bg border border-[#fde68a] px-2 py-0.5 rounded-full shrink-0 hover:bg-[#fef9c3] transition-colors"
                         >
                           <UserGroup02Icon size={10} color="#b45309" strokeWidth={2} />
                           Team {p.seatsUsed}/{p.seatsPurchased}
@@ -467,14 +467,14 @@ export default function ProgramsPage() {
                     <div className="flex gap-2 mt-auto">
                       <Link
                         href={`/student/courses/${p.cohortId}`}
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#d51520] text-white text-[12px] font-medium font-display px-4 py-2.5 rounded-[8px] hover:bg-[#b81119] transition-colors"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#d51520] text-white text-[12px] font-medium font-display px-4 py-2.5 rounded-8 hover:bg-brix-red-hover transition-colors"
                       >
                         View Course
                         <ArrowRight01Icon size={13} color="white" strokeWidth={2} />
                       </Link>
                       <Link
                         href={`/student/resources?cohort=${p.cohortId}`}
-                        className="flex-1 inline-flex items-center justify-center border border-[#e5e7eb] text-[#374151] text-[12px] font-medium font-display px-4 py-2.5 rounded-[8px] hover:bg-[#f9fafb] transition-colors"
+                        className="flex-1 inline-flex items-center justify-center border border-border-def text-[#374151] text-[12px] font-medium font-display px-4 py-2.5 rounded-8 hover:bg-bg-hover transition-colors"
                       >
                         Resources
                       </Link>

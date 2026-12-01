@@ -30,9 +30,9 @@ function SectionCard({
   overflowVisible?: boolean
 }) {
   return (
-    <div className={`bg-white rounded-[10px] shadow-[0px_1px_3px_rgba(16,24,40,0.06)] ${overflowVisible ? 'overflow-visible' : 'overflow-hidden'}`}>
-      <div className="px-6 py-5 border-b border-[#f3f4f6] rounded-t-[10px]">
-        <p className="text-[16px] font-semibold text-[#111827] font-display">{title}</p>
+    <div className={`bg-white rounded-10 shadow-card ${overflowVisible ? 'overflow-visible' : 'overflow-hidden'}`}>
+      <div className="px-6 py-5 border-b border-[#f3f4f6] rounded-t-10">
+        <p className="text-[16px] font-semibold text-text-pri font-display">{title}</p>
         {description && (
           <p className="text-[13px] text-[#4b5563] font-body mt-0.5">{description}</p>
         )}
@@ -69,7 +69,7 @@ function FormField({
       <label className="text-[13px] font-medium text-[#374151] font-body">{label}</label>
       <div className="relative flex">
         {prefix && (
-          <div className="h-11 px-3 flex items-center border border-r-0 border-[#e5e7eb] rounded-l-[6px] bg-[#f9fafb] text-[13px] text-[#4b5563] font-body flex-shrink-0">
+          <div className="h-11 px-3 flex items-center border border-r-0 border-border-def rounded-l-6 bg-bg-hover text-[13px] text-[#4b5563] font-body shrink-0">
             {prefix}
           </div>
         )}
@@ -79,14 +79,14 @@ function FormField({
           readOnly={readOnly}
           onChange={(e) => onChange?.(e.target.value)}
           placeholder={placeholder}
-          className={`h-11 flex-1 px-3.5 border text-[13px] font-body text-[#111827] placeholder:text-[#4b5563] outline-none transition-all ${
-            prefix ? 'rounded-r-[6px]' : 'rounded-[6px]'
+          className={`h-11 flex-1 px-3.5 border text-[13px] font-body text-text-pri placeholder:text-[#4b5563] outline-hidden transition-all ${
+            prefix ? 'rounded-r-6' : 'rounded-6'
           } ${
             error
               ? 'border-[#d51520] bg-white focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10'
               : readOnly
-              ? 'border-[#e5e7eb] bg-[#f9fafb] text-[#4b5563] cursor-not-allowed'
-              : 'border-[#e5e7eb] bg-white focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10'
+              ? 'border-border-def bg-bg-hover text-[#4b5563] cursor-not-allowed'
+              : 'border-border-def bg-white focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10'
           }`}
         />
         {type === 'password' && (
@@ -134,7 +134,7 @@ function FormTextarea({
         onChange={e => onChange?.(e.target.value)}
         placeholder={placeholder}
         rows={rows}
-        className="px-3.5 py-2.5 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body text-[#111827] placeholder:text-[#4b5563] outline-none resize-none transition-all focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 bg-white"
+        className="px-3.5 py-2.5 border border-border-def rounded-6 text-[13px] font-body text-text-pri placeholder:text-[#4b5563] outline-hidden resize-none transition-all focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 bg-white"
       />
     </div>
   )
@@ -160,9 +160,9 @@ function getPasswordStrength(pw: string): { level: number; label: string; color:
 function Toast({ message, type }: { message: string; type: 'success' | 'error' }) {
   return (
     <div
-      className={`fixed top-[80px] right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-[10px] shadow-lg text-[13px] font-medium font-body max-w-[360px] ${
+      className={`fixed top-[80px] right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-10 shadow-lg text-[13px] font-medium font-body max-w-[360px] ${
         type === 'success'
-          ? 'bg-[#ecfdf3] text-[#16a34a] border border-[#bbf7d0]'
+          ? 'bg-status-success-bg text-[#16a34a] border border-[#bbf7d0]'
           : 'bg-[#fef2f2] text-[#d51520] border border-[#fecdca]'
       }`}
     >
@@ -200,8 +200,8 @@ function Toggle({
       <button
         type="button"
         onClick={() => onChange(!checked)}
-        className={`relative inline-flex h-5 w-9 rounded-full transition-colors flex-shrink-0 mt-0.5 ${
-          checked ? 'bg-[#d51520]' : 'bg-[#e5e7eb]'
+        className={`relative inline-flex h-5 w-9 rounded-full transition-colors shrink-0 mt-0.5 ${
+          checked ? 'bg-[#d51520]' : 'bg-border-def'
         }`}
       >
         <span
@@ -518,7 +518,7 @@ export default function SettingsPage() {
       <div className="px-4 lg:px-8 pb-10">
         {/* Page header */}
         <div className="pt-7 pb-6">
-          <h1 className="text-[24px] font-bold text-[#111827] font-display leading-tight">
+          <h1 className="text-[24px] font-bold text-text-pri font-display leading-tight">
             Profile Settings
           </h1>
           <p className="text-[14px] text-[#4b5563] font-body mt-1">
@@ -538,7 +538,7 @@ export default function SettingsPage() {
                   <button
                     type="button"
                     onClick={() => !uploadingAvatar && setShowAvatarMenu((v) => !v)}
-                    className="relative block focus:outline-none group"
+                    className="relative block focus:outline-hidden group"
                     aria-label="Change profile photo"
                     disabled={uploadingAvatar}
                   >
@@ -548,11 +548,11 @@ export default function SettingsPage() {
                       <img
                         src={avatar}
                         alt="Profile"
-                        className="w-16 h-16 rounded-full object-cover border-2 border-[#e5e7eb] group-hover:border-[#d51520] transition-colors"
+                        className="w-16 h-16 rounded-full object-cover border-2 border-border-def group-hover:border-[#d51520] transition-colors"
                         onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; setAvatar(null) }}
                       />
                     ) : (
-                      <div className="w-16 h-16 rounded-full bg-[#d51520] flex items-center justify-center text-white text-[22px] font-bold font-display group-hover:bg-[#b81119] transition-colors">
+                      <div className="w-16 h-16 rounded-full bg-[#d51520] flex items-center justify-center text-white text-[22px] font-bold font-display group-hover:bg-brix-red-hover transition-colors">
                         {initials}
                       </div>
                     )}
@@ -568,7 +568,7 @@ export default function SettingsPage() {
                     )}
 
                     {!uploadingAvatar && (
-                      <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-white border border-[#e5e7eb] shadow-sm flex items-center justify-center pointer-events-none">
+                      <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-white border border-border-def shadow-sm flex items-center justify-center pointer-events-none">
                         <Camera02Icon size={12} color="#374151" strokeWidth={1.5} />
                       </div>
                     )}
@@ -576,7 +576,7 @@ export default function SettingsPage() {
 
                   {/* Dropdown */}
                   {showAvatarMenu && (
-                    <div className="absolute top-[calc(100%+8px)] left-0 z-50 bg-white rounded-[10px] shadow-[0px_8px_24px_rgba(16,24,40,0.12)] border border-[#f3f4f6] py-1.5 w-[200px]">
+                    <div className="absolute top-[calc(100%+8px)] left-0 z-50 bg-white rounded-10 shadow-[0px_8px_24px_rgba(16,24,40,0.12)] border border-[#f3f4f6] py-1.5 w-[200px]">
                       <button
                         type="button"
                         onClick={() => {
@@ -584,7 +584,7 @@ export default function SettingsPage() {
                           setTimeout(() => fileInputRef.current?.click(), 50)
                         }}
                         disabled={uploadingAvatar}
-                        className="w-full flex items-center gap-3 px-4 py-2.5 text-[13px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full flex items-center gap-3 px-4 py-2.5 text-[13px] font-medium text-[#374151] font-body hover:bg-bg-hover transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         <Upload01Icon size={15} color="#374151" strokeWidth={1.5} />
                         {uploadingAvatar ? 'Uploading…' : avatar ? 'Change photo' : 'Upload photo'}
@@ -605,7 +605,7 @@ export default function SettingsPage() {
 
                 {/* Name + helper */}
                 <div>
-                  <p className="text-[14px] font-semibold text-[#111827] font-display">
+                  <p className="text-[14px] font-semibold text-text-pri font-display">
                     {firstName} {lastName}
                   </p>
                   <p className="text-[12px] text-[#4b5563] font-body mt-0.5">Student</p>
@@ -658,7 +658,7 @@ export default function SettingsPage() {
                     <select
                       value={countryCode}
                       onChange={e => { setCountryCode(e.target.value); setIsEditing(true) }}
-                      className="h-11 border border-r-0 border-[#e5e7eb] rounded-l-[6px] bg-[#f9fafb] text-[13px] text-[#374151] font-body outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 flex-shrink-0"
+                      className="h-11 border border-r-0 border-border-def rounded-l-6 bg-bg-hover text-[13px] text-[#374151] font-body outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 shrink-0"
                     >
                       {[
                         { code: '+234', label: '🇳🇬 NG +234' },
@@ -740,7 +740,7 @@ export default function SettingsPage() {
                       value={phone}
                       onChange={e => { setPhone(e.target.value); setIsEditing(true) }}
                       placeholder="801 234 5678"
-                      className="h-11 flex-1 px-3.5 border border-[#e5e7eb] rounded-r-[6px] text-[13px] font-body text-[#111827] placeholder:text-[#4b5563] outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 bg-white"
+                      className="h-11 flex-1 px-3.5 border border-border-def rounded-r-6 text-[13px] font-body text-text-pri placeholder:text-[#4b5563] outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 bg-white"
                     />
                   </div>
                 </div>
@@ -749,10 +749,10 @@ export default function SettingsPage() {
                 <button
                   onClick={isEditing ? handleSavePersonal : () => setIsEditing(true)}
                   disabled={savingProfile}
-                  className={`inline-flex items-center gap-2 text-[13px] font-medium font-display px-5 py-2.5 rounded-[8px] transition-colors disabled:opacity-70 disabled:cursor-not-allowed ${
+                  className={`inline-flex items-center gap-2 text-[13px] font-medium font-display px-5 py-2.5 rounded-8 transition-colors disabled:opacity-70 disabled:cursor-not-allowed ${
                     isEditing
-                      ? 'bg-[#d51520] text-white hover:bg-[#b81119]'
-                      : 'bg-white border border-[#e5e7eb] text-[#374151] hover:bg-[#f9fafb]'
+                      ? 'bg-[#d51520] text-white hover:bg-brix-red-hover'
+                      : 'bg-white border border-border-def text-[#374151] hover:bg-bg-hover'
                   }`}
                 >
                   {savingProfile ? 'Saving…' : isEditing ? 'Save Changes' : 'Edit Profile'}
@@ -834,10 +834,10 @@ export default function SettingsPage() {
                 <button
                   onClick={isProfessionalEditing ? handleSaveProfessional : () => setIsProfessionalEditing(true)}
                   disabled={savingProfessional}
-                  className={`inline-flex items-center gap-2 text-[13px] font-medium font-display px-5 py-2.5 rounded-[8px] transition-colors disabled:opacity-70 disabled:cursor-not-allowed ${
+                  className={`inline-flex items-center gap-2 text-[13px] font-medium font-display px-5 py-2.5 rounded-8 transition-colors disabled:opacity-70 disabled:cursor-not-allowed ${
                     isProfessionalEditing
-                      ? 'bg-[#d51520] text-white hover:bg-[#b81119]'
-                      : 'bg-white border border-[#e5e7eb] text-[#374151] hover:bg-[#f9fafb]'
+                      ? 'bg-[#d51520] text-white hover:bg-brix-red-hover'
+                      : 'bg-white border border-border-def text-[#374151] hover:bg-bg-hover'
                   }`}
                 >
                   {savingProfessional ? 'Saving…' : isProfessionalEditing ? 'Save Changes' : 'Edit Profile'}
@@ -851,17 +851,17 @@ export default function SettingsPage() {
               description="Upload your resume for CV and portfolio optimisation support."
             >
               {resume ? (
-                <div className="flex items-center justify-between gap-4 p-4 border border-[#e5e7eb] rounded-[8px] bg-[#f9fafb]">
+                <div className="flex items-center justify-between gap-4 p-4 border border-border-def rounded-8 bg-bg-hover">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-[8px] bg-[#fef2f2] flex items-center justify-center flex-shrink-0">
+                    <div className="w-9 h-9 rounded-8 bg-[#fef2f2] flex items-center justify-center shrink-0">
                       <FileAttachmentIcon size={18} color="#d51520" strokeWidth={1.5} />
                     </div>
                     <div>
-                      <p className="text-[13px] font-medium text-[#111827] font-body truncate max-w-[240px]">{resume.name}</p>
+                      <p className="text-[13px] font-medium text-text-pri font-body truncate max-w-[240px]">{resume.name}</p>
                       <p className="text-[11px] text-[#4b5563] font-body">{resume.size}</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 flex-shrink-0">
+                  <div className="flex items-center gap-2 shrink-0">
                     <button
                       type="button"
                       onClick={() => resumeInputRef.current?.click()}
@@ -882,9 +882,9 @@ export default function SettingsPage() {
                 <button
                   type="button"
                   onClick={() => resumeInputRef.current?.click()}
-                  className="w-full flex flex-col items-center justify-center gap-3 py-8 border-2 border-dashed border-[#e5e7eb] rounded-[10px] hover:border-[#d51520]/40 hover:bg-[#fef2f2]/30 transition-all group"
+                  className="w-full flex flex-col items-center justify-center gap-3 py-8 border-2 border-dashed border-border-def rounded-10 hover:border-[#d51520]/40 hover:bg-[#fef2f2]/30 transition-all group"
                 >
-                  <div className="w-10 h-10 rounded-[8px] bg-[#f3f4f6] group-hover:bg-[#fef2f2] flex items-center justify-center transition-colors">
+                  <div className="w-10 h-10 rounded-8 bg-[#f3f4f6] group-hover:bg-[#fef2f2] flex items-center justify-center transition-colors">
                     <Upload01Icon size={20} color="#4b5563" strokeWidth={1.5} />
                   </div>
                   <div className="text-center">
@@ -960,7 +960,7 @@ export default function SettingsPage() {
                 </div>
                 <Link
                   href="/update-password"
-                  className="h-9 px-4 inline-flex items-center justify-center border border-[#e5e7eb] text-[#374151] text-[13px] font-medium font-body rounded-[7px] hover:bg-[#f9fafb] transition-colors flex-shrink-0"
+                  className="h-9 px-4 inline-flex items-center justify-center border border-border-def text-[#374151] text-[13px] font-medium font-body rounded-[7px] hover:bg-bg-hover transition-colors shrink-0"
                 >
                   Change Password
                 </Link>
@@ -1004,7 +1004,7 @@ export default function SettingsPage() {
               <div className="mt-4 flex justify-end">
                 <button
                   onClick={() => showToast('Notification preferences saved.', 'success')}
-                  className="inline-flex items-center gap-2 bg-[#d51520] text-white text-[13px] font-medium font-display px-5 py-2.5 rounded-[8px] hover:bg-[#b81119] transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#d51520] text-white text-[13px] font-medium font-display px-5 py-2.5 rounded-8 hover:bg-brix-red-hover transition-colors"
                 >
                   Save Preferences
                 </button>

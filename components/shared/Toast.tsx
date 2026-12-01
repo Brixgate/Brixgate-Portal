@@ -63,14 +63,14 @@ function ToastItem({ toast, onRemove }: { toast: Toast; onRemove: () => void }) 
 
   return (
     <div
-      className="flex items-start gap-3 px-4 py-3 rounded-[10px] shadow-md border text-[13px] font-body max-w-[360px] min-w-[240px] animate-[slideIn_0.2s_ease-out]"
+      className="flex items-start gap-3 px-4 py-3 rounded-10 shadow-md border text-[13px] font-body max-w-[360px] min-w-[240px] animate-[slideIn_0.2s_ease-out]"
       style={{ background: cfg.bg, borderColor: cfg.border, color: cfg.text }}
     >
-      <cfg.Icon size={16} color={cfg.text} strokeWidth={1.8} className="flex-shrink-0 mt-[1px]" />
+      <cfg.Icon size={16} color={cfg.text} strokeWidth={1.8} className="shrink-0 mt-px" />
       <p className="flex-1 leading-snug">{toast.message}</p>
       <button
         onClick={onRemove}
-        className="flex-shrink-0 opacity-60 hover:opacity-100 transition-opacity mt-[1px]"
+        className="shrink-0 opacity-60 hover:opacity-100 transition-opacity mt-px"
         aria-label="Dismiss"
       >
         <Cancel01Icon size={13} color={cfg.text} strokeWidth={1.8} />
@@ -83,7 +83,7 @@ function ToastItem({ toast, onRemove }: { toast: Toast; onRemove: () => void }) 
 export function ToastContainer({ toasts, onRemove }: { toasts: Toast[]; onRemove: (id: string) => void }) {
   if (toasts.length === 0) return null
   return (
-    <div className="fixed bottom-5 right-5 z-[200] flex flex-col gap-2.5 items-end">
+    <div className="fixed bottom-5 right-5 z-200 flex flex-col gap-2.5 items-end">
       {toasts.map(t => (
         <ToastItem key={t.id} toast={t} onRemove={() => onRemove(t.id)} />
       ))}

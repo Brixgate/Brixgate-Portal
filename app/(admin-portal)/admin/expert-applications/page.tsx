@@ -19,12 +19,12 @@ interface Pagination { totalElements?: number; total_elements?: number; total?: 
 
 const STATUSES = ['', 'SUBMITTED', 'UNDER_REVIEW', 'APPROVED', 'REJECTED', 'ONBOARDED', 'ACTIVE', 'SUSPENDED']
 const STATUS_STYLE: Record<string, string> = {
-  SUBMITTED:    'bg-[#fffbeb] text-[#b45309]',
+  SUBMITTED:    'bg-status-warning-bg text-[#b45309]',
   UNDER_REVIEW: 'bg-[#eff6ff] text-[#1d4ed8]',
-  APPROVED:     'bg-[#ecfdf3] text-[#027a48]',
+  APPROVED:     'bg-status-success-bg text-[#027a48]',
   REJECTED:     'bg-[#fef2f2] text-[#d51520]',
   ONBOARDED:    'bg-[#f0fdf4] text-[#15803d]',
-  ACTIVE:       'bg-[#ecfdf3] text-[#027a48]',
+  ACTIVE:       'bg-status-success-bg text-[#027a48]',
   SUSPENDED:    'bg-[#f3f4f6] text-[#4b5563]',
 }
 
@@ -68,13 +68,13 @@ export default function AdminExpertApplicationsPage() {
     <div className="p-8">
       {/* Page header */}
       <div className="mb-6">
-        <h1 className="text-[22px] font-bold text-[#111827] font-display">Expert Applications</h1>
+        <h1 className="text-[22px] font-bold text-text-pri font-display">Expert Applications</h1>
         <p className="text-[13px] text-[#4b5563] font-body mt-0.5">Review and manage expert applications</p>
       </div>
       {/* Status filter dropdown */}
       <div className="flex items-center gap-2 mb-6">
         <select value={status} onChange={e => { setStatus(e.target.value); setPage(1) }}
-          className="h-9 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body text-[#374151] bg-white outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 min-w-[180px]">
+          className="h-9 border border-border-def rounded-8 text-[13px] font-body text-[#374151] bg-white outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 min-w-[180px]">
           <option value="">All Statuses</option>
           {STATUSES.filter(Boolean).map(s => (
             <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>
@@ -82,11 +82,11 @@ export default function AdminExpertApplicationsPage() {
         </select>
       </div>
 
-      <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] overflow-hidden">
+      <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-[#f9fafb] border-b border-[#f3f4f6]">
+              <tr className="bg-bg-hover border-b border-[#f3f4f6]">
                 {['Applicant', 'Email', 'Expertise', 'Status', 'Applied', ''].map(h => (
                   <th key={h} className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4b5563] font-display">{h}</th>
                 ))}
@@ -102,12 +102,12 @@ export default function AdminExpertApplicationsPage() {
               )) : apps.length === 0 ? (
                 <tr><td colSpan={6} className="px-4 py-16 text-center">
                   <UserSearch01Icon size={32} color="#d1d5db" strokeWidth={1.5} className="mx-auto mb-3" />
-                  <p className="text-[14px] font-semibold text-[#111827] font-display">No applications found</p>
+                  <p className="text-[14px] font-semibold text-text-pri font-display">No applications found</p>
                 </td></tr>
               ) : apps.map(a => (
                 <tr key={a.id} onClick={() => router.push(`/admin/expert-applications/${a.id}`)}
                   className="border-b border-[#f3f4f6] hover:bg-[#fafafa] cursor-pointer">
-                  <td className="px-4 py-3.5"><p className="text-[13px] font-medium text-[#111827] font-body">{applicantName(a)}</p></td>
+                  <td className="px-4 py-3.5"><p className="text-[13px] font-medium text-text-pri font-body">{applicantName(a)}</p></td>
                   <td className="px-4 py-3.5"><p className="text-[12px] text-[#4b5563] font-body">{a.email ?? a.user?.email ?? '—'}</p></td>
                   <td className="px-4 py-3.5"><p className="text-[12px] text-[#4b5563] font-body truncate max-w-[140px]">{a.expertise ?? '—'}</p></td>
                   <td className="px-4 py-3.5">
@@ -128,8 +128,8 @@ export default function AdminExpertApplicationsPage() {
           <div className="px-4 py-3 flex items-center justify-between border-t border-[#f3f4f6]">
             <p className="text-[12px] text-[#4b5563] font-body">Page {page} of {pagination.totalPages ?? pagination.total_pages ?? 1}</p>
             <div className="flex gap-1">
-              <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page <= 1} className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body disabled:opacity-40 hover:bg-[#f9fafb]">Prev</button>
-              <button onClick={() => setPage(p => p + 1)} disabled={!(pagination.hasNext ?? pagination.has_next)} className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body disabled:opacity-40 hover:bg-[#f9fafb]">Next</button>
+              <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page <= 1} className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body disabled:opacity-40 hover:bg-bg-hover">Prev</button>
+              <button onClick={() => setPage(p => p + 1)} disabled={!(pagination.hasNext ?? pagination.has_next)} className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body disabled:opacity-40 hover:bg-bg-hover">Next</button>
             </div>
           </div>
         )}

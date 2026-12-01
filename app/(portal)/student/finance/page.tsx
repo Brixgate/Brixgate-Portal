@@ -249,7 +249,7 @@ function normaliseWallet(r: ApiWallet): Wallet {
 // ── Status badges ─────────────────────────────────────────────────────────────
 function InstallmentBadge({ status }: { status: string }) {
   const cfg: Record<string, { bg: string; text: string; dot: string }> = {
-    PAID:     { bg: 'bg-[#ecfdf3] border border-[#bbf7d0]', text: 'text-[#16a34a]', dot: 'bg-[#16a34a]' },
+    PAID:     { bg: 'bg-status-success-bg border border-[#bbf7d0]', text: 'text-[#16a34a]', dot: 'bg-[#16a34a]' },
     PENDING:  { bg: 'bg-blue-50 border border-blue-200',    text: 'text-blue-700',    dot: 'bg-blue-500'  },
     UPCOMING: { bg: 'bg-blue-50 border border-blue-200',    text: 'text-blue-700',    dot: 'bg-blue-500'  },
     OVERDUE:  { bg: 'bg-[#fef2f2] border border-[#fecdca]', text: 'text-[#d51520]',  dot: 'bg-[#d51520]' },
@@ -266,7 +266,7 @@ function InstallmentBadge({ status }: { status: string }) {
 
 function PlanStatusBadge({ status }: { status: string }) {
   const cfg: Record<string, { bg: string; text: string }> = {
-    ACTIVE:    { bg: 'bg-[#ecfdf3] border border-[#bbf7d0]', text: 'text-[#16a34a]' },
+    ACTIVE:    { bg: 'bg-status-success-bg border border-[#bbf7d0]', text: 'text-[#16a34a]' },
     COMPLETED: { bg: 'bg-gray-100 border border-gray-200',    text: 'text-gray-600'  },
     SUSPENDED: { bg: 'bg-amber-50 border border-amber-200',   text: 'text-amber-700' },
     DEFAULTED: { bg: 'bg-[#fef2f2] border border-[#fecdca]', text: 'text-[#d51520]' },
@@ -281,13 +281,13 @@ function PlanStatusBadge({ status }: { status: string }) {
 
 function PaymentStatusDot({ status }: { status: string }) {
   const cfg: Record<string, string> = {
-    SUCCESS: 'bg-[#ecfdf3] text-[#15803d] border border-[#bbf7d0]',
-    PENDING: 'bg-[#fffbeb] text-[#b45309] border border-[#fde68a]',
-    FAILED:  'bg-[#fef2f2] text-[#dc2626] border border-[#fecaca]',
+    SUCCESS: 'bg-status-success-bg text-[#15803d] border border-[#bbf7d0]',
+    PENDING: 'bg-status-warning-bg text-[#b45309] border border-[#fde68a]',
+    FAILED:  'bg-[#fef2f2] text-[#dc2626] border border-brix-red-border',
   }
   const dot: Record<string, string> = { SUCCESS: '#15803d', PENDING: '#b45309', FAILED: '#dc2626' }
   return (
-    <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold font-display ${cfg[status] ?? 'bg-[#f3f4f6] text-[#374151] border border-[#e5e7eb]'}`}>
+    <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold font-display ${cfg[status] ?? 'bg-[#f3f4f6] text-[#374151] border border-border-def'}`}>
       <span className="w-1.5 h-1.5 rounded-full" style={{ background: dot[status] ?? '#6b7280' }} />
       {status || '—'}
     </span>
@@ -384,7 +384,7 @@ function PayButton({ plan, installment, onSuccess }: {
             value={partAmount}
             onChange={e => setPartAmount(e.target.value)}
             disabled={loading}
-            className="w-28 h-8 border border-[#e5e7eb] rounded-[6px] px-2 text-[12px] font-body text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] disabled:opacity-50"
+            className="w-28 h-8 border border-border-def rounded-6 px-2 text-[12px] font-body text-text-pri focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] disabled:opacity-50"
             placeholder="Amount"
           />
         </div>
@@ -392,7 +392,7 @@ function PayButton({ plan, installment, onSuccess }: {
       <button
         onClick={handlePay}
         disabled={loading}
-        className="inline-flex items-center gap-2 text-[12px] font-semibold font-display px-3 py-1.5 rounded-[6px] bg-[#d51520] text-white hover:bg-[#b81119] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+        className="inline-flex items-center gap-2 text-[12px] font-semibold font-display px-3 py-1.5 rounded-6 bg-[#d51520] text-white hover:bg-brix-red-hover disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
       >
         {loading
           ? <Loading01Icon size={12} className="animate-spin" />
@@ -424,15 +424,15 @@ function PlanCard({ plan, onPaySuccess }: { plan: PaymentPlan; onPaySuccess: () 
     : ''
 
   return (
-    <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)]">
+    <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs">
 
       {/* Access suspended alert */}
       {isSuspended && (
-        <div className="mx-6 mt-5 flex items-start gap-3 bg-[#fef2f2] border border-[#fecdca] rounded-[8px] p-4">
-          <LockIcon size={16} color="#d51520" strokeWidth={1.5} className="mt-0.5 flex-shrink-0" />
+        <div className="mx-6 mt-5 flex items-start gap-3 bg-[#fef2f2] border border-[#fecdca] rounded-8 p-4">
+          <LockIcon size={16} color="#d51520" strokeWidth={1.5} className="mt-0.5 shrink-0" />
           <div className="flex-1">
             <p className="text-[13px] font-semibold text-[#d51520] font-display">Access suspended</p>
-            <p className="text-[12px] text-[#6b7280] font-body mt-0.5">
+            <p className="text-[12px] text-text-sec font-body mt-0.5">
               Your portal access has been suspended due to overdue payments. Pay your outstanding balance to restore access.
             </p>
           </div>
@@ -442,9 +442,9 @@ function PlanCard({ plan, onPaySuccess }: { plan: PaymentPlan; onPaySuccess: () 
 
       {/* Overdue warning (not suspended) */}
       {!isSuspended && hasOverdue && (
-        <div className="mx-6 mt-5 flex items-center justify-between gap-3 bg-amber-50 border border-amber-200 rounded-[8px] px-4 py-3">
+        <div className="mx-6 mt-5 flex items-center justify-between gap-3 bg-amber-50 border border-amber-200 rounded-8 px-4 py-3">
           <div className="flex items-center gap-2.5">
-            <AlertCircleIcon size={16} color="#d97706" strokeWidth={1.5} className="flex-shrink-0" />
+            <AlertCircleIcon size={16} color="#d97706" strokeWidth={1.5} className="shrink-0" />
             <p className="text-[13px] font-medium text-amber-800 font-body">
               You have an overdue payment. Pay now to maintain access.
             </p>
@@ -456,17 +456,17 @@ function PlanCard({ plan, onPaySuccess }: { plan: PaymentPlan; onPaySuccess: () 
       {/* Header */}
       <div className="px-6 pt-5 pb-4 flex items-start justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-[8px] bg-[#fef2f2] flex items-center justify-center flex-shrink-0">
+          <div className="w-9 h-9 rounded-8 bg-[#fef2f2] flex items-center justify-center shrink-0">
             <Invoice01Icon size={18} color="#d51520" strokeWidth={1.5} />
           </div>
           <div>
-            <p className="text-[15px] font-semibold text-[#111827] font-display leading-snug">{plan.label}</p>
+            <p className="text-[15px] font-semibold text-text-pri font-display leading-snug">{plan.label}</p>
             <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-              <p className="text-[12px] text-[#6b7280] font-body">
+              <p className="text-[12px] text-text-sec font-body">
                 {plan.paymentsCompleted} of {plan.numberOfInstallments} installments paid
               </p>
               {modeLabel && (
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#9ca3af] bg-[#f3f4f6] rounded-full px-2 py-0.5 font-display">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-text-mute bg-[#f3f4f6] rounded-full px-2 py-0.5 font-display">
                   {modeLabel}{calcLabel ? ` · ${calcLabel}` : ''}
                 </span>
               )}
@@ -477,15 +477,15 @@ function PlanCard({ plan, onPaySuccess }: { plan: PaymentPlan; onPaySuccess: () 
       </div>
 
       {/* Summary row */}
-      <div className="mx-6 mb-4 grid grid-cols-3 divide-x divide-[#eaecf0] rounded-[8px] border border-[#eaecf0]">
+      <div className="mx-6 mb-4 grid grid-cols-3 divide-x divide-[#eaecf0] rounded-8 border border-[#eaecf0]">
         {[
           { label: 'Total',       value: fmt(plan.totalAmount, sym)       },
           { label: 'Paid',        value: fmt(plan.amountPaid, sym)        },
           { label: 'Outstanding', value: fmt(plan.amountOutstanding, sym) },
         ].map(({ label, value }) => (
           <div key={label} className="flex flex-col items-center py-3 px-4">
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-[#9ca3af] font-display">{label}</p>
-            <p className="text-[15px] font-bold text-[#111827] font-display mt-1">{value}</p>
+            <p className="text-[10px] font-semibold uppercase tracking-widest text-text-mute font-display">{label}</p>
+            <p className="text-[15px] font-bold text-text-pri font-display mt-1">{value}</p>
           </div>
         ))}
       </div>
@@ -493,7 +493,7 @@ function PlanCard({ plan, onPaySuccess }: { plan: PaymentPlan; onPaySuccess: () 
       {/* Progress bar */}
       <div className="mx-6 mb-5">
         <div className="flex items-center justify-between mb-1.5">
-          <p className="text-[11px] text-[#6b7280] font-body">Payment progress</p>
+          <p className="text-[11px] text-text-sec font-body">Payment progress</p>
           <p className="text-[11px] font-semibold text-[#374151] font-display">{progressPct}%</p>
         </div>
         <div className="h-2 bg-[#f3f4f6] rounded-full overflow-hidden">
@@ -506,15 +506,15 @@ function PlanCard({ plan, onPaySuccess }: { plan: PaymentPlan; onPaySuccess: () 
 
       {/* Next due date banner (active, non-overdue) */}
       {!isSuspended && !hasOverdue && nextDue && plan.status === 'ACTIVE' && (
-        <div className="mx-6 mb-4 flex items-center justify-between gap-4 bg-[#fef2f2] border border-[#fecdca] rounded-[8px] px-4 py-3">
+        <div className="mx-6 mb-4 flex items-center justify-between gap-4 bg-[#fef2f2] border border-[#fecdca] rounded-8 px-4 py-3">
           <div className="flex items-center gap-2.5">
-            <Calendar03Icon size={15} color="#d51520" strokeWidth={1.5} className="flex-shrink-0" />
+            <Calendar03Icon size={15} color="#d51520" strokeWidth={1.5} className="shrink-0" />
             <div>
               <p className="text-[12px] font-semibold text-[#d51520] font-display">
                 Next payment: {fmt(nextDue.outstanding || nextDue.amountDue, sym)} due {nextDue.dueDate}
               </p>
               {nextDue.graceDueDate && (
-                <p className="text-[11px] text-[#9ca3af] font-body mt-0.5">
+                <p className="text-[11px] text-text-mute font-body mt-0.5">
                   Grace period until {fmtDate(nextDue.graceDueDate)}
                 </p>
               )}
@@ -529,7 +529,7 @@ function PlanCard({ plan, onPaySuccess }: { plan: PaymentPlan; onPaySuccess: () 
         <>
           <div className="h-px bg-[#eaecf0]" />
           <div className="px-6 py-4">
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-[#9ca3af] font-display mb-3">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-text-mute font-display mb-3">
               Installment Schedule
             </p>
             <div className="flex flex-col divide-y divide-[#f3f4f6]">
@@ -538,25 +538,25 @@ function PlanCard({ plan, onPaySuccess }: { plan: PaymentPlan; onPaySuccess: () 
                 return (
                   <div
                     key={inst.id}
-                    className={`flex items-center justify-between py-3.5 ${isNext ? 'bg-[#fef9f9] -mx-2 px-2 rounded-[6px]' : ''}`}
+                    className={`flex items-center justify-between py-3.5 ${isNext ? 'bg-[#fef9f9] -mx-2 px-2 rounded-6' : ''}`}
                   >
                     <div className="flex items-center gap-3">
-                      <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-[11px] font-bold font-display ${
-                        inst.status === 'PAID' ? 'bg-[#ecfdf3] text-[#16a34a]' :
+                      <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-[11px] font-bold font-display ${
+                        inst.status === 'PAID' ? 'bg-status-success-bg text-[#16a34a]' :
                         inst.status === 'OVERDUE' ? 'bg-[#fef2f2] text-[#d51520]' :
-                        'bg-[#f3f4f6] text-[#6b7280]'
+                        'bg-[#f3f4f6] text-text-sec'
                       }`}>
                         {inst.status === 'PAID'
                           ? <CheckmarkCircle01Icon size={14} strokeWidth={1.5} />
                           : inst.number}
                       </div>
                       <div>
-                        <p className="text-[13px] font-semibold text-[#111827] font-display">
+                        <p className="text-[13px] font-semibold text-text-pri font-display">
                           {fmt(inst.amountDue, sym)}
                         </p>
                         <div className="flex items-center gap-1.5 mt-0.5">
                           <Clock01Icon size={10} color="#9ca3af" strokeWidth={1.5} />
-                          <p className="text-[11px] text-[#6b7280] font-body">
+                          <p className="text-[11px] text-text-sec font-body">
                             Due {inst.dueDate}
                             {inst.graceDueDate ? ` · Grace until ${fmtDate(inst.graceDueDate)}` : ''}
                             {inst.paidAt ? ` · Paid ${fmtDate(inst.paidAt)}` : ''}
@@ -588,7 +588,7 @@ function PlanCard({ plan, onPaySuccess }: { plan: PaymentPlan; onPaySuccess: () 
         <>
           <div className="h-px bg-[#eaecf0]" />
           <div className="px-6 py-4">
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-[#9ca3af] font-display mb-3">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-text-mute font-display mb-3">
               Payment History
             </p>
             <div className="flex flex-col divide-y divide-[#f3f4f6]">
@@ -598,17 +598,17 @@ function PlanCard({ plan, onPaySuccess }: { plan: PaymentPlan; onPaySuccess: () 
                   : p.role || 'Payment'
                 return (
                   <div key={p.id} className="flex items-center gap-3 py-3">
-                    <div className="w-8 h-8 rounded-full bg-[#ecfdf3] flex items-center justify-center flex-shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-status-success-bg flex items-center justify-center shrink-0">
                       <Money01Icon size={14} color="#16a34a" strokeWidth={1.5} />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-[13px] font-medium text-[#111827] font-body">{roleLabel}</p>
-                      <p className="text-[11px] text-[#9ca3af] font-body mt-0.5">
+                      <p className="text-[13px] font-medium text-text-pri font-body">{roleLabel}</p>
+                      <p className="text-[11px] text-text-mute font-body mt-0.5">
                         {p.date}{p.reference ? ` · ${p.reference}` : ''}
                       </p>
                     </div>
-                    <div className="flex items-center gap-2.5 flex-shrink-0">
-                      <p className="text-[13px] font-semibold text-[#111827] font-display">{fmt(p.amount, currencySymbol(p.currency))}</p>
+                    <div className="flex items-center gap-2.5 shrink-0">
+                      <p className="text-[13px] font-semibold text-text-pri font-display">{fmt(p.amount, currencySymbol(p.currency))}</p>
                       <PaymentStatusDot status={p.status} />
                     </div>
                   </div>
@@ -627,20 +627,20 @@ function WalletCard({ wallet }: { wallet: Wallet | null }) {
   if (!wallet) return null
 
   return (
-    <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] overflow-hidden">
+    <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs overflow-hidden">
       <div className="px-6 pt-5 pb-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-[8px] bg-[#fef2f2] flex items-center justify-center">
+          <div className="w-9 h-9 rounded-8 bg-[#fef2f2] flex items-center justify-center">
             <Wallet01Icon size={18} color="#d51520" strokeWidth={1.5} />
           </div>
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-[#9ca3af] font-display">Wallet Balance</p>
-            <p className="text-[22px] font-bold text-[#111827] font-display leading-tight mt-0.5">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-text-mute font-display">Wallet Balance</p>
+            <p className="text-[22px] font-bold text-text-pri font-display leading-tight mt-0.5">
               {fmt(wallet.balance, currencySymbol(wallet.currency))}
             </p>
           </div>
         </div>
-        <p className="text-[12px] text-[#6b7280] font-body max-w-[200px] text-right leading-snug">
+        <p className="text-[12px] text-text-sec font-body max-w-[200px] text-right leading-snug">
           Wallet credit is automatically applied at checkout.
         </p>
       </div>
@@ -649,15 +649,15 @@ function WalletCard({ wallet }: { wallet: Wallet | null }) {
         <>
           <div className="h-px bg-[#eaecf0]" />
           <div className="px-6 py-4">
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-[#9ca3af] font-display mb-3">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-text-mute font-display mb-3">
               Recent Transactions
             </p>
             <div className="flex flex-col divide-y divide-[#f3f4f6]">
               {wallet.transactions.map(tx => (
                 <div key={tx.id} className="flex items-center justify-between py-2.5">
                   <div className="flex items-center gap-2.5">
-                    <div className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 ${
-                      tx.type === 'CREDIT' ? 'bg-[#ecfdf3]' : 'bg-[#fef2f2]'
+                    <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${
+                      tx.type === 'CREDIT' ? 'bg-status-success-bg' : 'bg-[#fef2f2]'
                     }`}>
                       <Money01Icon size={12}
                         color={tx.type === 'CREDIT' ? '#16a34a' : '#d51520'}
@@ -665,7 +665,7 @@ function WalletCard({ wallet }: { wallet: Wallet | null }) {
                     </div>
                     <div>
                       <p className="text-[12px] font-medium text-[#374151] font-body">{tx.description}</p>
-                      <p className="text-[10px] text-[#9ca3af] font-body">{tx.date}</p>
+                      <p className="text-[10px] text-text-mute font-body">{tx.date}</p>
                     </div>
                   </div>
                   <p className={`text-[13px] font-semibold font-display ${
@@ -695,9 +695,9 @@ interface StudentPayment {
 }
 
 const SP_STYLE: Record<string, string> = {
-  SUCCESS: 'bg-[#ecfdf3] text-[#15803d] border border-[#bbf7d0]',
-  PENDING: 'bg-[#fffbeb] text-[#b45309] border border-[#fde68a]',
-  FAILED:  'bg-[#fef2f2] text-[#dc2626] border border-[#fecaca]',
+  SUCCESS: 'bg-status-success-bg text-[#15803d] border border-[#bbf7d0]',
+  PENDING: 'bg-status-warning-bg text-[#b45309] border border-[#fde68a]',
+  FAILED:  'bg-[#fef2f2] text-[#dc2626] border border-brix-red-border',
 }
 const SP_DOT: Record<string, string> = {
   SUCCESS: '#15803d', PENDING: '#b45309', FAILED: '#dc2626',
@@ -763,13 +763,13 @@ function PaymentStatusPill({ payment, onUpdated }: { payment: StudentPayment; on
   return (
     <div className="relative inline-block" ref={wrapRef}>
       {toast && (
-        <div className={`absolute bottom-full mb-2 right-0 whitespace-nowrap px-3 py-1.5 rounded-[8px] text-[12px] font-body shadow-md z-20 ${
-          toast.ok ? 'bg-[#ecfdf3] text-[#15803d] border border-[#bbf7d0]' : 'bg-[#fef2f2] text-[#dc2626] border border-[#fecaca]'
+        <div className={`absolute bottom-full mb-2 right-0 whitespace-nowrap px-3 py-1.5 rounded-8 text-[12px] font-body shadow-md z-20 ${
+          toast.ok ? 'bg-status-success-bg text-[#15803d] border border-[#bbf7d0]' : 'bg-[#fef2f2] text-[#dc2626] border border-brix-red-border'
         }`}>{toast.msg}</div>
       )}
       {!pending ? (
-        <span className={`${base} ${SP_STYLE[status] ?? 'bg-[#f3f4f6] text-[#374151] border border-[#e5e7eb]'}`}>
-          <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: SP_DOT[status] ?? '#6b7280' }} />
+        <span className={`${base} ${SP_STYLE[status] ?? 'bg-[#f3f4f6] text-[#374151] border border-border-def'}`}>
+          <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: SP_DOT[status] ?? '#6b7280' }} />
           {status || '—'}
         </span>
       ) : (
@@ -780,16 +780,16 @@ function PaymentStatusPill({ payment, onUpdated }: { payment: StudentPayment; on
             className={`${base} ${SP_STYLE.PENDING} hover:opacity-80 transition-opacity disabled:opacity-60 cursor-pointer`}
           >
             {loading
-              ? <Loading01Icon size={11} className="animate-spin flex-shrink-0" strokeWidth={2} />
-              : <span className="w-1.5 h-1.5 rounded-full flex-shrink-0 bg-[#b45309]" />}
+              ? <Loading01Icon size={11} className="animate-spin shrink-0" strokeWidth={2} />
+              : <span className="w-1.5 h-1.5 rounded-full shrink-0 bg-[#b45309]" />}
             {loading ? 'Checking…' : 'PENDING'}
             {!loading && <ArrowDown01Icon size={10} strokeWidth={2} />}
           </button>
           {open && (
-            <div className="absolute top-full left-0 mt-1.5 bg-white border border-[#e5e7eb] rounded-[8px] shadow-lg z-10 min-w-[150px] overflow-hidden">
+            <div className="absolute top-full left-0 mt-1.5 bg-white border border-border-def rounded-8 shadow-lg z-10 min-w-[150px] overflow-hidden">
               <button
                 onClick={requery}
-                className="w-full flex items-center gap-2.5 px-3 py-2.5 text-[12px] font-medium text-[#374151] hover:bg-[#f9fafb] transition-colors font-body"
+                className="w-full flex items-center gap-2.5 px-3 py-2.5 text-[12px] font-medium text-[#374151] hover:bg-bg-hover transition-colors font-body"
               >
                 <RefreshIcon size={13} color="#374151" strokeWidth={1.5} />
                 Refresh Status
@@ -825,7 +825,7 @@ function RecentPayments() {
   }
 
   if (loading) return (
-    <div className="bg-white rounded-[10px] border border-[#eaecf0] p-6">
+    <div className="bg-white rounded-10 border border-[#eaecf0] p-6">
       <div className="h-4 w-40 bg-[#f3f4f6] rounded animate-pulse mb-4" />
       {[1,2,3].map(i => <div key={i} className="h-12 bg-[#f3f4f6] rounded animate-pulse mb-2" />)}
     </div>
@@ -834,27 +834,27 @@ function RecentPayments() {
   if (payments.length === 0) return null
 
   return (
-    <div className="bg-white rounded-[10px] border border-[#eaecf0]">
+    <div className="bg-white rounded-10 border border-[#eaecf0]">
       <div className="px-5 py-4 border-b border-[#f3f4f6]">
-        <p className="text-[14px] font-semibold text-[#111827] font-display">All Payments</p>
-        <p className="text-[12px] text-[#6b7280] font-body mt-0.5">Your full transaction history</p>
+        <p className="text-[14px] font-semibold text-text-pri font-display">All Payments</p>
+        <p className="text-[12px] text-text-sec font-body mt-0.5">Your full transaction history</p>
       </div>
       <div className="divide-y divide-[#f3f4f6]">
         {payments.map(p => (
           <div key={p.id} className="flex items-center gap-4 px-5 py-3.5">
-            <div className="w-8 h-8 rounded-full bg-[#f3f4f6] flex items-center justify-center flex-shrink-0">
+            <div className="w-8 h-8 rounded-full bg-[#f3f4f6] flex items-center justify-center shrink-0">
               <Payment01Icon size={14} color="#6b7280" strokeWidth={1.5} />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-[13px] font-medium text-[#111827] font-body truncate">
+              <p className="text-[13px] font-medium text-text-pri font-body truncate">
                 {p.payment_type ?? p.paymentType ?? 'Payment'}
               </p>
-              <p className="text-[11px] text-[#6b7280] font-body mt-0.5">
+              <p className="text-[11px] text-text-sec font-body mt-0.5">
                 {new Date(p.created_at ?? p.createdAt ?? '').toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' })}
                 {spRef(p) ? ` · ${spRef(p)}` : ''}
               </p>
             </div>
-            <p className="text-[13px] font-semibold text-[#111827] font-display flex-shrink-0">{spAmount(p)}</p>
+            <p className="text-[13px] font-semibold text-text-pri font-display shrink-0">{spAmount(p)}</p>
             <PaymentStatusPill payment={p} onUpdated={handleUpdated} />
           </div>
         ))}
@@ -956,10 +956,10 @@ export default function FinancePage() {
 
       <div className="px-4 lg:px-8 pb-10">
         <div className="pt-6 pb-5">
-          <h1 className="text-[22px] lg:text-[28px] font-semibold text-[#111827] font-display leading-tight">
+          <h1 className="text-[22px] lg:text-[28px] font-semibold text-text-pri font-display leading-tight">
             Finance
           </h1>
-          <p className="text-[13px] lg:text-[14px] text-[#6b7280] font-body mt-1">
+          <p className="text-[13px] lg:text-[14px] text-text-sec font-body mt-1">
             View your payment plans, installment schedule, and wallet balance.
           </p>
         </div>
@@ -971,7 +971,7 @@ export default function FinancePage() {
         )}
 
         {!isLoading && error && (
-          <div className="flex items-center gap-3 bg-[#fef2f2] border border-[#fecdca] rounded-[10px] p-5">
+          <div className="flex items-center gap-3 bg-[#fef2f2] border border-[#fecdca] rounded-10 p-5">
             <AlertCircleIcon size={18} color="#d51520" strokeWidth={1.5} />
             <p className="text-[13px] text-[#d51520] font-body">{error}</p>
           </div>
@@ -979,11 +979,11 @@ export default function FinancePage() {
 
         {!isLoading && !error && !hasAnything && (
           <div className="flex flex-col items-center justify-center py-20 text-center">
-            <div className="w-16 h-16 rounded-[12px] bg-[#f3f4f6] flex items-center justify-center mb-4">
+            <div className="w-16 h-16 rounded-12 bg-[#f3f4f6] flex items-center justify-center mb-4">
               <Payment01Icon size={28} color="#9ca3af" strokeWidth={1.5} />
             </div>
-            <p className="text-[16px] font-semibold text-[#111827] font-display mb-1">No payment plans</p>
-            <p className="text-[14px] text-[#6b7280] font-body max-w-[300px]">
+            <p className="text-[16px] font-semibold text-text-pri font-display mb-1">No payment plans</p>
+            <p className="text-[14px] text-text-sec font-body max-w-[300px]">
               You don&apos;t have any active installment plans. This page will show your payment schedule once you enrol with a part-payment option.
             </p>
           </div>
@@ -996,8 +996,8 @@ export default function FinancePage() {
             {plans.length > 0 && (
               <div className="flex flex-col gap-4">
                 <div className="flex items-center gap-2">
-                  <p className="text-[16px] font-semibold text-[#111827] font-display">Payment Plans</p>
-                  <span className="text-[11px] font-semibold text-[#6b7280] bg-[#f3f4f6] rounded-full px-2.5 py-0.5 font-display">
+                  <p className="text-[16px] font-semibold text-text-pri font-display">Payment Plans</p>
+                  <span className="text-[11px] font-semibold text-text-sec bg-[#f3f4f6] rounded-full px-2.5 py-0.5 font-display">
                     {plans.length}
                   </span>
                 </div>

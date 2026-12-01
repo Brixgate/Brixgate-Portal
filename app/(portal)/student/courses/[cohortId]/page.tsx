@@ -232,22 +232,22 @@ function ModuleAccordion({
       <button
         onClick={() => { onSelectModule(); onToggle() }}
         className={`w-full text-left px-5 py-4 flex items-start gap-3 transition-colors ${
-          isModuleSelected ? 'bg-[#fef2f2]' : 'hover:bg-[#f9fafb]'
+          isModuleSelected ? 'bg-[#fef2f2]' : 'hover:bg-bg-hover'
         }`}
       >
         {/* Module number badge — warm amber hierarchy */}
-        <div className={`w-7 h-7 rounded-[6px] flex items-center justify-center flex-shrink-0 mt-0.5 ${
-          isModuleSelected ? 'bg-[#D51520]' : moduleIndex % 3 === 1 ? 'bg-[#fffbeb]' : moduleIndex % 3 === 2 ? 'bg-[#fff7ed]' : 'bg-[#fef3c7]'
+        <div className={`w-7 h-7 rounded-6 flex items-center justify-center shrink-0 mt-0.5 ${
+          isModuleSelected ? 'bg-[#D51520]' : moduleIndex % 3 === 1 ? 'bg-status-warning-bg' : moduleIndex % 3 === 2 ? 'bg-[#fff7ed]' : 'bg-[#fef3c7]'
         }`}>
           <span className={`text-[10px] font-bold font-display ${
-            isModuleSelected ? 'text-white' : moduleIndex % 3 === 1 ? 'text-[#b45309]' : moduleIndex % 3 === 2 ? 'text-[#c2410c]' : 'text-[#d97706]'
+            isModuleSelected ? 'text-white' : moduleIndex % 3 === 1 ? 'text-[#b45309]' : moduleIndex % 3 === 2 ? 'text-[#c2410c]' : 'text-icon-gold'
           }`}>
             {String(moduleIndex).padStart(2, '0')}
           </span>
         </div>
 
         <div className="flex-1 min-w-0">
-          <p className={`text-[13px] font-semibold font-display leading-snug ${isModuleSelected ? 'text-[#D51520]' : 'text-[#111827]'}`}>
+          <p className={`text-[13px] font-semibold font-display leading-snug ${isModuleSelected ? 'text-[#D51520]' : 'text-text-pri'}`}>
             {module.title}
           </p>
           <p className="text-[11px] text-[#4b5563] font-body mt-0.5">
@@ -256,7 +256,7 @@ function ModuleAccordion({
           </p>
         </div>
 
-        <div className="flex-shrink-0 mt-1">
+        <div className="shrink-0 mt-1">
           {isExpanded
             ? <ArrowUp01Icon size={14} color="#4b5563" strokeWidth={1.5} />
             : <ArrowDown01Icon size={14} color="#4b5563" strokeWidth={1.5} />}
@@ -280,11 +280,11 @@ function ModuleAccordion({
                   key={lesson.id}
                   onClick={() => onSelectLesson(lesson, i + 1)}
                   className={`w-full text-left flex items-center gap-3 pl-14 pr-5 py-3 transition-colors ${
-                    isSelected ? 'bg-[#fef2f2]' : 'hover:bg-[#f9fafb]'
+                    isSelected ? 'bg-[#fef2f2]' : 'hover:bg-bg-hover'
                   }`}
                 >
                   <div
-                    className="w-7 h-7 rounded-[6px] flex items-center justify-center flex-shrink-0"
+                    className="w-7 h-7 rounded-6 flex items-center justify-center shrink-0"
                     style={{ background: isSelected ? colours.text + '20' : colours.bg }}
                   >
                     <Icon size={13} color={colours.text} strokeWidth={1.5} />
@@ -320,19 +320,19 @@ function ReviewFormSidebarItem({
       <button
         onClick={onClick}
         className={`w-full text-left px-5 py-4 flex items-start gap-3 transition-colors ${
-          isSelected ? 'bg-[#fef2f2]' : 'hover:bg-[#f9fafb]'
+          isSelected ? 'bg-[#fef2f2]' : 'hover:bg-bg-hover'
         }`}
       >
-        <div className={`w-7 h-7 rounded-[6px] flex items-center justify-center flex-shrink-0 mt-0.5 ${
+        <div className={`w-7 h-7 rounded-6 flex items-center justify-center shrink-0 mt-0.5 ${
           isSelected ? 'bg-[#D51520]' : 'bg-[#eff6ff]'
         }`}>
-          <span className={`text-[10px] font-bold font-display ${isSelected ? 'text-white' : 'text-[#2563eb]'}`}>
+          <span className={`text-[10px] font-bold font-display ${isSelected ? 'text-white' : 'text-icon-blue'}`}>
             R{String(reviewIndex).padStart(2, '0')}
           </span>
         </div>
         <div className="flex-1 min-w-0">
           <p className={`text-[13px] font-semibold font-display leading-snug truncate ${
-            isSelected ? 'text-[#D51520]' : 'text-[#111827]'
+            isSelected ? 'text-[#D51520]' : 'text-text-pri'
           }`}>
             {form.title ?? 'Review Form'}
           </p>
@@ -340,7 +340,7 @@ function ReviewFormSidebarItem({
             Review{stage ? ` · ${stage.toLowerCase()}` : ''}
           </p>
         </div>
-        <div className="flex-shrink-0 mt-1">
+        <div className="shrink-0 mt-1">
           <MessageQuestionIcon size={14} color="#4b5563" strokeWidth={1.5} />
         </div>
       </button>
@@ -366,16 +366,16 @@ function QuestionInput({
       <div className="flex flex-wrap gap-2 mt-6">
         {Array.from({ length: max - min + 1 }, (_, i) => i + min).map(n => (
           <button key={n} onClick={() => onChange(n)}
-            className={`w-12 h-12 rounded-[8px] text-[15px] font-bold font-display border-2 transition-all ${
+            className={`w-12 h-12 rounded-8 text-[15px] font-bold font-display border-2 transition-all ${
               num === n
                 ? 'bg-[#D51520] border-[#D51520] text-white shadow-sm'
-                : 'border-[#e5e7eb] text-[#374151] hover:border-[#D51520] hover:text-[#D51520]'
+                : 'border-border-def text-[#374151] hover:border-[#D51520] hover:text-[#D51520]'
             }`}>
             {n}
           </button>
         ))}
         {min === 1 && max >= 5 && (
-          <div className="w-full flex justify-between text-[11px] text-[#9ca3af] font-body mt-1 px-1">
+          <div className="w-full flex justify-between text-[11px] text-text-mute font-body mt-1 px-1">
             <span>Not at all</span><span>Excellent</span>
           </div>
         )}
@@ -389,17 +389,17 @@ function QuestionInput({
       <div className="flex flex-col gap-3 mt-6">
         {opts.map(opt => (
           <button key={opt.value} onClick={() => onChange(opt.value)}
-            className={`flex items-center gap-3 px-4 py-3.5 rounded-[10px] border-2 text-left transition-all ${
+            className={`flex items-center gap-3 px-4 py-3.5 rounded-10 border-2 text-left transition-all ${
               str === opt.value
                 ? 'border-[#D51520] bg-[#fef2f2]'
-                : 'border-[#e5e7eb] hover:border-[#D51520]/40 hover:bg-[#f9fafb]'
+                : 'border-border-def hover:border-[#D51520]/40 hover:bg-bg-hover'
             }`}>
-            <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors ${
+            <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
               str === opt.value ? 'border-[#D51520]' : 'border-[#d1d5db]'
             }`}>
               {str === opt.value && <div className="w-2.5 h-2.5 rounded-full bg-[#D51520]" />}
             </div>
-            <span className="text-[14px] text-[#111827] font-body">{opt.label ?? opt.value}</span>
+            <span className="text-[14px] text-text-pri font-body">{opt.label ?? opt.value}</span>
           </button>
         ))}
       </div>
@@ -417,10 +417,10 @@ function QuestionInput({
           const checked = arr.includes(opt.value)
           return (
             <button key={opt.value} onClick={() => toggle(opt.value)}
-              className={`flex items-center gap-3 px-4 py-3.5 rounded-[10px] border-2 text-left transition-all ${
-                checked ? 'border-[#D51520] bg-[#fef2f2]' : 'border-[#e5e7eb] hover:border-[#D51520]/40 hover:bg-[#f9fafb]'
+              className={`flex items-center gap-3 px-4 py-3.5 rounded-10 border-2 text-left transition-all ${
+                checked ? 'border-[#D51520] bg-[#fef2f2]' : 'border-border-def hover:border-[#D51520]/40 hover:bg-bg-hover'
               }`}>
-              <div className={`w-5 h-5 rounded-[5px] border-2 flex items-center justify-center flex-shrink-0 transition-all ${
+              <div className={`w-5 h-5 rounded-[5px] border-2 flex items-center justify-center shrink-0 transition-all ${
                 checked ? 'bg-[#D51520] border-[#D51520]' : 'border-[#d1d5db]'
               }`}>
                 {checked && (
@@ -429,7 +429,7 @@ function QuestionInput({
                   </svg>
                 )}
               </div>
-              <span className="text-[14px] text-[#111827] font-body">{opt.label ?? opt.value}</span>
+              <span className="text-[14px] text-text-pri font-body">{opt.label ?? opt.value}</span>
             </button>
           )
         })}
@@ -442,7 +442,7 @@ function QuestionInput({
   return (
     <textarea value={str} onChange={e => onChange(e.target.value)} rows={5}
       placeholder="Type your answer here…"
-      className="w-full mt-6 border border-[#e5e7eb] rounded-[8px] px-4 py-3 text-[14px] text-[#111827] font-body placeholder:text-[#9ca3af] resize-none focus:outline-none focus:ring-2 focus:ring-[#D51520]/20 focus:border-[#D51520]"
+      className="w-full mt-6 border border-border-def rounded-8 px-4 py-3 text-[14px] text-text-pri font-body placeholder:text-text-mute resize-none focus:outline-hidden focus:ring-2 focus:ring-[#D51520]/20 focus:border-[#D51520]"
     />
   )
 }
@@ -571,11 +571,11 @@ function ReviewPanel({ form }: { form: ReviewForm }) {
 
   if (done) return (
     <div className="flex flex-col items-center justify-center h-full py-20 text-center px-8 gap-4">
-      <div className="w-16 h-16 rounded-full bg-[#ecfdf3] flex items-center justify-center">
+      <div className="w-16 h-16 rounded-full bg-status-success-bg flex items-center justify-center">
         <CheckmarkCircle01Icon size={28} color="#12b76a" strokeWidth={1.5} />
       </div>
       <div>
-        <p className="text-[18px] font-bold text-[#111827] font-display mb-1">Thank you!</p>
+        <p className="text-[18px] font-bold text-text-pri font-display mb-1">Thank you!</p>
         <p className="text-[14px] text-[#4b5563] font-body max-w-[280px]">
           Your review has been submitted successfully.
         </p>
@@ -585,7 +585,7 @@ function ReviewPanel({ form }: { form: ReviewForm }) {
 
   if (!current) return (
     <div className="flex flex-col items-center justify-center h-full py-20 text-center px-8">
-      <div className="w-16 h-16 rounded-[12px] bg-[#f3f4f6] flex items-center justify-center mb-4">
+      <div className="w-16 h-16 rounded-12 bg-[#f3f4f6] flex items-center justify-center mb-4">
         <MessageQuestionIcon size={28} color="#d1d5db" strokeWidth={1.5} />
       </div>
       <p className="text-[14px] font-semibold text-[#374151] font-display mb-1">No questions yet</p>
@@ -607,7 +607,7 @@ function ReviewPanel({ form }: { form: ReviewForm }) {
             Review Module
           </span>
         </div>
-        <h2 className="text-[22px] font-bold text-[#111827] font-display leading-snug mb-1">
+        <h2 className="text-[22px] font-bold text-text-pri font-display leading-snug mb-1">
           {form.title ?? 'Review'}
         </h2>
         {form.description && (
@@ -624,7 +624,7 @@ function ReviewPanel({ form }: { form: ReviewForm }) {
           <span className="text-[11px] font-semibold uppercase tracking-widest text-[#4b5563] font-display">
             Question {step + 1} of {total}
           </span>
-          <span className="text-[11px] text-[#9ca3af] font-body">
+          <span className="text-[11px] text-text-mute font-body">
             {Math.round(((step + 1) / total) * 100)}% complete
           </span>
         </div>
@@ -638,7 +638,7 @@ function ReviewPanel({ form }: { form: ReviewForm }) {
 
       {/* Question area */}
       <div className="flex-1 overflow-y-auto px-8 pt-6 pb-4">
-        <p className="text-[17px] font-semibold text-[#111827] font-display leading-snug">
+        <p className="text-[17px] font-semibold text-text-pri font-display leading-snug">
           {current.question_text ?? current.questionText ?? `Question ${step + 1}`}
           {(current.is_required ?? current.isRequired) && (
             <span className="text-[#D51520] ml-1">*</span>
@@ -670,7 +670,7 @@ function ReviewPanel({ form }: { form: ReviewForm }) {
         <button
           onClick={handlePrev}
           disabled={step === 0}
-          className="flex items-center gap-2 h-10 px-4 border border-[#e5e7eb] text-[#374151] text-[13px] font-semibold font-display rounded-[8px] hover:bg-[#f9fafb] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          className="flex items-center gap-2 h-10 px-4 border border-border-def text-[#374151] text-[13px] font-semibold font-display rounded-8 hover:bg-bg-hover disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
         >
           <ArrowLeft01Icon size={14} strokeWidth={2} />
           Previous
@@ -680,7 +680,7 @@ function ReviewPanel({ form }: { form: ReviewForm }) {
           <button
             onClick={handleSubmit}
             disabled={submitting}
-            className="flex items-center gap-2 h-10 px-6 bg-[#D51520] hover:bg-[#B81119] text-white text-[13px] font-semibold font-display rounded-[8px] disabled:opacity-50 transition-colors"
+            className="flex items-center gap-2 h-10 px-6 bg-[#D51520] hover:bg-[#B81119] text-white text-[13px] font-semibold font-display rounded-8 disabled:opacity-50 transition-colors"
           >
             {submitting && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
             Submit Review
@@ -688,7 +688,7 @@ function ReviewPanel({ form }: { form: ReviewForm }) {
         ) : (
           <button
             onClick={handleNext}
-            className="flex items-center gap-2 h-10 px-5 bg-[#D51520] hover:bg-[#B81119] text-white text-[13px] font-semibold font-display rounded-[8px] transition-colors"
+            className="flex items-center gap-2 h-10 px-5 bg-[#D51520] hover:bg-[#B81119] text-white text-[13px] font-semibold font-display rounded-8 transition-colors"
           >
             Next
             <ArrowRight01Icon size={14} strokeWidth={2} />
@@ -757,34 +757,34 @@ function ResourceRow({ resource }: { resource: ApiResource }) {
       <button
         onClick={openPreview}
         disabled={loading}
-        className="w-full flex items-center gap-3 p-3 rounded-[8px] bg-[#f9fafb] border border-[#f3f4f6] hover:bg-white hover:border-[#e5e7eb] hover:shadow-[0px_1px_3px_rgba(16,24,40,0.06)] transition-all text-left cursor-pointer disabled:cursor-wait"
+        className="w-full flex items-center gap-3 p-3 rounded-8 bg-bg-hover border border-[#f3f4f6] hover:bg-white hover:border-border-def hover:shadow-card transition-all text-left cursor-pointer disabled:cursor-wait"
       >
-        <div className="w-8 h-8 rounded-[7px] flex items-center justify-center flex-shrink-0" style={{ background: colours.bg }}>
+        <div className="w-8 h-8 rounded-[7px] flex items-center justify-center shrink-0" style={{ background: colours.bg }}>
           {loading
             ? <Loading01Icon size={13} color={colours.text} strokeWidth={1.5} className="animate-spin" />
             : <Icon size={14} color={colours.text} strokeWidth={1.5} />
           }
         </div>
         <div className="flex-1 min-w-0 text-left">
-          <p className="text-[13px] font-medium text-[#111827] font-body truncate">{resource.title ?? 'Resource'}</p>
+          <p className="text-[13px] font-medium text-text-pri font-body truncate">{resource.title ?? 'Resource'}</p>
           <p className="text-[11px] text-[#4b5563] font-body mt-0.5">{loading ? 'Loading…' : 'Click to preview'}</p>
         </div>
-        <Download01Icon size={13} color="#9ca3af" strokeWidth={1.5} className="flex-shrink-0" />
+        <Download01Icon size={13} color="#9ca3af" strokeWidth={1.5} className="shrink-0" />
       </button>
 
       {previewUrl && (
         <div className="fixed inset-0 z-50 flex flex-col" onClick={() => setPreviewUrl(null)}>
           {/* Header */}
-          <div className="flex items-center justify-between px-5 py-3 bg-white border-b border-[#e5e7eb] shadow-sm flex-shrink-0" onClick={e => e.stopPropagation()}>
+          <div className="flex items-center justify-between px-5 py-3 bg-white border-b border-border-def shadow-sm shrink-0" onClick={e => e.stopPropagation()}>
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-7 h-7 rounded-[6px] flex items-center justify-center flex-shrink-0" style={{ background: colours.bg }}>
+              <div className="w-7 h-7 rounded-6 flex items-center justify-center shrink-0" style={{ background: colours.bg }}>
                 <Icon size={13} color={colours.text} strokeWidth={1.5} />
               </div>
-              <p className="text-[14px] font-semibold text-[#111827] font-display truncate">{resource.title ?? 'Resource'}</p>
+              <p className="text-[14px] font-semibold text-text-pri font-display truncate">{resource.title ?? 'Resource'}</p>
             </div>
-            <div className="flex items-center gap-2 ml-4 flex-shrink-0">
+            <div className="flex items-center gap-2 ml-4 shrink-0">
               <a href={previewUrl} target="_blank" rel="noopener noreferrer"
-                className="flex items-center gap-1.5 h-8 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-medium text-[#374151] font-body hover:bg-[#f3f4f6] transition-colors">
+                className="flex items-center gap-1.5 h-8 px-3 rounded-6 border border-border-def text-[12px] font-medium text-[#374151] font-body hover:bg-[#f3f4f6] transition-colors">
                 <Download01Icon size={13} color="#374151" strokeWidth={1.5} /> Download
               </a>
               <button onClick={() => setPreviewUrl(null)} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#f3f4f6] transition-colors">
@@ -805,7 +805,7 @@ function ResourceRow({ resource }: { resource: ApiResource }) {
                 <File01Icon size={40} color="#6b7280" strokeWidth={1} className="mx-auto mb-3" />
                 <p className="text-[15px] font-semibold font-display mb-2">Preview not available</p>
                 <a href={previewUrl} target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 h-9 px-4 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119]">
+                  className="inline-flex items-center gap-2 h-9 px-4 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover">
                   <Download01Icon size={14} color="white" strokeWidth={1.5} /> Download file
                 </a>
               </div>
@@ -887,7 +887,7 @@ function LessonContentViewer({ lesson }: { lesson: CohortLesson }) {
 
   if (sourceType === 'NONE' || (!effectiveUrl && sourceType !== 'RESOURCE')) {
     return (
-      <div className="flex items-center gap-2 text-[13px] text-[#6b7280] font-body">
+      <div className="flex items-center gap-2 text-[13px] text-text-sec font-body">
         <Link01Icon size={14} color="#d1d5db" strokeWidth={1.5} />
         No content available for this lesson yet.
       </div>
@@ -896,7 +896,7 @@ function LessonContentViewer({ lesson }: { lesson: CohortLesson }) {
 
   if (loadingUrl) {
     return (
-      <div className="flex items-center gap-2 text-[13px] text-[#6b7280] font-body">
+      <div className="flex items-center gap-2 text-[13px] text-text-sec font-body">
         <Loading01Icon size={14} color="#6b7280" strokeWidth={1.5} className="animate-spin" />
         Loading content…
       </div>
@@ -914,7 +914,7 @@ function LessonContentViewer({ lesson }: { lesson: CohortLesson }) {
 
   if (!effectiveUrl) {
     return (
-      <div className="flex items-center gap-2 text-[13px] text-[#6b7280] font-body">
+      <div className="flex items-center gap-2 text-[13px] text-text-sec font-body">
         <Link01Icon size={14} color="#d1d5db" strokeWidth={1.5} />
         Content link not available yet.
       </div>
@@ -923,7 +923,7 @@ function LessonContentViewer({ lesson }: { lesson: CohortLesson }) {
 
   if (embedUrl) {
     return (
-      <div className="rounded-[10px] overflow-hidden border border-[#e5e7eb]" style={{ aspectRatio: '16/9' }}>
+      <div className="rounded-10 overflow-hidden border border-border-def" style={{ aspectRatio: '16/9' }}>
         <iframe
           src={embedUrl}
           className="w-full h-full border-0"
@@ -937,7 +937,7 @@ function LessonContentViewer({ lesson }: { lesson: CohortLesson }) {
 
   if (isVid) {
     return (
-      <div className="rounded-[10px] overflow-hidden border border-[#e5e7eb] bg-black">
+      <div className="rounded-10 overflow-hidden border border-border-def bg-black">
         <video src={effectiveUrl} controls className="w-full" style={{ maxHeight: '420px' }} />
       </div>
     )
@@ -945,7 +945,7 @@ function LessonContentViewer({ lesson }: { lesson: CohortLesson }) {
 
   if (isPdf) {
     return (
-      <div className="rounded-[10px] overflow-hidden border border-[#e5e7eb]" style={{ height: '520px' }}>
+      <div className="rounded-10 overflow-hidden border border-border-def" style={{ height: '520px' }}>
         <iframe
           src={effectiveUrl}
           className="w-full h-full border-0"
@@ -961,7 +961,7 @@ function LessonContentViewer({ lesson }: { lesson: CohortLesson }) {
       href={effectiveUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-2 h-[48px] px-6 bg-[#D51520] hover:bg-[#B81119] text-white text-[14px] font-semibold font-display rounded-[8px] transition-colors"
+      className="inline-flex items-center gap-2 h-[48px] px-6 bg-[#D51520] hover:bg-[#B81119] text-white text-[14px] font-semibold font-display rounded-8 transition-colors"
     >
       Open content
       <ArrowRight01Icon size={15} color="white" strokeWidth={2} />
@@ -974,7 +974,7 @@ function DetailPanel({ item, resources }: { item: SelectedItem | null; resources
   if (!item) {
     return (
       <div className="flex flex-col items-center justify-center h-full py-20 text-center px-8">
-        <div className="w-16 h-16 rounded-[12px] bg-[#f3f4f6] flex items-center justify-center mb-4">
+        <div className="w-16 h-16 rounded-12 bg-[#f3f4f6] flex items-center justify-center mb-4">
           <BookOpen01Icon size={28} color="#d1d5db" strokeWidth={1.5} />
         </div>
         <p className="text-[14px] font-semibold text-[#374151] font-display mb-1">
@@ -1020,7 +1020,7 @@ function DetailPanel({ item, resources }: { item: SelectedItem | null; resources
         </div>
 
         {/* Title */}
-        <h2 className="text-[26px] font-bold text-[#111827] font-display leading-snug mb-4">
+        <h2 className="text-[26px] font-bold text-text-pri font-display leading-snug mb-4">
           {mod.title}
         </h2>
 
@@ -1073,16 +1073,16 @@ function DetailPanel({ item, resources }: { item: SelectedItem | null; resources
                   return (
                     <div
                       key={lesson.id}
-                      className="flex items-center gap-3 p-3 rounded-[8px] bg-[#f9fafb] border border-[#f3f4f6]"
+                      className="flex items-center gap-3 p-3 rounded-8 bg-bg-hover border border-[#f3f4f6]"
                     >
                       <div
-                        className="w-8 h-8 rounded-[7px] flex items-center justify-center flex-shrink-0"
+                        className="w-8 h-8 rounded-[7px] flex items-center justify-center shrink-0"
                         style={{ background: colours.bg }}
                       >
                         <Icon size={14} color={colours.text} strokeWidth={1.5} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-[13px] font-medium text-[#111827] font-body truncate">
+                        <p className="text-[13px] font-medium text-text-pri font-body truncate">
                           {String(i + 1).padStart(2, '0')}. {lesson.title}
                         </p>
                         <p className="text-[11px] text-[#4b5563] font-body mt-0.5">
@@ -1142,7 +1142,7 @@ function DetailPanel({ item, resources }: { item: SelectedItem | null; resources
       </div>
 
       {/* Title */}
-      <h2 className="text-[26px] font-bold text-[#111827] font-display leading-snug mb-3">
+      <h2 className="text-[26px] font-bold text-text-pri font-display leading-snug mb-3">
         {lesson.title}
       </h2>
 
@@ -1239,18 +1239,18 @@ function ReviewModal({ cohortId, onClose }: { cohortId: string; onClose: () => v
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
-      <div className="bg-white rounded-[12px] shadow-[0px_12px_16px_-4px_rgba(16,24,40,0.08)] w-full max-w-[480px] p-6">
+      <div className="bg-white rounded-12 shadow-[0px_12px_16px_-4px_rgba(16,24,40,0.08)] w-full max-w-[480px] p-6">
 
         {done ? (
           <div className="flex flex-col items-center text-center py-6 gap-3">
-            <div className="w-12 h-12 rounded-full bg-[#ecfdf3] flex items-center justify-center">
+            <div className="w-12 h-12 rounded-full bg-status-success-bg flex items-center justify-center">
               <CheckmarkCircle01Icon size={24} color="#12b76a" strokeWidth={1.5} />
             </div>
-            <p className="text-[16px] font-semibold text-[#111827] font-display">Review submitted!</p>
+            <p className="text-[16px] font-semibold text-text-pri font-display">Review submitted!</p>
             <p className="text-[13px] text-[#4b5563] font-body">Thank you for your feedback.</p>
             <button
               onClick={onClose}
-              className="mt-2 h-9 px-5 bg-[#d51520] hover:bg-[#b91c1c] text-white text-[13px] font-semibold font-display rounded-[8px] transition-colors"
+              className="mt-2 h-9 px-5 bg-[#d51520] hover:bg-[#b91c1c] text-white text-[13px] font-semibold font-display rounded-8 transition-colors"
             >
               Close
             </button>
@@ -1259,8 +1259,8 @@ function ReviewModal({ cohortId, onClose }: { cohortId: string; onClose: () => v
           <>
             {/* Header */}
             <div className="flex items-center justify-between mb-5">
-              <h3 className="text-[16px] font-semibold text-[#111827] font-display">Leave a review</h3>
-              <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6]">
+              <h3 className="text-[16px] font-semibold text-text-pri font-display">Leave a review</h3>
+              <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6]">
                 <Cancel01Icon size={16} color="#6b7280" strokeWidth={1.5} />
               </button>
             </div>
@@ -1290,13 +1290,13 @@ function ReviewModal({ cohortId, onClose }: { cohortId: string; onClose: () => v
 
             {/* Comment */}
             <div className="mb-4">
-              <p className="text-[13px] font-medium text-[#374151] font-body mb-1.5">Comment <span className="text-[#9ca3af] font-normal">(optional)</span></p>
+              <p className="text-[13px] font-medium text-[#374151] font-body mb-1.5">Comment <span className="text-text-mute font-normal">(optional)</span></p>
               <textarea
                 value={comment}
                 onChange={e => setComment(e.target.value)}
                 rows={4}
                 placeholder="Share your experience with this course..."
-                className="w-full border border-[#e5e7eb] rounded-[6px] px-3 py-2.5 text-[13px] text-[#111827] font-body placeholder:text-[#9ca3af] resize-none focus:outline-none focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
+                className="w-full border border-border-def rounded-6 px-3 py-2.5 text-[13px] text-text-pri font-body placeholder:text-text-mute resize-none focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520]"
               />
             </div>
 
@@ -1304,7 +1304,7 @@ function ReviewModal({ cohortId, onClose }: { cohortId: string; onClose: () => v
             <label className="flex items-center gap-2.5 cursor-pointer mb-5">
               <div
                 onClick={() => setAnonymous(v => !v)}
-                className={`w-9 h-5 rounded-full transition-colors flex-shrink-0 ${anonymous ? 'bg-[#d51520]' : 'bg-[#e5e7eb]'}`}
+                className={`w-9 h-5 rounded-full transition-colors shrink-0 ${anonymous ? 'bg-[#d51520]' : 'bg-border-def'}`}
               >
                 <div className={`w-4 h-4 bg-white rounded-full shadow mt-0.5 transition-transform ${anonymous ? 'translate-x-4' : 'translate-x-0.5'}`} />
               </div>
@@ -1317,14 +1317,14 @@ function ReviewModal({ cohortId, onClose }: { cohortId: string; onClose: () => v
             <div className="flex items-center justify-end gap-2">
               <button
                 onClick={onClose}
-                className="h-9 px-4 border border-[#d1d5dd] text-[#374151] text-[13px] font-medium font-body rounded-[8px] hover:bg-[#f9fafb] transition-colors"
+                className="h-9 px-4 border border-[#d1d5dd] text-[#374151] text-[13px] font-medium font-body rounded-8 hover:bg-bg-hover transition-colors"
               >
                 Cancel
               </button>
               <button
                 onClick={submit}
                 disabled={saving}
-                className="h-9 px-5 bg-[#d51520] hover:bg-[#b91c1c] disabled:opacity-50 text-white text-[13px] font-semibold font-display rounded-[8px] transition-colors flex items-center gap-2"
+                className="h-9 px-5 bg-[#d51520] hover:bg-[#b91c1c] disabled:opacity-50 text-white text-[13px] font-semibold font-display rounded-8 transition-colors flex items-center gap-2"
               >
                 {saving && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
                 Submit review
@@ -1502,7 +1502,7 @@ export default function CourseDetailPage() {
       <>
         <TopNav title="Course" breadcrumbs={['My Programs']} />
         <div className="flex flex-col items-center justify-center h-[60vh] gap-3 text-center px-6">
-          <div className="w-14 h-14 rounded-[12px] bg-[#f3f4f6] flex items-center justify-center">
+          <div className="w-14 h-14 rounded-12 bg-[#f3f4f6] flex items-center justify-center">
             <BookOpen01Icon size={24} color="#d1d5db" strokeWidth={1.5} />
           </div>
           <p className="text-[15px] font-semibold text-[#374151] font-display">No content yet</p>
@@ -1526,25 +1526,25 @@ export default function CourseDetailPage() {
       <>
         <TopNav title={programTitle || 'Course'} breadcrumbs={['My Programs']} />
         <div className="flex flex-col items-center justify-center h-[70vh] gap-4 text-center px-6">
-          <div className="w-16 h-16 rounded-[16px] bg-[#fef2f2] flex items-center justify-center">
+          <div className="w-16 h-16 rounded-16 bg-[#fef2f2] flex items-center justify-center">
             <LockIcon size={28} color="#d51520" strokeWidth={1.5} />
           </div>
           <div>
-            <p className="text-[20px] font-bold text-[#111827] font-display mb-2">Access Suspended</p>
+            <p className="text-[20px] font-bold text-text-pri font-display mb-2">Access Suspended</p>
             <p className="text-[14px] text-[#4b5563] font-body max-w-[400px] leading-relaxed">
-              Your access to <span className="font-semibold text-[#111827]">{programTitle || 'this programme'}</span> has been suspended.
+              Your access to <span className="font-semibold text-text-pri">{programTitle || 'this programme'}</span> has been suspended.
               This is usually due to an outstanding payment. Please complete your payment to restore access.
             </p>
           </div>
           <button
             onClick={() => router.push('/student/finance')}
-            className="mt-2 h-10 px-6 bg-[#d51520] hover:bg-[#b91c1c] text-white text-[14px] font-semibold font-display rounded-[8px] transition-colors"
+            className="mt-2 h-10 px-6 bg-[#d51520] hover:bg-[#b91c1c] text-white text-[14px] font-semibold font-display rounded-8 transition-colors"
           >
             Go to Finance
           </button>
           <button
             onClick={() => router.push('/student/programs')}
-            className="text-[13px] text-[#4b5563] font-body hover:text-[#111827] hover:underline"
+            className="text-[13px] text-[#4b5563] font-body hover:text-text-pri hover:underline"
           >
             ← Back to My Programs
           </button>
@@ -1564,13 +1564,13 @@ export default function CourseDetailPage() {
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => router.push('/student/programs')}
-              className="w-8 h-8 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6] transition-colors flex-shrink-0"
+              className="w-8 h-8 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6] transition-colors shrink-0"
               aria-label="Back to programs"
             >
               <ArrowLeft01Icon size={16} color="#4b5563" strokeWidth={1.5} />
             </button>
             <div className="min-w-0">
-              <h1 className="text-[20px] lg:text-[24px] font-bold text-[#111827] font-display leading-tight truncate">
+              <h1 className="text-[20px] lg:text-[24px] font-bold text-text-pri font-display leading-tight truncate">
                 {programTitle || 'Course Curriculum'}
               </h1>
               <p className="text-[13px] text-[#4b5563] font-body mt-0.5">
@@ -1579,12 +1579,12 @@ export default function CourseDetailPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 flex-shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             {/* Teams button — team lead only */}
             {isTeamLead && (
               <button
                 onClick={() => setShowTeams(true)}
-                className="inline-flex items-center gap-2 h-9 px-4 border border-[#fde68a] bg-[#fffbeb] text-[#b45309] text-[13px] font-semibold font-display rounded-[8px] hover:bg-[#fef9c3] transition-colors"
+                className="inline-flex items-center gap-2 h-9 px-4 border border-[#fde68a] bg-status-warning-bg text-[#b45309] text-[13px] font-semibold font-display rounded-8 hover:bg-[#fef9c3] transition-colors"
               >
                 <UserGroup02Icon size={15} color="#b45309" strokeWidth={2} />
                 Teams
@@ -1599,7 +1599,7 @@ export default function CourseDetailPage() {
             {/* Leave a review */}
             <button
               onClick={() => setShowReview(true)}
-              className="inline-flex items-center gap-2 h-9 px-4 border border-[#e5e7eb] bg-white text-[#374151] text-[13px] font-semibold font-display rounded-[8px] hover:bg-[#f9fafb] transition-colors"
+              className="inline-flex items-center gap-2 h-9 px-4 border border-border-def bg-white text-[#374151] text-[13px] font-semibold font-display rounded-8 hover:bg-bg-hover transition-colors"
             >
               <StarIcon size={15} color="#d97706" strokeWidth={1.5} />
               Leave a review
@@ -1611,9 +1611,9 @@ export default function CourseDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-6" style={{ minHeight: '580px' }}>
 
           {/* Left: Curriculum list */}
-          <div className="bg-white rounded-[10px] shadow-[0px_1px_3px_rgba(16,24,40,0.06)] overflow-hidden flex flex-col">
+          <div className="bg-white rounded-10 shadow-card overflow-hidden flex flex-col">
             <div className="px-5 py-4 border-b border-[#f3f4f6]">
-              <p className="text-[14px] font-semibold text-[#111827] font-display">Course Curriculum</p>
+              <p className="text-[14px] font-semibold text-text-pri font-display">Course Curriculum</p>
               <p className="text-[12px] text-[#4b5563] font-body mt-0.5">
                 {modules.length} modules · {totalLessons} lessons
               </p>
@@ -1657,7 +1657,7 @@ export default function CourseDetailPage() {
           </div>
 
           {/* Right: Detail panel or Review panel */}
-          <div className="bg-white rounded-[10px] shadow-[0px_1px_3px_rgba(16,24,40,0.06)] overflow-hidden overflow-y-auto">
+          <div className="bg-white rounded-10 shadow-card overflow-hidden overflow-y-auto">
             {selectedItem?.kind === 'review'
               ? <ReviewPanel form={selectedItem.data} />
               : <DetailPanel item={selectedItem} resources={resources} />

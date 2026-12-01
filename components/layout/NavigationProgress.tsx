@@ -42,7 +42,7 @@ export default function NavigationProgress() {
 
   return (
     <div
-      className="fixed top-0 left-0 right-0 z-[9999] h-[3px] overflow-hidden bg-[#fecdca]"
+      className="fixed top-0 left-0 right-0 z-9999 h-[3px] overflow-hidden bg-[#fecdca]"
       style={{ pointerEvents: 'none' }}
     >
       {completing ? (

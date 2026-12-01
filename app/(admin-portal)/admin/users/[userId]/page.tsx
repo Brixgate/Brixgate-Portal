@@ -90,14 +90,14 @@ function fmtDate(d?: string | null) {
 }
 
 const PLAN_STATUS: Record<string, { bg: string; text: string }> = {
-  ACTIVE:    { bg: 'bg-[#ecfdf3] border border-[#bbf7d0]', text: 'text-[#16a34a]' },
+  ACTIVE:    { bg: 'bg-status-success-bg border border-[#bbf7d0]', text: 'text-[#16a34a]' },
   COMPLETED: { bg: 'bg-gray-100 border border-gray-200',    text: 'text-gray-600'  },
   SUSPENDED: { bg: 'bg-amber-50 border border-amber-200',   text: 'text-amber-700' },
   DEFAULTED: { bg: 'bg-[#fef2f2] border border-[#fecdca]', text: 'text-[#d51520]' },
 }
 
 const INST_STATUS: Record<string, { bg: string; text: string; dot: string }> = {
-  PAID:     { bg: 'bg-[#ecfdf3] border border-[#bbf7d0]', text: 'text-[#16a34a]', dot: 'bg-[#16a34a]' },
+  PAID:     { bg: 'bg-status-success-bg border border-[#bbf7d0]', text: 'text-[#16a34a]', dot: 'bg-[#16a34a]' },
   PENDING:  { bg: 'bg-blue-50 border border-blue-200',    text: 'text-blue-700',   dot: 'bg-blue-500'  },
   UPCOMING: { bg: 'bg-blue-50 border border-blue-200',    text: 'text-blue-700',   dot: 'bg-blue-500'  },
   OVERDUE:  { bg: 'bg-[#fef2f2] border border-[#fecdca]', text: 'text-[#d51520]', dot: 'bg-[#d51520]' },
@@ -106,8 +106,8 @@ const INST_STATUS: Record<string, { bg: string; text: string; dot: string }> = {
 const ROLE_STYLE: Record<string, string> = {
   ADMIN:      'bg-[#fef2f2] text-[#d51520]',
   INSTRUCTOR: 'bg-[#eff6ff] text-[#1d4ed8]',
-  STUDENT:    'bg-[#ecfdf3] text-[#027a48]',
-  PROSPECT:   'bg-[#fffbeb] text-[#b45309]',
+  STUDENT:    'bg-status-success-bg text-[#027a48]',
+  PROSPECT:   'bg-status-warning-bg text-[#b45309]',
 }
 
 // ── Wallet adjust modal ────────────────────────────────────────────────────────
@@ -133,11 +133,11 @@ function AdjustWalletModal({ userId, onClose, onDone }: { userId: string; onClos
 
   return (
     <>
-      <div className="fixed inset-0 bg-black/30 z-[59]" onClick={onClose} />
-      <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[60] bg-white rounded-[12px] shadow-[0px_12px_32px_rgba(16,24,40,0.16)] w-[440px] overflow-hidden">
+      <div className="fixed inset-0 bg-black/30 z-59" onClick={onClose} />
+      <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-60 bg-white rounded-12 shadow-[0px_12px_32px_rgba(16,24,40,0.16)] w-[440px] overflow-hidden">
         <div className="px-6 pt-5 pb-4 border-b border-[#f3f4f6]">
-          <h3 className="text-[15px] font-bold text-[#111827] font-display">Adjust Wallet Balance</h3>
-          <p className="text-[12px] text-[#6b7280] font-body mt-0.5">Every adjustment is recorded in the ledger.</p>
+          <h3 className="text-[15px] font-bold text-text-pri font-display">Adjust Wallet Balance</h3>
+          <p className="text-[12px] text-text-sec font-body mt-0.5">Every adjustment is recorded in the ledger.</p>
         </div>
         <div className="px-6 py-5 flex flex-col gap-4">
           {/* Credit / Debit */}
@@ -146,10 +146,10 @@ function AdjustWalletModal({ userId, onClose, onDone }: { userId: string; onClos
             <div className="flex gap-2">
               {(['CREDIT', 'DEBIT'] as const).map(t => (
                 <button key={t} onClick={() => setType(t)}
-                  className={`flex-1 h-10 rounded-[8px] text-[13px] font-semibold font-display border transition-colors ${
+                  className={`flex-1 h-10 rounded-8 text-[13px] font-semibold font-display border transition-colors ${
                     type === t
-                      ? t === 'CREDIT' ? 'bg-[#ecfdf3] border-[#bbf7d0] text-[#16a34a]' : 'bg-[#fef2f2] border-[#fecdca] text-[#d51520]'
-                      : 'bg-white border-[#e5e7eb] text-[#374151] hover:bg-[#f9fafb]'
+                      ? t === 'CREDIT' ? 'bg-status-success-bg border-[#bbf7d0] text-[#16a34a]' : 'bg-[#fef2f2] border-[#fecdca] text-[#d51520]'
+                      : 'bg-white border-border-def text-[#374151] hover:bg-bg-hover'
                   }`}>
                   {t === 'CREDIT' ? '+ Add Credit' : '− Deduct'}
                 </button>
@@ -163,7 +163,7 @@ function AdjustWalletModal({ userId, onClose, onDone }: { userId: string; onClos
               type="number" min="0" step="0.01" value={amount}
               onChange={e => setAmount(e.target.value)}
               placeholder="e.g. 5000"
-              className="w-full h-10 px-3.5 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body text-[#111827] placeholder:text-[#9ca3af] focus:outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10"
+              className="w-full h-10 px-3.5 border border-border-def rounded-6 text-[13px] font-body text-text-pri placeholder:text-text-mute focus:outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10"
             />
           </div>
           {/* Reason */}
@@ -172,15 +172,15 @@ function AdjustWalletModal({ userId, onClose, onDone }: { userId: string; onClos
             <textarea
               rows={3} value={reason} onChange={e => setReason(e.target.value)}
               placeholder="e.g. Overpayment refund, scholarship credit…"
-              className="w-full px-3.5 py-2.5 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body text-[#111827] placeholder:text-[#9ca3af] focus:outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 resize-none"
+              className="w-full px-3.5 py-2.5 border border-border-def rounded-6 text-[13px] font-body text-text-pri placeholder:text-text-mute focus:outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 resize-none"
             />
           </div>
           {error && <p className="flex items-center gap-1.5 text-[12px] text-[#d51520] font-body"><AlertCircleIcon size={13} color="#d51520" strokeWidth={1.5} />{error}</p>}
         </div>
         <div className="px-6 pb-5 flex gap-2">
-          <button onClick={onClose} className="flex-1 h-10 rounded-[8px] border border-[#e5e7eb] text-[13px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] transition-colors">Cancel</button>
+          <button onClick={onClose} className="flex-1 h-10 rounded-8 border border-border-def text-[13px] font-medium text-[#374151] font-body hover:bg-bg-hover transition-colors">Cancel</button>
           <button onClick={handleSubmit} disabled={saving}
-            className="flex-1 h-10 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-50 flex items-center justify-center gap-2 transition-colors">
+            className="flex-1 h-10 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-50 flex items-center justify-center gap-2 transition-colors">
             {saving && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
             Confirm
           </button>
@@ -207,37 +207,37 @@ function SuspendModal({ user, onClose, onDone }: { user: ApiUser; onClose: () =>
 
   const action = isSuspended ? 'Reactivate' : 'Suspend'
   const actionColor = isSuspended
-    ? 'bg-[#d51520] hover:bg-[#b81119]'
-    : 'bg-[#374151] hover:bg-[#111827]'
+    ? 'bg-[#d51520] hover:bg-brix-red-hover'
+    : 'bg-[#374151] hover:bg-text-pri'
 
   return (
     <>
-      <div className="fixed inset-0 bg-black/30 z-[59]" onClick={onClose} />
-      <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[60] bg-white rounded-[12px] shadow-[0px_12px_32px_rgba(16,24,40,0.16)] w-[420px] overflow-hidden">
+      <div className="fixed inset-0 bg-black/30 z-59" onClick={onClose} />
+      <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-60 bg-white rounded-12 shadow-[0px_12px_32px_rgba(16,24,40,0.16)] w-[420px] overflow-hidden">
         <div className="px-6 pt-5 pb-4 border-b border-[#f3f4f6]">
-          <h3 className="text-[15px] font-bold text-[#111827] font-display">{action} Account</h3>
-          <p className="text-[12px] text-[#6b7280] font-body mt-0.5">
+          <h3 className="text-[15px] font-bold text-text-pri font-display">{action} Account</h3>
+          <p className="text-[12px] text-text-sec font-body mt-0.5">
             {isSuspended
               ? 'This will restore access for this user.'
               : 'This will immediately block login access for this user.'}
           </p>
         </div>
         <div className="px-6 py-5">
-          <div className="flex items-center gap-3 bg-[#f9fafb] rounded-[8px] p-4">
-            <div className="w-9 h-9 rounded-full bg-[#fef2f2] flex items-center justify-center flex-shrink-0">
+          <div className="flex items-center gap-3 bg-bg-hover rounded-8 p-4">
+            <div className="w-9 h-9 rounded-full bg-[#fef2f2] flex items-center justify-center shrink-0">
               <UserBlock01Icon size={16} color="#d51520" strokeWidth={1.5} />
             </div>
             <div>
-              <p className="text-[13px] font-semibold text-[#111827] font-body">{uName(user)}</p>
-              <p className="text-[12px] text-[#6b7280] font-body">{user.email}</p>
+              <p className="text-[13px] font-semibold text-text-pri font-body">{uName(user)}</p>
+              <p className="text-[12px] text-text-sec font-body">{user.email}</p>
             </div>
           </div>
           {error && <p className="flex items-center gap-1.5 text-[12px] text-[#d51520] font-body mt-3"><AlertCircleIcon size={13} color="#d51520" strokeWidth={1.5} />{error}</p>}
         </div>
         <div className="px-6 pb-5 flex gap-2">
-          <button onClick={onClose} className="flex-1 h-10 rounded-[8px] border border-[#e5e7eb] text-[13px] font-medium text-[#374151] font-body hover:bg-[#f9fafb] transition-colors">Cancel</button>
+          <button onClick={onClose} className="flex-1 h-10 rounded-8 border border-border-def text-[13px] font-medium text-[#374151] font-body hover:bg-bg-hover transition-colors">Cancel</button>
           <button onClick={handleSubmit} disabled={saving}
-            className={`flex-1 h-10 rounded-[8px] text-[13px] font-semibold text-white font-display disabled:opacity-50 flex items-center justify-center gap-2 transition-colors ${actionColor}`}>
+            className={`flex-1 h-10 rounded-8 text-[13px] font-semibold text-white font-display disabled:opacity-50 flex items-center justify-center gap-2 transition-colors ${actionColor}`}>
             {saving && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
             {saving ? 'Saving…' : `${action} Account`}
           </button>
@@ -328,12 +328,12 @@ export default function AdminUserProfilePage() {
       {/* Top bar */}
       <div className="sticky top-0 z-10 flex items-center gap-3 px-6 py-4 bg-white border-b border-[#f3f4f6]">
         <button onClick={() => router.back()}
-          className="w-8 h-8 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6] transition-colors">
+          className="w-8 h-8 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6] transition-colors">
           <ArrowLeft01Icon size={16} color="#374151" strokeWidth={1.5} />
         </button>
         <div>
-          <p className="text-[11px] text-[#9ca3af] font-body">Admin · Users</p>
-          <h1 className="text-[15px] font-bold text-[#111827] font-display">{displayName}</h1>
+          <p className="text-[11px] text-text-mute font-body">Admin · Users</p>
+          <h1 className="text-[15px] font-bold text-text-pri font-display">{displayName}</h1>
         </div>
       </div>
 
@@ -345,23 +345,23 @@ export default function AdminUserProfilePage() {
         <div className="max-w-3xl mx-auto px-6 py-8 flex flex-col gap-5">
 
           {/* Profile card */}
-          <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] p-6">
+          <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs p-6">
             <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-full bg-[#fef2f2] flex items-center justify-center flex-shrink-0">
+              <div className="w-16 h-16 rounded-full bg-[#fef2f2] flex items-center justify-center shrink-0">
                 <span className="text-[20px] font-bold text-[#d51520] font-display">{initials(displayName)}</span>
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h2 className="text-[18px] font-bold text-[#111827] font-display">{displayName}</h2>
+                  <h2 className="text-[18px] font-bold text-text-pri font-display">{displayName}</h2>
                   {user?.role && (
                     <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-display ${ROLE_STYLE[user.role.toUpperCase()] ?? 'bg-[#f3f4f6] text-[#374151]'}`}>
                       {user.role}
                     </span>
                   )}
                 </div>
-                <p className="text-[13px] text-[#6b7280] font-body mt-0.5">{user?.email ?? '—'}</p>
+                <p className="text-[13px] text-text-sec font-body mt-0.5">{user?.email ?? '—'}</p>
                 {(user?.full_phone_number ?? user?.phone ?? user?.phone_number ?? user?.phoneNumber) && (
-                  <p className="text-[12px] text-[#9ca3af] font-body mt-0.5">
+                  <p className="text-[12px] text-text-mute font-body mt-0.5">
                     {user?.full_phone_number ?? user?.phone ?? user?.phone_number ?? user?.phoneNumber}
                   </p>
                 )}
@@ -369,12 +369,12 @@ export default function AdminUserProfilePage() {
               <div className="flex flex-col items-end gap-2">
                 {user?.status != null && (
                   <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-display ${
-                    user.status === 1 ? 'bg-[#ecfdf3] text-[#16a34a]' : 'bg-[#fef2f2] text-[#d51520]'
+                    user.status === 1 ? 'bg-status-success-bg text-[#16a34a]' : 'bg-[#fef2f2] text-[#d51520]'
                   }`}>
                     {user.status === 1 ? 'Active' : 'Suspended'}
                   </span>
                 )}
-                <p className="text-[11px] text-[#9ca3af] font-body">
+                <p className="text-[11px] text-text-mute font-body">
                   Joined {fmtDate(user?.created_at ?? user?.createdAt)}
                 </p>
                 {user && (
@@ -382,7 +382,7 @@ export default function AdminUserProfilePage() {
                     onClick={() => setSuspendModal(true)}
                     className={`flex items-center gap-1.5 h-8 px-3 rounded-[7px] border text-[11px] font-semibold font-display transition-colors ${
                       user.status === 0
-                        ? 'border-[#bbf7d0] text-[#16a34a] hover:bg-[#ecfdf3]'
+                        ? 'border-[#bbf7d0] text-[#16a34a] hover:bg-status-success-bg'
                         : 'border-[#fecdca] text-[#d51520] hover:bg-[#fef2f2]'
                     }`}
                   >
@@ -396,27 +396,27 @@ export default function AdminUserProfilePage() {
 
           {/* Error */}
           {error && (
-            <div className="flex items-center gap-3 bg-[#fef2f2] border border-[#fecdca] rounded-[10px] p-4">
+            <div className="flex items-center gap-3 bg-[#fef2f2] border border-[#fecdca] rounded-10 p-4">
               <AlertCircleIcon size={16} color="#d51520" strokeWidth={1.5} />
               <p className="text-[13px] text-[#d51520] font-body">{error}</p>
             </div>
           )}
 
           {/* Wallet */}
-          <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] overflow-hidden">
+          <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs overflow-hidden">
             <div className="px-6 pt-5 pb-4 flex items-center justify-between border-b border-[#f3f4f6]">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-[8px] bg-[#fef2f2] flex items-center justify-center">
+                <div className="w-9 h-9 rounded-8 bg-[#fef2f2] flex items-center justify-center">
                   <Wallet01Icon size={18} color="#d51520" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-widest text-[#9ca3af] font-display">Wallet Balance</p>
-                  <p className="text-[22px] font-bold text-[#111827] font-display leading-tight">{fmt(walletBal)}</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-widest text-text-mute font-display">Wallet Balance</p>
+                  <p className="text-[22px] font-bold text-text-pri font-display leading-tight">{fmt(walletBal)}</p>
                 </div>
               </div>
               <button
                 onClick={() => setAdjustModal(true)}
-                className="flex items-center gap-1.5 h-9 px-4 rounded-[8px] border border-[#e5e7eb] text-[12px] font-semibold font-display text-[#374151] hover:bg-[#f9fafb] transition-colors"
+                className="flex items-center gap-1.5 h-9 px-4 rounded-8 border border-border-def text-[12px] font-semibold font-display text-[#374151] hover:bg-bg-hover transition-colors"
               >
                 <Money01Icon size={13} color="#374151" strokeWidth={1.5} />
                 Adjust Balance
@@ -425,13 +425,13 @@ export default function AdminUserProfilePage() {
 
             {walletTxs.length > 0 ? (
               <div className="px-6 py-4">
-                <p className="text-[11px] font-semibold uppercase tracking-widest text-[#9ca3af] font-display mb-3">Recent Ledger</p>
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-text-mute font-display mb-3">Recent Ledger</p>
                 <div className="flex flex-col divide-y divide-[#f3f4f6]">
                   {walletTxs.map(tx => (
                     <div key={tx.id} className="flex items-center justify-between py-3">
                       <div className="flex items-center gap-2.5">
-                        <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 ${
-                          tx.type === 'CREDIT' ? 'bg-[#ecfdf3]' : 'bg-[#fef2f2]'
+                        <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
+                          tx.type === 'CREDIT' ? 'bg-status-success-bg' : 'bg-[#fef2f2]'
                         }`}>
                           <Money01Icon size={13}
                             color={tx.type === 'CREDIT' ? '#16a34a' : '#d51520'}
@@ -441,7 +441,7 @@ export default function AdminUserProfilePage() {
                           <p className="text-[12px] font-medium text-[#374151] font-body">
                             {tx.description ?? tx.reason ?? tx.note ?? tx.reference ?? 'Adjustment'}
                           </p>
-                          <p className="text-[10px] text-[#9ca3af] font-body">{fmtDate(tx.created_at ?? tx.createdAt)}</p>
+                          <p className="text-[10px] text-text-mute font-body">{fmtDate(tx.created_at ?? tx.createdAt)}</p>
                         </div>
                       </div>
                       <p className={`text-[13px] font-semibold font-display ${
@@ -455,7 +455,7 @@ export default function AdminUserProfilePage() {
               </div>
             ) : (
               <div className="px-6 py-5 text-center">
-                <p className="text-[13px] text-[#9ca3af] font-body">No wallet transactions yet</p>
+                <p className="text-[13px] text-text-mute font-body">No wallet transactions yet</p>
               </div>
             )}
           </div>
@@ -463,21 +463,21 @@ export default function AdminUserProfilePage() {
           {/* Payment plans */}
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <p className="text-[15px] font-semibold text-[#111827] font-display">Payment Plans</p>
+              <p className="text-[15px] font-semibold text-text-pri font-display">Payment Plans</p>
               {plans.length > 0 && (
-                <span className="text-[11px] font-semibold text-[#6b7280] bg-[#f3f4f6] rounded-full px-2 py-0.5 font-display">
+                <span className="text-[11px] font-semibold text-text-sec bg-[#f3f4f6] rounded-full px-2 py-0.5 font-display">
                   {plans.length}
                 </span>
               )}
             </div>
 
             {plans.length === 0 ? (
-              <div className="bg-white rounded-[10px] border border-[#eaecf0] py-10 flex flex-col items-center text-center">
-                <div className="w-12 h-12 rounded-[10px] bg-[#f3f4f6] flex items-center justify-center mb-3">
+              <div className="bg-white rounded-10 border border-[#eaecf0] py-10 flex flex-col items-center text-center">
+                <div className="w-12 h-12 rounded-10 bg-[#f3f4f6] flex items-center justify-center mb-3">
                   <Invoice01Icon size={22} color="#9ca3af" strokeWidth={1.5} />
                 </div>
                 <p className="text-[14px] font-semibold text-[#374151] font-display mb-1">No installment plans</p>
-                <p className="text-[12px] text-[#9ca3af] font-body max-w-[240px]">
+                <p className="text-[12px] text-text-mute font-body max-w-[240px]">
                   This student enrolled with a full payment — no installment plan exists.
                 </p>
               </div>
@@ -497,30 +497,30 @@ export default function AdminUserProfilePage() {
                   const isExpanded = expandedPlan === plan.id
 
                   return (
-                    <div key={plan.id} className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] overflow-hidden">
+                    <div key={plan.id} className="bg-white rounded-10 border border-[#eaecf0] shadow-xs overflow-hidden">
                       {/* Plan header */}
                       <button
                         onClick={() => setExpandedPlan(isExpanded ? null : plan.id)}
                         className="w-full px-6 pt-5 pb-4 flex items-start justify-between gap-4 text-left hover:bg-[#fafafa] transition-colors"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-[8px] bg-[#fef2f2] flex items-center justify-center flex-shrink-0">
+                          <div className="w-9 h-9 rounded-8 bg-[#fef2f2] flex items-center justify-center shrink-0">
                             <Invoice01Icon size={17} color="#d51520" strokeWidth={1.5} />
                           </div>
                           <div>
-                            <p className="text-[14px] font-semibold text-[#111827] font-display leading-snug">{label}</p>
-                            <p className="text-[12px] text-[#6b7280] font-body mt-0.5">
+                            <p className="text-[14px] font-semibold text-text-pri font-display leading-snug">{label}</p>
+                            <p className="text-[12px] text-text-sec font-body mt-0.5">
                               {paidCount} of {total} installments paid
                               {plan.payment_mode && ` · ${plan.payment_mode.replace(/_/g, ' ')}`}
                             </p>
                             {plan.next_due_date && outstanding > 0 && (
-                              <p className="text-[11px] text-[#d97706] font-body mt-0.5">
+                              <p className="text-[11px] text-icon-gold font-body mt-0.5">
                                 Next due: {fmtDate(plan.next_due_date)}
                               </p>
                             )}
                           </div>
                         </div>
-                        <div className="flex items-center gap-2 flex-shrink-0">
+                        <div className="flex items-center gap-2 shrink-0">
                           <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-semibold font-display ${sc.bg} ${sc.text}`}>
                             {plan.status}
                           </span>
@@ -528,15 +528,15 @@ export default function AdminUserProfilePage() {
                       </button>
 
                       {/* Summary row */}
-                      <div className="mx-6 mb-4 grid grid-cols-3 divide-x divide-[#eaecf0] rounded-[8px] border border-[#eaecf0]">
+                      <div className="mx-6 mb-4 grid grid-cols-3 divide-x divide-[#eaecf0] rounded-8 border border-[#eaecf0]">
                         {[
                           { label: 'Total',       value: fmt(plan.total_amount ?? plan.totalAmount ?? 0) },
                           { label: 'Paid',        value: fmt(plan.amount_paid ?? plan.amountPaid ?? 0) },
                           { label: 'Outstanding', value: fmt(outstanding) },
                         ].map(({ label, value }) => (
                           <div key={label} className="flex flex-col items-center py-2.5 px-3">
-                            <p className="text-[9px] font-semibold uppercase tracking-widest text-[#9ca3af] font-display">{label}</p>
-                            <p className="text-[14px] font-bold text-[#111827] font-display mt-0.5">{value}</p>
+                            <p className="text-[9px] font-semibold uppercase tracking-widest text-text-mute font-display">{label}</p>
+                            <p className="text-[14px] font-bold text-text-pri font-display mt-0.5">{value}</p>
                           </div>
                         ))}
                       </div>
@@ -545,7 +545,7 @@ export default function AdminUserProfilePage() {
                       {prog > 0 && (
                         <div className="mx-6 mb-4">
                           <div className="flex items-center justify-between mb-1">
-                            <p className="text-[11px] text-[#6b7280] font-body">Payment progress</p>
+                            <p className="text-[11px] text-text-sec font-body">Payment progress</p>
                             <p className="text-[11px] font-semibold text-[#374151] font-display">{pct}%</p>
                           </div>
                           <div className="h-1.5 bg-[#f3f4f6] rounded-full overflow-hidden">
@@ -559,7 +559,7 @@ export default function AdminUserProfilePage() {
                         <>
                           <div className="h-px bg-[#eaecf0]" />
                           <div className="px-6 py-4">
-                            <p className="text-[10px] font-semibold uppercase tracking-widest text-[#9ca3af] font-display mb-3">
+                            <p className="text-[10px] font-semibold uppercase tracking-widest text-text-mute font-display mb-3">
                               Installment Schedule
                             </p>
                             <div className="flex flex-col divide-y divide-[#f3f4f6]">
@@ -569,20 +569,20 @@ export default function AdminUserProfilePage() {
                                 return (
                                   <div key={inst.id} className="flex items-center justify-between py-3">
                                     <div className="flex items-center gap-3">
-                                      <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-[11px] font-bold font-display ${
-                                        inst.status === 'PAID' ? 'bg-[#ecfdf3] text-[#16a34a]' :
+                                      <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-[11px] font-bold font-display ${
+                                        inst.status === 'PAID' ? 'bg-status-success-bg text-[#16a34a]' :
                                         inst.status === 'OVERDUE' ? 'bg-[#fef2f2] text-[#d51520]' :
-                                        'bg-[#f3f4f6] text-[#6b7280]'
+                                        'bg-[#f3f4f6] text-text-sec'
                                       }`}>
                                         {inst.status === 'PAID'
                                           ? <CheckmarkCircle01Icon size={14} strokeWidth={1.5} />
                                           : num}
                                       </div>
                                       <div>
-                                        <p className="text-[13px] font-semibold text-[#111827] font-display">
+                                        <p className="text-[13px] font-semibold text-text-pri font-display">
                                           {fmt(inst.amount_due ?? inst.amount ?? 0)}
                                         </p>
-                                        <p className="text-[11px] text-[#6b7280] font-body mt-0.5">
+                                        <p className="text-[11px] text-text-sec font-body mt-0.5">
                                           Due {fmtDate(inst.due_date ?? inst.dueDate)}
                                           {(inst.paid_at ?? inst.paidAt) ? ` · Paid ${fmtDate(inst.paid_at ?? inst.paidAt)}` : ''}
                                         </p>
@@ -604,7 +604,7 @@ export default function AdminUserProfilePage() {
                       {insts.length > 0 && (
                         <button
                           onClick={() => setExpandedPlan(isExpanded ? null : plan.id)}
-                          className="w-full py-3 text-[12px] font-semibold text-[#6b7280] font-display border-t border-[#f3f4f6] hover:bg-[#fafafa] transition-colors"
+                          className="w-full py-3 text-[12px] font-semibold text-text-sec font-display border-t border-[#f3f4f6] hover:bg-[#fafafa] transition-colors"
                         >
                           {isExpanded ? 'Hide schedule' : `View ${total} installment${total !== 1 ? 's' : ''}`}
                         </button>

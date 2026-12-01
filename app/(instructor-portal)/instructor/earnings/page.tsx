@@ -69,17 +69,17 @@ function PayoutRow({ payout }: { payout: Payout }) {
   return (
     <>
       <div
-        className="grid grid-cols-[1fr_130px_140px_130px_40px] px-4 py-3 items-center border-b border-[#eaecf0] hover:bg-[#f9fafb] transition-colors cursor-pointer"
+        className="grid grid-cols-[1fr_130px_140px_130px_40px] px-4 py-3 items-center border-b border-[#eaecf0] hover:bg-bg-hover transition-colors cursor-pointer"
         onClick={() => setOpen(o => !o)}
       >
         <div>
-          <p className="text-[13px] font-semibold text-[#111827] font-display">Cohort #{payout.cohort_id}</p>
+          <p className="text-[13px] font-semibold text-text-pri font-display">Cohort #{payout.cohort_id}</p>
           {payout.paid_at && (
-            <p className="text-[11px] text-[#9ca3af] font-body mt-0.5">Paid {formatDate(payout.paid_at)}</p>
+            <p className="text-[11px] text-text-mute font-body mt-0.5">Paid {formatDate(payout.paid_at)}</p>
           )}
         </div>
         <span className="text-[13px] text-[#374151] font-body">{fmt(payout.base_amount ?? 0)}</span>
-        <span className="text-[13px] font-bold text-[#111827] font-display">{fmt(payout.total_amount ?? 0)}</span>
+        <span className="text-[13px] font-bold text-text-pri font-display">{fmt(payout.total_amount ?? 0)}</span>
         <StatusBadge status={payout.status} />
         <div className="flex justify-end">
           {open
@@ -93,33 +93,33 @@ function PayoutRow({ payout }: { payout: Payout }) {
         <div className="border-b border-[#eaecf0] bg-[#fafafa] px-6 py-5">
           <div className="grid grid-cols-3 gap-6 mb-5">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-[#9ca3af] mb-1">Revenue Basis</p>
-              <p className="text-[14px] font-semibold text-[#111827] font-display">{fmt(payout.revenue_total ?? 0)}</p>
-              <p className="text-[12px] text-[#6b7280] font-body">{payout.student_count} student{payout.student_count !== 1 ? 's' : ''} · {payout.percentage_applied}% rate</p>
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-text-mute mb-1">Revenue Basis</p>
+              <p className="text-[14px] font-semibold text-text-pri font-display">{fmt(payout.revenue_total ?? 0)}</p>
+              <p className="text-[12px] text-text-sec font-body">{payout.student_count} student{payout.student_count !== 1 ? 's' : ''} · {payout.percentage_applied}% rate</p>
             </div>
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-[#9ca3af] mb-1">Your Allocation</p>
-              <p className="text-[14px] font-semibold text-[#111827] font-display">{payout.allocation_percent}%</p>
-              <p className="text-[12px] text-[#6b7280] font-body">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-text-mute mb-1">Your Allocation</p>
+              <p className="text-[14px] font-semibold text-text-pri font-display">{payout.allocation_percent}%</p>
+              <p className="text-[12px] text-text-sec font-body">
                 {payout.flat_fee_applied ? 'Flat fee applied (low enrolment)' : 'Percentage of pool'}
               </p>
             </div>
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-[#9ca3af] mb-1">Payment Reference</p>
-              <p className="text-[14px] font-semibold text-[#111827] font-display">{payout.paid_reference ?? '—'}</p>
-              {payout.notes && <p className="text-[12px] text-[#6b7280] font-body">{payout.notes}</p>}
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-text-mute mb-1">Payment Reference</p>
+              <p className="text-[14px] font-semibold text-text-pri font-display">{payout.paid_reference ?? '—'}</p>
+              {payout.notes && <p className="text-[12px] text-text-sec font-body">{payout.notes}</p>}
             </div>
           </div>
 
           {/* Breakdown */}
-          <div className="bg-white rounded-[8px] border border-[#eaecf0] overflow-hidden">
-            <div className="px-4 py-2 border-b border-[#eaecf0] bg-[#f9fafb]">
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-[#9ca3af]">Breakdown</p>
+          <div className="bg-white rounded-8 border border-[#eaecf0] overflow-hidden">
+            <div className="px-4 py-2 border-b border-[#eaecf0] bg-bg-hover">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-text-mute">Breakdown</p>
             </div>
             <div className="divide-y divide-[#f3f4f6]">
               <div className="flex items-center justify-between px-4 py-2.5">
                 <span className="text-[13px] text-[#374151] font-body">Base Amount</span>
-                <span className="text-[13px] font-medium text-[#111827] font-display">{fmt(payout.base_amount ?? 0)}</span>
+                <span className="text-[13px] font-medium text-text-pri font-display">{fmt(payout.base_amount ?? 0)}</span>
               </div>
               {(payout.adjustments ?? []).map(adj => (
                 <div key={adj.id} className="flex items-center justify-between px-4 py-2.5">
@@ -134,9 +134,9 @@ function PayoutRow({ payout }: { payout: Payout }) {
                   </span>
                 </div>
               ))}
-              <div className="flex items-center justify-between px-4 py-3 bg-[#f9fafb]">
-                <span className="text-[13px] font-bold text-[#111827] font-display">Total</span>
-                <span className="text-[14px] font-bold text-[#111827] font-display">{fmt(payout.total_amount ?? 0)}</span>
+              <div className="flex items-center justify-between px-4 py-3 bg-bg-hover">
+                <span className="text-[13px] font-bold text-text-pri font-display">Total</span>
+                <span className="text-[14px] font-bold text-text-pri font-display">{fmt(payout.total_amount ?? 0)}</span>
               </div>
             </div>
           </div>
@@ -167,17 +167,17 @@ export default function InstructorEarningsPage() {
   return (
     <div className="p-8">
       <div className="mb-8">
-        <h1 className="text-[28px] font-bold text-[#111827] font-display leading-[36px]">My Earnings</h1>
+        <h1 className="text-[28px] font-bold text-text-pri font-display leading-[36px]">My Earnings</h1>
         <p className="mt-1 text-[14px] text-[#4b5563] font-body">All your payouts across cohorts.</p>
       </div>
 
-      <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)]">
+      <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs">
         {/* Filter */}
         <div className="px-6 pt-5 pb-4 border-b border-[#eaecf0]">
           <select
             value={activeFilter}
             onChange={e => setActiveFilter(e.target.value as typeof STATUS_FILTERS[number])}
-            className="h-9 pl-3 pr-8 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body text-[#374151] bg-white outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 cursor-pointer"
+            className="h-9 pl-3 pr-8 border border-border-def rounded-8 text-[13px] font-body text-[#374151] bg-white outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 cursor-pointer"
           >
             {STATUS_FILTERS.map(f => (
               <option key={f} value={f}>{f === 'All' ? 'All statuses' : f.charAt(0) + f.slice(1).toLowerCase()}</option>
@@ -186,7 +186,7 @@ export default function InstructorEarningsPage() {
         </div>
 
         {/* Table header */}
-        <div className="grid grid-cols-[1fr_130px_140px_130px_40px] px-4 py-2 bg-[#f9fafb] border-b border-[#eaecf0]">
+        <div className="grid grid-cols-[1fr_130px_140px_130px_40px] px-4 py-2 bg-bg-hover border-b border-[#eaecf0]">
           {['Cohort', 'Base Amount', 'Total', 'Status', ''].map((h, i) => (
             <span key={i} className="text-[11px] font-semibold uppercase tracking-widest text-[#98a2b3] font-display">{h}</span>
           ))}
@@ -195,12 +195,12 @@ export default function InstructorEarningsPage() {
         {loading ? (
           <div className="p-6 space-y-3">
             {[...Array(5)].map((_, i) => (
-              <div key={i} className="h-12 bg-[#f9fafb] rounded-[8px] animate-pulse" />
+              <div key={i} className="h-12 bg-bg-hover rounded-8 animate-pulse" />
             ))}
           </div>
         ) : sorted.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 px-6 text-center">
-            <div className="w-16 h-16 rounded-[12px] bg-[#f3f4f6] flex items-center justify-center mb-4">
+            <div className="w-16 h-16 rounded-12 bg-[#f3f4f6] flex items-center justify-center mb-4">
               <Invoice01Icon size={28} color="#98a2b3" strokeWidth={1.5} />
             </div>
             <h4 className="text-[16px] font-semibold text-[#101828] font-display mb-2">
@@ -215,7 +215,7 @@ export default function InstructorEarningsPage() {
         ) : (
           <div>
             {sorted.map(p => <PayoutRow key={p.id} payout={p} />)}
-            <div className="px-4 py-3 text-[12px] text-[#9ca3af] font-body">
+            <div className="px-4 py-3 text-[12px] text-text-mute font-body">
               Showing {sorted.length} of {payouts.length} payout{payouts.length !== 1 ? 's' : ''}
             </div>
           </div>

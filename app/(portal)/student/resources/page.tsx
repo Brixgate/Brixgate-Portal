@@ -158,29 +158,29 @@ function ResourceRow({ resource }: { resource: Resource }) {
 
   return (
     <>
-      <div className="flex items-center gap-4 py-3.5 px-5 hover:bg-[#f9fafb] transition-colors rounded-[8px] group">
-        <div className="w-9 h-9 rounded-[8px] flex items-center justify-center flex-shrink-0" style={{ background: colours.bg }}>
+      <div className="flex items-center gap-4 py-3.5 px-5 hover:bg-bg-hover transition-colors rounded-8 group">
+        <div className="w-9 h-9 rounded-8 flex items-center justify-center shrink-0" style={{ background: colours.bg }}>
           <FileIcon size={16} color={colours.text} strokeWidth={1.5} />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <p className="text-[13px] font-medium text-[#111827] font-body leading-snug truncate">{resource.title}</p>
+            <p className="text-[13px] font-medium text-text-pri font-body leading-snug truncate">{resource.title}</p>
             {isNew(resource.uploadedAt) && (
-              <span className="text-[9px] font-semibold uppercase tracking-wide bg-[#fef2f2] text-[#d51520] px-1.5 py-0.5 rounded-[4px] flex-shrink-0 font-display">New</span>
+              <span className="text-[9px] font-semibold uppercase tracking-wide bg-[#fef2f2] text-[#d51520] px-1.5 py-0.5 rounded-4 shrink-0 font-display">New</span>
             )}
           </div>
           <p className="text-[11px] text-[#4b5563] font-body mt-0.5">
             {resource.fileType.toUpperCase()}{uploadedDate ? ` · Uploaded ${uploadedDate}` : ''}
           </p>
         </div>
-        <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">
+        <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
           <button onClick={handlePreview} disabled={previewing}
-            className="flex items-center gap-1.5 text-[12px] font-medium font-display text-[#374151] border border-[#e5e7eb] px-3 py-1.5 rounded-[6px] hover:bg-[#f3f4f6] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+            className="flex items-center gap-1.5 text-[12px] font-medium font-display text-[#374151] border border-border-def px-3 py-1.5 rounded-6 hover:bg-[#f3f4f6] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
             {previewing ? <Loading01Icon size={13} className="animate-spin" strokeWidth={2} /> : <EyeIcon size={13} color="#374151" strokeWidth={1.5} />}
             {previewing ? 'Loading…' : 'Preview'}
           </button>
           <button onClick={handleDownload} disabled={downloading}
-            className="flex items-center gap-1.5 text-[12px] font-medium font-display text-[#374151] border border-[#e5e7eb] px-3 py-1.5 rounded-[6px] hover:bg-[#f3f4f6] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+            className="flex items-center gap-1.5 text-[12px] font-medium font-display text-[#374151] border border-border-def px-3 py-1.5 rounded-6 hover:bg-[#f3f4f6] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
             {downloading ? <Loading01Icon size={13} className="animate-spin" strokeWidth={2} /> : <Download01Icon size={13} color="#374151" strokeWidth={1.5} />}
             {downloading ? 'Downloading…' : 'Download'}
           </button>
@@ -189,14 +189,14 @@ function ResourceRow({ resource }: { resource: Resource }) {
 
       {preview && (
         <div className="fixed inset-0 z-50 flex flex-col">
-          <div className="flex items-center justify-between px-5 py-3 bg-white border-b border-[#e5e7eb] shadow-sm flex-shrink-0">
+          <div className="flex items-center justify-between px-5 py-3 bg-white border-b border-border-def shadow-sm shrink-0">
             <div className="flex items-center gap-2 min-w-0">
-              <FileIcon size={15} color={colours.text} strokeWidth={1.5} className="flex-shrink-0" />
-              <p className="text-[14px] font-semibold text-[#111827] font-display truncate">{resource.title}</p>
+              <FileIcon size={15} color={colours.text} strokeWidth={1.5} className="shrink-0" />
+              <p className="text-[14px] font-semibold text-text-pri font-display truncate">{resource.title}</p>
             </div>
-            <div className="flex items-center gap-2 flex-shrink-0 ml-4">
+            <div className="flex items-center gap-2 shrink-0 ml-4">
               <button onClick={() => window.open(preview.s3Url, '_blank')}
-                className="flex items-center gap-1.5 h-8 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-medium text-[#374151] font-body hover:bg-[#f3f4f6] transition-colors">
+                className="flex items-center gap-1.5 h-8 px-3 rounded-6 border border-border-def text-[12px] font-medium text-[#374151] font-body hover:bg-[#f3f4f6] transition-colors">
                 <Download01Icon size={13} color="#374151" strokeWidth={1.5} /> Download
               </button>
               <button onClick={() => setPreview(null)}
@@ -216,7 +216,7 @@ function ResourceRow({ resource }: { resource: Resource }) {
               <div className="text-center text-white px-6">
                 <File01Icon size={40} color="#6b7280" strokeWidth={1} className="mx-auto mb-3" />
                 <p className="text-[15px] font-semibold font-display mb-1">Preview not available</p>
-                <p className="text-[13px] text-[#9ca3af] font-body">Use the Download button above to open this file.</p>
+                <p className="text-[13px] text-text-mute font-body">Use the Download button above to open this file.</p>
               </div>
             )}
           </div>
@@ -236,11 +236,11 @@ function FilterSelect({ label, value, onChange, options }: {
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <label className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6b7280] font-display">{label}</label>
+      <label className="text-[11px] font-semibold uppercase tracking-[0.06em] text-text-sec font-display">{label}</label>
       <select
         value={value}
         onChange={e => onChange(e.target.value)}
-        className="h-9 pl-3 pr-8 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body text-[#111827] bg-white outline-none focus:border-[#d51520] appearance-none cursor-pointer min-w-[180px]"
+        className="h-9 pl-3 pr-8 border border-border-def rounded-8 text-[13px] font-body text-text-pri bg-white outline-hidden focus:border-[#d51520] appearance-none cursor-pointer min-w-[180px]"
         style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 10px center' }}
       >
         {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
@@ -374,7 +374,7 @@ export default function ResourcesPage() {
 
         {/* ── Page header ───────────────────────────────────────────── */}
         <div className="pt-7 pb-5">
-          <h1 className="text-[24px] font-bold text-[#111827] font-display leading-tight">Resources</h1>
+          <h1 className="text-[24px] font-bold text-text-pri font-display leading-tight">Resources</h1>
           <p className="text-[14px] text-[#4b5563] font-body mt-1">
             Session slides, guides, and materials for your cohorts.
           </p>
@@ -405,24 +405,24 @@ export default function ResourcesPage() {
           />
           {/* Search */}
           <div className="flex flex-col gap-1 flex-1 min-w-[200px] max-w-[320px]">
-            <label className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6b7280] font-display">Search</label>
+            <label className="text-[11px] font-semibold uppercase tracking-[0.06em] text-text-sec font-display">Search</label>
             <div className="relative">
               <Search01Icon size={14} color="#9ca3af" strokeWidth={1.5} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 placeholder="Search resources…"
-                className="w-full h-9 pl-8 pr-3 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body text-[#111827] placeholder:text-[#9ca3af] outline-none focus:border-[#d51520] bg-white"
+                className="w-full h-9 pl-8 pr-3 border border-border-def rounded-8 text-[13px] font-body text-text-pri placeholder:text-text-mute outline-hidden focus:border-[#d51520] bg-white"
               />
               {search && (
-                <button onClick={() => setSearch('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9ca3af] hover:text-[#374151]">
+                <button onClick={() => setSearch('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-mute hover:text-[#374151]">
                   <Cancel01Icon size={13} strokeWidth={1.5} />
                 </button>
               )}
             </div>
           </div>
           {!loading && !error && (
-            <span className="text-[13px] text-[#6b7280] font-body pb-1">{totalCount} file{totalCount !== 1 ? 's' : ''}</span>
+            <span className="text-[13px] text-text-sec font-body pb-1">{totalCount} file{totalCount !== 1 ? 's' : ''}</span>
           )}
         </div>
 
@@ -436,14 +436,14 @@ export default function ResourcesPage() {
 
         {/* Error */}
         {!loading && error && (
-          <div className="bg-white rounded-[10px] shadow-[0px_1px_3px_rgba(16,24,40,0.06)] p-8 text-center">
+          <div className="bg-white rounded-10 shadow-card p-8 text-center">
             <p className="text-[14px] text-[#d51520] font-body">{error}</p>
           </div>
         )}
 
         {/* Empty — no resources at all */}
         {!loading && !error && totalCount === 0 && (
-          <div className="bg-white rounded-[10px] shadow-[0px_1px_3px_rgba(16,24,40,0.06)]">
+          <div className="bg-white rounded-10 shadow-card">
             <EmptyState icon={BookOpen01Icon} title="No resources yet"
               description="Your instructor hasn't uploaded any resources for this cohort yet. Check back after your next session." />
           </div>
@@ -451,7 +451,7 @@ export default function ResourcesPage() {
 
         {/* Empty — filter/search has no matches */}
         {!loading && !error && totalCount > 0 && displayed.length === 0 && (
-          <div className="bg-white rounded-[10px] shadow-[0px_1px_3px_rgba(16,24,40,0.06)]">
+          <div className="bg-white rounded-10 shadow-card">
             <EmptyState icon={File01Icon} title="No matches"
               description="Try adjusting the filters or search to find what you're looking for." />
           </div>
@@ -459,7 +459,7 @@ export default function ResourcesPage() {
 
         {/* Content — flat list */}
         {!loading && !error && displayed.length > 0 && (
-          <div className="bg-white rounded-[10px] shadow-[0px_1px_3px_rgba(16,24,40,0.06)] overflow-hidden">
+          <div className="bg-white rounded-10 shadow-card overflow-hidden">
             <div className="p-2">
               {displayed.map(resource => <ResourceRow key={resource.id} resource={resource} />)}
             </div>

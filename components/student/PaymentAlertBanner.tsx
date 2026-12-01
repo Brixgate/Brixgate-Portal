@@ -47,19 +47,19 @@ export default function PaymentAlertBanner() {
 
   if (level === 'suspended') {
     return (
-      <div className="flex items-center justify-between gap-4 bg-[#fef2f2] border border-[#fecdca] rounded-[10px] px-5 py-4 mb-5">
+      <div className="flex items-center justify-between gap-4 bg-[#fef2f2] border border-[#fecdca] rounded-10 px-5 py-4 mb-5">
         <div className="flex items-center gap-3">
-          <LockIcon size={18} color="#d51520" strokeWidth={1.5} className="flex-shrink-0" />
+          <LockIcon size={18} color="#d51520" strokeWidth={1.5} className="shrink-0" />
           <div>
             <p className="text-[13px] font-semibold text-[#d51520] font-display">Your access has been suspended</p>
-            <p className="text-[12px] text-[#6b7280] font-body mt-0.5">
+            <p className="text-[12px] text-text-sec font-body mt-0.5">
               An overdue payment has suspended your access. Pay to restore it immediately.
             </p>
           </div>
         </div>
         <Link
           href="/student/finance"
-          className="flex-shrink-0 inline-flex items-center gap-1.5 text-[12px] font-semibold font-display px-3 py-1.5 rounded-[6px] bg-[#d51520] text-white hover:bg-[#b81119] transition-colors whitespace-nowrap"
+          className="shrink-0 inline-flex items-center gap-1.5 text-[12px] font-semibold font-display px-3 py-1.5 rounded-6 bg-[#d51520] text-white hover:bg-brix-red-hover transition-colors whitespace-nowrap"
         >
           Pay to restore
           <ArrowRight01Icon size={12} strokeWidth={2} />
@@ -69,16 +69,16 @@ export default function PaymentAlertBanner() {
   }
 
   return (
-    <div className="flex items-center justify-between gap-4 bg-amber-50 border border-amber-200 rounded-[10px] px-5 py-4 mb-5">
+    <div className="flex items-center justify-between gap-4 bg-amber-50 border border-amber-200 rounded-10 px-5 py-4 mb-5">
       <div className="flex items-center gap-3">
-        <AlertCircleIcon size={18} color="#d97706" strokeWidth={1.5} className="flex-shrink-0" />
+        <AlertCircleIcon size={18} color="#d97706" strokeWidth={1.5} className="shrink-0" />
         <p className="text-[13px] font-medium text-amber-800 font-body">
           You have an outstanding payment due. Pay now to maintain access.
         </p>
       </div>
       <Link
         href="/student/finance"
-        className="flex-shrink-0 inline-flex items-center gap-1.5 text-[12px] font-semibold font-display px-3 py-1.5 rounded-[6px] border border-amber-300 text-amber-800 hover:bg-amber-100 transition-colors whitespace-nowrap"
+        className="shrink-0 inline-flex items-center gap-1.5 text-[12px] font-semibold font-display px-3 py-1.5 rounded-6 border border-amber-300 text-amber-800 hover:bg-amber-100 transition-colors whitespace-nowrap"
       >
         View plan
         <ArrowRight01Icon size={12} strokeWidth={2} />

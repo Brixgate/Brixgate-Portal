@@ -49,26 +49,26 @@ const NOTIF_TYPES = ['PAYMENT','COURSE','COHORT','ASSIGNMENT','CERTIFICATE','INV
 const VISIBILITY_CONFIG: Record<string, { bg: string; text: string; dot: string; label: string }> = {
   PLATFORM: { bg: 'bg-[#eff6ff]', text: 'text-[#1d4ed8]', dot: '#1d4ed8', label: 'Platform' },
   PROGRAM:  { bg: 'bg-[#f5f3ff]', text: 'text-[#6d28d9]', dot: '#6d28d9', label: 'Programme' },
-  COHORT:   { bg: 'bg-[#f0fdfa]', text: 'text-[#0d9488]', dot: '#0d9488', label: 'Cohort' },
+  COHORT:   { bg: 'bg-[#f0fdfa]', text: 'text-icon-teal', dot: '#0d9488', label: 'Cohort' },
 }
 
 const STATUS_CONFIG: Record<string, { bg: string; text: string; dot: string }> = {
   DRAFT:     { bg: 'bg-[#f3f4f6]', text: 'text-[#374151]', dot: '#9ca3af' },
-  PUBLISHED: { bg: 'bg-[#ecfdf3]', text: 'text-[#027a48]', dot: '#027a48' },
-  ARCHIVED:  { bg: 'bg-[#fffbeb]', text: 'text-[#b45309]', dot: '#b45309' },
+  PUBLISHED: { bg: 'bg-status-success-bg', text: 'text-[#027a48]', dot: '#027a48' },
+  ARCHIVED:  { bg: 'bg-status-warning-bg', text: 'text-[#b45309]', dot: '#b45309' },
 }
 
 const NOTIF_TYPE_CONFIG: Record<string, { bg: string; text: string }> = {
-  PAYMENT:      { bg: 'bg-[#ecfdf3]', text: 'text-[#027a48]' },
+  PAYMENT:      { bg: 'bg-status-success-bg', text: 'text-[#027a48]' },
   COURSE:       { bg: 'bg-[#eff6ff]', text: 'text-[#1d4ed8]' },
-  COHORT:       { bg: 'bg-[#f0fdfa]', text: 'text-[#0d9488]' },
+  COHORT:       { bg: 'bg-[#f0fdfa]', text: 'text-icon-teal' },
   ASSIGNMENT:   { bg: 'bg-[#fff7ed]', text: 'text-[#c2410c]' },
   CERTIFICATE:  { bg: 'bg-[#fdf4ff]', text: 'text-[#7e22ce]' },
   INVITE:       { bg: 'bg-[#f5f3ff]', text: 'text-[#6d28d9]' },
   SYSTEM:       { bg: 'bg-[#f3f4f6]', text: 'text-[#374151]' },
   ANNOUNCEMENT: { bg: 'bg-[#fef2f2]', text: 'text-[#d51520]' },
-  QUIZ:         { bg: 'bg-[#fffbeb]', text: 'text-[#b45309]' },
-  SCHEDULE:     { bg: 'bg-[#f0f9ff]', text: 'text-[#0369a1]' },
+  QUIZ:         { bg: 'bg-status-warning-bg', text: 'text-[#b45309]' },
+  SCHEDULE:     { bg: 'bg-status-info-bg', text: 'text-[#0369a1]' },
 }
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -85,8 +85,8 @@ function formatDateTime(d?: string) {
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-start justify-between py-1.5 gap-4">
-      <p className="text-[12px] text-[#4b5563] font-body flex-shrink-0">{label}</p>
-      <p className="text-[13px] font-medium text-[#111827] font-body text-right">{value}</p>
+      <p className="text-[12px] text-[#4b5563] font-body shrink-0">{label}</p>
+      <p className="text-[13px] font-medium text-text-pri font-body text-right">{value}</p>
     </div>
   )
 }
@@ -95,7 +95,7 @@ function VisibilityBadge({ visibility }: { visibility: string }) {
   const cfg = VISIBILITY_CONFIG[visibility] ?? VISIBILITY_CONFIG.PLATFORM
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold font-display ${cfg.bg} ${cfg.text}`}>
-      <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: cfg.dot }} />
+      <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: cfg.dot }} />
       {cfg.label}
     </span>
   )
@@ -105,7 +105,7 @@ function StatusBadge({ status }: { status: string }) {
   const cfg = STATUS_CONFIG[status] ?? STATUS_CONFIG.DRAFT
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold font-display ${cfg.bg} ${cfg.text}`}>
-      <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: cfg.dot }} />
+      <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: cfg.dot }} />
       {status}
     </span>
   )
@@ -114,7 +114,7 @@ function StatusBadge({ status }: { status: string }) {
 function TypeBadge({ type }: { type: string }) {
   const cfg = NOTIF_TYPE_CONFIG[type] ?? { bg: 'bg-[#f3f4f6]', text: 'text-[#374151]' }
   return (
-    <span className={`inline-flex items-center rounded-[4px] px-2 py-0.5 text-[11px] font-bold font-display ${cfg.bg} ${cfg.text}`}>
+    <span className={`inline-flex items-center rounded-4 px-2 py-0.5 text-[11px] font-bold font-display ${cfg.bg} ${cfg.text}`}>
       {type}
     </span>
   )
@@ -126,12 +126,12 @@ function SelectField({ label, value, onChange, options, disabled, placeholder }:
 }) {
   return (
     <div>
-      <label className="block text-[13px] font-medium text-[#111827] font-body mb-1.5">{label}</label>
+      <label className="block text-[13px] font-medium text-text-pri font-body mb-1.5">{label}</label>
       <select
         value={value}
         onChange={e => onChange(e.target.value)}
         disabled={disabled}
-        className="w-full h-10 pl-3 pr-8 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body outline-none focus:border-[#d51520] bg-white disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full h-10 pl-3 pr-8 border border-border-def rounded-6 text-[13px] font-body outline-hidden focus:border-[#d51520] bg-white disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {placeholder && <option value="">{placeholder}</option>}
         {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
@@ -146,7 +146,7 @@ function TextField({ label, value, onChange, placeholder, required }: {
 }) {
   return (
     <div>
-      <label className="block text-[13px] font-medium text-[#111827] font-body mb-1.5">
+      <label className="block text-[13px] font-medium text-text-pri font-body mb-1.5">
         {label}{required && <span className="text-[#d51520] ml-0.5">*</span>}
       </label>
       <input
@@ -154,7 +154,7 @@ function TextField({ label, value, onChange, placeholder, required }: {
         value={value}
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full h-10 px-3 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body outline-none focus:border-[#d51520] bg-white"
+        className="w-full h-10 px-3 border border-border-def rounded-6 text-[13px] font-body outline-hidden focus:border-[#d51520] bg-white"
       />
     </div>
   )
@@ -166,7 +166,7 @@ function TextareaField({ label, value, onChange, placeholder, required, rows = 4
 }) {
   return (
     <div>
-      <label className="block text-[13px] font-medium text-[#111827] font-body mb-1.5">
+      <label className="block text-[13px] font-medium text-text-pri font-body mb-1.5">
         {label}{required && <span className="text-[#d51520] ml-0.5">*</span>}
       </label>
       <textarea
@@ -174,7 +174,7 @@ function TextareaField({ label, value, onChange, placeholder, required, rows = 4
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}
         rows={rows}
-        className="w-full px-3 py-2.5 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body outline-none focus:border-[#d51520] bg-white resize-none"
+        className="w-full px-3 py-2.5 border border-border-def rounded-6 text-[13px] font-body outline-hidden focus:border-[#d51520] bg-white resize-none"
       />
     </div>
   )
@@ -183,12 +183,12 @@ function TextareaField({ label, value, onChange, placeholder, required, rows = 4
 function DateField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   return (
     <div>
-      <label className="block text-[13px] font-medium text-[#111827] font-body mb-1.5">{label}</label>
+      <label className="block text-[13px] font-medium text-text-pri font-body mb-1.5">{label}</label>
       <input
         type="datetime-local"
         value={value}
         onChange={e => onChange(e.target.value)}
-        className="w-full h-10 px-3 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body outline-none focus:border-[#d51520] bg-white"
+        className="w-full h-10 px-3 border border-border-def rounded-6 text-[13px] font-body outline-hidden focus:border-[#d51520] bg-white"
       />
     </div>
   )
@@ -198,16 +198,16 @@ function DateField({ label, value, onChange }: { label: string; value: string; o
 function DeleteDialog({ onConfirm, onCancel, loading }: { onConfirm: () => void; onCancel: () => void; loading: boolean }) {
   return (
     <>
-      <div className="fixed inset-0 z-[60] bg-black/30" onClick={onCancel} />
-      <div className="fixed z-[70] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-[12px] shadow-xl p-6 w-[380px]">
-        <h3 className="text-[16px] font-bold text-[#111827] font-display mb-2">Delete Announcement</h3>
+      <div className="fixed inset-0 z-60 bg-black/30" onClick={onCancel} />
+      <div className="fixed z-70 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-12 shadow-xl p-6 w-[380px]">
+        <h3 className="text-[16px] font-bold text-text-pri font-display mb-2">Delete Announcement</h3>
         <p className="text-[13px] text-[#4b5563] font-body mb-6">This action cannot be undone. The announcement will be permanently removed.</p>
         <div className="flex items-center gap-3 justify-end">
-          <button onClick={onCancel} className="h-9 px-4 border border-[#e5e7eb] rounded-[8px] text-[13px] font-medium font-body text-[#374151] hover:bg-[#f9fafb]">
+          <button onClick={onCancel} className="h-9 px-4 border border-border-def rounded-8 text-[13px] font-medium font-body text-[#374151] hover:bg-bg-hover">
             Cancel
           </button>
           <button onClick={onConfirm} disabled={loading}
-            className="h-9 px-4 bg-[#d51520] text-white rounded-[8px] text-[13px] font-medium font-body hover:bg-[#b91c1c] disabled:opacity-60 flex items-center gap-2">
+            className="h-9 px-4 bg-[#d51520] text-white rounded-8 text-[13px] font-medium font-body hover:bg-[#b91c1c] disabled:opacity-60 flex items-center gap-2">
             {loading && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
             Delete
           </button>
@@ -288,10 +288,10 @@ function AnnouncementForm({ mode, initial, programs, onClose, onSaved }: Announc
   return (
     <>
       <div className="fixed inset-0 z-40 bg-black/20" onClick={onClose} />
-      <div className="fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-[12px] shadow-xl w-[540px] max-h-[90vh] flex flex-col overflow-hidden">
+      <div className="fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-12 shadow-xl w-[540px] max-h-[90vh] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-[#f3f4f6] flex-shrink-0">
-          <h2 className="text-[16px] font-bold text-[#111827] font-display">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-[#f3f4f6] shrink-0">
+          <h2 className="text-[16px] font-bold text-text-pri font-display">
             {mode === 'create' ? 'New Announcement' : 'Edit Announcement'}
           </h2>
           <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#f3f4f6]">
@@ -348,12 +348,12 @@ function AnnouncementForm({ mode, initial, programs, onClose, onSaved }: Announc
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[#f3f4f6] flex-shrink-0">
-          <button onClick={onClose} className="h-9 px-4 border border-[#e5e7eb] rounded-[8px] text-[13px] font-medium font-body text-[#374151] hover:bg-[#f9fafb]">
+        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[#f3f4f6] shrink-0">
+          <button onClick={onClose} className="h-9 px-4 border border-border-def rounded-8 text-[13px] font-medium font-body text-[#374151] hover:bg-bg-hover">
             Cancel
           </button>
           <button onClick={handleSave} disabled={saving}
-            className="h-9 px-5 bg-[#d51520] text-white rounded-[8px] text-[13px] font-medium font-body hover:bg-[#b91c1c] disabled:opacity-60 flex items-center gap-2">
+            className="h-9 px-5 bg-[#d51520] text-white rounded-8 text-[13px] font-medium font-body hover:bg-[#b91c1c] disabled:opacity-60 flex items-center gap-2">
             {saving && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
             {mode === 'create' ? 'Create' : 'Save Changes'}
           </button>
@@ -388,16 +388,16 @@ function AnnouncementPanel({ announcement, programs, onClose, onEdit, onDeleted 
     <>
       <div className="fixed inset-0 z-40 bg-black/20" onClick={onClose} />
       <div className="fixed right-0 top-0 h-screen w-[420px] z-50 bg-white shadow-2xl flex flex-col overflow-hidden">
-        <div className="flex items-center justify-between px-6 py-5 border-b border-[#f3f4f6] flex-shrink-0">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-[#f3f4f6] shrink-0">
           <div>
-            <h2 className="text-[16px] font-bold text-[#111827] font-display">Announcement</h2>
+            <h2 className="text-[16px] font-bold text-text-pri font-display">Announcement</h2>
             <p className="text-[12px] text-[#4b5563] font-body mt-0.5">#{announcement.id}</p>
           </div>
           <div className="flex items-center gap-2">
-            <button onClick={onEdit} className="h-8 px-3 border border-[#e5e7eb] rounded-[8px] text-[12px] font-medium font-body text-[#374151] hover:bg-[#f9fafb] flex items-center gap-1.5">
+            <button onClick={onEdit} className="h-8 px-3 border border-border-def rounded-8 text-[12px] font-medium font-body text-[#374151] hover:bg-bg-hover flex items-center gap-1.5">
               <PencilEdit01Icon size={13} strokeWidth={1.5} /> Edit
             </button>
-            <button onClick={() => setConfirmDelete(true)} className="w-8 h-8 flex items-center justify-center rounded-[8px] border border-[#fee2e2] text-[#d51520] hover:bg-[#fef2f2]">
+            <button onClick={() => setConfirmDelete(true)} className="w-8 h-8 flex items-center justify-center rounded-8 border border-[#fee2e2] text-[#d51520] hover:bg-[#fef2f2]">
               <Delete02Icon size={14} strokeWidth={1.5} />
             </button>
             <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#f3f4f6]">
@@ -414,7 +414,7 @@ function AnnouncementPanel({ announcement, programs, onClose, onEdit, onDeleted 
 
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[#4b5563] font-display mb-2">Title</p>
-            <p className="text-[15px] font-semibold text-[#111827] font-display">{announcement.title}</p>
+            <p className="text-[15px] font-semibold text-text-pri font-display">{announcement.title}</p>
           </div>
 
           <div>
@@ -537,29 +537,29 @@ function AnnouncementsTab() {
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
           <select value={filterVisibility} onChange={e => { setFilterVisibility(e.target.value); setPage(1) }}
-            className="h-9 pl-3 pr-8 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body outline-none focus:border-[#d51520] bg-white">
+            className="h-9 pl-3 pr-8 border border-border-def rounded-8 text-[13px] font-body outline-hidden focus:border-[#d51520] bg-white">
             <option value="">All Visibility</option>
             {VISIBILITY_OPTIONS.map(v => <option key={v} value={v}>{v}</option>)}
           </select>
           <select value={filterStatus} onChange={e => { setFilterStatus(e.target.value); setPage(1) }}
-            className="h-9 pl-3 pr-8 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body outline-none focus:border-[#d51520] bg-white">
+            className="h-9 pl-3 pr-8 border border-border-def rounded-8 text-[13px] font-body outline-hidden focus:border-[#d51520] bg-white">
             <option value="">All Statuses</option>
             {STATUS_OPTIONS.map(s => <option key={s} value={s}>{s}</option>)}
           </select>
         </div>
         <button onClick={() => { setEditTarget(null); setShowForm(true) }}
-          className="h-9 px-4 bg-[#d51520] text-white rounded-[8px] text-[13px] font-medium font-body hover:bg-[#b91c1c] flex items-center gap-2">
+          className="h-9 px-4 bg-[#d51520] text-white rounded-8 text-[13px] font-medium font-body hover:bg-[#b91c1c] flex items-center gap-2">
           <Add01Icon size={15} strokeWidth={2} />
           New Announcement
         </button>
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] overflow-hidden">
+      <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-[#f9fafb] border-b border-[#f3f4f6]">
+              <tr className="bg-bg-hover border-b border-[#f3f4f6]">
                 {['Title', 'Visibility', 'Target', 'Status', 'Created'].map(h => (
                   <th key={h} className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4b5563] font-display">{h}</th>
                 ))}
@@ -574,10 +574,10 @@ function AnnouncementsTab() {
                 </tr>
               )) : announcements.length === 0 ? (
                 <tr><td colSpan={5} className="px-4 py-16 text-center">
-                  <div className="w-16 h-16 bg-[#f3f4f6] rounded-[12px] flex items-center justify-center mx-auto mb-4">
+                  <div className="w-16 h-16 bg-[#f3f4f6] rounded-12 flex items-center justify-center mx-auto mb-4">
                     <Notification01Icon size={28} color="#9ca3af" strokeWidth={1.5} />
                   </div>
-                  <p className="text-[14px] font-semibold text-[#111827] font-display">No announcements yet</p>
+                  <p className="text-[14px] font-semibold text-text-pri font-display">No announcements yet</p>
                   <p className="text-[13px] text-[#4b5563] font-body mt-1">Create your first announcement to notify students</p>
                 </td></tr>
               ) : announcements.map(a => {
@@ -591,7 +591,7 @@ function AnnouncementsTab() {
                   <tr key={a.id} onClick={() => setSelected(a)}
                     className="border-b border-[#f3f4f6] hover:bg-[#fafafa] cursor-pointer transition-colors">
                     <td className="px-4 py-3.5">
-                      <p className="text-[13px] font-medium text-[#111827] font-body max-w-[240px] truncate">{a.title}</p>
+                      <p className="text-[13px] font-medium text-text-pri font-body max-w-[240px] truncate">{a.title}</p>
                       <p className="text-[11px] text-[#4b5563] font-body mt-0.5 max-w-[240px] truncate">{a.content}</p>
                     </td>
                     <td className="px-4 py-3.5"><VisibilityBadge visibility={a.visibility} /></td>
@@ -610,8 +610,8 @@ function AnnouncementsTab() {
               Showing {((page - 1) * 20) + 1}–{Math.min(page * 20, pagination.total_elements)} of {pagination.total_elements.toLocaleString()}
             </p>
             <div className="flex items-center gap-1">
-              <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={!pagination.has_previous} className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body disabled:opacity-40 hover:bg-[#f9fafb]">Prev</button>
-              <button onClick={() => setPage(p => p + 1)} disabled={!pagination.has_next} className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body disabled:opacity-40 hover:bg-[#f9fafb]">Next</button>
+              <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={!pagination.has_previous} className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body disabled:opacity-40 hover:bg-bg-hover">Prev</button>
+              <button onClick={() => setPage(p => p + 1)} disabled={!pagination.has_next} className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body disabled:opacity-40 hover:bg-bg-hover">Next</button>
             </div>
           </div>
         )}
@@ -630,9 +630,9 @@ function NotificationPanel({ notification, onClose }: { notification: Notificati
     <>
       <div className="fixed inset-0 z-40 bg-black/20" onClick={onClose} />
       <div className="fixed right-0 top-0 h-screen w-[420px] z-50 bg-white shadow-2xl flex flex-col overflow-hidden">
-        <div className="flex items-center justify-between px-6 py-5 border-b border-[#f3f4f6] flex-shrink-0">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-[#f3f4f6] shrink-0">
           <div>
-            <h2 className="text-[16px] font-bold text-[#111827] font-display">Notification</h2>
+            <h2 className="text-[16px] font-bold text-text-pri font-display">Notification</h2>
             <p className="text-[12px] text-[#4b5563] font-body mt-0.5">#{notification.id}</p>
           </div>
           <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#f3f4f6]">
@@ -640,12 +640,12 @@ function NotificationPanel({ notification, onClose }: { notification: Notificati
           </button>
         </div>
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
-          <div className="bg-[#f9fafb] rounded-[10px] p-5 flex items-start justify-between gap-3">
+          <div className="bg-bg-hover rounded-10 p-5 flex items-start justify-between gap-3">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-widest text-[#4b5563] font-display mb-1">Type</p>
               <TypeBadge type={notification.type} />
             </div>
-            <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold font-display ${notification.is_read ? 'bg-[#ecfdf3] text-[#027a48]' : 'bg-[#f3f4f6] text-[#374151]'}`}>
+            <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold font-display ${notification.is_read ? 'bg-status-success-bg text-[#027a48]' : 'bg-[#f3f4f6] text-[#374151]'}`}>
               <span className="w-1.5 h-1.5 rounded-full" style={{ background: notification.is_read ? '#027a48' : '#9ca3af' }} />
               {notification.is_read ? 'Read' : 'Unread'}
             </span>
@@ -653,7 +653,7 @@ function NotificationPanel({ notification, onClose }: { notification: Notificati
 
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[#4b5563] font-display mb-2">Title</p>
-            <p className="text-[14px] font-semibold text-[#111827] font-display">{notification.title}</p>
+            <p className="text-[14px] font-semibold text-text-pri font-display">{notification.title}</p>
           </div>
 
           <div>
@@ -669,8 +669,8 @@ function NotificationPanel({ notification, onClose }: { notification: Notificati
               <div className="flex items-center justify-between py-1.5">
                 <p className="text-[12px] text-[#4b5563] font-body">User ID</p>
                 <div className="flex items-center gap-2">
-                  <p className="text-[13px] font-medium text-[#111827] font-body">{notification.user_id}</p>
-                  <button onClick={() => copy(String(notification.user_id))} className="w-6 h-6 flex items-center justify-center rounded-[4px] hover:bg-[#f3f4f6]">
+                  <p className="text-[13px] font-medium text-text-pri font-body">{notification.user_id}</p>
+                  <button onClick={() => copy(String(notification.user_id))} className="w-6 h-6 flex items-center justify-center rounded-4 hover:bg-[#f3f4f6]">
                     <Copy01Icon size={12} color={copied ? '#027a48' : '#9ca3af'} strokeWidth={1.5} />
                   </button>
                 </div>
@@ -727,12 +727,12 @@ function NotificationsTab() {
       {/* Toolbar — filters only, no create button */}
       <div className="flex items-center gap-3 mb-6">
         <select value={filterType} onChange={e => { setFilterType(e.target.value); setPage(1) }}
-          className="h-9 pl-3 pr-8 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body outline-none focus:border-[#d51520] bg-white">
+          className="h-9 pl-3 pr-8 border border-border-def rounded-8 text-[13px] font-body outline-hidden focus:border-[#d51520] bg-white">
           <option value="">All Types</option>
           {NOTIF_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
         </select>
         <select value={filterRead} onChange={e => { setFilterRead(e.target.value); setPage(1) }}
-          className="h-9 pl-3 pr-8 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body outline-none focus:border-[#d51520] bg-white">
+          className="h-9 pl-3 pr-8 border border-border-def rounded-8 text-[13px] font-body outline-hidden focus:border-[#d51520] bg-white">
           <option value="">All</option>
           <option value="true">Read</option>
           <option value="false">Unread</option>
@@ -740,11 +740,11 @@ function NotificationsTab() {
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] overflow-hidden">
+      <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-[#f9fafb] border-b border-[#f3f4f6]">
+              <tr className="bg-bg-hover border-b border-[#f3f4f6]">
                 {['User ID', 'Title', 'Type', 'Read', 'Date'].map(h => (
                   <th key={h} className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4b5563] font-display">{h}</th>
                 ))}
@@ -759,10 +759,10 @@ function NotificationsTab() {
                 </tr>
               )) : notifications.length === 0 ? (
                 <tr><td colSpan={5} className="px-4 py-16 text-center">
-                  <div className="w-16 h-16 bg-[#f3f4f6] rounded-[12px] flex items-center justify-center mx-auto mb-4">
+                  <div className="w-16 h-16 bg-[#f3f4f6] rounded-12 flex items-center justify-center mx-auto mb-4">
                     <Notification01Icon size={28} color="#9ca3af" strokeWidth={1.5} />
                   </div>
-                  <p className="text-[14px] font-semibold text-[#111827] font-display">No notifications yet</p>
+                  <p className="text-[14px] font-semibold text-text-pri font-display">No notifications yet</p>
                   <p className="text-[13px] text-[#4b5563] font-body mt-1">Notifications are triggered automatically by system events</p>
                 </td></tr>
               ) : notifications.map(n => (
@@ -770,12 +770,12 @@ function NotificationsTab() {
                   className="border-b border-[#f3f4f6] hover:bg-[#fafafa] cursor-pointer transition-colors">
                   <td className="px-4 py-3.5"><span className="text-[13px] font-mono text-[#4b5563] font-body">#{n.user_id}</span></td>
                   <td className="px-4 py-3.5">
-                    <p className="text-[13px] font-medium text-[#111827] font-body max-w-[220px] truncate">{n.title}</p>
+                    <p className="text-[13px] font-medium text-text-pri font-body max-w-[220px] truncate">{n.title}</p>
                     <p className="text-[11px] text-[#4b5563] font-body mt-0.5 max-w-[220px] truncate">{n.message}</p>
                   </td>
                   <td className="px-4 py-3.5"><TypeBadge type={n.type} /></td>
                   <td className="px-4 py-3.5">
-                    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold font-display ${n.is_read ? 'bg-[#ecfdf3] text-[#027a48]' : 'bg-[#f3f4f6] text-[#6b7280]'}`}>
+                    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold font-display ${n.is_read ? 'bg-status-success-bg text-[#027a48]' : 'bg-[#f3f4f6] text-text-sec'}`}>
                       <span className="w-1.5 h-1.5 rounded-full" style={{ background: n.is_read ? '#027a48' : '#9ca3af' }} />
                       {n.is_read ? 'Read' : 'Unread'}
                     </span>
@@ -792,8 +792,8 @@ function NotificationsTab() {
               Showing {((page - 1) * 20) + 1}–{Math.min(page * 20, pagination.total_elements)} of {pagination.total_elements.toLocaleString()}
             </p>
             <div className="flex items-center gap-1">
-              <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={!pagination.has_previous} className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body disabled:opacity-40 hover:bg-[#f9fafb]">Prev</button>
-              <button onClick={() => setPage(p => p + 1)} disabled={!pagination.has_next} className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body disabled:opacity-40 hover:bg-[#f9fafb]">Next</button>
+              <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={!pagination.has_previous} className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body disabled:opacity-40 hover:bg-bg-hover">Prev</button>
+              <button onClick={() => setPage(p => p + 1)} disabled={!pagination.has_next} className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body disabled:opacity-40 hover:bg-bg-hover">Next</button>
             </div>
           </div>
         )}
@@ -815,7 +815,7 @@ export default function AdminAnnouncementsPage() {
     <div className="p-8">
       {/* Page header */}
       <div className="mb-6">
-        <h1 className="text-[22px] font-bold text-[#111827] font-display">Announcements</h1>
+        <h1 className="text-[22px] font-bold text-text-pri font-display">Announcements</h1>
         <p className="text-[13px] text-[#4b5563] font-body mt-0.5">Send announcements to students</p>
       </div>
 
@@ -824,7 +824,7 @@ export default function AdminAnnouncementsPage() {
         {tabs.map(tab => (
           <button key={tab.id} onClick={() => setActiveTab(tab.id)}
             className={`px-4 py-2.5 text-[13px] font-medium font-body border-b-2 transition-colors ${
-              activeTab === tab.id ? 'border-[#d51520] text-[#d51520]' : 'border-transparent text-[#4b5563] hover:text-[#111827]'
+              activeTab === tab.id ? 'border-[#d51520] text-[#d51520]' : 'border-transparent text-[#4b5563] hover:text-text-pri'
             }`}>
             {tab.label}
           </button>

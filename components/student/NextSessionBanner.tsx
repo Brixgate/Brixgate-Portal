@@ -12,11 +12,11 @@ export default function NextSessionBanner() {
   const isLive = nextSession.status === 'live'
 
   return (
-    <div className="bg-[#FEF2F2] rounded-[12px] px-6 py-5 flex items-center justify-between gap-6 border border-[#FECACA]">
+    <div className="bg-[#FEF2F2] rounded-12 px-6 py-5 flex items-center justify-between gap-6 border border-[#FECACA]">
       {/* Left */}
       <div className="flex items-center gap-4">
         {/* Icon bubble */}
-        <div className="w-11 h-11 rounded-[10px] bg-[#D51520] flex items-center justify-center flex-shrink-0">
+        <div className="w-11 h-11 rounded-10 bg-[#D51520] flex items-center justify-center shrink-0">
           <Calendar className="w-5 h-5 text-white" strokeWidth={2} />
         </div>
 
@@ -26,7 +26,7 @@ export default function NextSessionBanner() {
               {isLive ? '🔴 Live Now' : 'Next Session'}
             </span>
           </div>
-          <p className="text-[15px] font-semibold text-[#111827] font-[var(--font-dm-sans)]">
+          <p className="text-[15px] font-semibold text-text-pri font-(--font-dm-sans)">
             Session {String(nextSession.sessionNumber).padStart(2, '0')} — {nextSession.title}
           </p>
           <div className="flex items-center gap-4 mt-1">
@@ -48,7 +48,7 @@ export default function NextSessionBanner() {
       </div>
 
       {/* CTA */}
-      <Button asChild className="flex-shrink-0 gap-2">
+      <Button asChild variant="primary" className="shrink-0 gap-2">
         <a href={nextSession.zoomLink} target="_blank" rel="noopener noreferrer">
           <ExternalLink className="w-4 h-4" strokeWidth={2} />
           {isLive ? 'Join Now' : 'Join Session'}

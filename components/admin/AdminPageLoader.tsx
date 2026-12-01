@@ -4,7 +4,7 @@ import Image from 'next/image'
 
 export default function AdminPageLoader() {
   return (
-    <div className="fixed inset-0 z-[70] flex flex-col items-center justify-center bg-white/80 backdrop-blur-[2px]">
+    <div className="fixed inset-0 z-70 flex flex-col items-center justify-center bg-white/80 backdrop-blur-[2px]">
       <div className="flex flex-col items-center gap-5">
         <Image
           src="/images/Logo red.png"

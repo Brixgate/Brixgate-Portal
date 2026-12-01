@@ -81,7 +81,7 @@ function PasswordInput({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder ?? 'Enter password'}
-          className={`w-full h-[42px] pl-3.5 pr-10 border rounded-[6px] text-[13px] font-body text-[#111827] placeholder:text-[#9CA3AF] outline-none transition-all bg-white ${
+          className={`w-full h-[42px] pl-3.5 pr-10 border rounded-6 text-[13px] font-body text-text-pri placeholder:text-[#9CA3AF] outline-hidden transition-all bg-white ${
             error
               ? 'border-[#D51520] focus:ring-2 focus:ring-[#D51520]/10'
               : 'border-[#E5E7EB] focus:border-[#D51520] focus:ring-2 focus:ring-[#D51520]/10'
@@ -111,7 +111,7 @@ function RuleItem({ met, label }: { met: boolean; label: string }) {
   return (
     <div className="flex items-center gap-2">
       <div
-        className={`w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 ${
+        className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 ${
           met ? 'bg-[#16A34A]' : 'bg-[#E5E7EB]'
         }`}
       >
@@ -294,10 +294,10 @@ function InviteAcceptContent() {
               className="object-contain"
             />
           </div>
-          <div className="w-14 h-14 rounded-[12px] bg-[#fef2f2] flex items-center justify-center mx-auto mb-4">
+          <div className="w-14 h-14 rounded-12 bg-[#fef2f2] flex items-center justify-center mx-auto mb-4">
             <AlertCircleIcon size={24} color="#D51520" strokeWidth={1.5} />
           </div>
-          <h1 className="text-[24px] font-semibold text-[#111827] font-display mb-2">
+          <h1 className="text-[24px] font-semibold text-text-pri font-display mb-2">
             Invite link invalid
           </h1>
           <p className="text-[14px] text-[#4b5563] font-body leading-[1.6] mb-6 max-w-[320px] mx-auto">
@@ -305,7 +305,7 @@ function InviteAcceptContent() {
           </p>
           <Link
             href="/login"
-            className="inline-flex items-center justify-center w-full h-[48px] bg-[#D51520] hover:bg-[#B81119] text-white text-[15px] font-semibold font-display rounded-[8px] transition-colors"
+            className="inline-flex items-center justify-center w-full h-[48px] bg-[#D51520] hover:bg-[#B81119] text-white text-[15px] font-semibold font-display rounded-8 transition-colors"
           >
             Back to Log In
           </Link>
@@ -322,7 +322,7 @@ function InviteAcceptContent() {
         <div className="w-16 h-16 rounded-full bg-[#f0fdf4] flex items-center justify-center">
           <CheckmarkCircle01Icon size={32} color="#16A34A" strokeWidth={1.5} />
         </div>
-        <h1 className="text-[22px] font-semibold text-[#111827] font-display text-center">
+        <h1 className="text-[22px] font-semibold text-text-pri font-display text-center">
           Account created!
         </h1>
         <p className="text-[13px] text-[#4b5563] font-body text-center">
@@ -336,13 +336,13 @@ function InviteAcceptContent() {
   if (declined) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center gap-4 px-10 py-10">
-        <div className="w-16 h-16 rounded-full bg-[#f9fafb] flex items-center justify-center">
+        <div className="w-16 h-16 rounded-full bg-bg-hover flex items-center justify-center">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
             <circle cx="12" cy="12" r="10" stroke="#9CA3AF" strokeWidth="1.5" />
             <path d="M8 8l8 8M16 8l-8 8" stroke="#9CA3AF" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
         </div>
-        <h1 className="text-[22px] font-semibold text-[#111827] font-display text-center">
+        <h1 className="text-[22px] font-semibold text-text-pri font-display text-center">
           Invitation declined
         </h1>
         <p className="text-[13px] text-[#4b5563] font-body text-center max-w-[280px] leading-[1.6]">
@@ -350,7 +350,7 @@ function InviteAcceptContent() {
         </p>
         <Link
           href="/login"
-          className="mt-2 inline-flex items-center justify-center h-[44px] px-6 bg-[#D51520] hover:bg-[#B81119] text-white text-[14px] font-semibold font-display rounded-[8px] transition-colors"
+          className="mt-2 inline-flex items-center justify-center h-[44px] px-6 bg-[#D51520] hover:bg-[#B81119] text-white text-[14px] font-semibold font-display rounded-8 transition-colors"
         >
           Back to Log In
         </Link>
@@ -377,14 +377,14 @@ function InviteAcceptContent() {
           </div>
 
           {/* Invite card */}
-          <div className="bg-white border border-[#E5E7EB] rounded-[12px] shadow-[0px_4px_16px_rgba(16,24,40,0.06)] overflow-hidden">
+          <div className="bg-white border border-[#E5E7EB] rounded-12 shadow-[0px_4px_16px_rgba(16,24,40,0.06)] overflow-hidden">
             {/* Red top stripe */}
             <div className="h-1.5 bg-[#D51520]" />
 
             <div className="p-6">
               {/* Org badge */}
               <div className="flex items-center gap-2 mb-5">
-                <div className="w-8 h-8 rounded-[6px] bg-[#fef2f2] flex items-center justify-center flex-shrink-0">
+                <div className="w-8 h-8 rounded-6 bg-[#fef2f2] flex items-center justify-center shrink-0">
                   <Building01Icon size={15} color="#D51520" strokeWidth={1.5} />
                 </div>
                 <span className="text-[13px] font-semibold text-[#D51520] font-display">
@@ -393,7 +393,7 @@ function InviteAcceptContent() {
               </div>
 
               {/* Heading */}
-              <h1 className="text-[22px] font-bold text-[#111827] font-display leading-snug mb-1">
+              <h1 className="text-[22px] font-bold text-text-pri font-display leading-snug mb-1">
                 You&apos;ve been invited to join{' '}
                 <span className="text-[#D51520]">
                   {inviteData?.organization.name ?? 'a team'}
@@ -404,12 +404,12 @@ function InviteAcceptContent() {
               </p>
 
               {/* Programme detail rows */}
-              <div className="bg-[#f9fafb] rounded-[8px] divide-y divide-[#f3f4f6] mb-6 overflow-hidden">
+              <div className="bg-bg-hover rounded-8 divide-y divide-[#f3f4f6] mb-6 overflow-hidden">
                 <div className="px-4 py-3 flex items-start justify-between gap-4">
                   <span className="text-[11px] font-semibold uppercase tracking-wide text-[#9CA3AF] font-body whitespace-nowrap">
                     Programme
                   </span>
-                  <span className="text-[13px] font-medium text-[#111827] font-body text-right leading-snug">
+                  <span className="text-[13px] font-medium text-text-pri font-body text-right leading-snug">
                     {inviteData?.program.title ?? '—'}
                   </span>
                 </div>
@@ -417,7 +417,7 @@ function InviteAcceptContent() {
                   <span className="text-[11px] font-semibold uppercase tracking-wide text-[#9CA3AF] font-body whitespace-nowrap">
                     Cohort
                   </span>
-                  <span className="text-[13px] font-medium text-[#111827] font-body text-right leading-snug">
+                  <span className="text-[13px] font-medium text-text-pri font-body text-right leading-snug">
                     {inviteData?.cohort.title ?? '—'}
                   </span>
                 </div>
@@ -425,7 +425,7 @@ function InviteAcceptContent() {
                   <span className="text-[11px] font-semibold uppercase tracking-wide text-[#9CA3AF] font-body whitespace-nowrap">
                     Invited as
                   </span>
-                  <span className="text-[13px] font-medium text-[#111827] font-body text-right leading-snug truncate max-w-[200px]">
+                  <span className="text-[13px] font-medium text-text-pri font-body text-right leading-snug truncate max-w-[200px]">
                     {inviteData?.invite.inviteeEmail ?? '—'}
                   </span>
                 </div>
@@ -433,7 +433,7 @@ function InviteAcceptContent() {
 
               {/* Decline error */}
               {errors.decline && (
-                <div className="flex items-center gap-2 bg-[#fef2f2] border border-[#fecdca] rounded-[6px] px-3 py-2.5 mb-3">
+                <div className="flex items-center gap-2 bg-[#fef2f2] border border-[#fecdca] rounded-6 px-3 py-2.5 mb-3">
                   <AlertCircleIcon size={14} color="#D51520" strokeWidth={1.5} />
                   <p className="text-[12px] text-[#D51520] font-body">{errors.decline}</p>
                 </div>
@@ -444,7 +444,7 @@ function InviteAcceptContent() {
                 <button
                   onClick={handleDecline}
                   disabled={declining}
-                  className="flex-1 h-[48px] bg-white border border-[#E5E7EB] hover:bg-[#f9fafb] disabled:opacity-60 disabled:cursor-not-allowed text-[#374151] text-[15px] font-semibold font-display rounded-[8px] transition-colors flex items-center justify-center gap-2"
+                  className="flex-1 h-[48px] bg-white border border-[#E5E7EB] hover:bg-bg-hover disabled:opacity-60 disabled:cursor-not-allowed text-[#374151] text-[15px] font-semibold font-display rounded-8 transition-colors flex items-center justify-center gap-2"
                 >
                   {declining ? (
                     <>
@@ -461,7 +461,7 @@ function InviteAcceptContent() {
                 <button
                   onClick={() => setStep('form')}
                   disabled={declining}
-                  className="flex-1 h-[48px] bg-[#D51520] hover:bg-[#B81119] disabled:opacity-60 disabled:cursor-not-allowed text-white text-[15px] font-semibold font-display rounded-[8px] transition-colors"
+                  className="flex-1 h-[48px] bg-[#D51520] hover:bg-[#B81119] disabled:opacity-60 disabled:cursor-not-allowed text-white text-[15px] font-semibold font-display rounded-8 transition-colors"
                 >
                   Accept
                 </button>
@@ -502,7 +502,7 @@ function InviteAcceptContent() {
         </div>
 
         {/* Heading */}
-        <h1 className="text-[26px] font-semibold text-[#111827] font-display text-center mb-1">
+        <h1 className="text-[26px] font-semibold text-text-pri font-display text-center mb-1">
           Create your account
         </h1>
         <p className="text-[14px] text-[#6B7280] font-body text-center leading-[1.6] mb-6">
@@ -514,7 +514,7 @@ function InviteAcceptContent() {
         </p>
 
         {/* Programme context pill */}
-        <div className="flex items-center gap-2 bg-[#fef2f2] border border-[#fecdca] rounded-[8px] px-3 py-2.5 mb-5">
+        <div className="flex items-center gap-2 bg-[#fef2f2] border border-[#fecdca] rounded-8 px-3 py-2.5 mb-5">
           <Building01Icon size={13} color="#D51520" strokeWidth={1.5} />
           <p className="text-[12px] text-[#D51520] font-body leading-snug flex-1 truncate">
             <span className="font-semibold">{inviteData?.program.title}</span>
@@ -545,7 +545,7 @@ function InviteAcceptContent() {
                   setErrors((p) => ({ ...p, name: '' }))
                 }}
                 placeholder="e.g. Adunola Okafor"
-                className={`w-full h-[42px] pl-9 pr-3.5 border rounded-[6px] text-[13px] font-body text-[#111827] placeholder:text-[#9CA3AF] outline-none transition-all bg-white ${
+                className={`w-full h-[42px] pl-9 pr-3.5 border rounded-6 text-[13px] font-body text-text-pri placeholder:text-[#9CA3AF] outline-hidden transition-all bg-white ${
                   errors.name
                     ? 'border-[#D51520] focus:ring-2 focus:ring-[#D51520]/10'
                     : 'border-[#E5E7EB] focus:border-[#D51520] focus:ring-2 focus:ring-[#D51520]/10'
@@ -568,7 +568,7 @@ function InviteAcceptContent() {
             </label>
             <div className="flex">
               {/* +234 prefix */}
-              <div className="flex items-center justify-center w-[58px] h-[42px] border border-r-0 border-[#E5E7EB] rounded-l-[6px] bg-[#f9fafb] flex-shrink-0">
+              <div className="flex items-center justify-center w-[58px] h-[42px] border border-r-0 border-[#E5E7EB] rounded-l-6 bg-bg-hover shrink-0">
                 <SmartPhone01Icon size={13} color="#9CA3AF" strokeWidth={1.5} className="mr-0.5" />
                 <span className="text-[12px] font-medium text-[#6B7280] font-body">+234</span>
               </div>
@@ -580,7 +580,7 @@ function InviteAcceptContent() {
                   setErrors((p) => ({ ...p, phone: '' }))
                 }}
                 placeholder="8012345678"
-                className={`flex-1 h-[42px] px-3.5 border rounded-r-[6px] text-[13px] font-body text-[#111827] placeholder:text-[#9CA3AF] outline-none transition-all bg-white ${
+                className={`flex-1 h-[42px] px-3.5 border rounded-r-6 text-[13px] font-body text-text-pri placeholder:text-[#9CA3AF] outline-hidden transition-all bg-white ${
                   errors.phone
                     ? 'border-[#D51520] focus:ring-2 focus:ring-[#D51520]/10'
                     : 'border-[#E5E7EB] focus:border-[#D51520] focus:ring-2 focus:ring-[#D51520]/10'
@@ -604,7 +604,7 @@ function InviteAcceptContent() {
               type="email"
               value={inviteData?.invite.inviteeEmail ?? ''}
               readOnly
-              className="w-full h-[42px] px-3.5 border border-[#E5E7EB] rounded-[6px] text-[13px] font-body text-[#6B7280] bg-[#f9fafb] outline-none cursor-not-allowed"
+              className="w-full h-[42px] px-3.5 border border-[#E5E7EB] rounded-6 text-[13px] font-body text-[#6B7280] bg-bg-hover outline-hidden cursor-not-allowed"
             />
             <p className="text-[11px] text-[#9CA3AF] font-body mt-1">
               This is the email tied to your invite and cannot be changed.
@@ -643,7 +643,7 @@ function InviteAcceptContent() {
 
           {/* Form-level error */}
           {errors.form && (
-            <div className="flex items-center gap-2 bg-[#fef2f2] border border-[#fecdca] rounded-[6px] px-3 py-2.5">
+            <div className="flex items-center gap-2 bg-[#fef2f2] border border-[#fecdca] rounded-6 px-3 py-2.5">
               <AlertCircleIcon size={14} color="#D51520" strokeWidth={1.5} />
               <p className="text-[12px] text-[#D51520] font-body">{errors.form}</p>
             </div>
@@ -653,7 +653,7 @@ function InviteAcceptContent() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full h-[48px] bg-[#D51520] hover:bg-[#B81119] disabled:opacity-70 disabled:cursor-not-allowed text-white text-[15px] font-semibold font-display rounded-[8px] transition-colors flex items-center justify-center gap-2 mt-1"
+            className="w-full h-[48px] bg-[#D51520] hover:bg-[#B81119] disabled:opacity-70 disabled:cursor-not-allowed text-white text-[15px] font-semibold font-display rounded-8 transition-colors flex items-center justify-center gap-2 mt-1"
           >
             {submitting ? (
               <>

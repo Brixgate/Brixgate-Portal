@@ -37,13 +37,13 @@ const TYPES    = ['BOOTCAMP', 'WORKSHOP', 'COURSE']
 const STATUSES = ['DRAFT', 'PUBLISHED', 'ARCHIVED']
 
 const LEVEL_STYLE: Record<string, string> = {
-  BEGINNER:     'bg-[#ecfdf3] text-[#027a48]',
+  BEGINNER:     'bg-status-success-bg text-[#027a48]',
   INTERMEDIATE: 'bg-[#eff6ff] text-[#1d4ed8]',
   ADVANCED:     'bg-[#fef2f2] text-[#d51520]',
 }
 const STATUS_STYLE: Record<string, string> = {
-  PUBLISHED: 'bg-[#ecfdf3] text-[#027a48]',
-  DRAFT:     'bg-[#fffbeb] text-[#b45309]',
+  PUBLISHED: 'bg-status-success-bg text-[#027a48]',
+  DRAFT:     'bg-status-warning-bg text-[#b45309]',
   ARCHIVED:  'bg-[#f3f4f6] text-[#4b5563]',
 }
 
@@ -53,17 +53,17 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
     <div className="flex flex-col gap-1.5">
       <label className="text-[13px] font-medium text-[#374151] font-body">{label}</label>
       {children}
-      {hint && <p className="text-[11px] text-[#9ca3af] font-body">{hint}</p>}
+      {hint && <p className="text-[11px] text-text-mute font-body">{hint}</p>}
     </div>
   )
 }
 
-const CLS_I = 'w-full h-10 px-3 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body text-[#111827] outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 bg-white placeholder:text-[#9ca3af]'
-const CLS_T = 'w-full px-3 py-2 border border-[#e5e7eb] rounded-[6px] text-[13px] font-body text-[#111827] outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 resize-none bg-white placeholder:text-[#9ca3af]'
+const CLS_I = 'w-full h-10 px-3 border border-border-def rounded-6 text-[13px] font-body text-text-pri outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 bg-white placeholder:text-text-mute'
+const CLS_T = 'w-full px-3 py-2 border border-border-def rounded-6 text-[13px] font-body text-text-pri outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 resize-none bg-white placeholder:text-text-mute'
 const CLS_S = `${CLS_I}`
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#9ca3af] font-display pt-1">{children}</p>
+  return <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-text-mute font-display pt-1">{children}</p>
 }
 
 // ── Edit programme modal ───────────────────────────────────────────────────────
@@ -137,12 +137,12 @@ function EditProgramModal({
   }
 
   return (
-    <div className="fixed inset-0 z-[999] flex items-start justify-center bg-black/40 px-4 overflow-y-auto py-10" onClick={onClose}>
+    <div className="fixed inset-0 z-999 flex items-start justify-center bg-black/40 px-4 overflow-y-auto py-10" onClick={onClose}>
       <div className="bg-white rounded-[14px] shadow-xl w-full max-w-[580px] my-auto" onClick={e => e.stopPropagation()}>
 
         {/* Header */}
         <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-[#f3f4f6]">
-          <h2 className="text-[15px] font-bold text-[#111827] font-display">Edit Programme</h2>
+          <h2 className="text-[15px] font-bold text-text-pri font-display">Edit Programme</h2>
           <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#f3f4f6]">
             <Cancel01Icon size={15} color="#4b5563" strokeWidth={1.5} />
           </button>
@@ -151,13 +151,13 @@ function EditProgramModal({
         {/* Confirmation step */}
         {confirming && (
           <div className="px-6 py-6 flex flex-col gap-4">
-            <div className={`w-10 h-10 rounded-full flex items-center justify-center ${confirming === 'publish' ? 'bg-[#ecfdf3]' : 'bg-[#fffaeb]'}`}>
+            <div className={`w-10 h-10 rounded-full flex items-center justify-center ${confirming === 'publish' ? 'bg-status-success-bg' : 'bg-[#fffaeb]'}`}>
               {confirming === 'publish'
                 ? <CheckmarkCircle01Icon size={20} color="#027a48" strokeWidth={1.5} />
                 : <AlertCircleIcon size={20} color="#b45309" strokeWidth={1.5} />}
             </div>
             <div>
-              <h3 className="text-[14px] font-bold text-[#111827] font-display mb-1">
+              <h3 className="text-[14px] font-bold text-text-pri font-display mb-1">
                 {confirming === 'publish' ? 'Publish this programme?' : 'Take programme offline?'}
               </h3>
               <p className="text-[13px] text-[#4b5563] font-body leading-[1.6]">
@@ -169,11 +169,11 @@ function EditProgramModal({
             {error && <p className="flex items-center gap-1.5 text-[12px] text-[#d51520] font-body"><AlertCircleIcon size={13} color="#d51520" strokeWidth={1.5} /> {error}</p>}
             <div className="flex gap-2 pt-1">
               <button type="button" onClick={() => setConfirming(null)}
-                className="flex-1 h-10 rounded-[8px] border border-[#e5e7eb] text-[13px] font-medium font-body hover:bg-[#f9fafb] transition-colors">
+                className="flex-1 h-10 rounded-8 border border-border-def text-[13px] font-medium font-body hover:bg-bg-hover transition-colors">
                 Go Back
               </button>
               <button type="button" onClick={doSave} disabled={saving}
-                className={`flex-1 h-10 rounded-[8px] text-[13px] font-semibold text-white font-display disabled:opacity-60 flex items-center justify-center gap-2 transition-colors ${
+                className={`flex-1 h-10 rounded-8 text-[13px] font-semibold text-white font-display disabled:opacity-60 flex items-center justify-center gap-2 transition-colors ${
                   confirming === 'publish' ? 'bg-[#027a48] hover:bg-[#065f46]' : 'bg-[#b45309] hover:bg-[#92400e]'
                 }`}>
                 {saving && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
@@ -267,11 +267,11 @@ function EditProgramModal({
             )}
             <div className="flex gap-2 pt-1">
               <button type="button" onClick={onClose}
-                className="flex-1 h-10 rounded-[8px] border border-[#e5e7eb] text-[13px] font-medium font-body hover:bg-[#f9fafb] transition-colors">
+                className="flex-1 h-10 rounded-8 border border-border-def text-[13px] font-medium font-body hover:bg-bg-hover transition-colors">
                 Cancel
               </button>
               <button type="submit" disabled={saving}
-                className="flex-1 h-10 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-60 flex items-center justify-center gap-2">
+                className="flex-1 h-10 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-60 flex items-center justify-center gap-2">
                 {saving && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
                 Save Changes
               </button>
@@ -299,12 +299,12 @@ function DeleteConfirmModal({
   }
 
   return (
-    <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/40 px-4" onClick={onClose}>
+    <div className="fixed inset-0 z-999 flex items-center justify-center bg-black/40 px-4" onClick={onClose}>
       <div className="bg-white rounded-[14px] shadow-xl w-full max-w-[400px] p-6" onClick={e => e.stopPropagation()}>
         <div className="w-10 h-10 rounded-full bg-[#fef2f2] flex items-center justify-center mb-4">
           <Delete01Icon size={18} color="#d51520" strokeWidth={1.5} />
         </div>
-        <h2 className="text-[15px] font-bold text-[#111827] font-display mb-1">Delete Programme?</h2>
+        <h2 className="text-[15px] font-bold text-text-pri font-display mb-1">Delete Programme?</h2>
         <p className="text-[13px] text-[#4b5563] font-body mb-5">
           <span className="font-semibold text-[#374151]">{program.title}</span> will be permanently deleted. This cannot be undone.
         </p>
@@ -315,11 +315,11 @@ function DeleteConfirmModal({
         )}
         <div className="flex gap-2">
           <button onClick={onClose}
-            className="flex-1 h-10 rounded-[8px] border border-[#e5e7eb] text-[13px] font-medium font-body hover:bg-[#f9fafb] transition-colors">
+            className="flex-1 h-10 rounded-8 border border-border-def text-[13px] font-medium font-body hover:bg-bg-hover transition-colors">
             Cancel
           </button>
           <button onClick={handleDelete} disabled={deleting}
-            className="flex-1 h-10 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-60 flex items-center justify-center gap-2">
+            className="flex-1 h-10 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-60 flex items-center justify-center gap-2">
             {deleting && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
             Delete
           </button>
@@ -365,12 +365,12 @@ function CreateProgramModal({ onClose, onCreated }: { onClose: () => void; onCre
   }
 
   return (
-    <div className="fixed inset-0 z-[999] flex items-start justify-center bg-black/40 px-4 overflow-y-auto py-10" onClick={onClose}>
+    <div className="fixed inset-0 z-999 flex items-start justify-center bg-black/40 px-4 overflow-y-auto py-10" onClick={onClose}>
       <div className="bg-white rounded-[14px] shadow-xl w-full max-w-[580px] my-auto" onClick={e => e.stopPropagation()}>
 
         {/* Header */}
         <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-[#f3f4f6]">
-          <h2 className="text-[15px] font-bold text-[#111827] font-display">New Programme</h2>
+          <h2 className="text-[15px] font-bold text-text-pri font-display">New Programme</h2>
           <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-[#f3f4f6]">
             <Cancel01Icon size={15} color="#4b5563" strokeWidth={1.5} />
           </button>
@@ -452,11 +452,11 @@ function CreateProgramModal({ onClose, onCreated }: { onClose: () => void; onCre
           )}
           <div className="flex gap-2 pt-1">
             <button type="button" onClick={onClose}
-              className="flex-1 h-10 rounded-[8px] border border-[#e5e7eb] text-[13px] font-medium font-body hover:bg-[#f9fafb] transition-colors">
+              className="flex-1 h-10 rounded-8 border border-border-def text-[13px] font-medium font-body hover:bg-bg-hover transition-colors">
               Cancel
             </button>
             <button type="submit" disabled={saving}
-              className="flex-1 h-10 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] disabled:opacity-60 flex items-center justify-center gap-2">
+              className="flex-1 h-10 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover disabled:opacity-60 flex items-center justify-center gap-2">
               {saving && <Loading01Icon size={13} className="animate-spin" strokeWidth={2} />}
               Create Programme
             </button>
@@ -531,21 +531,21 @@ export default function AdminProgramsPage() {
       {/* Header */}
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-[22px] font-bold text-[#111827] font-display">Programmes</h1>
+          <h1 className="text-[22px] font-bold text-text-pri font-display">Programmes</h1>
           <p className="text-[13px] text-[#4b5563] font-body mt-0.5">Manage your training programmes</p>
         </div>
         <button onClick={() => setShowCreate(true)}
-          className="flex items-center gap-2 h-10 px-4 bg-[#d51520] text-white rounded-[8px] text-[13px] font-semibold font-display hover:bg-[#b81119] transition-colors">
+          className="flex items-center gap-2 h-10 px-4 bg-[#d51520] text-white rounded-8 text-[13px] font-semibold font-display hover:bg-brix-red-hover transition-colors">
           <Add01Icon size={15} strokeWidth={2} /> New Programme
         </button>
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] overflow-hidden">
+      <div className="bg-white rounded-10 border border-[#eaecf0] shadow-xs overflow-hidden">
         {/* Filter bar */}
         <div className="px-4 py-3 border-b border-[#f3f4f6] flex items-center gap-3">
           <div className="relative">
-            <svg className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#9ca3af]" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg className="absolute left-2.5 top-1/2 -translate-y-1/2 text-text-mute" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
             </svg>
             <input
@@ -553,13 +553,13 @@ export default function AdminProgramsPage() {
               value={search}
               onChange={e => handleSearch(e.target.value)}
               placeholder="Search programmes…"
-              className="h-8 pl-8 pr-3 w-[220px] border border-[#e5e7eb] rounded-[6px] text-[12px] font-body text-[#374151] placeholder-[#9ca3af] bg-white outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10"
+              className="h-8 pl-8 pr-3 w-[220px] border border-border-def rounded-6 text-[12px] font-body text-[#374151] placeholder-text-mute bg-white outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10"
             />
           </div>
           <select
             value={statusFilter}
             onChange={e => handleStatusFilter(e.target.value)}
-            className="h-8 pl-3 pr-8 border border-[#e5e7eb] rounded-[6px] text-[12px] font-body text-[#374151] bg-white outline-none focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 cursor-pointer"
+            className="h-8 pl-3 pr-8 border border-border-def rounded-6 text-[12px] font-body text-[#374151] bg-white outline-hidden focus:border-[#d51520] focus:ring-2 focus:ring-[#d51520]/10 cursor-pointer"
           >
             <option value="">All statuses</option>
             <option value="PUBLISHED">Published</option>
@@ -578,7 +578,7 @@ export default function AdminProgramsPage() {
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-[#f9fafb] border-b border-[#f3f4f6]">
+              <tr className="bg-bg-hover border-b border-[#f3f4f6]">
                 {['Programme', 'Level', 'Format', 'Final Price', 'Status', ''].map(h => (
                   <th key={h} className="text-left px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4b5563] font-display">
                     {h}
@@ -601,7 +601,7 @@ export default function AdminProgramsPage() {
                 <tr>
                   <td colSpan={6} className="px-4 py-16 text-center">
                     <BookOpen01Icon size={32} color="#d1d5db" strokeWidth={1.5} className="mx-auto mb-3" />
-                    <p className="text-[14px] font-semibold text-[#111827] font-display">
+                    <p className="text-[14px] font-semibold text-text-pri font-display">
                       {(search || statusFilter) ? 'No matching programmes' : 'No programmes yet'}
                     </p>
                     <p className="text-[13px] text-[#4b5563] font-body mt-1">
@@ -617,7 +617,7 @@ export default function AdminProgramsPage() {
                     className="border-b border-[#f3f4f6] hover:bg-[#fafafa] transition-colors cursor-pointer"
                   >
                     <td className="px-4 py-4">
-                      <p className="text-[13px] font-semibold text-[#111827] font-display">{p.title}</p>
+                      <p className="text-[13px] font-semibold text-text-pri font-display">{p.title}</p>
                       {p.description && (
                         <p className="text-[12px] text-[#4b5563] font-body mt-0.5 line-clamp-1 max-w-[320px]">{p.description}</p>
                       )}
@@ -634,7 +634,7 @@ export default function AdminProgramsPage() {
                       <span className="text-[12px] text-[#4b5563] font-body">{p.type ? p.type.charAt(0) + p.type.slice(1).toLowerCase() : '—'}</span>
                     </td>
                     <td className="px-4 py-4">
-                      <span className="text-[13px] font-medium text-[#111827] font-body">
+                      <span className="text-[13px] font-medium text-text-pri font-body">
                         {formatPrice(p.finalPrice ?? p.final_price)}
                       </span>
                     </td>
@@ -651,13 +651,13 @@ export default function AdminProgramsPage() {
                       <div className="flex items-center justify-end gap-1.5">
                         <button
                           onClick={() => setEditProgram(p)}
-                          className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#f3f4f6] transition-colors"
+                          className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#f3f4f6] transition-colors"
                           title="Edit programme">
                           <PencilEdit01Icon size={14} color="#4b5563" strokeWidth={1.5} />
                         </button>
                         <button
                           onClick={() => setDeleteProgram(p)}
-                          className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-[#fef2f2] transition-colors"
+                          className="w-7 h-7 flex items-center justify-center rounded-6 hover:bg-[#fef2f2] transition-colors"
                           title="Delete programme">
                           <Delete01Icon size={14} color="#d51520" strokeWidth={1.5} />
                         </button>
@@ -677,11 +677,11 @@ export default function AdminProgramsPage() {
             </p>
             <div className="flex items-center gap-1">
               <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page <= 1}
-                className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body text-[#374151] disabled:opacity-40 hover:bg-[#f9fafb]">
+                className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body text-[#374151] disabled:opacity-40 hover:bg-bg-hover">
                 Prev
               </button>
               <button onClick={() => setPage(p => p + 1)} disabled={!(pagination.hasNext ?? pagination.has_next)}
-                className="h-7 px-3 rounded-[6px] border border-[#e5e7eb] text-[12px] font-body text-[#374151] disabled:opacity-40 hover:bg-[#f9fafb]">
+                className="h-7 px-3 rounded-6 border border-border-def text-[12px] font-body text-[#374151] disabled:opacity-40 hover:bg-bg-hover">
                 Next
               </button>
             </div>

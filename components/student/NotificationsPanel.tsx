@@ -144,13 +144,13 @@ function NotifRow({
   return (
     <div
       className={cn(
-        'flex items-start gap-3 py-3 border-b border-[#f7f8fa] last:border-0 cursor-pointer rounded-[6px] px-1 -mx-1 transition-colors',
-        !n.isRead ? 'hover:bg-[#fef9f9]' : 'hover:bg-[#f9fafb]',
+        'flex items-start gap-3 py-3 border-b border-bg-canvas last:border-0 cursor-pointer rounded-6 px-1 -mx-1 transition-colors',
+        !n.isRead ? 'hover:bg-[#fef9f9]' : 'hover:bg-bg-hover',
       )}
       onClick={() => { if (!n.isRead) onMarkRead(n.id) }}
     >
       <div
-        className="w-8 h-8 rounded-[8px] flex items-center justify-center flex-shrink-0 mt-0.5"
+        className="w-8 h-8 rounded-8 flex items-center justify-center shrink-0 mt-0.5"
         style={{ background: config.bg }}
       >
         <Icon size={14} color={config.color} strokeWidth={1.5} />
@@ -159,20 +159,20 @@ function NotifRow({
         <div className="flex items-start gap-1.5">
           <p className={cn(
             'text-[13px] font-display leading-snug flex-1',
-            n.isRead ? 'font-medium text-[#374151]' : 'font-semibold text-[#111827]',
+            n.isRead ? 'font-medium text-[#374151]' : 'font-semibold text-text-pri',
           )}>
             {n.title}
           </p>
           {!n.isRead && (
-            <span className="w-1.5 h-1.5 rounded-full bg-[#d51520] flex-shrink-0 mt-1.5" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#d51520] shrink-0 mt-1.5" />
           )}
         </div>
         {n.message && (
-          <p className="text-[12px] text-[#4b5563] font-body mt-0.5 line-clamp-2 leading-[1.5]">
+          <p className="text-[12px] text-[#4b5563] font-body mt-0.5 line-clamp-2 leading-normal">
             {n.message}
           </p>
         )}
-        <p className="text-[11px] text-[#9ca3af] font-body mt-0.5">{shortDate(n.createdAt)}</p>
+        <p className="text-[11px] text-text-mute font-body mt-0.5">{shortDate(n.createdAt)}</p>
       </div>
     </div>
   )
@@ -180,21 +180,21 @@ function NotifRow({
 
 function AnnouncementRow({ a }: { a: Announcement }) {
   return (
-    <div className="py-3 border-b border-[#f7f8fa] last:border-0">
+    <div className="py-3 border-b border-bg-canvas last:border-0">
       <div className="flex items-start gap-2.5">
-        <div className="w-7 h-7 rounded-[7px] flex items-center justify-center flex-shrink-0 mt-0.5 bg-[#fef3f2]">
+        <div className="w-7 h-7 rounded-[7px] flex items-center justify-center shrink-0 mt-0.5 bg-[#fef3f2]">
           <Megaphone01Icon size={13} color="#d51520" strokeWidth={1.5} />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-[13px] font-semibold text-[#111827] font-display leading-snug">
+          <p className="text-[13px] font-semibold text-text-pri font-display leading-snug">
             {a.title}
           </p>
           {a.content && (
-            <p className="text-[12px] text-[#4b5563] font-body mt-0.5 line-clamp-2 leading-[1.5]">
+            <p className="text-[12px] text-[#4b5563] font-body mt-0.5 line-clamp-2 leading-normal">
               {a.content}
             </p>
           )}
-          <p className="text-[11px] text-[#9ca3af] font-body mt-1">{shortDate(a.createdAt)}</p>
+          <p className="text-[11px] text-text-mute font-body mt-1">{shortDate(a.createdAt)}</p>
         </div>
       </div>
     </div>
@@ -204,11 +204,11 @@ function AnnouncementRow({ a }: { a: Announcement }) {
 function EmptyState({ label }: { label: string }) {
   return (
     <div className="flex flex-col items-center justify-center py-10 gap-2 text-center">
-      <div className="w-10 h-10 rounded-[10px] bg-[#f9fafb] flex items-center justify-center mb-1">
+      <div className="w-10 h-10 rounded-10 bg-bg-hover flex items-center justify-center mb-1">
         <InformationCircleIcon size={20} color="#d1d5db" strokeWidth={1.5} />
       </div>
       <p className="text-[13px] font-semibold text-[#374151] font-display">Nothing here yet</p>
-      <p className="text-[12px] text-[#9ca3af] font-body max-w-[180px]">{label}</p>
+      <p className="text-[12px] text-text-mute font-body max-w-[180px]">{label}</p>
     </div>
   )
 }
@@ -289,11 +289,11 @@ export default function NotificationsPanel() {
   const TABS = ['Announcements', 'Notifications'] as const
 
   return (
-    <div className="bg-white rounded-[10px] shadow-[0px_1px_3px_rgba(16,24,40,0.06)] flex flex-col overflow-hidden">
+    <div className="bg-white rounded-10 shadow-card flex flex-col overflow-hidden">
       {/* Header */}
       <div className="px-5 pt-5 pb-0">
         <div className="flex items-center justify-between">
-          <p className="text-[16px] font-semibold text-[#111827] font-display leading-none">Updates</p>
+          <p className="text-[16px] font-semibold text-text-pri font-display leading-none">Updates</p>
           {unreadCount > 0 && (
             <span className="text-[10px] font-bold text-white bg-[#d51520] w-5 h-5 rounded-full flex items-center justify-center font-display">
               {unreadCount}
@@ -303,7 +303,7 @@ export default function NotificationsPanel() {
       </div>
 
       {/* Tabs */}
-      <div className="mt-3 flex border-b border-[#e5e7eb] px-5">
+      <div className="mt-3 flex border-b border-border-def px-5">
         {TABS.map(tab => (
           <button
             key={tab}

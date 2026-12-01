@@ -272,7 +272,7 @@ function CertificateModal({ row, fullName, onClose }: {
   return (
     <>
       <div
-        className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex flex-col items-center justify-start overflow-y-auto py-10 px-4"
+        className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex flex-col items-center justify-start overflow-y-auto py-10 px-4"
         onClick={onClose}
       >
         <div className="w-full max-w-[820px] flex flex-col gap-4" onClick={e => e.stopPropagation()}>
@@ -280,25 +280,25 @@ function CertificateModal({ row, fullName, onClose }: {
           <CertificatePreview svgHtml={svgHtml} />
 
           {/* Action bar */}
-          <div className="bg-white rounded-[12px] p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="bg-white rounded-12 p-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 flex-wrap">
               <button
                 onClick={handleCopyLink}
-                className="flex items-center gap-2 h-9 px-4 rounded-[8px] border border-[#e5e7eb] text-[13px] font-medium text-[#374151] font-display hover:bg-[#f9fafb] transition-colors"
+                className="flex items-center gap-2 h-9 px-4 rounded-8 border border-border-def text-[13px] font-medium text-[#374151] font-display hover:bg-bg-hover transition-colors"
               >
                 <Copy01Icon size={14} color="#374151" strokeWidth={1.5} />
                 Copy link
               </button>
               <button
                 onClick={handleLinkedIn}
-                className="flex items-center gap-2 h-9 px-4 rounded-[8px] bg-[#0A66C2] text-[13px] font-medium text-white font-display hover:bg-[#084fa1] transition-colors"
+                className="flex items-center gap-2 h-9 px-4 rounded-8 bg-[#0A66C2] text-[13px] font-medium text-white font-display hover:bg-[#084fa1] transition-colors"
               >
                 <span style={{ fontWeight: 900, fontSize: 11, fontStyle: 'italic', background: 'rgba(255,255,255,0.18)', borderRadius: 3, padding: '1px 4px', lineHeight: 1 }}>in</span>
                 Post to LinkedIn
               </button>
               <button
                 onClick={handleNativeShare}
-                className="flex items-center gap-2 h-9 px-4 rounded-[8px] border border-[#e5e7eb] text-[13px] font-medium text-[#374151] font-display hover:bg-[#f9fafb] transition-colors"
+                className="flex items-center gap-2 h-9 px-4 rounded-8 border border-border-def text-[13px] font-medium text-[#374151] font-display hover:bg-bg-hover transition-colors"
               >
                 <Share01Icon size={14} color="#374151" strokeWidth={1.5} />
                 Share
@@ -308,7 +308,7 @@ function CertificateModal({ row, fullName, onClose }: {
               <button
                 onClick={handleDownload}
                 disabled={!svgHtml}
-                className="flex items-center gap-2 h-9 px-5 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center gap-2 h-9 px-5 rounded-8 bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-brix-red-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Download01Icon size={14} color="white" strokeWidth={1.5} />
                 Download Certificate
@@ -328,20 +328,20 @@ function CertificateModal({ row, fullName, onClose }: {
 // ── Status badge ──────────────────────────────────────────────────────────────
 function StatusBadge({ status }: { status: 'ready' | 'incomplete' | 'pending' }) {
   if (status === 'ready') return (
-    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#ecfdf3] text-[#166534] border border-[#bbf7d0] font-display">
-      <span className="w-1.5 h-1.5 rounded-full bg-[#16a34a] flex-shrink-0" />
+    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-status-success-bg text-[#166534] border border-[#bbf7d0] font-display">
+      <span className="w-1.5 h-1.5 rounded-full bg-[#16a34a] shrink-0" />
       Ready
     </span>
   )
   if (status === 'incomplete') return (
     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#fff7ed] text-[#9a3412] border border-[#fed7aa] font-display">
-      <span className="w-1.5 h-1.5 rounded-full bg-[#ea580c] flex-shrink-0" />
+      <span className="w-1.5 h-1.5 rounded-full bg-[#ea580c] shrink-0" />
       Incomplete
     </span>
   )
   return (
-    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#fffbeb] text-[#92400e] border border-[#fde68a] font-display">
-      <span className="w-1.5 h-1.5 rounded-full bg-[#f59e0b] flex-shrink-0" />
+    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-status-warning-bg text-[#92400e] border border-[#fde68a] font-display">
+      <span className="w-1.5 h-1.5 rounded-full bg-status-warning shrink-0" />
       Pending
     </span>
   )
@@ -440,7 +440,7 @@ export default function CertificatePage() {
 
       <div className="px-4 md:px-8 pb-10">
         <div className="pt-7 pb-6">
-          <h1 className="text-[24px] font-bold text-[#111827] font-display leading-tight">My Certificates</h1>
+          <h1 className="text-[24px] font-bold text-text-pri font-display leading-tight">My Certificates</h1>
           <p className="text-[14px] text-[#4b5563] font-body mt-1">
             Your Brixgate certificates — one per programme you complete.
           </p>
@@ -454,7 +454,7 @@ export default function CertificatePage() {
         )}
 
         {!loading && rows.length === 0 && (
-          <div className="bg-white rounded-[10px] shadow-[0px_1px_3px_rgba(16,24,40,0.06)]">
+          <div className="bg-white rounded-10 shadow-card">
             <EmptyState
               icon={Award01Icon}
               title="No certificates yet"
@@ -465,12 +465,12 @@ export default function CertificatePage() {
         )}
 
         {!loading && rows.length > 0 && (
-          <div className="bg-white rounded-[10px] shadow-[0px_1px_3px_rgba(16,24,40,0.06)] overflow-hidden">
+          <div className="bg-white rounded-10 shadow-card overflow-hidden">
             <table className="w-full">
               <thead>
-                <tr className="bg-[#f9fafb] border-b border-[#f3f4f6]">
+                <tr className="bg-bg-hover border-b border-[#f3f4f6]">
                   {['Programme', 'Cohort', 'Status', 'Date Issued', 'Certificate No.', 'Actions'].map(h => (
-                    <th key={h} className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-widest text-[#9ca3af] font-display whitespace-nowrap">{h}</th>
+                    <th key={h} className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-widest text-text-mute font-display whitespace-nowrap">{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -484,7 +484,7 @@ export default function CertificatePage() {
                   return (
                     <tr key={row.key} className="hover:bg-[#fafafa] transition-colors">
                       <td className="px-5 py-4">
-                        <p className="text-[13px] font-semibold text-[#111827] font-display">{row.title}</p>
+                        <p className="text-[13px] font-semibold text-text-pri font-display">{row.title}</p>
                       </td>
                       <td className="px-5 py-4">
                         <p className="text-[13px] text-[#4b5563] font-body">{row.cohortLabel || '—'}</p>
@@ -504,8 +504,8 @@ export default function CertificatePage() {
                             onClick={() => { if (canView) setSelectedRow(row) }}
                             disabled={!canView}
                             title={status === 'incomplete' ? incompleteTitle : undefined}
-                            className={`flex items-center gap-1.5 h-8 px-3 rounded-[6px] text-[12px] font-medium font-display border transition-colors ${
-                              canView ? 'border-[#e5e7eb] text-[#374151] hover:bg-[#f9fafb]' : 'border-[#f3f4f6] text-[#d1d5db] cursor-not-allowed'
+                            className={`flex items-center gap-1.5 h-8 px-3 rounded-6 text-[12px] font-medium font-display border transition-colors ${
+                              canView ? 'border-border-def text-[#374151] hover:bg-bg-hover' : 'border-[#f3f4f6] text-[#d1d5db] cursor-not-allowed'
                             }`}
                           >
                             <EyeIcon size={13} strokeWidth={1.5} />
@@ -515,8 +515,8 @@ export default function CertificatePage() {
                             onClick={e => handleDownloadRow(row, e)}
                             disabled={!canView}
                             title={status === 'incomplete' ? incompleteTitle : undefined}
-                            className={`flex items-center gap-1.5 h-8 px-3 rounded-[6px] text-[12px] font-medium font-display transition-colors ${
-                              canView ? 'bg-[#d51520] text-white hover:bg-[#b81119]' : 'bg-[#f3f4f6] text-[#d1d5db] cursor-not-allowed'
+                            className={`flex items-center gap-1.5 h-8 px-3 rounded-6 text-[12px] font-medium font-display transition-colors ${
+                              canView ? 'bg-[#d51520] text-white hover:bg-brix-red-hover' : 'bg-[#f3f4f6] text-[#d1d5db] cursor-not-allowed'
                             }`}
                           >
                             <Download01Icon size={13} strokeWidth={1.5} />
