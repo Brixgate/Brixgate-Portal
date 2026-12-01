@@ -95,6 +95,8 @@ In order of daily use and risk. Each goes on the mockup canvas for approval, in 
 
 ### Mockup status (Mon 2 Nov 2026)
 50 boards on the canvas: admin (22), student (13 incl. 3 phone), instructor (4), sign-in (5), shared states and ⌘K. Still to draw: cohort Overview and Curriculum tabs, Applications Students/Teams tabs and detail pages, certificate-type form, add-session and add-instructor forms, student access-suspended state, review-form modal.
+**Tue 1 Dec 2026:** 77 boards added on the right of the canvas ("To approve · …"): every remaining admin page, form and confirm, the admin shell states, phone and invite/change-password screens, and the student suspended and review states. Admin is rolled out first. No build until these are approved. verify-email has no mockup: it belongs to sign-up, which is off.
+
 Open naming/behaviour decisions: rename "Polls" to "Questionnaires" (they are questionnaires); type-to-confirm ARCHIVE for plans with enrolments (proposed); add Live sessions and Forum to the student nav (pages exist, links missing).
 
 ## Phase 3 — Admin build, page by page
