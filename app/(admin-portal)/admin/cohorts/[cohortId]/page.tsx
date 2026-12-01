@@ -4052,6 +4052,23 @@ interface PricingBreakdown {
 interface PaymentOption {
   id: number; title?: string; payment_mode?: string; paymentMode?: string
   installment_count?: number; initial_payment_percent?: number
+  number_of_installments?: number
+}
+
+// Symbol for a breakdown's own currency (the list mixes NGN, USD and GBP).
+const CURRENCY_SYMBOL: Record<string, string> = { NGN: '₦', USD: '$', GBP: '£' }
+function priceLabel(currency: string | undefined, amount: number) {
+  const code = (currency ?? '').toUpperCase()
+  const sym = CURRENCY_SYMBOL[code]
+  return sym ? `${sym}${amount.toLocaleString()}` : `${code} ${amount.toLocaleString()}`
+}
+
+// Options often share the plan's title, so add the mode and installment count.
+function optionLabel(o: PaymentOption) {
+  const mode = (o.payment_mode ?? o.paymentMode ?? '').replace(/_/g, ' ').toLowerCase()
+  const n = o.number_of_installments ?? o.installment_count
+  const parts = [o.title, mode && mode.charAt(0).toUpperCase() + mode.slice(1), n ? `${n} installments` : '']
+  return parts.filter(Boolean).join(' · ')
 }
 interface EnrollmentPlan {
   id: number
@@ -4080,6 +4097,42 @@ interface AdjustmentRow {
   reason?: string; created_at?: string
 }
 
+interface EnrollUser { id: number; name?: string; email?: string; role?: string }
+
+// The users API has no search parameter and returns at most 100 per page,
+// so load every user page by page.
+async function fetchAllUsers(): Promise<EnrollUser[]> {
+  const all: EnrollUser[] = []
+  for (let page = 1; page <= 50; page++) {
+    const res = await apiClient.get(`/admin/users?page=${page}&size=100`)
+    const d = unwrap<{ users?: EnrollUser[]; pagination?: { has_next?: boolean } }>(res.data)
+    all.push(...(Array.isArray(d?.users) ? d.users : []))
+    if (!d?.pagination?.has_next) break
+  }
+  return all
+}
+
+const sameEmail = (a?: string, b?: string) => !!a && !!b && a.trim().toLowerCase() === b.trim().toLowerCase()
+
+// Match every typed word against name + email; names/emails that start with
+// the text come first. Show the closest 8.
+function matchUsers(users: EnrollUser[], query: string): EnrollUser[] {
+  const q = query.trim().toLowerCase()
+  if (!q) return []
+  const words = q.split(/\s+/)
+  return users
+    .filter(u => {
+      const hay = `${u.name ?? ''} ${u.email ?? ''}`.toLowerCase()
+      return words.every(w => hay.includes(w))
+    })
+    .sort((a, b) => {
+      const score = (u: EnrollUser) =>
+        ((u.email ?? '').toLowerCase().startsWith(q) || (u.name ?? '').toLowerCase().startsWith(q)) ? 0 : 1
+      return score(a) - score(b)
+    })
+    .slice(0, 8)
+}
+
 // ── Enroll Student Modal ───────────────────────────────────────────────────────
 function EnrollStudentModal({
   cohortId, programId, onClose, onSuccess,
@@ -4089,18 +4142,21 @@ function EnrollStudentModal({
 
   // User selection
   const [userSearch,   setUserSearch]   = useState('')
-  const [userResults,  setUserResults]  = useState<{ id: number; name?: string; email?: string; role?: string }[]>([])
+  const [allUsers,     setAllUsers]     = useState<EnrollUser[]>([])
   const [searchingUser,setSearchingUser] = useState(false)
+  const [usersError,   setUsersError]   = useState('')
   const [selectedUser, setSelectedUser] = useState<{ id: number; name?: string; email?: string } | null>(null)
   const [createMode,   setCreateMode]   = useState(false)
   const [newName,      setNewName]      = useState('')
   const [newEmail,     setNewEmail]     = useState('')
   const [creatingUser, setCreatingUser] = useState(false)
+  const [createError,  setCreateError]  = useState('')
 
   // Plan selection
   const [plans,        setPlans]        = useState<PricingPlan[]>([])
   const [selectedPlan, setSelectedPlan] = useState<PricingPlan | null>(null)
   const [loadingPlans, setLoadingPlans] = useState(false)
+  const [plansError,   setPlansError]   = useState('')
 
   const [breakdowns,       setBreakdowns]       = useState<PricingBreakdown[]>([])
   const [selectedBreakdown,setSelectedBreakdown] = useState<PricingBreakdown | null>(null)
@@ -4114,33 +4170,42 @@ function EnrollStudentModal({
   const [submitError, setSubmitError] = useState('')
   const [submitSuccess, setSubmitSuccess] = useState(false)
 
-  // Search users (debounced)
+  // Load every user once and filter them as the admin types.
   useEffect(() => {
-    if (!userSearch.trim() || createMode) { setUserResults([]); return }
-    const t = setTimeout(async () => {
-      setSearchingUser(true)
+    let cancelled = false
+    async function loadAll() {
+      setSearchingUser(true); setUsersError('')
       try {
-        const res = await apiClient.get(`/admin/users?size=20&search=${encodeURIComponent(userSearch.trim())}`)
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const raw = unwrap<any>(res.data)
-        const list = Array.isArray(raw?.users) ? raw.users : Array.isArray(raw?.content) ? raw.content : Array.isArray(raw) ? raw : []
-        setUserResults(list)
-      } catch { setUserResults([]) }
-      finally { setSearchingUser(false) }
-    }, 350)
-    return () => clearTimeout(t)
-  }, [userSearch, createMode])
+        const all = await fetchAllUsers()
+        if (!cancelled) setAllUsers(all)
+      } catch (e) {
+        if (!cancelled) setUsersError(getApiError(e))
+      } finally {
+        if (!cancelled) setSearchingUser(false)
+      }
+    }
+    loadAll()
+    return () => { cancelled = true }
+  }, [])
 
-  // Load plans when entering plan step
+  const userResults = matchUsers(allUsers, userSearch)
+
+  // Load plans when entering plan step.
+  // Pricing plans belong to the programme, not the cohort: the API returns none
+  // when cohort_id is added, so filter by programme only. The list comes back
+  // under `plans`; only ACTIVE plans can be used for a new enrolment.
   useEffect(() => {
     if (step !== 'plan' || !programId) return
-    setLoadingPlans(true)
-    apiClient.get(`/admin/pricing-plans?program_id=${programId}&cohort_id=${cohortId}`)
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      .then(r => { const d = unwrap<any>(r.data); setPlans(Array.isArray(d?.pricing_plans) ? d.pricing_plans : Array.isArray(d) ? d : []) })
-      .catch(() => setPlans([]))
+    setLoadingPlans(true); setPlansError('')
+    apiClient.get(`/admin/pricing-plans?program_id=${programId}`)
+      .then(r => {
+        const d = unwrap<{ plans?: PricingPlan[]; pricing_plans?: PricingPlan[] } | PricingPlan[]>(r.data)
+        const list = Array.isArray(d) ? d : (d?.plans ?? d?.pricing_plans ?? [])
+        setPlans(list.filter(p => !p.status || p.status.toUpperCase() === 'ACTIVE'))
+      })
+      .catch(e => { setPlans([]); setPlansError(getApiError(e)) })
       .finally(() => setLoadingPlans(false))
-  }, [step, programId, cohortId])
+  }, [step, programId])
 
   // Load breakdowns when plan selected
   useEffect(() => {
@@ -4164,18 +4229,51 @@ function EnrollStudentModal({
       .finally(() => setLoadingOptions(false))
   }, [selectedPlan, selectedBreakdown])
 
+  function pickUser(u: EnrollUser) {
+    setSelectedUser({ id: u.id, name: u.name, email: u.email })
+    setCreateMode(false); setNewName(''); setNewEmail(''); setCreateError('')
+  }
+
   async function handleCreateUser() {
-    if (!newName.trim() || !newEmail.trim()) return
-    setCreatingUser(true)
+    const name = newName.trim()
+    const email = newEmail.trim()
+    if (!name || !email) return
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setCreateError('Enter a valid email address.'); return }
+
+    // The account may already exist: select it instead of creating a duplicate.
+    const existing = allUsers.find(u => sameEmail(u.email, email))
+    if (existing) { pickUser(existing); return }
+
+    setCreatingUser(true); setCreateError('')
     try {
-      const res = await apiClient.post('/admin/users', { name: newName.trim(), email: newEmail.trim(), role: 'PROSPECT' })
+      const res = await apiClient.post('/admin/users', { name, email, role: 'PROSPECT' })
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const raw = unwrap<any>(res.data)
-      const u = raw?.user ?? raw
-      setSelectedUser({ id: u.id, name: u.name, email: u.email })
-      setCreateMode(false); setNewName(''); setNewEmail('')
-    } catch (e) { setSubmitError(getApiError(e)) }
-    finally { setCreatingUser(false) }
+      const u = raw?.user ?? raw?.data?.user ?? raw?.data ?? raw
+      let created: EnrollUser | undefined = typeof u?.id === 'number' ? { id: u.id, name: u.name ?? name, email: u.email ?? email } : undefined
+      // If the reply has no id, find the new account in the user list.
+      if (!created) {
+        const all = await fetchAllUsers()
+        setAllUsers(all)
+        created = all.find(x => sameEmail(x.email, email))
+      }
+      if (!created) { setCreateError('The account was created but could not be loaded. Search for it by email above.'); return }
+      setAllUsers(prev => prev.some(x => x.id === created!.id) ? prev : [...prev, created!])
+      pickUser(created)
+    } catch (e) {
+      // e.g. the email is already registered but was not in the loaded list
+      const msg = getApiError(e)
+      try {
+        const all = await fetchAllUsers()
+        setAllUsers(all)
+        const found = all.find(x => sameEmail(x.email, email))
+        if (found) { pickUser(found); return }
+      } catch { /* keep the original error below */ }
+      const taken = /already (taken|registered)/i.test(msg)
+      setCreateError(taken
+        ? `${email} is already registered, but that account isn't in the user list. Ask the backend team to check it, or try another email.`
+        : (msg || 'Could not create the account. Try again.'))
+    } finally { setCreatingUser(false) }
   }
 
   async function handleSubmit() {
@@ -4251,6 +4349,10 @@ function EnrollStudentModal({
                   </svg>
                   {searchingUser && <Loading01Icon size={13} className="absolute right-3 top-1/2 -translate-y-1/2 animate-spin text-text-mute" strokeWidth={1.5} />}
                 </div>
+                {usersError && <p className="text-[11px] text-[#d51520] font-body mt-1">Couldn&apos;t load users: {usersError}</p>}
+                {!searchingUser && !usersError && userSearch.trim() && userResults.length === 0 && !selectedUser && (
+                  <p className="text-[11px] text-[#9ca3af] font-body mt-1">No user matches &ldquo;{userSearch.trim()}&rdquo;. Create a new student account below.</p>
+                )}
                 {userResults.length > 0 && !selectedUser && (
                   <div className="mt-1 border border-border-def rounded-8 overflow-hidden divide-y divide-[#f3f4f6]">
                     {userResults.map(u => (
@@ -4289,7 +4391,7 @@ function EnrollStudentModal({
 
               <div>
                 <button
-                  onClick={() => setCreateMode(v => !v)}
+                  onClick={() => { setCreateMode(v => !v); setCreateError('') }}
                   className="text-[12px] font-semibold text-[#d51520] font-display hover:underline"
                 >
                   {createMode ? 'Cancel — find existing instead' : '+ Create new student account'}
@@ -4314,6 +4416,11 @@ function EnrollStudentModal({
                       {creatingUser && <Loading01Icon size={12} className="animate-spin" strokeWidth={2} />}
                       Create &amp; Select
                     </button>
+                    {createError && (
+                      <p role="alert" className="flex items-center gap-1.5 text-[12px] text-[#d51520] font-body bg-[#fef2f2] border border-[#fecdca] rounded-[8px] px-3 py-2">
+                        <AlertCircleIcon size={13} color="#d51520" strokeWidth={1.5} /> {createError}
+                      </p>
+                    )}
                   </div>
                 )}
               </div>
@@ -4350,7 +4457,8 @@ function EnrollStudentModal({
                     {plans.map(p => <option key={p.id} value={p.id}>{p.title} ({p.plan_type})</option>)}
                   </select>
                 )}
-                {!loadingPlans && plans.length === 0 && programId && <p className="text-[11px] text-text-mute font-body mt-1">No active pricing plans found for this cohort.</p>}
+                {!loadingPlans && plansError && <p className="text-[11px] text-[#d51520] font-body mt-1">Couldn&apos;t load pricing plans: {plansError}</p>}
+                {!loadingPlans && !plansError && plans.length === 0 && programId && <p className="text-[11px] text-text-mute font-body mt-1">No active pricing plans for this programme. Add one on the programme&apos;s Pricing tab.</p>}
               </div>
 
               {/* Currency breakdown */}
@@ -4364,7 +4472,7 @@ function EnrollStudentModal({
                       className="w-full h-9 px-3 border border-border-def rounded-6 text-[13px] font-body focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] bg-white"
                     >
                       <option value="">Select currency…</option>
-                      {breakdowns.map(b => <option key={b.id} value={b.id}>{b.currency} — ₦{(b.final_price ?? b.base_price ?? 0).toLocaleString()}</option>)}
+                      {breakdowns.map(b => <option key={b.id} value={b.id}>{b.currency} — {priceLabel(b.currency, b.final_price ?? b.base_price ?? 0)}</option>)}
                     </select>
                   )}
                 </div>
@@ -4384,7 +4492,7 @@ function EnrollStudentModal({
                       className="w-full h-9 px-3 border border-border-def rounded-6 text-[13px] font-body focus:outline-hidden focus:ring-2 focus:ring-[#d51520]/20 focus:border-[#d51520] bg-white"
                     >
                       <option value="FULL">Full Payment (no installment)</option>
-                      {options.map(o => <option key={o.id} value={o.id}>{o.title ?? (o.payment_mode ?? o.paymentMode)?.replace(/_/g, ' ')}</option>)}
+                      {options.map(o => <option key={o.id} value={o.id}>{optionLabel(o)}</option>)}
                     </select>
                   )}
                 </div>
@@ -4634,16 +4742,20 @@ function PaymentStudentSidebar({
     if (!planId || !payAmount) { setPayError('Amount is required.'); return }
     const amt = parseFloat(payAmount)
     if (isNaN(amt) || amt <= 0) { setPayError('Enter a valid positive amount.'); return }
+    if (!payNote.trim()) { setPayError('Add a note for this payment.'); return }
     setPaySaving(true); setPayError('')
     try {
       const body: Record<string, unknown> = {
         amount: amt,
         currency: planDetail?.currency ?? student.currency ?? 'NGN',
+        // The API validates `method` (it rejects the request when only payment_method is sent).
+        method: payMethod,
         payment_method: payMethod,
+        // The API requires a non-blank note.
+        note: payNote.trim(),
       }
       if (payReference.trim()) body.reference = payReference.trim()
       if (payCollectedAt) body.collected_at = new Date(payCollectedAt).toISOString()
-      if (payNote.trim()) body.note = payNote.trim()
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const res = await apiClient.post(`/admin/enrollment-payment-plans/${planId}/manual-payments`, body)
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -4712,7 +4824,7 @@ function PaymentStudentSidebar({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5 py-5 flex flex-col gap-5">
+        <div className="flex-1 overflow-y-auto px-5 py-5 flex flex-col gap-5 [&>*]:shrink-0">
           {/* Student identity */}
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-full bg-[#f3f4f6] flex items-center justify-center shrink-0">
@@ -4955,9 +5067,9 @@ function PaymentStudentSidebar({
                   className="h-9 px-3 border border-[#bbf7d0] rounded-6 text-[13px] font-body bg-white focus:outline-hidden focus:border-[#027a48]" />
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-[11px] font-medium text-[#374151] font-body">Note <span className="text-text-mute font-normal">(optional)</span></label>
+                <label className="text-[11px] font-medium text-[#374151] font-body">Note</label>
                 <input type="text" value={payNote} onChange={e => setPayNote(e.target.value)}
-                  placeholder="Internal note for this payment"
+                  placeholder="e.g. Transfer from student's GTBank account"
                   className="h-9 px-3 border border-[#bbf7d0] rounded-6 text-[13px] font-body bg-white focus:outline-hidden focus:border-[#027a48] placeholder:text-text-mute" />
               </div>
               <label className="flex items-start gap-2 cursor-pointer">
