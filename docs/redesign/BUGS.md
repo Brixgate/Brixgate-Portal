@@ -18,6 +18,12 @@ Status: **Open** · **Fixed** (with commit) · **Backend** (needs the API team) 
 | 10 | Programme images | Images are matched by exact programme title, so a renamed or new programme silently shows the default picture. | Open (fix with new course cards) |
 | 11 | Notifications | Four separate components each keep their own type → icon map, and they call two different "mark read" endpoints (`/users/me/notifications/...` and `/notifications/...`). Confirm which one the backend supports and use one component. | Open (verify on dev) |
 | 12 | All selects | The browser's own chevron sits against the right edge of selects. | Fixed in design system (12px inset, 40px right padding); apply in the Select component |
+| 13 | Admin shell | The top bar hid itself on every detail page (cohort, programme, user), so notifications and the account menu disappeared there. | Fixed in new shell (redesign) |
+| 14 | Admin shell | The account menu's "Settings" item linked to `#` and did nothing. | Removed in new shell (no admin settings page yet) |
+| 15 | Admin notifications | Clicking a notification sent admins to the **student** notifications page. | Fixed in new shell: marks it read and stays put |
+| 16 | Admin › User detail | `/admin/users/132` shows "Unnamed user" with no email, while the list shows Mary Dalphne. The detail page reads a different name field from the one the list uses. | Open (check `GET /admin/users/{id}` payload) |
+| 17 | Admin › Programmes | Programme rows aren't links: clicking a row does nothing, only the small icons work. | Open (fix in Programmes rebuild) |
+| 18 | Programme images | The image map lists programmes that don't exist on dev (Product Design, Cloud & DevOps…) and misses real ones (Data Science, AI Automations, AI in Product Marketing). | Open (fix with new course cards) |
 
 ## How each page is tested
 

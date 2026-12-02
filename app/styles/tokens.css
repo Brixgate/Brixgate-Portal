@@ -42,6 +42,13 @@
   --chart-3: var(--brand);
   --chart-4: #5b8def;
   --chart-grid: #eef0f3;
+  /* Three tones for avatars, icon tiles and categories: blue = learning, cyan = money, violet = people */
+  --tone-1-bg: #e8effe;
+  --tone-1-fg: #1f4fc4;
+  --tone-2-bg: #e0f2fa;
+  --tone-2-fg: #0b6a8a;
+  --tone-3-bg: #eeeafd;
+  --tone-3-fg: #5b3fc4;
   --shadow-card-token: 0 1px 2px rgba(2,16,36,0.04);
   --shadow-raised-token: 0 1px 2px rgba(2,16,36,0.06), 0 1px 1px rgba(2,16,36,0.04);
   --shadow-popover-token: 0 1px 2px rgba(2,16,36,0.04), 0 16px 40px -12px rgba(2,16,36,0.18);
@@ -81,6 +88,12 @@
   --chart-2: #4a5d7a;
   --chart-4: #5b8def;
   --chart-grid: #142843;
+  --tone-1-bg: #132a50;
+  --tone-1-fg: #93b4ff;
+  --tone-2-bg: #0b2a38;
+  --tone-2-fg: #5cc8ec;
+  --tone-3-bg: #241b4a;
+  --tone-3-fg: #bca9ff;
   --shadow-card-token: none;
   --shadow-raised-token: 0 1px 2px rgba(0,0,0,0.4);
   --shadow-popover-token: 0 1px 2px rgba(0,0,0,0.3), 0 16px 40px -12px rgba(0,0,0,0.6);
@@ -126,6 +139,12 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-grid: var(--chart-grid);
+  --color-tone-1-bg: var(--tone-1-bg);
+  --color-tone-1-fg: var(--tone-1-fg);
+  --color-tone-2-bg: var(--tone-2-bg);
+  --color-tone-2-fg: var(--tone-2-fg);
+  --color-tone-3-bg: var(--tone-3-bg);
+  --color-tone-3-fg: var(--tone-3-fg);
 
   --shadow-card: var(--shadow-card-token);
   --shadow-raised: var(--shadow-raised-token);
