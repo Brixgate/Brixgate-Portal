@@ -118,6 +118,8 @@ Totals: 260 calls across 50 files.
 - [ ] `GET    /admin/programs/{…}/cohorts`
 - [ ] `GET    /admin/users`
 
+**Rebuilt Wed 2 Dec 2026 (redesign, Overview).** Kept: `GET /admin/cohort-enrollments?page=1&size=1` (count), `GET /admin/cohort-enrollments?page=1&size=100[&program_id|cohort_id]` (trend), `GET /admin/payments?page=1&size=4` (recent), `GET /admin/programs?page=1&size=100`, `GET /admin/programs/{…}/cohorts?page=1&size=100`. Changed: expert applications and team requests now `size=5` (same endpoints and status filter; the total still comes from `pagination.total_elements`). Added (read-only): `GET /admin/programs/{…}/cohorts` for every programme, and `GET /admin/cohorts/{…}/payment-overview` for each open cohort. Dropped (figures no longer shown): `GET /admin/users?page=1&size=1`, `GET /admin/programs?page=1&size=1`, `GET /admin/payments?page=1&size=1`.
+
 ### `app/(admin-portal)/admin/enrollments/page.tsx`
 
 - [ ] `GET    /admin/cohort-enrollments`

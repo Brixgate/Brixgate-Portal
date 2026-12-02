@@ -24,6 +24,9 @@ Status: **Open** · **Fixed** (with commit) · **Backend** (needs the API team) 
 | 16 | Admin › User detail | `/admin/users/132` shows "Unnamed user" with no email, while the list shows Mary Dalphne. The detail page reads a different name field from the one the list uses. | Open (check `GET /admin/users/{id}` payload) |
 | 17 | Admin › Programmes | Programme rows aren't links: clicking a row does nothing, only the small icons work. | Open (fix in Programmes rebuild) |
 | 18 | Programme images | The image map lists programmes that don't exist on dev (Product Design, Cloud & DevOps…) and misses real ones (Data Science, AI Automations, AI in Product Marketing). | Open (fix with new course cards) |
+| 19 | Admin › Dashboard | "Recent payments" showed `payable_amount` (full price, ₦100,000) instead of `amount_paid` (₦50,000 or ₦30,000 actually received). | Fixed in new Overview |
+| 20 | Admin › Dashboard | The enrolment trend only counts the first 100 enrolments (`size=100`), so busy months are undercounted once there are more. | Open (needs a count endpoint or paging) |
+| 21 | API · payment overview | `GET /admin/cohorts/{id}/payment-overview` `totals.expected/outstanding` add NGN and USD together (₦600,000 + $150 → 600150); `ought_to_pay` is 0 for some fully paid students and the full price for others; some students have no `currency`. | Backend |
 
 ## How each page is tested
 
