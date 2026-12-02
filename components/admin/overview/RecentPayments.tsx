@@ -40,7 +40,7 @@ export function RecentPayments() {
                   <span className="block text-xs text-ink-tertiary">{dateWAT(p.payment_date ?? p.created_at)}</span>
                 </span>
                 <span className="grid justify-items-end gap-1">
-                  <span className="text-sm font-medium tabular-nums text-ink">{money(p.amount_paid, p.currency_paid)}</span>
+                  <span className="text-sm font-medium tabular-nums text-ink">{money(p.amount_paid || p.payable_amount || 0, p.currency_paid || p.payable_currency || 'NGN')}</span>
                   <StatusBadge tone={status.tone}>{status.label}</StatusBadge>
                 </span>
               </li>

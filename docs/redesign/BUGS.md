@@ -27,6 +27,12 @@ Status: **Open** · **Fixed** (with commit) · **Backend** (needs the API team) 
 | 19 | Admin › Dashboard | "Recent payments" showed `payable_amount` (full price, ₦100,000) instead of `amount_paid` (₦50,000 or ₦30,000 actually received). | Fixed in new Overview |
 | 20 | Admin › Dashboard | The enrolment trend only counts the first 100 enrolments (`size=100`), so busy months are undercounted once there are more. | Open (needs a count endpoint or paging) |
 | 21 | API · payment overview | `GET /admin/cohorts/{id}/payment-overview` `totals.expected/outstanding` add NGN and USD together (₦600,000 + $150 → 600150); `ought_to_pay` is 0 for some fully paid students and the full price for others; some students have no `currency`. | Backend |
+| 22 | Admin › Payments › Checkouts | Choosing a programme without a cohort didn't filter anything: only `cohort_id` was sent, though the API accepts `program_id`. | Fixed in new Payments |
+| 23 | Admin › Payments › Checkouts | Changing the status filter kept the current page, so you could land on an empty page. | Fixed (filters reset to page 1) |
+| 24 | Admin › Payments › Checkouts | Discounts always showed ₦, even on dollar checkouts. | Fixed (uses the checkout's currency) |
+| 25 | Admin › Payments | "Transaction ID" showed the internal row id, not `transaction_id`. | Fixed |
+| 26 | Admin › Payments | The payment-type filter was missing `ACCESS_FEE`, which the API returns. | Fixed |
+| 27 | Admin › Payments + Overview | Pending and failed payments have no `currency_paid`; reading only that field would show dollar payments in ₦. | Fixed (falls back to `payable_currency`) |
 
 ## How each page is tested
 

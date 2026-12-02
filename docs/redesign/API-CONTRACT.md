@@ -185,6 +185,8 @@ Totals: 260 calls across 50 files.
 - [ ] `GET    /admin/programs/{…}/cohorts`
 - [ ] `GET    /payments/requery/{…}`
 
+**Rebuilt Wed 2 Dec 2026 (redesign).** Same calls: `GET /admin/payments?page&size=20[&payment_type][&status]`, `GET /admin/payment-intents?page&size=20[&cohort_id][&status]`, `GET /admin/programs` (size 100), `GET /admin/programs/{…}/cohorts` (size 100, only when a programme is chosen), `GET /payments/requery/{payment_reference}` (pending payments) and `GET /payments/requery/{brixgate_reference}` (checkouts awaiting payment), each from the panel's "Check with …" button. Changed: checkouts filtered by programme alone now send `program_id` (accepted by the API; before, nothing was sent). After a successful re-check the list is refetched.
+
 ### `app/(admin-portal)/admin/polls/page.tsx`
 
 - [ ] `GET    /admin/questionnaires`

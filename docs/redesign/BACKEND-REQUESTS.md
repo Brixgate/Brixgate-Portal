@@ -32,6 +32,15 @@ One summary endpoint (for example `GET /admin/dashboard/summary?from=&to=`) retu
 - Server-side search, sort and pagination for users, instructors and payments (search today only filters the page already loaded).
 - A total count for enrolments by month, or a higher page size: the enrolment trend reads only the first 100 enrolments.
 
+### Payments
+- **Search** payments and checkouts by name, email or reference (the API ignores `search`/`q` today).
+- **Filters** by gateway (`payment_method`), currency and date range on `/admin/payments`, and by provider on `/admin/payment-intents` (all ignored today; only `status` and `payment_type`, or `program_id`/`cohort_id`/`status`, work).
+- **Programme and cohort on each payment** (payments only carry `entity_id`, `pricing_plan_id`; checkouts carry `program` and `cohort`). The approved design shows "Programme · Cohort" on the Payments tab; left out until then.
+- **Export** (CSV) of payments with the current filters.
+- **Email a reminder** for an unpaid checkout (in the approved design; no endpoint).
+- **Activity history** for a checkout (started, link created, paid/expired with times) for the timeline in the design.
+- Confirm the meaning of checkout amount fields: `original_amount`, `program_base_price`, `program_final_price`, `discount_amount`, `coupon_value`, `wallet_applied_amount`, `total_amount`, `provider_amount`, so the panel can show a full price breakdown. Today it shows the charged amount and any discount, coupon or wallet amount.
+
 ### People
 - **Restore access** for a suspended student (no endpoint, so admins can't undo a suspension from the portal).
 - Remove profile photo (the button only clears it on screen; it comes back on reload).
@@ -49,6 +58,9 @@ One summary endpoint (for example `GET /admin/dashboard/summary?from=&to=`) retu
 - Notification preferences (shown in the admin Settings mockup; no endpoint yet, so it's left out).
 
 ## 3. Questions to confirm
+
+- `GET /payments/requery/{reference}`: what does the response look like? The portal reads `data.payment_status`, then `data.status`, then the same inside `data.payment` / `data.transaction` / `data.intent` (kept from the old page). A documented shape would make this safe.
+- Some `PENDING` enrollment payments have `amount_paid` 300,000 with `payable_amount` 0 and no currency. Are these real, or test leftovers?
 
 - Notifications: two different "mark as read" endpoints are used in the code (`PATCH /users/me/notifications/{id}/read` and `PATCH /notifications/{id}/read`, plus `POST /notifications/mark-all-read`). Which is current? The new admin shell uses the `/users/me/...` ones.
 - `GET /admin/users/{id}`: what name fields does it return? The list returns `name`; the detail page shows "Unnamed user" for the same person.

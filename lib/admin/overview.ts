@@ -24,7 +24,9 @@ export interface PaymentOverview { cohort_id: number; students: CohortStudent[];
 export interface Payment {
   id: number
   amount_paid: number
-  currency_paid: string
+  payable_amount?: number | null
+  currency_paid?: string | null
+  payable_currency?: string | null
   payment_status: string
   payment_date: string | null
   created_at: string
@@ -60,6 +62,15 @@ export function useAllCohorts(programs: Program[] | undefined) {
       isError: results.some((r) => r.isError),
       refetch: () => results.forEach((r) => r.refetch()),
     }),
+  })
+}
+
+/** Cohorts of one programme (only fetched once a programme is chosen). */
+export function useProgramCohorts(programId: string) {
+  return useQuery({
+    queryKey: ['admin', 'programs', Number(programId), 'cohorts'],
+    enabled: Boolean(programId),
+    queryFn: async () => (await get<{ cohorts?: Cohort[] }>(`/admin/programs/${programId}/cohorts?page=1&size=100`)).cohorts ?? [],
   })
 }
 
