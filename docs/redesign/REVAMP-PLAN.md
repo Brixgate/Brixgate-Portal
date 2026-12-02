@@ -155,6 +155,7 @@ Mockups are on the canvas ("Sign in and account screens"): Sign in (light, with 
 - Keyboard: labelled inputs, Esc closes dialogs, focus visible, rows reachable by keyboard.
 - `tsc` clean, no `any`, files under 200 lines.
 - Verified in the browser on dev before it's called done.
+- Bug hunt done first and logged in `BUGS.md` (see "How each page is tested" there); the page's bugs are fixed or have a named follow-up.
 
 ## Risks
 
