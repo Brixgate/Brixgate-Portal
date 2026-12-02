@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
-import QRCode from 'qrcode'
 import TopNav from '@/components/layout/TopNav'
 import {
   Award01Icon,
@@ -16,6 +15,7 @@ import EmptyState from '@/components/shared/EmptyState'
 import { apiClient, unwrap } from '@/lib/api-client'
 import { useAuth } from '@/lib/auth-context'
 import { useToast, ToastContainer } from '@/components/shared/Toast'
+import { renderCertificatePng } from '@/lib/certificate-render'
 
 // ── API shapes ────────────────────────────────────────────────────────────────
 interface ApiCohort {
@@ -147,77 +147,69 @@ function certReadiness(row: CertRow): 'ready' | 'incomplete' | 'pending' {
   return 'ready'
 }
 
-// ── SVG helpers ───────────────────────────────────────────────────────────────
-const SVG_TEMPLATE_URL = '/Brixgate_Certificate_light_.svg'
-
-function escapeXml(str: string): string {
-  return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-}
-
-async function buildFilledSvg(row: CertRow, fullName: string): Promise<string> {
-  const { title, issuedAt, instructorName, certificateNumber } = row
-  const completedDate = issuedAt
-    ?? new Date().toLocaleDateString('en-NG', { day: 'numeric', month: 'long', year: 'numeric' })
-  const certId  = certificateNumber ?? '—'
-  const certUrl = certificateNumber
+// ── Certificate image ─────────────────────────────────────────────────────────
+function verifyUrlFor(certificateNumber: string | null): string {
+  return certificateNumber
     ? `https://brixgate.com/verify.html?id=${certificateNumber}`
     : 'https://brixgate.com/verify.html'
-
-  const [raw, qrDataUri] = await Promise.all([
-    fetch(SVG_TEMPLATE_URL).then(r => r.text()),
-    QRCode.toDataURL(certUrl, { width: 200, margin: 1, color: { dark: '#021024', light: '#FFFFFF' } }),
-  ])
-
-  // The SVG has a hardcoded QR code drawn as vector paths inside a white box
-  // at (1014, 698) — (1114, 798). We overlay it with the dynamic QR code.
-  const qrOverlay = `<rect x="1014" y="698" width="100" height="100" fill="white"/><image x="1016" y="700" width="96" height="96" href="${qrDataUri}" preserveAspectRatio="xMidYMid meet"/>`
-
-  return raw
-    .replace(/width="1188" height="840"/, 'width="100%" height="auto"')
-    .replace('{{fullname}}',        escapeXml(fullName   || 'Student Name'))
-    .replace('{{programme}}',       escapeXml(title      || ''))
-    .replace('{{completion-date}}', escapeXml(completedDate))
-    .replace('{{instructor-name}}', escapeXml(instructorName || ''))
-    .replace('BXG-CYB-2609-0147',  escapeXml(certId))
-    // Leave 'brixgate.com/verify' display text as-is — QR code encodes the full URL
-    .replace('</svg>', `${qrOverlay}</svg>`)
 }
 
-// ── Certificate preview (inline SVG) ─────────────────────────────────────────
-function CertificatePreview({ svgHtml }: { svgHtml: string }) {
-  if (!svgHtml) {
+function buildCertificatePng(row: CertRow, fullName: string): Promise<Blob> {
+  return renderCertificatePng({
+    fullName:       fullName || 'Student Name',
+    programme:      row.title,
+    completionDate: row.issuedAt
+      ?? new Date().toLocaleDateString('en-NG', { day: 'numeric', month: 'long', year: 'numeric' }),
+    instructorName: row.instructorName,
+    credentialId:   row.certificateNumber ?? '—',
+    verifyUrl:      verifyUrlFor(row.certificateNumber),
+  })
+}
+
+// ── Certificate preview (PNG) ────────────────────────────────────────────────
+function CertificatePreview({ pngUrl, failed, onRetry, fullName }: {
+  pngUrl: string; failed: boolean; onRetry: () => void; fullName: string
+}) {
+  if (!pngUrl) {
     return (
       <div style={{
         width: '100%', aspectRatio: '1188/840',
         background: '#F6F4F2', borderRadius: 12,
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12,
       }}>
-        <Loading01Icon size={28} className="animate-spin text-[#98A2B3]" strokeWidth={1.5} />
+        {failed ? (
+          <>
+            <p className="text-[13px] text-[#4b5563] font-body">We couldn&apos;t load your certificate.</p>
+            <button
+              onClick={onRetry}
+              className="h-9 px-4 rounded-8 border border-border-def bg-white text-[13px] font-medium text-[#374151] font-display hover:bg-bg-hover transition-colors"
+            >
+              Try again
+            </button>
+          </>
+        ) : (
+          <Loading01Icon size={28} className="animate-spin text-[#98A2B3]" strokeWidth={1.5} />
+        )}
       </div>
     )
   }
   return (
-    <div
+    // eslint-disable-next-line @next/next/no-img-element -- local blob URL, nothing for next/image to optimise
+    <img
       id="brixgate-certificate"
-      style={{ width: '100%', borderRadius: 12, overflow: 'hidden', lineHeight: 0 }}
-      dangerouslySetInnerHTML={{ __html: svgHtml }}
+      src={pngUrl}
+      alt={`Brixgate certificate for ${fullName}`}
+      style={{ width: '100%', height: 'auto', borderRadius: 12, display: 'block' }}
     />
   )
 }
 
-// ── Direct SVG download (no print dialog) ────────────────────────────────────
-function downloadSvg(svgHtml: string, fullName: string) {
-  // Restore fixed pixel dimensions for a standalone SVG file
-  const svgFixed = svgHtml.replace('width="100%" height="auto"', 'width="1188" height="840"')
-  const blob = new Blob([svgFixed], { type: 'image/svg+xml;charset=utf-8' })
-  const url  = URL.createObjectURL(blob)
-  const a    = document.createElement('a')
+// ── Direct PNG download ──────────────────────────────────────────────────────
+function downloadPng(png: Blob, fullName: string) {
+  const url = URL.createObjectURL(png)
+  const a   = document.createElement('a')
   a.href     = url
-  a.download = `Brixgate-Certificate-${fullName.replace(/\s+/g, '-')}.svg`
+  a.download = `Brixgate-Certificate-${(fullName || 'Student').replace(/\s+/g, '-')}.png`
   document.body.appendChild(a)
   a.click()
   document.body.removeChild(a)
@@ -229,22 +221,35 @@ function CertificateModal({ row, fullName, onClose }: {
   row: CertRow; fullName: string; onClose: () => void
 }) {
   const { toasts, toast, removeToast } = useToast()
-  const [svgHtml, setSvgHtml] = useState('')
+  const [png, setPng]         = useState<Blob | null>(null)
+  const [pngUrl, setPngUrl]   = useState('')
+  const [failed, setFailed]   = useState(false)
+  const [attempt, setAttempt] = useState(0)
   const { title, cohortLabel, issuedAt, certificateNumber } = row
 
-  const pubLink = certificateNumber
-    ? `https://brixgate.com/verify.html?id=${certificateNumber}`
-    : 'https://brixgate.com/verify.html'
+  const pubLink = verifyUrlFor(certificateNumber)
 
   useEffect(() => {
-    buildFilledSvg(row, fullName)
-      .then(setSvgHtml)
-      .catch(() => { /* silently fail — preview shows loader */ })
-  }, [row, fullName])
+    let cancelled = false
+    let objectUrl = ''
+    setFailed(false)
+    buildCertificatePng(row, fullName)
+      .then(blob => {
+        if (cancelled) return
+        objectUrl = URL.createObjectURL(blob)
+        setPng(blob)
+        setPngUrl(objectUrl)
+      })
+      .catch(() => { if (!cancelled) setFailed(true) })
+    return () => {
+      cancelled = true
+      if (objectUrl) URL.revokeObjectURL(objectUrl)
+    }
+  }, [row, fullName, attempt])
 
   function handleDownload() {
-    if (!svgHtml) { toast.error('Certificate is still loading, please wait.'); return }
-    downloadSvg(svgHtml, fullName)
+    if (!png) { toast.error('Certificate is still loading, please wait.'); return }
+    downloadPng(png, fullName)
   }
 
   async function handleCopyLink() {
@@ -277,7 +282,7 @@ function CertificateModal({ row, fullName, onClose }: {
       >
         <div className="w-full max-w-[820px] flex flex-col gap-4" onClick={e => e.stopPropagation()}>
           {/* Certificate */}
-          <CertificatePreview svgHtml={svgHtml} />
+          <CertificatePreview pngUrl={pngUrl} failed={failed} onRetry={() => setAttempt(a => a + 1)} fullName={fullName} />
 
           {/* Action bar */}
           <div className="bg-white rounded-[12px] p-4 flex flex-wrap items-center justify-between gap-3">
@@ -307,7 +312,7 @@ function CertificateModal({ row, fullName, onClose }: {
             <div className="flex items-center gap-2">
               <button
                 onClick={handleDownload}
-                disabled={!svgHtml}
+                disabled={!png}
                 className="flex items-center gap-2 h-9 px-5 rounded-[8px] bg-[#d51520] text-[13px] font-semibold text-white font-display hover:bg-[#b81119] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Download01Icon size={14} color="white" strokeWidth={1.5} />
@@ -429,9 +434,8 @@ export default function CertificatePage() {
     e.stopPropagation()
     if (certReadiness(row) !== 'ready') { toast.error('Certificate is not ready for download.'); return }
     try {
-      const svg = await buildFilledSvg(row, fullName)
-      downloadSvg(svg, fullName)
-    } catch { toast.error('Could not load certificate template.') }
+      downloadPng(await buildCertificatePng(row, fullName), fullName)
+    } catch { toast.error('Could not create your certificate. Please try again.') }
   }
 
   return (
