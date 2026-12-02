@@ -136,6 +136,8 @@ Mockups are on the canvas ("Sign in and account screens"): Sign in (light, with 
 
 ## Backend asks (send early; frontend never guesses field names — get a Postman sample first)
 
+> **All backend items are now collected in `BACKEND-REQUESTS.md`** (bugs, missing endpoints, questions). Add new ones there as each page is rebuilt; it goes to the backend team when the build is done.
+
 - Dashboard aggregates: collections by day (NGN/USD, current + previous period), overdue installments grouped by age, active students, attendance rate, sessions today.
   - **Checked on dev, Wed 2 Dec 2026.** What exists today: totals from paginated lists (`/admin/users`, `/admin/payments`, `/admin/cohort-enrollments`, `/admin/expert-applications?status=SUBMITTED`, `/admin/organization-requests?status=SUBMITTED`), cohorts per programme (`/admin/programs/{id}/cohorts`: dates, status), and per-cohort money (`/admin/cohorts/{id}/payment-overview`: `totals.collected / expected / outstanding / students / counts_by_status`).
   - Missing for the approved Overview: (1) **collected in a date range** (`/admin/payments` has `payment_date` but no date filter, so the page would have to download every payment); (2) **overdue installments across all cohorts** (due dates live only inside each plan, `GET /admin/enrollment-payment-plans/{id}` → `installments[].due_date`, one call per student); (3) **sessions this week** (no admin sessions list); (4) **collections by week**. Ask: one `GET /admin/dashboard/summary` (or separate endpoints) returning these, split by currency.
