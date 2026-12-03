@@ -100,6 +100,8 @@ Totals: 260 calls across 50 files.
 - [ ] `GET    /admin/programs/{…}/cohorts`
 - [ ] `POST   /admin/programs/{…}/cohorts`
 
+**Rebuilt Thu 3 Dec 2026 (redesign).** `POST /admin/programs/{…}/cohorts` now sends the same body as the programme page's New cohort form (title, start/end dates, status, max_students, learning_format, frequency, description, duration, admission_period, plus the camelCase copies that form sends). Lists load `GET /admin/programs/{…}/cohorts?page=1&size=100` for every programme (was one programme, 20 per page) and `GET /admin/cohorts/{…}` for the cohorts on screen (student counts).
+
 ### `app/(admin-portal)/admin/coupons/page.tsx`
 
 - [ ] `GET    /admin/coupons`

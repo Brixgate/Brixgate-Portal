@@ -33,6 +33,10 @@ Status: **Open** · **Fixed** (with commit) · **Backend** (needs the API team) 
 | 25 | Admin › Payments | "Transaction ID" showed the internal row id, not `transaction_id`. | Fixed |
 | 26 | Admin › Payments | The payment-type filter was missing `ACCESS_FEE`, which the API returns. | Fixed |
 | 27 | Admin › Payments + Overview | Pending and failed payments have no `currency_paid`; reading only that field would show dollar payments in ₦. | Fixed (falls back to `payable_currency`) |
+| 28 | Admin › Cohorts | Every cohort showed "0 / 30" students: the list read `enrolled_count`, which the API doesn't send. | Fixed (uses `total_students` from the cohort detail) |
+| 29 | Admin › Cohorts | Only one programme's cohorts were visible at a time, with no "all" view. | Fixed (all programmes, with a programme filter) |
+| 30 | Admin › Overview, Cohorts | "New cohort" links (`?create=1`) didn't open the form. | Fixed |
+| 31 | Data (dev) | Several cohorts are still `OPEN` or `UPCOMING` after their end date (e.g. ended Sat 30 May 2026). The new list shows "Past its end date". | Open (close them, or confirm statuses) |
 
 ## How each page is tested
 

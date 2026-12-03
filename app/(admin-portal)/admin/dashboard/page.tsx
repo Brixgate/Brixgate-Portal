@@ -71,7 +71,7 @@ export default function OverviewPage() {
         <div>
           <h1 className="type-page-title">{greeting()}{user?.firstName ? `, ${user.firstName}` : ''}</h1>
           <p className="mt-1 text-sm text-ink-secondary">
-            {dateWAT(new Date().toISOString())} · {open.length} open cohort{open.length === 1 ? '' : 's'}
+            {dateWAT(new Date().toISOString())}{!moneyLoading && ` · ${open.length} open cohort${open.length === 1 ? '' : 's'}`}
           </p>
         </div>
         <div className="flex gap-2">
@@ -82,6 +82,11 @@ export default function OverviewPage() {
 
       <SummaryCards items={summary} />
 
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <EnrolmentTrend programs={programs.data ?? []} cohorts={cohorts.data} />
+        <RecentPayments />
+      </div>
+
       <OpenCohorts
         cohorts={open}
         programs={programs.data ?? []}
@@ -90,11 +95,6 @@ export default function OverviewPage() {
         error={programs.isError || cohorts.isError}
         onRetry={() => { programs.refetch(); cohorts.refetch() }}
       />
-
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <EnrolmentTrend programs={programs.data ?? []} cohorts={cohorts.data} />
-        <RecentPayments />
-      </div>
 
       <ApplicationsWaiting query={applications} />
     </div>

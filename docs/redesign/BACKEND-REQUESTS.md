@@ -59,6 +59,10 @@ One summary endpoint (for example `GET /admin/dashboard/summary?from=&to=`) retu
 
 ## 3. Questions to confirm
 
+- Student count for a cohort: `GET /admin/cohorts/2` says `total_students: 8`, while `payment-overview` for the same cohort lists 11 students. Which is the enrolled count? (The Cohorts list uses `total_students`.)
+- Cohort list (`/admin/programs/{id}/cohorts`) has no student count, so the portal makes one extra request per cohort on screen. Could the list include `total_students`?
+- Cohort `learning_format` and `frequency` come back as display text ("Live Session, Online", "Weekly") but the forms send codes (`LIVE`, `WEEKLY`). Which does the API expect?
+
 - `GET /payments/requery/{reference}`: what does the response look like? The portal reads `data.payment_status`, then `data.status`, then the same inside `data.payment` / `data.transaction` / `data.intent` (kept from the old page). A documented shape would make this safe.
 - Some `PENDING` enrollment payments have `amount_paid` 300,000 with `payable_amount` 0 and no currency. Are these real, or test leftovers?
 
