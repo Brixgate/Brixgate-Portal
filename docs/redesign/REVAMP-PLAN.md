@@ -108,7 +108,7 @@ Each page: feature parity checklist against the old page first, then build, then
 | 1 | Overview | Needs dashboard aggregates (see Backend). Ship with what existing endpoints give if needed. |
 | 2 | Payments | Highest-stakes; keep the Paystack requery. Check Jude's installment flow still works end to end. |
 | 3 | Cohorts list | |
-| 4 | Cohort detail | Split into route segments (`/admin/cohorts/[id]/people`, `/schedule`, `/payments`, …), one file per tab, under 200 lines each. |
+| 4 | Cohort detail | Split into route segments (`/admin/cohorts/[id]/people`, `/schedule`, `/payments`, …), one file per tab, under 200 lines each. | **Thu 3 Dec 2026: split into route segments with the new header (no behaviour change). Next: rebuild tab by tab (People, Schedule, Payments, Curriculum, then Overview, Reviews, Certificates, Close).**
 | 5 | Programmes + Programme detail | Split the 3,172-line file the same way. Access-fee inputs store exactly what's typed. |
 | 6 | People (+ detail) | Replaces Users and Tutors. |
 | 7 | Applications | Replaces Registrations, Expert applications, Organisation requests. |

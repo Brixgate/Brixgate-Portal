@@ -94,6 +94,8 @@ Totals: 260 calls across 50 files.
 - [ ] `PUT    /admin/review-questions/{…}`
 - [ ] `PUT    /cohort-schedules/{…}/attendance/{…}`
 
+**Split Thu 3 Dec 2026 (redesign), no behaviour change.** The page is now a shared layout (`[cohortId]/(tabs)/layout.tsx`, loads the cohort via `GET /admin/cohorts/{…}`) plus one route per section: `/curriculum`, `/people`, `/schedule`, `/payments`, `/reviews`, `/certificates`, `/close`. Each renders its tab moved verbatim into `components/admin/cohort/legacy/` with every call above unchanged. One difference: `GET /admin/programs/{…}/cohorts?size=50` (used only to fill in missing dates) now runs only when the cohort detail has no start date. Tabs now remount when you switch, so each refetches its data (before, all seven stayed mounted).
+
 ### `app/(admin-portal)/admin/cohorts/page.tsx`
 
 - [ ] `GET    /admin/programs`
