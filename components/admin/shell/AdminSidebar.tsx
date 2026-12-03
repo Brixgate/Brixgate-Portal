@@ -23,11 +23,12 @@ function NavLink({ item, active, collapsed }: { item: NavItem; active: boolean; 
         'relative flex h-[34px] items-center gap-2.5 rounded-md border border-transparent px-2.5 text-sm font-medium',
         'text-ink-secondary transition-colors duration-150 hover:bg-surface-subtle hover:text-ink',
         collapsed && 'justify-center px-0',
+        // Active page in brand red (approved Thu 3 Dec 2026). danger-text is the red that passes 4.5:1 on the tint in both themes.
         active &&
-          'border-border-subtle bg-sunken font-semibold text-ink before:absolute before:top-2 before:bottom-2 before:-left-3 before:w-[3px] before:rounded-r-[3px] before:bg-ink'
+          'border-brand-border bg-brand-tint font-semibold text-danger-text before:absolute before:top-2 before:bottom-2 before:-left-3 before:w-[3px] before:rounded-r-[3px] before:bg-brand'
       )}
     >
-      <Icon size={18} weight="regular" className={active ? 'text-ink' : 'text-ink-tertiary'} aria-hidden />
+      <Icon size={18} weight="regular" className={active ? 'text-danger-text' : 'text-ink-tertiary'} aria-hidden />
       {!collapsed && <span className="truncate">{item.label}</span>}
     </Link>
   )

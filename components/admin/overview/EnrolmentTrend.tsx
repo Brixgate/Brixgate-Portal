@@ -96,7 +96,7 @@ export function EnrolmentTrend({ programs, cohorts }: { programs: Program[]; coh
               <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fill: 'var(--ink-tertiary)', fontSize: 12 }} />
               <YAxis allowDecimals={false} tickLine={false} axisLine={false} tick={{ fill: 'var(--ink-tertiary)', fontSize: 12 }} />
               <Tooltip cursor={{ stroke: 'var(--border-strong)' }} contentStyle={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8, fontSize: 13 }} formatter={(v) => [v, 'Enrolments']} />
-              <Area type="monotone" dataKey="count" stroke="var(--chart-1)" strokeWidth={2} fill="var(--chart-1)" fillOpacity={0.08} />
+              <Area type="monotone" dataKey="count" stroke="var(--brand)" strokeWidth={2} fill="var(--brand)" fillOpacity={0.08} activeDot={{ r: 4, fill: 'var(--brand)', stroke: 'var(--surface)', strokeWidth: 2 }} />
             </AreaChart>
           </ResponsiveContainer>
         </div>

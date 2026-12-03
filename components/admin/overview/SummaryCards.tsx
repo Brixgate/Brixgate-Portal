@@ -38,7 +38,9 @@ export function SummaryCards({ items }: { items: SummaryItem[] }) {
           ) : (
             <span className="type-metric truncate text-ink">{item.error ? '—' : item.value}</span>
           )}
-          <span className="truncate text-xs text-ink-tertiary">{item.error ? 'Couldn’t load this figure' : item.detail}</span>
+          {item.loading ? <Skeleton className="h-3 w-36" /> : (
+            <span className="truncate text-xs text-ink-tertiary">{item.error ? 'Couldn’t load this figure' : item.detail}</span>
+          )}
         </Link>
       ))}
     </section>
