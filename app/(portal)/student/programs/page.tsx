@@ -17,6 +17,7 @@ import { stripHtml } from '@/lib/utils'
 import TeamFeature from '@/components/teams/TeamFeature'
 import axios from 'axios'
 import { useAuth } from '@/lib/auth-context'
+import { courseStatus } from '@/lib/course-status'
 import { BRIXGATE_PROGRAMMES, BRIXGATE_WEBSITE, enrollUrl, type BrixgateProgramme } from '@/lib/registered-programmes'
 
 // ── API shape (matches /users/me/programs Swagger spec) ──────────────────────
@@ -147,6 +148,7 @@ function completionStatusStyle(status: string): string {
     case 'IN_PROGRESS': return 'bg-[#EFF8FF] text-[#175CD3] border border-[#B2DDFF]'
     case 'COMPLETED':   return 'bg-[#ECFDF3] text-[#027A48] border border-[#A6F4C5]'
     case 'NOT_STARTED': return 'bg-[#FFFAEB] text-[#B54708] border border-[#FEDF89]'
+    case 'ENDED':       return 'bg-[#F2F4F7] text-[#344054] border border-[#EAECF0]'
     default:            return 'bg-[#F2F4F7] text-[#344054] border border-[#EAECF0]'
   }
 }
@@ -156,6 +158,7 @@ function completionStatusLabel(status: string): string {
     NOT_STARTED: 'Not Started',
     IN_PROGRESS: 'In Progress',
     COMPLETED:   'Completed',
+    ENDED:       'Ended',
   }
   return map[status.toUpperCase()] ?? status
 }
@@ -288,6 +291,25 @@ export default function ProgramsPage() {
         const list = Array.isArray(data?.programs) ? data.programs : []
         const rows = list.map(normalise)
         setPrograms(rows)
+
+        // Work the status out from each cohort's dates (public GET /programs/{id}/cohorts),
+        // so it moves to "In Progress" on the start date without waiting for the backend.
+        const programIds = Array.from(new Set(rows.filter(r => r.cohortId).map(r => r.programId)))
+        const results = await Promise.allSettled(
+          programIds.map(id => apiClient.get(`/programs/${id}/cohorts`))
+        )
+        const dates = new Map<number, { start?: string; end?: string }>()
+        results.forEach(r => {
+          if (r.status !== 'fulfilled') return
+          const d = unwrap<{ cohorts?: { id: number; start_date?: string; end_date?: string }[] }>(r.value.data)
+          for (const c of d?.cohorts ?? []) dates.set(c.id, { start: c.start_date, end: c.end_date })
+        })
+        if (dates.size) {
+          setPrograms(rows.map(r => {
+            const d = dates.get(r.cohortId)
+            return d ? { ...r, completionStatus: courseStatus(r.completionStatus, d.start, d.end) } : r
+          }))
+        }
       } catch (err) {
         if (axios.isAxiosError(err) && err.response?.status === 401) {
           setPrograms([])
