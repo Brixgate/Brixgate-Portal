@@ -41,6 +41,11 @@ One summary endpoint (for example `GET /admin/dashboard/summary?from=&to=`) retu
 - **Activity history** for a checkout (started, link created, paid/expired with times) for the timeline in the design.
 - Confirm the meaning of checkout amount fields: `original_amount`, `program_base_price`, `program_final_price`, `discount_amount`, `coupon_value`, `wallet_applied_amount`, `total_amount`, `provider_amount`, so the panel can show a full price breakdown. Today it shows the charged amount and any discount, coupon or wallet amount.
 
+### Student courses and resources
+- **Course status:** `cohort_enrollment.completion_status` stays `NOT_STARTED` after a cohort starts. The portal now works the status out from the cohort's dates (shipped Sun 6 Dec 2026, `f55ed2f` on main), but the backend should update `completion_status` itself (In progress from the start date, Completed when the student finishes).
+- **Downloading videos:** `GET /program-resources/{id}/download` returns a link that browsers play instead of saving. Please sign it with `Content-Disposition: attachment; filename="…"` (e.g. S3 `response-content-disposition`) so "Download" saves the file.
+- **Old Zoom recordings:** resources that link to Zoom cloud recordings now say "no longer available" (Zoom deleted them when the account ended). Content team to re-upload from Zoho or replace the links.
+
 ### People
 - **Restore access** for a suspended student (no endpoint, so admins can't undo a suspension from the portal).
 - Remove profile photo (the button only clears it on screen; it comes back on reload).
