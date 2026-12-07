@@ -4,9 +4,9 @@
 import type { ComponentType, SVGAttributes } from 'react'
 import {
   ArrowClockwise, ArrowSquareOut, Bell, Books, Buildings, CalendarDots, CaretRight, ChalkboardTeacher,
-  ChartBar, ChatsCircle, Check, Clock, Copy, CreditCard, Gear, HandCoins, House, Hourglass,
-  HourglassMedium, IdentificationCard, ListChecks, Megaphone, Plus, SidebarSimple, SignOut, SlidersHorizontal,
-  Ticket, Tray, UsersThree, Wallet, WarningCircle, X,
+  ChartBar, ChatsCircle, Check, Clock, Copy, CreditCard, DotsThree, Gear, HandCoins, House, Hourglass,
+  HourglassMedium, IdentificationCard, LinkSimple, ListChecks, Megaphone, Plus, SidebarSimple, SignOut, SlidersHorizontal,
+  Ticket, Trash, Tray, UsersThree, Wallet, WarningCircle, X,
 } from '@phosphor-icons/react'
 import {
   AiBrain02Icon, AiChipIcon, AiLearningIcon, Certificate01Icon, Mortarboard02Icon, Presentation01Icon,
@@ -71,6 +71,9 @@ export const Icons = {
   openExternal: ArrowSquareOut,
   copy: Copy,
   done: Check,
+  more: DotsThree,
+  link: LinkSimple,
+  delete: Trash,
   close: X,
   next: CaretRight,
   notifications: Bell,

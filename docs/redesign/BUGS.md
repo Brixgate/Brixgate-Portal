@@ -22,13 +22,13 @@ Status: **Open** · **Fixed** (with commit) · **Backend** (needs the API team) 
 | 14 | Admin shell | The account menu's "Settings" item linked to `#` and did nothing. | Removed in new shell (no admin settings page yet) |
 | 15 | Admin notifications | Clicking a notification sent admins to the **student** notifications page. | Fixed in new shell: marks it read and stays put |
 | 16 | Admin › User detail | `/admin/users/132` shows "Unnamed user" with no email, while the list shows Mary Dalphne. The detail page reads a different name field from the one the list uses. | Open (check `GET /admin/users/{id}` payload) |
-| 17 | Admin › Programmes | Programme rows aren't links: clicking a row does nothing, only the small icons work. | Open (fix in Programmes rebuild) |
+| 17 | Admin › Programmes | Programme rows aren't links: clicking a row does nothing, only the small icons work. | Not a bug: rows do navigate; the first click on dev waits for the page to compile |
 | 18 | Programme images | The image map lists programmes that don't exist on dev (Product Design, Cloud & DevOps…) and misses real ones (Data Science, AI Automations, AI in Product Marketing). | Open (fix with new course cards) |
 | 19 | Admin › Dashboard | "Recent payments" showed `payable_amount` (full price, ₦100,000) instead of `amount_paid` (₦50,000 or ₦30,000 actually received). | Fixed in new Overview |
 | 20 | Admin › Dashboard | The enrolment trend only counts the first 100 enrolments (`size=100`), so busy months are undercounted once there are more. | Open (needs a count endpoint or paging) |
 | 21 | API · payment overview | `GET /admin/cohorts/{id}/payment-overview` `totals.expected/outstanding` add NGN and USD together (₦600,000 + $150 → 600150); `ought_to_pay` is 0 for some fully paid students and the full price for others; some students have no `currency`. | Backend |
 | 22 | Admin › Payments › Checkouts | Choosing a programme without a cohort didn't filter anything: only `cohort_id` was sent, though the API accepts `program_id`. | Fixed in new Payments |
-| 23 | Admin › Payments › Checkouts | Changing the status filter kept the current page, so you could land on an empty page. | Fixed (filters reset to page 1) |
+| 23 | Admin › Payments › Checkouts | Changing the status filter kept the current page, so you could land on an empty page. | Not reproducible on dev (filters already reset the page); kept page reset in the rebuild |
 | 24 | Admin › Payments › Checkouts | Discounts always showed ₦, even on dollar checkouts. | Fixed (uses the checkout's currency) |
 | 25 | Admin › Payments | "Transaction ID" showed the internal row id, not `transaction_id`. | Fixed |
 | 26 | Admin › Payments | The payment-type filter was missing `ACCESS_FEE`, which the API returns. | Fixed |
@@ -41,6 +41,8 @@ Status: **Open** · **Fixed** (with commit) · **Backend** (needs the API team) 
 | 33 | Admin › Cohort › People | Members and enrolments load 100 at most, so larger cohorts silently lost rows. | Partly fixed: the tab now says when the list is cut off; needs paging on the API |
 | 34 | Admin › Cohort › People | If loading failed the tab showed an empty list, not an error. | Fixed (error with Try again; warning if only one of the two lists failed) |
 | 35 | Admin › Cohort › People | Team grouping read `organization_name`, which enrolments don't have, so a team lead's teammates never showed. | Open (members carry `enrollmentId` in the API description; confirm on a real response, then group by it) |
+| 36 | Admin › Cohort › Schedule | Deleting a session that failed did nothing: the error was swallowed and the dialog stayed open. | Fixed in redesign (error toast) |
+| 37 | Admin › Cohort › Schedule | If the schedule failed to load the tab said “No sessions yet”. | Fixed in redesign (error with Try again) |
 
 ## How each page is tested
 

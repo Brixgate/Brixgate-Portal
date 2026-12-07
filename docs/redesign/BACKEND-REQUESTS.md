@@ -74,3 +74,4 @@ One summary endpoint (for example `GET /admin/dashboard/summary?from=&to=`) retu
 - Notifications: two different "mark as read" endpoints are used in the code (`PATCH /users/me/notifications/{id}/read` and `PATCH /notifications/{id}/read`, plus `POST /notifications/mark-all-read`). Which is current? The new admin shell uses the `/users/me/...` ones.
 - `GET /admin/users/{id}`: what name fields does it return? The list returns `name`; the detail page shows "Unnamed user" for the same person.
 - Cohort `status` values: we see `OPEN`, `UPCOMING`, `CLOSED`. Is that the full list? Some `UPCOMING` cohorts on dev have dates in the past.
+- Schedule: the session list has no attendance count. Could `GET /admin/cohort-schedules` include `present_count` and `expected_count` per session, so the Schedule tab can show attendance without one request per session?
