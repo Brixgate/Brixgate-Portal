@@ -6,6 +6,15 @@ import Image from 'next/image'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { EyeIcon, ViewOffIcon, AlertCircleIcon } from 'hugeicons-react'
 import { useAuth } from '@/lib/auth-context'
+
+// Where to go after signing in. The middleware sends signed-out users here with ?next=/path
+// (older links use ?redirect=). Only paths inside the portal are allowed, never another site.
+function returnPath(params: { get(name: string): string | null }): string | null {
+  const target = params.get('next') ?? params.get('redirect')
+  if (!target || !target.startsWith('/') || target.startsWith('//') || target.startsWith('/\\')) return null
+  if (target === '/login' || target.startsWith('/login?')) return null
+  return target
+}
 import { apiClient, extractLoginData, getApiError } from '@/lib/api-client'
 
 function defaultDashboard(role?: string): string {
@@ -38,7 +47,7 @@ function LoginPageContent() {
   // Already authenticated — go straight to the right portal
   useEffect(() => {
     if (!isLoading && user) {
-      const redirect = searchParams.get('redirect') ?? defaultDashboard(user.role)
+      const redirect = returnPath(searchParams) ?? defaultDashboard(user.role)
       router.replace(redirect)
     }
   }, [isLoading, user]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -67,7 +76,7 @@ function LoginPageContent() {
       // Pass rawUser so auth-context can skip GET /users/me if the
       // login response already includes the user — saves ~1 second.
       const loggedInUser = await login(token, rawUser ?? undefined)
-      const redirect = searchParams.get('redirect') ?? defaultDashboard(loggedInUser?.role)
+      const redirect = returnPath(searchParams) ?? defaultDashboard(loggedInUser?.role)
       // Keep spinner going — stops only when the new page mounts
       router.push(redirect)
     } catch (err) {
