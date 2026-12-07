@@ -37,6 +37,10 @@ Status: **Open** · **Fixed** (with commit) · **Backend** (needs the API team) 
 | 29 | Admin › Cohorts | Only one programme's cohorts were visible at a time, with no "all" view. | Fixed (all programmes, with a programme filter) |
 | 30 | Admin › Overview, Cohorts | "New cohort" links (`?create=1`) didn't open the form. | Fixed |
 | 31 | Data (dev) | Several cohorts are still `OPEN` or `UPCOMING` after their end date (e.g. ended Sat 30 May 2026). The new list shows "Past its end date". | Open (close them, or confirm statuses) |
+| 32 | Admin › Cohort › People | "Add facilitator" only searched the first 20 experts (`/experts?size=20`, no paging), so later instructors couldn't be found. | Fixed (size 100); paging still needed if there are more |
+| 33 | Admin › Cohort › People | Members and enrolments load 100 at most, so larger cohorts silently lost rows. | Partly fixed: the tab now says when the list is cut off; needs paging on the API |
+| 34 | Admin › Cohort › People | If loading failed the tab showed an empty list, not an error. | Fixed (error with Try again; warning if only one of the two lists failed) |
+| 35 | Admin › Cohort › People | Team grouping read `organization_name`, which enrolments don't have, so a team lead's teammates never showed. | Open (members carry `enrollmentId` in the API description; confirm on a real response, then group by it) |
 
 ## How each page is tested
 
