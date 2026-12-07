@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect, useCallback } from 'react'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import {
   Notification01Icon,
   Invoice01Icon,
@@ -125,10 +125,14 @@ export default function NotificationBell() {
     }
   }
 
+  // Only the student portal has a notifications page; admins and instructors were sent to it.
+  const pathname = usePathname() ?? ''
+  const hasNotificationsPage = pathname.startsWith('/student')
+
   function handleItemClick(n: Notification) {
     if (!n.is_read) markOneRead(n.id)
     setOpen(false)
-    router.push('/student/notifications')
+    if (hasNotificationsPage) router.push('/student/notifications')
   }
 
   const displayCount = unreadCount > 99 ? '99+' : unreadCount
@@ -230,14 +234,14 @@ export default function NotificationBell() {
           </div>
 
           {/* Footer */}
-          <div className="border-t border-[#f3f4f6] px-4 py-3">
+          {hasNotificationsPage && <div className="border-t border-[#f3f4f6] px-4 py-3">
             <button
               onClick={() => { setOpen(false); router.push('/student/notifications') }}
               className="w-full text-center text-[13px] font-medium text-[#d51520] font-body hover:underline"
             >
               View all notifications
             </button>
-          </div>
+          </div>}
         </div>
       )}
     </div>

@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button'
 import { Field, fieldDescription } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/ui/password-input'
+import { returnPath } from '@/lib/return-path'
 import { TextLink } from '@/components/ui/text-link'
 
 interface FormErrors {
@@ -60,7 +61,7 @@ export function LoginForm() {
       // Passing rawUser lets auth-context skip GET /users/me.
       const loggedInUser = await login(token, rawUser ?? undefined)
       // Keep the spinner going until the next page mounts.
-      router.push(searchParams.get('redirect') ?? dashboardFor(loggedInUser?.role))
+      router.push(returnPath(searchParams) ?? dashboardFor(loggedInUser?.role))
     } catch (err) {
       const message = getApiError(err)
       setErrors({ form: message, wrongDetails: /invalid email or password/i.test(message) })

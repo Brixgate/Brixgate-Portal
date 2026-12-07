@@ -7,6 +7,7 @@ import { dashboardFor } from '@/lib/dashboard-for'
 import { AuthFooter } from '@/components/auth/AuthFooter'
 import { BrandLink } from '@/components/auth/BrandLink'
 import { LoginForm } from '@/components/auth/LoginForm'
+import { returnPath } from '@/lib/return-path'
 import { SignInShowcase } from '@/components/auth/SignInShowcase'
 
 function LoginContent() {
@@ -17,7 +18,7 @@ function LoginContent() {
   // Already signed in: go straight to the right portal.
   useEffect(() => {
     if (!isLoading && user) {
-      router.replace(searchParams.get('redirect') ?? dashboardFor(user.role))
+      router.replace(returnPath(searchParams) ?? dashboardFor(user.role))
     }
   }, [isLoading, user]) // eslint-disable-line react-hooks/exhaustive-deps
 

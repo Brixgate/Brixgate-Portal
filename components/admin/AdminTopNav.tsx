@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter } from 'next/navigation'
 import { useState, useRef, useEffect } from 'react'
-import { BookOpen01Icon, Settings01Icon, Logout01Icon } from 'hugeicons-react'
+import { BookOpen01Icon, Logout01Icon } from 'hugeicons-react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import NotificationBell from '@/components/layout/NotificationBell'
 import { useSidebar } from '@/lib/sidebar-context'
@@ -46,7 +46,6 @@ function resolveRoute(pathname: string) {
 
 const PROFILE_MENU = [
   { label: 'Back to website', href: 'https://brixgate.com', external: true,  icon: BookOpen01Icon },
-  { label: 'Settings',        href: '#',                    external: false, icon: Settings01Icon },
 ]
 
 export default function AdminTopNav() {
