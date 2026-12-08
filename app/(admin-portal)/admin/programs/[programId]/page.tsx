@@ -50,6 +50,7 @@ interface AccessFeeConfig {
   enabled: boolean
   terms?: string
   amounts?: { NGN?: string; USD?: string }
+  send_password_setup_email?: boolean
 }
 
 const CONTENT_TYPES   = ['VIDEO', 'ARTICLE', 'QUIZ']
@@ -2621,6 +2622,8 @@ function AccessFeeTab({ programId, program, onProgramUpdated }: {
   const [ngnAmount, setNgn]                 = useState(String(cfg?.amounts?.NGN ?? ''))
   const [usdAmount, setUsd]                 = useState(String(cfg?.amounts?.USD ?? ''))
   const [terms, setTerms]                   = useState(cfg?.terms ?? '')
+  // Not set on a programme means the backend's default: the email is sent.
+  const [sendPwEmail, setSendPwEmail]       = useState(cfg?.send_password_setup_email ?? true)
   const [saving, setSaving]                 = useState(false)
   const [error, setError]                   = useState('')
   const [copied, setCopied]                 = useState(false)
@@ -2639,6 +2642,7 @@ function AccessFeeTab({ programId, program, onProgramUpdated }: {
       setNgn(String(c.amounts?.NGN ?? ''))
       setUsd(String(c.amounts?.USD ?? ''))
       setTerms(c.terms ?? '')
+      setSendPwEmail(c.send_password_setup_email ?? true)
     }
     if (program.access_fee_page_key) setPageKey(program.access_fee_page_key)
   }, [program])
@@ -2652,6 +2656,8 @@ function AccessFeeTab({ programId, program, onProgramUpdated }: {
           enabled: forceEnabled !== undefined ? forceEnabled : enabled,
           terms,
           amounts: { NGN: ngnAmount, USD: usdAmount },
+          // Always sent, so saving this tab never switches the email back on by leaving it out.
+          send_password_setup_email: sendPwEmail,
         },
       })
       const data = unwrap<{ program?: Program } & Program>(res.data)
@@ -2764,6 +2770,33 @@ function AccessFeeTab({ programId, program, onProgramUpdated }: {
             <p className="text-[13px] text-[#374151] font-body leading-relaxed whitespace-pre-wrap">{terms}</p>
           </div>
         )}
+      </div>
+
+      {/* Password setup email */}
+      <div className="bg-white border border-[#f3f4f6] rounded-[12px] p-6">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <label htmlFor="af-send-pw" className="text-[14px] font-bold text-text-pri font-display">Send password setup email</label>
+            <p className="text-[13px] text-[#6b7280] font-body mt-1">
+              When on, people who pay get an email to set a password for the portal. Turn it off for courses that don&apos;t use the portal, such as a one-off masterclass.
+            </p>
+          </div>
+          <button
+            id="af-send-pw"
+            type="button"
+            role="switch"
+            aria-checked={sendPwEmail}
+            onClick={() => setSendPwEmail(v => !v)}
+            className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb] ${
+              sendPwEmail ? 'bg-[#d51520]' : 'bg-[#e5e7eb]'
+            }`}
+          >
+            <span className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+              sendPwEmail ? 'translate-x-5' : 'translate-x-0'
+            }`} />
+          </button>
+        </div>
+        <p className="mt-3 text-[12px] text-[#9ca3af] font-body">Saved with the button below.</p>
       </div>
 
       {/* Registration link */}
