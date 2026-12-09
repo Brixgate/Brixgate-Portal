@@ -1,7 +1,7 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
-import { useRouter } from 'next/navigation'
+import { useState, useEffect, useCallback, Suspense } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
 import {
   PresentationBarChart01Icon, Add01Icon, Loading01Icon,
   Cancel01Icon, AlertCircleIcon, ArrowRight01Icon,
@@ -169,7 +169,7 @@ function CreateCohortModal({
 }
 
 // ── Page ──────────────────────────────────────────────────────────────────────
-export default function AdminCohortsPage() {
+function AdminCohortsPage() {
   const router = useRouter()
   const [programs, setPrograms]       = useState<ApiProgram[]>([])
   const [cohorts, setCohorts]         = useState<ApiCohort[]>([])
@@ -177,7 +177,10 @@ export default function AdminCohortsPage() {
   const [activeProgram, setActiveProgram] = useState<number | null>(null)
   const [page, setPage]               = useState(1)
   const [loading, setLoading]         = useState(true)
-  const [showCreate, setShowCreate]   = useState(false)
+  const searchParams = useSearchParams()
+  // "New cohort" links elsewhere (e.g. the dashboard) use ?create=1 to open the form.
+  const [showCreate, setShowCreate]   = useState(searchParams.get('create') === '1')
+  const [studentCounts, setStudentCounts] = useState<Record<number, number>>({})
 
   // Fetch programs for tab filter
   useEffect(() => {
@@ -195,8 +198,21 @@ export default function AdminCohortsPage() {
       if (!programId) { setLoading(false); return }
       const res  = await apiClient.get(`/admin/programs/${programId}/cohorts?page=${page}&size=20`)
       const data = unwrap<{ cohorts?: ApiCohort[]; pagination?: Pagination }>(res.data)
-      setCohorts(Array.isArray(data?.cohorts) ? data.cohorts : [])
+      const list = Array.isArray(data?.cohorts) ? data.cohorts : []
+      setCohorts(list)
       if (data?.pagination) setPagination(data.pagination)
+      // The list has no student count (enrolled_count isn't sent), so every row showed 0.
+      // Read total_students from each cohort's detail, as the programme page does.
+      Promise.allSettled(list.map(c => apiClient.get(`/admin/cohorts/${c.id}`))).then(results => {
+        const counts: Record<number, number> = {}
+        results.forEach((r, i) => {
+          if (r.status !== 'fulfilled') return
+          const d = unwrap<{ cohort?: { total_students?: number }; total_students?: number }>(r.value.data)
+          const n = d?.cohort?.total_students ?? d?.total_students
+          if (typeof n === 'number') counts[list[i].id] = n
+        })
+        setStudentCounts(prev => ({ ...prev, ...counts }))
+      })
     } catch { setCohorts([]) } finally { setLoading(false) }
   }, [activeProgram, programs, page])
 
@@ -285,7 +301,7 @@ export default function AdminCohortsPage() {
                     <td className="px-4 py-4"><span className="text-[13px] text-[#4b5563] font-body">{formatDate(c.end_date)}</span></td>
                     <td className="px-4 py-4">
                       <span className="text-[13px] font-medium text-[#111827] font-body">
-                        {c.enrolled_count ?? 0} / {c.max_students ?? '—'}
+                        {studentCounts[c.id] ?? c.enrolled_count ?? '—'} / {c.max_students ?? '—'}
                       </span>
                     </td>
                     <td className="px-4 py-4 text-right">
@@ -316,4 +332,9 @@ export default function AdminCohortsPage() {
       )}
     </div>
   )
+}
+
+export default function Page() {
+  // useSearchParams (for ?create=1) needs a Suspense boundary.
+  return <Suspense><AdminCohortsPage /></Suspense>
 }

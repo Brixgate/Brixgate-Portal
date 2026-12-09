@@ -273,7 +273,10 @@ export default function AdminUserProfilePage() {
 
       if (userRes.status === 'fulfilled') {
         const raw = userRes.value.data
-        setUser((raw?.data ?? raw) as ApiUser)
+        const d   = raw?.data ?? raw
+        // The detail can arrive wrapped as { user: {...} } (like cohort detail's { cohort: {...} });
+        // reading only the top level left the name and email blank.
+        setUser((d?.user ?? d) as ApiUser)
       }
 
       if (plansRes.status === 'fulfilled') {

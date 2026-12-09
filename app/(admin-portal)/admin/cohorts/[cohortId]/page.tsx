@@ -784,7 +784,7 @@ function AddFacilitatorModal({ cohortId, onClose, onAdded }: { cohortId: string;
   useEffect(() => {
     async function loadExperts() {
       try {
-        const res = await apiClient.get('/experts?page=1&size=20')
+        const res = await apiClient.get('/experts?page=1&size=100')
         const raw = res.data
         const inner = raw?.data ?? raw
         const arr: AdminUserRaw[] = Array.isArray(inner)

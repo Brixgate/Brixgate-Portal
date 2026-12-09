@@ -41,6 +41,7 @@ interface RecentPayment {
   // Amount — prefer payable_amount (actual paid), fall back to amount
   payable_amount?: number; payableAmount?: number
   amount?: number; amount_in_kobo?: number; amountInKobo?: number
+  amount_paid?: number; currency_paid?: string
   currency?: string; payable_currency?: string; payableCurrency?: string
   // Status — backend key is payment_status
   payment_status?: string; paymentStatus?: string; status?: string
@@ -108,6 +109,13 @@ function paymentDisplayName(p: RecentPayment): string {
 }
 
 function formatAmount(p: RecentPayment): string {
+  // Show what was actually received (amount_paid), not the full price (payable_amount):
+  // part payments showed ₦100,000 when ₦50,000 had been paid.
+  const paid = p.amount_paid
+  if (paid != null && paid > 0) {
+    const cur = p.currency_paid ?? p.payable_currency ?? p.payableCurrency ?? p.currency ?? 'NGN'
+    return `${cur === 'USD' ? '$' : '₦'}${paid.toLocaleString('en-NG')}`
+  }
   const raw = p.payable_amount ?? p.payableAmount ?? p.amount ?? p.amountInKobo ?? p.amount_in_kobo
   if (raw == null) return '—'
   const naira = (p.amountInKobo ?? p.amount_in_kobo) && !(p.payable_amount ?? p.payableAmount ?? p.amount) ? raw / 100 : raw

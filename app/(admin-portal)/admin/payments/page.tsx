@@ -16,6 +16,7 @@ interface Payment {
   payment_reference?: string; paymentReference?: string
   brixgate_reference?: string; brixgateReference?: string
   payment_type?: string; paymentType?: string
+  transaction_id?: string
   coupon?: { code?: string; discount?: number }
   created_at?: string; createdAt?: string
 }
@@ -50,16 +51,19 @@ interface Program { id: number; title: string }
 interface CohortOption { id: number; name?: string; title?: string }
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
-const PAYMENT_TYPES = ['', 'ENROLLMENT', 'CERTIFICATE', 'MEMBERSHIP']
+const PAYMENT_TYPES = ['', 'ENROLLMENT', 'ACCESS_FEE', 'CERTIFICATE', 'MEMBERSHIP']
 const PAY_STATUSES  = ['', 'PENDING', 'SUCCESS', 'FAILED']
 const INTENT_STATUSES = ['', 'CREATED', 'INITIALIZED', 'PAID', 'CONSUMED', 'FAILED', 'EXPIRED', 'CANCELLED']
 
-type AnyUser = { name?: string; first_name?: string; firstName?: string; last_name?: string; lastName?: string; email?: string }
+type AnyUser = { name?: string; first_name?: string; firstName?: string; last_name?: string; lastName?: string; email?: string; full_phone_number?: string; fullPhoneNumber?: string; phone_number?: string; phoneNumber?: string; phone?: string }
 
 function userName(u?: AnyUser): string {
   if (!u) return '—'
   if (u.name) return u.name
   return `${u.firstName ?? u.first_name ?? ''} ${u.lastName ?? u.last_name ?? ''}`.trim() || u.email || '—'
+}
+function userPhone(u?: AnyUser): string {
+  return u?.full_phone_number ?? u?.fullPhoneNumber ?? u?.phone_number ?? u?.phoneNumber ?? u?.phone ?? '—'
 }
 function formatDate(d?: string) {
   if (!d) return '—'
@@ -282,7 +286,7 @@ function PaymentDetailPanel({ payment, onClose, onUpdated }: { payment: Payment;
             <div className="space-y-2.5">
               <CopyRow label="Payment Reference"  value={resolvePayRef(payment)}  id="payref"  copied={copied} onCopy={copy} />
               <CopyRow label="Brixgate Reference" value={resolveBrixRef(payment)} id="brixref" copied={copied} onCopy={copy} />
-              <Row     label="Transaction ID"     value={String(payment.id)} />
+              <Row     label="Transaction ID"     value={payment.transaction_id ?? '—'} />
             </div>
           </div>
           <div className="h-px bg-[#f3f4f6]" />
@@ -420,6 +424,7 @@ function IntentDetailPanel({ intent, onClose, onUpdated }: {
             <div className="space-y-2.5">
               <Row label="Name"  value={userName(intent.user)} />
               <Row label="Email" value={intent.user?.email ?? '—'} />
+              <Row label="Phone" value={userPhone(intent.user)} />
             </div>
           </div>
 
@@ -457,7 +462,7 @@ function IntentDetailPanel({ intent, onClose, onUpdated }: {
               <Row label="Provider"         value={intent.provider ?? '—'} />
               <Row label="Currency"         value={intent.currency ?? 'NGN'} />
               {intent.discount_amount != null && intent.discount_amount > 0 && (
-                <Row label="Discount" value={`₦${intent.discount_amount.toLocaleString('en-NG')}`} />
+                <Row label="Discount" value={`${intent.currency === 'USD' ? '$' : '₦'}${intent.discount_amount.toLocaleString('en-NG')}`} />
               )}
             </div>
           </div>
@@ -525,6 +530,8 @@ function PaymentIntentsTab() {
     try {
       const p = new URLSearchParams({ page: String(page), size: '20' })
       if (selectedCohort) p.set('cohort_id', selectedCohort)
+      // A programme on its own now filters too (the API accepts program_id).
+      else if (selectedProg) p.set('program_id', selectedProg)
       if (selectedStatus) p.set('status', selectedStatus)
       const res  = await apiClient.get(`/admin/payment-intents?${p}`)
       const data = unwrap<{ payment_intents?: PaymentIntent[]; paymentIntents?: PaymentIntent[]; pagination?: Pagination }>(res.data)
@@ -532,7 +539,7 @@ function PaymentIntentsTab() {
       setIntents(list)
       if (data?.pagination) setPagination(data.pagination)
     } catch { setIntents([]) } finally { setLoading(false) }
-  }, [page, selectedCohort, selectedStatus])
+  }, [page, selectedProg, selectedCohort, selectedStatus])
 
   useEffect(() => { fetchIntents() }, [fetchIntents])
 
