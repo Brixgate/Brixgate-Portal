@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { Invoice01Icon, Cancel01Icon, Copy01Icon, RefreshIcon, ArrowDown01Icon, Loading01Icon, LinkSquare01Icon } from 'hugeicons-react'
+import { Invoice01Icon, Search01Icon, Cancel01Icon, Copy01Icon, RefreshIcon, ArrowDown01Icon, Loading01Icon, LinkSquare01Icon } from 'hugeicons-react'
 import { apiClient, unwrap, getApiError } from '@/lib/api-client'
 import AdminPageLoader from '@/components/admin/AdminPageLoader'
 
@@ -94,6 +94,50 @@ function resolvePayRef(p: Payment): string {
 function resolveBrixRef(p: Payment): string {
   return p.brixgate_reference ?? p.brixgateReference ?? '—'
 }
+// The payments APIs have no name/email search, so a search loads every page
+// (with the other filters applied) and matches name, email and references here.
+async function fetchAllPages<T>(path: string, params: URLSearchParams, pick: (d: unknown) => T[]): Promise<T[]> {
+  const all: T[] = []
+  for (let pg = 1; pg <= 100; pg++) {
+    params.set('page', String(pg)); params.set('size', '100')
+    const res  = await apiClient.get(`${path}?${params}`)
+    const data = unwrap<{ pagination?: Pagination }>(res.data)
+    const list = pick(data)
+    all.push(...list)
+    if (!(data?.pagination?.hasNext ?? data?.pagination?.has_next) || list.length === 0) break
+  }
+  return all
+}
+function matchesQuery(q: string, fields: (string | undefined)[]): boolean {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean)
+  const hay = fields.filter(Boolean).join(' ').toLowerCase()
+  return words.every(w => hay.includes(w))
+}
+
+function SearchBox({ value, onChange, onSubmit, onClear, active, searching }: {
+  value: string; onChange: (v: string) => void; onSubmit: () => void; onClear: () => void; active: boolean; searching: boolean
+}) {
+  return (
+    <form onSubmit={e => { e.preventDefault(); onSubmit() }} className="relative w-[300px]">
+      <Search01Icon size={14} color="#9ca3af" strokeWidth={1.5} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+      <input
+        aria-label="Search payments by name, email or reference"
+        value={value}
+        onChange={e => { onChange(e.target.value); if (!e.target.value) onClear() }}
+        placeholder="Search name, email or reference, then Enter"
+        className="w-full h-9 pl-9 pr-9 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body outline-none focus:border-[#d51520] bg-white"
+      />
+      {searching
+        ? <Loading01Icon size={13} className="absolute right-3 top-1/2 -translate-y-1/2 animate-spin text-[#9ca3af]" strokeWidth={2} />
+        : active && (
+          <button type="button" onClick={onClear} aria-label="Clear search" className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9ca3af] hover:text-[#374151]">
+            <Cancel01Icon size={13} strokeWidth={1.5} />
+          </button>
+        )}
+    </form>
+  )
+}
+
 function truncRef(ref: string, len = 20): string {
   if (!ref || ref === '—') return '—'
   return ref.length > len ? ref.slice(0, len) + '…' : ref
@@ -497,6 +541,10 @@ function PaymentIntentsTab() {
   const [loading, setLoading]         = useState(true)
   const [cohortsLoading, setCohortsLoading] = useState(false)
   const [selectedIntent, setSelectedIntent] = useState<PaymentIntent | null>(null)
+  const [query, setQuery]             = useState('')
+  const [results, setResults]         = useState<PaymentIntent[] | null>(null)
+  const [searching, setSearching]     = useState(false)
+  const [searchError, setSearchError] = useState('')
 
   // Fetch programmes once
   useEffect(() => {
@@ -543,6 +591,28 @@ function PaymentIntentsTab() {
 
   useEffect(() => { fetchIntents() }, [fetchIntents])
 
+  const runSearch = useCallback(async () => {
+    const q = query.trim()
+    if (!q) { setResults(null); return }
+    setSearching(true); setSearchError('')
+    try {
+      const p = new URLSearchParams()
+      if (selectedCohort) p.set('cohort_id', selectedCohort)
+      else if (selectedProg) p.set('program_id', selectedProg)
+      if (selectedStatus) p.set('status', selectedStatus)
+      const all = await fetchAllPages<PaymentIntent>('/admin/payment-intents', p, d => {
+        const x = d as { payment_intents?: PaymentIntent[]; paymentIntents?: PaymentIntent[] }
+        return x?.payment_intents ?? x?.paymentIntents ?? []
+      })
+      setResults(all.filter(i => matchesQuery(q, [userName(i.user), i.user?.email, i.brixgate_reference, i.provider_reference])))
+    } catch (e) { setSearchError(getApiError(e)) } finally { setSearching(false) }
+  }, [query, selectedProg, selectedCohort, selectedStatus])
+
+  // Re-run an active search when the filters change.
+  useEffect(() => { if (results !== null) runSearch() }, [selectedProg, selectedCohort, selectedStatus]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const rows = results ?? intents
+
   const totalPages = pagination?.totalPages ?? pagination?.total_pages ?? 1
   const totalItems = pagination?.totalElements ?? pagination?.total_elements ?? pagination?.total ?? 0
   const hasNext    = pagination?.hasNext ?? pagination?.has_next ?? false
@@ -555,6 +625,7 @@ function PaymentIntentsTab() {
           onClose={() => setSelectedIntent(null)}
           onUpdated={updated => {
             setIntents(prev => prev.map(i => i.id === updated.id ? updated : i))
+            setResults(prev => prev ? prev.map(i => i.id === updated.id ? updated : i) : prev)
             setSelectedIntent(updated)
           }}
         />
@@ -562,6 +633,8 @@ function PaymentIntentsTab() {
 
       {/* Filters */}
       <div className="flex items-center gap-3 mb-6 flex-wrap">
+        <SearchBox value={query} onChange={setQuery} onSubmit={runSearch} onClear={() => { setQuery(''); setResults(null); setSearchError('') }}
+          active={results !== null} searching={searching} />
         <select
           value={selectedProg}
           onChange={e => { setSelectedProg(e.target.value); setPage(1) }}
@@ -590,6 +663,11 @@ function PaymentIntentsTab() {
         </select>
       </div>
 
+      {searchError && <p role="alert" className="mb-4 text-[13px] text-[#d51520] font-body">Search failed: {searchError}</p>}
+      {results !== null && !searching && (
+        <p className="mb-3 text-[12px] text-[#4b5563] font-body">{results.length} result{results.length === 1 ? '' : 's'} for &ldquo;{query.trim()}&rdquo;</p>
+      )}
+
       {/* Table */}
       <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] overflow-hidden">
         <div className="overflow-x-auto">
@@ -602,19 +680,19 @@ function PaymentIntentsTab() {
               </tr>
             </thead>
             <tbody>
-              {loading ? Array.from({ length: 8 }).map((_, i) => (
+              {(loading || searching) ? Array.from({ length: 8 }).map((_, i) => (
                 <tr key={i} className="border-b border-[#f3f4f6]">
                   {[140, 80, 160, 100, 80, 90, 100].map((w, j) => (
                     <td key={j} className="px-4 py-3.5"><div className="h-4 bg-[#f3f4f6] rounded animate-pulse" style={{ width: w }} /></td>
                   ))}
                 </tr>
-              )) : intents.length === 0 ? (
+              )) : rows.length === 0 ? (
                 <tr><td colSpan={7} className="px-4 py-16 text-center">
                   <Invoice01Icon size={32} color="#d1d5db" strokeWidth={1.5} className="mx-auto mb-3" />
                   <p className="text-[14px] font-semibold text-[#111827] font-display">No payment intents found</p>
                   <p className="text-[13px] text-[#4b5563] font-body mt-1">Try adjusting your filters</p>
                 </td></tr>
-              ) : intents.map(intent => (
+              ) : rows.map(intent => (
                 <tr
                   key={intent.id}
                   onClick={() => setSelectedIntent(intent)}
@@ -651,7 +729,7 @@ function PaymentIntentsTab() {
             </tbody>
           </table>
         </div>
-        {pagination && totalPages > 1 && (
+        {results === null && pagination && totalPages > 1 && (
           <div className="px-4 py-3 flex items-center justify-between border-t border-[#f3f4f6]">
             <p className="text-[12px] text-[#4b5563] font-body">
               Showing {((page - 1) * 20) + 1}–{Math.min(page * 20, totalItems)} of {totalItems.toLocaleString()}
@@ -677,8 +755,30 @@ export default function AdminPaymentsPage() {
   const [payStatus, setPayStatus]       = useState('')
   const [loading, setLoading]           = useState(true)
   const [selectedPayment, setSelected]  = useState<Payment | null>(null)
+  const [query, setQuery]               = useState('')
+  const [results, setResults]           = useState<Payment[] | null>(null)
+  const [searching, setSearching]       = useState(false)
+  const [searchError, setSearchError]   = useState('')
+
+  const runSearch = useCallback(async () => {
+    const q = query.trim()
+    if (!q) { setResults(null); return }
+    setSearching(true); setSearchError('')
+    try {
+      const p = new URLSearchParams()
+      if (payType)   p.set('payment_type', payType)
+      if (payStatus) p.set('status', payStatus)
+      const all = await fetchAllPages<Payment>('/admin/payments', p, d => (d as { payments?: Payment[] })?.payments ?? [])
+      setResults(all.filter(x => matchesQuery(q, [userName(x.user), x.user?.email, resolvePayRef(x), resolveBrixRef(x), x.transaction_id])))
+    } catch (e) { setSearchError(getApiError(e)) } finally { setSearching(false) }
+  }, [query, payType, payStatus])
+
+  useEffect(() => { if (results !== null) runSearch() }, [payType, payStatus]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const rows = results ?? payments
 
   function handleUpdated(updated: Payment) {
+    setResults(prev => prev ? prev.map(p => p.id === updated.id ? updated : p) : prev)
     setPayments(prev => prev.map(p => p.id === updated.id ? updated : p))
     setSelected(prev => prev?.id === updated.id ? updated : prev)
   }
@@ -740,7 +840,9 @@ export default function AdminPaymentsPage() {
       {/* Transactions tab content */}
       {activeTab === 'transactions' && (
         <>
-          <div className="flex items-center gap-3 mb-6">
+          <div className="flex items-center gap-3 mb-6 flex-wrap">
+            <SearchBox value={query} onChange={setQuery} onSubmit={runSearch} onClear={() => { setQuery(''); setResults(null); setSearchError('') }}
+              active={results !== null} searching={searching} />
             <select value={payType} onChange={e => { setPayType(e.target.value); setPage(1) }}
               className="h-9 pl-3 pr-8 border border-[#e5e7eb] rounded-[8px] text-[13px] font-body outline-none focus:border-[#d51520] bg-white">
               {PAYMENT_TYPES.map(t => <option key={t} value={t}>{t || 'All Types'}</option>)}
@@ -751,6 +853,10 @@ export default function AdminPaymentsPage() {
             </select>
           </div>
 
+          {searchError && <p role="alert" className="mb-4 text-[13px] text-[#d51520] font-body">Search failed: {searchError}</p>}
+          {results !== null && !searching && (
+            <p className="mb-3 text-[12px] text-[#4b5563] font-body">{results.length} result{results.length === 1 ? '' : 's'} for &ldquo;{query.trim()}&rdquo;</p>
+          )}
           <div className="bg-white rounded-[10px] border border-[#eaecf0] shadow-[0px_1px_2px_rgba(16,24,40,.05)] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full">
@@ -762,18 +868,18 @@ export default function AdminPaymentsPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {loading ? Array.from({ length: 8 }).map((_, i) => (
+                  {(loading || searching) ? Array.from({ length: 8 }).map((_, i) => (
                     <tr key={i} className="border-b border-[#f3f4f6]">
                       {[140, 80, 150, 100, 80, 80, 100].map((w, j) => (
                         <td key={j} className="px-4 py-3.5"><div className="h-4 bg-[#f3f4f6] rounded animate-pulse" style={{ width: w }} /></td>
                       ))}
                     </tr>
-                  )) : payments.length === 0 ? (
+                  )) : rows.length === 0 ? (
                     <tr><td colSpan={7} className="px-4 py-16 text-center">
                       <Invoice01Icon size={32} color="#d1d5db" strokeWidth={1.5} className="mx-auto mb-3" />
                       <p className="text-[14px] font-semibold text-[#111827] font-display">No payments found</p>
                     </td></tr>
-                  ) : payments.map(p => (
+                  ) : rows.map(p => (
                     <tr key={p.id} onClick={() => setSelected(p)}
                       className="border-b border-[#f3f4f6] hover:bg-[#fafafa] cursor-pointer transition-colors">
                       <td className="px-4 py-3.5">
@@ -799,7 +905,7 @@ export default function AdminPaymentsPage() {
                 </tbody>
               </table>
             </div>
-            {pagination && (pagination.totalPages ?? pagination.total_pages ?? 1) > 1 && (
+            {results === null && pagination && (pagination.totalPages ?? pagination.total_pages ?? 1) > 1 && (
               <div className="px-4 py-3 flex items-center justify-between border-t border-[#f3f4f6]">
                 <p className="text-[12px] text-[#4b5563] font-body">
                   Showing {((page - 1) * 20) + 1}–{Math.min(page * 20, totalTx)} of {totalTx.toLocaleString()}
