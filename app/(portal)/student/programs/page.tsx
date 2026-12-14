@@ -100,11 +100,18 @@ interface ProgramRow {
   seatsUsed: number
   isTeamLead: boolean           // has cohort_enrollment payload = is the buyer
   buyerIsParticipant: boolean
+  startDate?: string
+  isPastCohort: boolean         // an older cohort of a programme the student is also in again
 }
 
-function normalise(raw: ApiProgram): ProgramRow {
-  const cohorts    = readMyCohorts(raw)
-  const cohort     = cohorts[0] ?? null
+// One card per cohort: a student who re-enrols in a programme has a cohort for
+// each intake, and each card opens its own cohort's course and resources.
+function normaliseAll(raw: ApiProgram): ProgramRow[] {
+  const cohorts = readMyCohorts(raw)
+  return cohorts.length ? cohorts.map(c => normalise(raw, c)) : [normalise(raw, null)]
+}
+
+function normalise(raw: ApiProgram, cohort: ApiCohortSummary | null): ProgramRow {
   const title      = raw.title ?? 'Untitled Programme'
   const cohortName = readCohortTitle(cohort)
   const cohortLabel = cohortName
@@ -139,7 +146,21 @@ function normalise(raw: ApiProgram): ProgramRow {
     seatsUsed:           enrollment?.seatsUsed ?? 1,
     isTeamLead:          enrollment !== null && enrollment.enrollmentType === 'TEAM',
     buyerIsParticipant:  enrollment?.buyerIsParticipant ?? true,
+    isPastCohort:        false,
   }
+}
+
+// Newest cohort first within each programme (by start date); older cohorts of the
+// same programme are marked as past so the student opens the current one.
+function orderCohorts(rows: ProgramRow[]): ProgramRow[] {
+  const time = (r: ProgramRow) => (r.startDate ? new Date(r.startDate).getTime() : 0)
+  const newest = new Map<number, number>()
+  for (const r of rows) newest.set(r.programId, Math.max(newest.get(r.programId) ?? -1, time(r)))
+  const counts = new Map<number, number>()
+  for (const r of rows) counts.set(r.programId, (counts.get(r.programId) ?? 0) + 1)
+  return rows
+    .map(r => ({ ...r, isPastCohort: (counts.get(r.programId) ?? 0) > 1 && time(r) < (newest.get(r.programId) ?? 0) }))
+    .sort((a, b) => Number(a.isPastCohort) - Number(b.isPastCohort) || time(b) - time(a))
 }
 
 // ── Status / role badge helpers ───────────────────────────────────────────────
@@ -289,7 +310,7 @@ export default function ProgramsPage() {
         const res = await apiClient.get('/users/me/programs')
         const data = unwrap<ApiProgramsResponse>(res.data)
         const list = Array.isArray(data?.programs) ? data.programs : []
-        const rows = list.map(normalise)
+        const rows = list.flatMap(normaliseAll)
         setPrograms(rows)
 
         // Work the status out from each cohort's dates (public GET /programs/{id}/cohorts),
@@ -305,10 +326,10 @@ export default function ProgramsPage() {
           for (const c of d?.cohorts ?? []) dates.set(c.id, { start: c.start_date, end: c.end_date })
         })
         if (dates.size) {
-          setPrograms(rows.map(r => {
+          setPrograms(orderCohorts(rows.map(r => {
             const d = dates.get(r.cohortId)
-            return d ? { ...r, completionStatus: courseStatus(r.completionStatus, d.start, d.end) } : r
-          }))
+            return d ? { ...r, startDate: d.start, completionStatus: courseStatus(r.completionStatus, d.start, d.end) } : r
+          })))
         }
       } catch (err) {
         if (axios.isAxiosError(err) && err.response?.status === 401) {
@@ -400,7 +421,7 @@ export default function ProgramsPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-[900px]">
               {programs.map((p) => (
                 <div
-                  key={p.programId}
+                  key={`${p.programId}-${p.cohortId}`}
                   className="bg-white rounded-10 shadow-card overflow-hidden flex flex-col hover:shadow-card-hover transition-shadow"
                 >
                   {/* Thumbnail */}
@@ -447,6 +468,11 @@ export default function ProgramsPage() {
                       <p className="text-[11px] text-[#4b5563] font-body truncate">
                         {p.cohortLabel || p.cohortName || '—'}
                       </p>
+                      {p.isPastCohort && (
+                        <span className="text-[10px] font-semibold font-display text-[#344054] bg-[#F2F4F7] border border-[#EAECF0] px-2 py-0.5 rounded-full flex-shrink-0">
+                          Past cohort
+                        </span>
+                      )}
                       {roleLabel(p.role) && (
                         <span className="text-[10px] font-semibold font-display text-[#1a1d2e] bg-[#eaebf0] px-2 py-0.5 rounded-full shrink-0">
                           {roleLabel(p.role)}
