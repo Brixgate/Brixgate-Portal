@@ -260,7 +260,13 @@ export function EnrollStudentModal({
       await apiClient.post('/admin/enrollment-payment-plans/prospect-enrollments', body)
       setSubmitSuccess(true)
       setTimeout(() => { onSuccess(); onClose() }, 1500)
-    } catch (e) { setSubmitError(getApiError(e)) }
+    } catch (e) {
+      const msg = getApiError(e)
+      // The API allows one payment plan per enrolment and has no way to change or cancel one yet.
+      setSubmitError(/payment plan already exists/i.test(msg)
+        ? `${selectedUser.name || selectedUser.email || 'This student'} already has a payment plan in this cohort, so a second one can't be added. Find them in the Payments list and record their payment there. To move them to a different plan, ask the backend team: the API can't change or cancel a plan yet.`
+        : msg)
+    }
     finally { setSubmitting(false) }
   }
 

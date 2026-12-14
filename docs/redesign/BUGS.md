@@ -43,6 +43,11 @@ Status: **Open** · **Fixed** (with commit) · **Backend** (needs the API team) 
 | 35 | Admin › Cohort › People | Team grouping read `organization_name`, which enrolments don't have, so a team lead's teammates never showed. | Open (members carry `enrollmentId` in the API description; confirm on a real response, then group by it) |
 | 36 | Admin › Cohort › Schedule | Deleting a session that failed did nothing: the error was swallowed and the dialog stayed open. | Fixed in redesign (error toast) |
 | 37 | Admin › Cohort › Schedule | If the schedule failed to load the tab said “No sessions yet”. | Fixed in redesign (error with Try again) |
+| 38 | Admin › Cohort › Payments (live) | The student payment panel read the plan from `data.plan`, but the API sends `data.enrollment_payment_plan`, so its plan summary, installments and payments were always blank or ₦0. | Fixed in redesign (live `dev`/`main` still affected) |
+| 39 | Admin › Cohort › Payments (live) | Installments read `amount`/`due_amount` (API: `amount_due`); payments read `amount`/`method`/`collected_at` (API: `amount_paid`/`payment_method`/`payment_date`). | Fixed in redesign (live still affected) |
+| 40 | Admin › Cohort › Payments (live) | When a student had no plan id, the panel took the first plan returned for that user, which could belong to another cohort. | Fixed in redesign (keeps to this cohort's plan) |
+| 41 | API › payment-overview | `totals` add naira and dollars together (cohort 5 on dev: ₦600,000 + $150 came back as expected 600150); cohorts 1 and 2 show collected above expected. | Backend. The redesign totals each currency itself |
+| 42 | Admin › Enrol student | "A payment plan already exists for this enrollment" was shown as raw API text. | Fixed (says the student already has a plan here and what to do instead) |
 
 ## How each page is tested
 

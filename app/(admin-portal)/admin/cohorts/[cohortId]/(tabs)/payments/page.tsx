@@ -1,9 +1,8 @@
 'use client'
-
 import { useCohort } from '@/components/admin/cohort/CohortContext'
-import { PaymentsTab } from '@/components/admin/cohort/legacy/PaymentsTab'
+import { CohortPayments } from '@/components/admin/cohort/payments/CohortPayments'
 
 export default function Page() {
-  const { cohortId, programId } = useCohort()
-  return <PaymentsTab cohortId={cohortId} programId={programId} />
+  const { cohortId, programId, cohort } = useCohort()
+  return <CohortPayments cohortId={cohortId} programId={programId} cohortTitle={cohort?.title ?? 'This cohort'} />
 }

@@ -29,10 +29,13 @@ export function CohortHeader() {
   const { cohortId, cohort, loading, programId } = useCohort()
   const pathname = usePathname() ?? ''
   const search = useSearchParams()
-  const qs = search?.toString() ? `?${search.toString()}` : ''
+  // Only programId travels between tabs; each tab's own filters stay on that tab.
+  const keep = search?.get('programId')
+  const qs = keep ? `?programId=${keep}` : ''
   const base = `/admin/cohorts/${cohortId}`
   const href = (seg: string) => `${base}/${seg}${qs}`
   const current = pathname.replace(`${base}/`, '').split('/')[0]
+  const enrolHref = `${base}/payments${qs ? `${qs}&` : '?'}enrol=1`
 
   const start = cohort?.start_date ?? cohort?.startDate
   const end = cohort?.end_date ?? cohort?.endDate
@@ -70,7 +73,7 @@ export function CohortHeader() {
               <DropdownMenuItem asChild danger><Link href={href('close')}>Close cohort</Link></DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-          <Button asChild variant="primary"><Link href={href('payments')}><Icons.add size={16} aria-hidden />Add student</Link></Button>
+          <Button asChild variant="primary"><Link href={enrolHref}><Icons.add size={16} aria-hidden />Add student</Link></Button>
         </div>
       </div>
       <nav aria-label="Cohort sections" className="-mb-px flex gap-6 overflow-x-auto">
