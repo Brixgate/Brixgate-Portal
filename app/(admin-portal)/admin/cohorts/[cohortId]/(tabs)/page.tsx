@@ -1,16 +1,7 @@
 'use client'
 
-import { useEffect } from 'react'
-import { useParams, useRouter, useSearchParams } from 'next/navigation'
+import { CohortOverview } from '@/components/admin/cohort/overview/CohortOverview'
 
-// The cohort opens on Curriculum, as before, until the Overview tab is built.
-export default function CohortIndex() {
-  const router = useRouter()
-  const params = useParams()
-  const search = useSearchParams()
-  useEffect(() => {
-    const qs = search?.toString() ? `?${search.toString()}` : ''
-    router.replace(`/admin/cohorts/${params.cohortId}/curriculum${qs}`)
-  }, [router, params.cohortId, search])
-  return null
+export default function Page() {
+  return <CohortOverview />
 }

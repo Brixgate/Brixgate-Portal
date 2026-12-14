@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils'
 import { useCohort } from './CohortContext'
 
 const TABS = [
+  { seg: '', label: 'Overview' },
   { seg: 'people', label: 'People' },
   { seg: 'schedule', label: 'Schedule' },
   { seg: 'payments', label: 'Payments' },
@@ -26,14 +27,14 @@ const MORE = [
 ] as const
 
 export function CohortHeader() {
-  const { cohortId, cohort, loading, programId } = useCohort()
+  const { cohortId, cohort, loading, programId, editing } = useCohort()
   const pathname = usePathname() ?? ''
   const search = useSearchParams()
   // Only programId travels between tabs; each tab's own filters stay on that tab.
   const keep = search?.get('programId')
   const qs = keep ? `?programId=${keep}` : ''
   const base = `/admin/cohorts/${cohortId}`
-  const href = (seg: string) => `${base}/${seg}${qs}`
+  const href = (seg: string) => `${base}${seg ? `/${seg}` : ''}${qs}`
   const current = pathname.replace(`${base}/`, '').split('/')[0]
   const enrolHref = `${base}/payments${qs ? `${qs}&` : '?'}enrol=1`
 
@@ -60,7 +61,7 @@ export function CohortHeader() {
           )}
           {loading ? <Skeleton className="mt-2 h-4 w-64" /> : meta && <p className="mt-1.5 text-sm text-ink-secondary">{meta}</p>}
         </div>
-        <div className="flex gap-2">
+        {!editing && <div className="flex gap-2">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button size="icon" className="size-9" aria-label="More cohort actions"><DotsThree size={18} aria-hidden /></Button>
@@ -74,7 +75,7 @@ export function CohortHeader() {
             </DropdownMenuContent>
           </DropdownMenu>
           <Button asChild variant="primary"><Link href={enrolHref}><Icons.add size={16} aria-hidden />Add student</Link></Button>
-        </div>
+        </div>}
       </div>
       <nav aria-label="Cohort sections" className="-mb-px flex gap-6 overflow-x-auto">
         {TABS.map((t) => (

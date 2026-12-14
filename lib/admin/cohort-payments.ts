@@ -216,3 +216,10 @@ export function planLabel(mode?: string, count?: number) {
 }
 
 export const methodLabel = (m?: string) => (m === 'POS' ? 'POS' : sentence(m) || 'Payment')
+
+/** Adds a field up per currency (the overview's own totals mix naira and dollars). */
+export function totalsByCurrency(rows: StudentPayment[], pick: (s: StudentPayment) => number) {
+  const t: Record<string, number> = {}
+  for (const s of rows) { const c = s.currency ?? 'NGN'; t[c] = (t[c] ?? 0) + pick(s) }
+  return t
+}

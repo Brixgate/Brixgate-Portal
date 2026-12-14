@@ -48,6 +48,7 @@ Status: **Open** · **Fixed** (with commit) · **Backend** (needs the API team) 
 | 40 | Admin › Cohort › Payments (live) | When a student had no plan id, the panel took the first plan returned for that user, which could belong to another cohort. | Fixed in redesign (keeps to this cohort's plan) |
 | 41 | API › payment-overview | `totals` add naira and dollars together (cohort 5 on dev: ₦600,000 + $150 came back as expected 600150); cohorts 1 and 2 show collected above expected. | Backend. The redesign totals each currency itself |
 | 42 | Admin › Enrol student | "A payment plan already exists for this enrollment" was shown as raw API text. | Fixed (says the student already has a plan here and what to do instead) |
+| 43 | Admin › Cohort › Curriculum | Edit mode ticked every lesson of each chosen module, not the lessons the cohort actually has, so saving quietly re-added lessons that had been left out. | Fixed on redesign (editor starts from the cohort's own lessons; partial modules show as Partial) |
 
 ## How each page is tested
 

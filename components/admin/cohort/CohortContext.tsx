@@ -8,6 +8,11 @@ import type { Cohort as LegacyCohort } from './legacy/shared'
 export interface CohortRecord extends LegacyCohort {
   total_students?: number
   total_instructors?: number
+  // Seen on GET /admin/cohorts/5 (dev, Mon 14 Dec 2026).
+  admission_period?: string // "05 Aug 2026 - 13 Aug 2026"
+  duration?: string // "4 Weeks"
+  learning_format?: string // "ONLINE"
+  frequency?: string // "WEEKLY"
 }
 
 interface CohortContextValue {
@@ -16,6 +21,9 @@ interface CohortContextValue {
   cohort: CohortRecord | null
   loading: boolean
   setCohort: React.Dispatch<React.SetStateAction<CohortRecord | null>>
+  /** True while the curriculum editor is open: the header hides its actions (one primary button per screen). */
+  editing: boolean
+  setEditing: (v: boolean) => void
 }
 
 const Ctx = createContext<CohortContextValue | null>(null)
@@ -34,6 +42,7 @@ export function CohortProvider({ children }: { children: React.ReactNode }) {
   const urlProgramId = searchParams.get('programId') ? Number(searchParams.get('programId')) : null
   const [cohort, setCohort] = useState<CohortRecord | null>(null)
   const [loading, setLoading] = useState(true)
+  const [editing, setEditing] = useState(false)
 
   useEffect(() => {
     let cancelled = false
@@ -66,5 +75,5 @@ export function CohortProvider({ children }: { children: React.ReactNode }) {
 
   const programId = urlProgramId ?? cohort?.programId ?? cohort?.program_id ?? cohort?.programmeId ?? cohort?.programme_id ?? cohort?.program?.id ?? cohort?.programme?.id ?? null
 
-  return <Ctx.Provider value={{ cohortId, programId, cohort, loading, setCohort }}>{children}</Ctx.Provider>
+  return <Ctx.Provider value={{ cohortId, programId, cohort, loading, setCohort, editing, setEditing }}>{children}</Ctx.Provider>
 }
