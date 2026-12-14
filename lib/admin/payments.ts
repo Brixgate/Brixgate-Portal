@@ -51,11 +51,48 @@ export interface Checkout {
 
 export const PAGE_SIZE = 20
 
-export function usePaymentsList(page: number, type: string, status: string) {
+// The payments APIs have no name/email search. A search loads every page (other
+// filters applied), matches name, email and references here, then pages locally.
+async function fetchAll<T>(path: string, params: URLSearchParams, key: string): Promise<T[]> {
+  const all: T[] = []
+  for (let pg = 1; pg <= 100; pg++) {
+    params.set('page', String(pg)); params.set('size', '100')
+    const res = await apiClient.get(`${path}?${params}`)
+    const d = unwrap<Record<string, unknown> & { pagination?: Pagination }>(res.data)
+    const list = (d[key] as T[] | undefined) ?? []
+    all.push(...list)
+    if (!d.pagination?.has_next || !list.length) break
+  }
+  return all
+}
+
+function matches(q: string, fields: (string | null | undefined)[]): boolean {
+  const hay = fields.filter(Boolean).join(' ').toLowerCase()
+  return q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => hay.includes(w))
+}
+
+function pageOf<T>(rows: T[], page: number): { rows: T[]; pagination: Pagination } {
+  const total = rows.length
+  const total_pages = Math.max(1, Math.ceil(total / PAGE_SIZE))
+  return {
+    rows: rows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE),
+    pagination: { page, size: PAGE_SIZE, total_elements: total, total_pages, has_next: page < total_pages, has_previous: page > 1 },
+  }
+}
+
+export function usePaymentsList(page: number, type: string, status: string, q = '') {
+  const term = q.trim()
   return useQuery({
-    queryKey: ['admin', 'payments', 'list', page, type, status],
+    queryKey: ['admin', 'payments', 'list', page, type, status, term],
     placeholderData: keepPreviousData,
     queryFn: async () => {
+      if (term) {
+        const p = new URLSearchParams()
+        if (type) p.set('payment_type', type)
+        if (status) p.set('status', status)
+        const all = await fetchAll<Payment>('/admin/payments', p, 'payments')
+        return pageOf(all.filter((x) => matches(term, [x.user?.name, x.user?.email, x.brixgate_reference, x.payment_reference, x.transaction_id])), page)
+      }
       const p = new URLSearchParams({ page: String(page), size: String(PAGE_SIZE) })
       if (type) p.set('payment_type', type)
       if (status) p.set('status', status)
@@ -66,11 +103,20 @@ export function usePaymentsList(page: number, type: string, status: string) {
   })
 }
 
-export function useCheckoutsList(page: number, programId: string, cohortId: string, status: string) {
+export function useCheckoutsList(page: number, programId: string, cohortId: string, status: string, q = '') {
+  const term = q.trim()
   return useQuery({
-    queryKey: ['admin', 'payment-intents', 'list', page, programId, cohortId, status],
+    queryKey: ['admin', 'payment-intents', 'list', page, programId, cohortId, status, term],
     placeholderData: keepPreviousData,
     queryFn: async () => {
+      if (term) {
+        const p = new URLSearchParams()
+        if (cohortId) p.set('cohort_id', cohortId)
+        else if (programId) p.set('program_id', programId)
+        if (status) p.set('status', status)
+        const all = await fetchAll<Checkout>('/admin/payment-intents', p, 'payment_intents')
+        return pageOf(all.filter((x) => matches(term, [x.user?.name, x.user?.email, x.brixgate_reference, x.provider_reference])), page)
+      }
       const p = new URLSearchParams({ page: String(page), size: String(PAGE_SIZE) })
       if (cohortId) p.set('cohort_id', cohortId)
       else if (programId) p.set('program_id', programId)

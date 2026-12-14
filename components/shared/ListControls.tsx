@@ -1,6 +1,31 @@
+'use client'
+
 import { ArrowClockwise } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
+import { useEffect, useState } from 'react'
+import { Icons } from '@/lib/icons'
+
+/** Search box that commits on Enter (or clearing), so each search is one request. */
+export function SearchField({ id, label, value, onSearch, placeholder }: {
+  id: string
+  label: string
+  value: string
+  onSearch: (v: string) => void
+  placeholder: string
+}) {
+  const [text, setText] = useState(value)
+  useEffect(() => setText(value), [value])
+  return (
+    <form role="search" onSubmit={(e) => { e.preventDefault(); onSearch(text.trim()) }} className="relative w-[280px] max-w-full">
+      <label htmlFor={id} className="sr-only">{label}</label>
+      <Icons.search size={16} aria-hidden className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-ink-tertiary" />
+      <input id={id} type="search" value={text} placeholder={placeholder}
+        onChange={(e) => { setText(e.target.value); if (!e.target.value && value) onSearch('') }}
+        className="h-8 w-full rounded-md border border-border-strong bg-surface pr-3 pl-8 text-[13px] text-ink placeholder:text-ink-tertiary" />
+    </form>
+  )
+}
 
 /** Native select styled to the design system (chevron 12px in, via globals). */
 export function FilterSelect({ id, label, value, onChange, options, allLabel }: {

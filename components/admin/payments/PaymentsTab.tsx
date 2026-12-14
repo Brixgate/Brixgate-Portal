@@ -1,6 +1,6 @@
 'use client'
 
-import { FilterSelect, Pager, RowLink, TableLoading, TableMessage } from '@/components/shared/ListControls'
+import { FilterSelect, SearchField, Pager, RowLink, TableLoading, TableMessage } from '@/components/shared/ListControls'
 import { PersonAvatar } from '@/components/shared/PersonAvatar'
 import { StatusBadge } from '@/components/shared/StatusBadge'
 import {
@@ -19,21 +19,24 @@ export function PaymentsTab() {
   const page = Number(url.get('page', '1')) || 1
   const type = url.get('type')
   const status = url.get('status')
+  const q = url.get('q')
   const openId = Number(url.get('payment')) || null
-  const query = usePaymentsList(page, type, status)
+  const query = usePaymentsList(page, type, status, q)
   const rows = query.data?.rows ?? []
   const open = rows.find((r) => r.id === openId) ?? null
-  const filtered = Boolean(type || status)
+  const filtered = Boolean(type || status || q)
 
   return (
     <section className="overflow-hidden rounded-lg border border-border bg-surface shadow-card">
       <div className="flex flex-wrap items-center gap-2 border-b border-border-subtle px-4 py-3">
+        <SearchField id="pay-search" label="Search by name, email or reference" value={q} placeholder="Name, email or reference"
+          onSearch={(v) => url.set({ q: v || null, page: null })} />
         <FilterSelect id="pay-type" label="Payment type" allLabel="All types" value={type}
           onChange={(v) => url.set({ type: v, page: null })} options={PAYMENT_TYPES.map((t) => ({ value: t, label: typeLabel(t) }))} />
         <FilterSelect id="pay-status" label="Status" allLabel="Any status" value={status}
           onChange={(v) => url.set({ status: v, page: null })} options={PAYMENT_STATUSES.map((s) => ({ value: s, label: paymentStatus(s)[0] }))} />
         {filtered && (
-          <button type="button" onClick={() => url.set({ type: null, status: null, page: null })} className="ml-auto h-8 rounded-md px-2.5 text-[13px] font-medium text-ink-secondary hover:bg-sunken hover:text-ink">
+          <button type="button" onClick={() => url.set({ type: null, status: null, q: null, page: null })} className="ml-auto h-8 rounded-md px-2.5 text-[13px] font-medium text-ink-secondary hover:bg-sunken hover:text-ink">
             Clear filters
           </button>
         )}
@@ -53,7 +56,7 @@ export function PaymentsTab() {
           {query.isPending ? <TableLoading cols={COLS} /> : query.isError ? (
             <TableMessage cols={COLS} onRetry={() => query.refetch()}>We couldn’t load payments.</TableMessage>
           ) : !rows.length ? (
-            <TableMessage cols={COLS}>{filtered ? 'No payments match these filters.' : 'No payments yet. They show here as soon as a student pays.'}</TableMessage>
+            <TableMessage cols={COLS}>{q ? `No payments match “${q}”.` : filtered ? 'No payments match these filters.' : 'No payments yet. They show here as soon as a student pays.'}</TableMessage>
           ) : (
             <tbody>
               {rows.map((p) => <PaymentRow key={p.id} p={p} href={url.href({ payment: p.id })} />)}
