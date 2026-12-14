@@ -4083,12 +4083,12 @@ interface EnrollmentPlan {
   price_adjustments?: AdjustmentRow[]
 }
 interface InstallmentRow {
-  id: number; installment_number?: number; amount?: number; due_amount?: number
-  amount_paid?: number; outstanding?: number; status?: string; due_date?: string
+  id: number; installment_number?: number; amount?: number; due_amount?: number; amount_due?: number
+  amount_paid?: number; outstanding?: number; outstanding_amount?: number; status?: string; due_date?: string; grace_due_date?: string
 }
 interface PaymentRow {
-  id: number; amount?: number; method?: string; payment_method?: string
-  reference?: string; status?: string; collected_at?: string; created_at?: string
+  id: number; amount?: number; amount_paid?: number; currency_paid?: string; method?: string; payment_method?: string
+  reference?: string; payment_reference?: string; status?: string; collected_at?: string; payment_date?: string; created_at?: string
   recorded_by_admin_id?: number
 }
 interface AdjustmentRow {
@@ -4582,8 +4582,16 @@ interface PaymentOverview {
   enrollments?: PaymentOverviewStudent[]
 }
 
-function fmt(n: number) {
-  return `₦${n.toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+/** Now, as a datetime-local value (the record-payment form's default). */
+function nowLocal() {
+  const d = new Date()
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset())
+  return d.toISOString().slice(0, 16)
+}
+
+function fmt(n: number, currency = 'NGN') {
+  const symbol = currency === 'USD' ? '$' : currency === 'NGN' ? '₦' : `${currency} `
+  return `${symbol}${n.toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 }
 
 const PAY_STATUS: Record<string, string> = {
@@ -4638,7 +4646,7 @@ function PaymentStudentSidebar({
   const [payAmount,     setPayAmount]     = useState('')
   const [payMethod,     setPayMethod]     = useState('BANK_TRANSFER')
   const [payReference,  setPayReference]  = useState('')
-  const [payCollectedAt,setPayCollectedAt]= useState('')
+  const [payCollectedAt,setPayCollectedAt]= useState(nowLocal)
   const [payNote,       setPayNote]       = useState('')
   const [payConfirm,    setPayConfirm]    = useState(false)
   const [paySaving,     setPaySaving]     = useState(false)
@@ -4694,9 +4702,11 @@ function PaymentStudentSidebar({
     if (resolvedPlanId || !uid) return
     apiClient.get(`/admin/enrollment-payment-plans?user_id=${uid}&size=5`)
       .then(r => {
-        const d = unwrap<{ enrollment_payment_plans?: { id?: number }[]; plans?: { id?: number }[] }>(r.data)
+        const d = unwrap<{ enrollment_payment_plans?: { id?: number; cohort_id?: number }[]; plans?: { id?: number; cohort_id?: number }[] }>(r.data)
         const plans = d?.enrollment_payment_plans ?? d?.plans ?? []
-        if (plans.length > 0) setResolvedPlanId(plans[0].id ?? null)
+        // Only this cohort's plan: a user can have plans in other cohorts too.
+        const mine = plans.find(p => String(p.cohort_id) === String(cohortId)) ?? plans.find(p => p.cohort_id == null)
+        if (mine) setResolvedPlanId(mine.id ?? null)
       })
       .catch(() => {})
   }, [uid, resolvedPlanId])  // eslint-disable-line react-hooks/exhaustive-deps
@@ -4707,7 +4717,7 @@ function PaymentStudentSidebar({
     setLoadingPlan(true)
     apiClient.get(`/admin/enrollment-payment-plans/${planId}`)
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      .then(r => { const d = unwrap<any>(r.data); setPlanDetail(d?.plan ?? d) })
+      .then(r => { const d = unwrap<any>(r.data); setPlanDetail(d?.enrollment_payment_plan ?? d?.plan ?? d) })
       .catch(() => setPlanDetail(null))
       .finally(() => setLoadingPlan(false))
   }, [planId])
@@ -4716,7 +4726,7 @@ function PaymentStudentSidebar({
     if (!planId) return
     apiClient.get(`/admin/enrollment-payment-plans/${planId}`)
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      .then(r => { const d = unwrap<any>(r.data); setPlanDetail(d?.plan ?? d) })
+      .then(r => { const d = unwrap<any>(r.data); setPlanDetail(d?.enrollment_payment_plan ?? d?.plan ?? d) })
       .catch(() => {})
   }
 
@@ -4725,7 +4735,7 @@ function PaymentStudentSidebar({
     const outstanding = planDetail?.outstanding_amount ?? 0
     const amt = parseFloat(adjAmount)
     if (isNaN(amt) || amt <= 0) { setAdjError('Enter a valid positive amount.'); return }
-    if (outstanding > 0 && amt > outstanding) { setAdjError(`Amount cannot exceed outstanding balance (${fmt(outstanding)}).`); return }
+    if (outstanding > 0 && amt > outstanding) { setAdjError(`Amount cannot exceed outstanding balance (${fmt(outstanding, planDetail?.currency ?? student.currency)}).`); return }
     setAdjSaving(true); setAdjError('')
     try {
       await apiClient.post(`/admin/enrollment-payment-plans/${planId}/price-adjustments`, {
@@ -4743,6 +4753,8 @@ function PaymentStudentSidebar({
     const amt = parseFloat(payAmount)
     if (isNaN(amt) || amt <= 0) { setPayError('Enter a valid positive amount.'); return }
     if (!payNote.trim()) { setPayError('Add a note for this payment.'); return }
+    // The API rejects a manual payment without a collection date (collectedAt must not be null).
+    if (!payCollectedAt) { setPayError('Enter the date the money was received.'); return }
     setPaySaving(true); setPayError('')
     try {
       const body: Record<string, unknown> = {
@@ -4755,14 +4767,14 @@ function PaymentStudentSidebar({
         note: payNote.trim(),
       }
       if (payReference.trim()) body.reference = payReference.trim()
-      if (payCollectedAt) body.collected_at = new Date(payCollectedAt).toISOString()
+      body.collected_at = new Date(payCollectedAt).toISOString()
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const res = await apiClient.post(`/admin/enrollment-payment-plans/${planId}/manual-payments`, body)
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const d = unwrap<any>(res.data)
       setPaySuccess(true); setShowPayment(false); setPayConfirm(false)
       setPayAmount(''); setPayMethod('BANK_TRANSFER'); setPayReference('')
-      setPayCollectedAt(''); setPayNote('')
+      setPayCollectedAt(nowLocal()); setPayNote('')
       if (d?.enrollment_activated === true || d?.payment?.enrollment_activated === true) {
         setAccessGranted(true)
       }
@@ -4859,8 +4871,8 @@ function PaymentStudentSidebar({
                   ? <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-display bg-[#eff6ff] text-[#1d4ed8]">{student.enrollment_status}</span>
                   : <span className="text-[#d1d5db]">—</span> },
               { label: 'Payment Mode',     value: (student.payment_mode ?? student.paymentMode ?? 'FULL').replace(/_/g, ' ') },
-              { label: 'Amount Paid',      value: <span className="font-semibold text-[#027a48]">{fmt(student.amount_paid ?? student.amountPaid ?? 0)}</span> },
-              { label: 'Outstanding',      value: <span className={`font-semibold ${outstanding > 0 ? 'text-[#d51520]' : 'text-[#9ca3af]'}`}>{fmt(outstanding)}</span> },
+              { label: 'Amount Paid',      value: <span className="font-semibold text-[#027a48]">{fmt(student.amount_paid ?? student.amountPaid ?? 0, planDetail?.currency ?? student.currency)}</span> },
+              { label: 'Outstanding',      value: <span className={`font-semibold ${outstanding > 0 ? 'text-[#d51520]' : 'text-[#9ca3af]'}`}>{fmt(outstanding, planDetail?.currency ?? student.currency)}</span> },
               { label: 'Next Due Date',    value: nextDue ? new Date(nextDue).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' }) : '—' },
               ...((student.access_grace_extended_until) ? [{ label: 'Grace Extended Until', value: <span className="font-semibold text-[#d97706]">{new Date(student.access_grace_extended_until).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' })}</span> }] : []),
               ...((student.access_status) ? [{ label: 'Access Status', value: <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-display bg-[#fffbeb] text-[#d97706]">{student.access_status.replace(/_/g, ' ')}</span> }] : []),
@@ -4928,9 +4940,9 @@ function PaymentStudentSidebar({
                   {[
                     { label: 'Mode',        value: (planDetail.payment_mode ?? 'FULL').replace(/_/g, ' ') },
                     { label: 'Currency',    value: planDetail.currency ?? student.currency ?? '—' },
-                    { label: 'Total',       value: planDetail.total_amount != null ? fmt(planDetail.total_amount) : '—' },
-                    { label: 'Paid',        value: <span className="font-semibold text-[#027a48]">{fmt(planDetail.amount_paid ?? 0)}</span> },
-                    { label: 'Outstanding', value: <span className={`font-semibold ${(planDetail.outstanding_amount ?? 0) > 0 ? 'text-[#d51520]' : 'text-[#9ca3af]'}`}>{fmt(planDetail.outstanding_amount ?? 0)}</span> },
+                    { label: 'Total',       value: planDetail.total_amount != null ? fmt(planDetail.total_amount, planDetail?.currency ?? student.currency) : '—' },
+                    { label: 'Paid',        value: <span className="font-semibold text-[#027a48]">{fmt(planDetail.amount_paid ?? 0, planDetail?.currency ?? student.currency)}</span> },
+                    { label: 'Outstanding', value: <span className={`font-semibold ${(planDetail.outstanding_amount ?? 0) > 0 ? 'text-[#d51520]' : 'text-[#9ca3af]'}`}>{fmt(planDetail.outstanding_amount ?? 0, planDetail?.currency ?? student.currency)}</span> },
                     ...(planDetail.status ? [{ label: 'Plan Status', value: <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-display ${PAY_STATUS[planDetail.status.toUpperCase()] ?? 'bg-[#f3f4f6] text-[#4b5563]'}`}>{planDetail.status}</span> }] : []),
                     ...(planDetail.access_status ? [{ label: 'Access Status', value: <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-display bg-[#fffbeb] text-[#d97706]">{planDetail.access_status.replace(/_/g, ' ')}</span> }] : []),
                   ].map(({ label, value }, i, arr) => (
@@ -4950,7 +4962,7 @@ function PaymentStudentSidebar({
                             {inst.due_date && <span className="text-[11px] text-[#9ca3af] font-body ml-2">{new Date(inst.due_date).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
                           </div>
                           <div className="flex items-center gap-2">
-                            <span className="text-[12px] font-semibold text-[#111827] font-body">{fmt(inst.amount ?? inst.due_amount ?? 0)}</span>
+                            <span className="text-[12px] font-semibold text-[#111827] font-body">{fmt(inst.amount_due ?? inst.amount ?? inst.due_amount ?? 0, planDetail?.currency ?? student.currency)}</span>
                             <span className={`inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold font-display ${PAY_STATUS[inst.status?.toUpperCase() ?? ''] ?? 'bg-[#f3f4f6] text-[#4b5563]'}`}>{inst.status ?? '—'}</span>
                           </div>
                         </div>
@@ -4965,9 +4977,9 @@ function PaymentStudentSidebar({
                         <div key={p.id} className={`flex items-center justify-between px-4 py-2 ${i < Math.min(planDetail.payments!.length, 5) - 1 ? 'border-b border-[#f3f4f6]' : ''}`}>
                           <div>
                             <span className="text-[12px] font-medium text-[#374151] font-body">{(p.payment_method ?? p.method ?? 'MANUAL').replace(/_/g, ' ')}</span>
-                            {(p.collected_at ?? p.created_at) && <span className="text-[11px] text-[#9ca3af] font-body ml-2">{new Date((p.collected_at ?? p.created_at)!).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
+                            {(p.payment_date ?? p.collected_at ?? p.created_at) && <span className="text-[11px] text-[#9ca3af] font-body ml-2">{new Date((p.payment_date ?? p.collected_at ?? p.created_at)!).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
                           </div>
-                          <span className="text-[12px] font-semibold text-[#027a48] font-body">{fmt(p.amount ?? 0)}</span>
+                          <span className="text-[12px] font-semibold text-[#027a48] font-body">{fmt(p.amount_paid ?? p.amount ?? 0, p.currency_paid ?? planDetail?.currency ?? student.currency)}</span>
                         </div>
                       ))}
                     </div>
@@ -4982,7 +4994,7 @@ function PaymentStudentSidebar({
                             <span className="text-[12px] font-medium text-[#374151] font-body">{(a.type ?? '—').replace(/_/g, ' ')}</span>
                             {a.reason && <p className="text-[11px] text-[#9ca3af] font-body mt-0.5 max-w-[180px] truncate">{a.reason}</p>}
                           </div>
-                          <span className="text-[12px] font-semibold text-[#d97706] font-body">−{fmt(a.amount ?? 0)}</span>
+                          <span className="text-[12px] font-semibold text-[#d97706] font-body">−{fmt(a.amount ?? 0, planDetail?.currency ?? student.currency)}</span>
                         </div>
                       ))}
                     </div>
@@ -5011,7 +5023,7 @@ function PaymentStudentSidebar({
                   placeholder="0.00" min={0}
                   className="h-9 px-3 border border-[#fde68a] rounded-[6px] text-[13px] font-body bg-white focus:outline-none focus:border-[#d97706] placeholder:text-[#9ca3af]" />
                 {(planDetail?.outstanding_amount ?? 0) > 0 && (
-                  <p className="text-[11px] text-[#9ca3af] font-body">Outstanding: {fmt(planDetail!.outstanding_amount!)}</p>
+                  <p className="text-[11px] text-[#9ca3af] font-body">Outstanding: {fmt(planDetail!.outstanding_amount!, planDetail?.currency ?? student.currency)}</p>
                 )}
               </div>
               <div className="flex flex-col gap-1">
@@ -5062,7 +5074,7 @@ function PaymentStudentSidebar({
                   className="h-9 px-3 border border-[#bbf7d0] rounded-[6px] text-[13px] font-body bg-white focus:outline-none focus:border-[#027a48] placeholder:text-[#9ca3af]" />
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-[11px] font-medium text-[#374151] font-body">Date Collected <span className="text-[#9ca3af] font-normal">(optional)</span></label>
+                <label className="text-[11px] font-medium text-[#374151] font-body">Date Collected</label>
                 <input type="datetime-local" value={payCollectedAt} onChange={e => setPayCollectedAt(e.target.value)}
                   className="h-9 px-3 border border-[#bbf7d0] rounded-[6px] text-[13px] font-body bg-white focus:outline-none focus:border-[#027a48]" />
               </div>
@@ -5079,7 +5091,7 @@ function PaymentStudentSidebar({
               </label>
               {payError && <p className="flex items-center gap-1.5 text-[12px] text-[#d51520] font-body"><AlertCircleIcon size={13} color="#d51520" strokeWidth={1.5} /> {payError}</p>}
               <div className="flex gap-2">
-                <button onClick={() => { setShowPayment(false); setPayAmount(''); setPayMethod('BANK_TRANSFER'); setPayReference(''); setPayCollectedAt(''); setPayNote(''); setPayConfirm(false); setPayError('') }}
+                <button onClick={() => { setShowPayment(false); setPayAmount(''); setPayMethod('BANK_TRANSFER'); setPayReference(''); setPayCollectedAt(nowLocal()); setPayNote(''); setPayConfirm(false); setPayError('') }}
                   className="flex-1 h-9 rounded-[8px] border border-[#e5e7eb] text-[12px] font-medium font-body hover:bg-white transition-colors">Cancel</button>
                 <button onClick={handleRecordPayment} disabled={paySaving || !payAmount || !payConfirm}
                   className="flex-1 h-9 rounded-[8px] bg-[#027a48] text-[12px] font-semibold text-white font-display hover:bg-[#065f46] disabled:opacity-60 flex items-center justify-center gap-1.5 transition-colors">
@@ -5369,11 +5381,11 @@ function PaymentsTab({ cohortId, programId }: { cohortId: string; programId: num
                           : <span className="text-[12px] text-[#d1d5db] font-body">—</span>}
                       </td>
                       <td className="px-4 py-3.5 text-right">
-                        <span className="text-[13px] font-semibold text-[#111827] font-display">{fmt(s.amount_paid ?? s.amountPaid ?? 0)}</span>
+                        <span className="text-[13px] font-semibold text-[#111827] font-display">{fmt(s.amount_paid ?? s.amountPaid ?? 0, s.currency)}</span>
                       </td>
                       <td className="px-4 py-3.5 text-right">
                         <span className={`text-[13px] font-semibold font-display ${outstanding > 0 ? 'text-[#d51520]' : 'text-[#9ca3af]'}`}>
-                          {fmt(outstanding)}
+                          {fmt(outstanding, s.currency)}
                         </span>
                       </td>
                       <td className="px-4 py-3.5">
